@@ -13,6 +13,7 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 
 - Before any multi-step task, state the plan in a few lines and wait for approval. For small, clearly scoped tasks, just do them.
 - One step at a time. After each step, say what changed and what the owner should check.
+- After finishing each step, update Current status and commit.
 - When a decision is a product judgment (category boundaries, thresholds, what the dashboard shows), ask; do not decide silently.
 - Never invent data, labels or metrics. Hand labels for evaluation come from the owner only, never from a model.
 
@@ -80,5 +81,5 @@ site/   generated dashboard
 
 ## Current status
 
-- Done: PRD, engineering setup (venv, `anthropic` and `python-dotenv` installed, API key tested with Haiku).
+- Done: PRD, engineering setup (venv, `anthropic` and `python-dotenv` installed, API key tested with Haiku), folder layout created.
 - Next: fetch reviews for the MVP window into SQLite, then build the category list (clustering).
