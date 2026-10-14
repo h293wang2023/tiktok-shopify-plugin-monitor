@@ -1,0 +1,265 @@
+# PRD: Partner Plugin Health Monitor (Shopify MVP)
+
+Last updated: Oct 14, 2026
+
+## 1. Background
+
+TikTok extends its ads and commerce products to merchants through plugins published in partner app marketplaces, such as the Shopify App Store. Each plugin is co-developed by TikTok's engineering teams and the partner. After launch, the plugin moves into a steady-state phase, where merchant feedback becomes the main signal of how the integration performs in the field.
+
+On Shopify alone, the TikTok plugin has accumulated 15,962 public reviews (4.8★ average, October 2026). These reviews contain detailed, first-hand reports on setup, catalog sync, pixel tracking, and ads workflows. At this volume, reading them systematically is not practical, and Shopify's built-in AI summary is written for merchants evaluating the app rather than for the product team. LLMs now make it affordable to read every review, extract specific product issues, and track them over time.
+
+## 2. Problem Statement
+
+Ads PMs responsible for partner plugins have no systematic view of the feedback merchants leave in app marketplaces. Product issues typically reach them through customer support, sales, or solution engineers during merchant conversations, so the product team responds to issues rather than anticipating them.
+
+- Once a plugin reaches steady state, the teams that built it naturally move on to new priorities, and ongoing health monitoring is not yet a dedicated function. Plugin issues are therefore surfaced mainly through customer support tickets, sales feedback, and solution engineering escalations.
+- The Shopify plugin has 15,962 reviews, including about 650 rated 3★ or below, with new reviews arriving weekly, more than can be read by hand.
+
+## 3. Target User
+
+|  |  |
+| --- | --- |
+| **Primary user** | TikTok Ads PM responsible for business or product areas related to partner plugins |
+| **Secondary user** | Partnership BD, assessing partner integration health ahead of partner conversations |
+| **Not for** | Merchants; support agents handling individual cases; partner-side engineers |
+
+**Current workaround:** Issues reach the PM through escalations from customer support, sales, and solution engineers. Public reviews are read occasionally and informally.
+
+## 4. Success Metrics
+
+This project measures model quality rather than business outcomes. Targets are set after the v1 baseline is measured. The detailed checks behind each metric are in §6.
+
+| Layer | Metric | Target | How it's measured |
+| --- | --- | --- | --- |
+| 1. Plugin issue detection | Recall (primary); precision (floor) | ≥ \[TBD\] / ≥ \[TBD\] | Hand-labeled eval set, sampled to include ≥ 40–50 plugin-issue reviews |
+| 2. Category assignment (multiple categories allowed) | Recall and precision for each category | ≥ \[TBD\] per category | Same eval set |
+| 3a. Pattern detection | Correctly flags a **spike** (≥ 2 reviews with the same problem in the current period) and a **recurring issue** (a current problem also seen ≥ 2 times in the previous 6 periods) | ≥ \[TBD\]% | 15–20 hand-labeled category-periods, including periods with spikes and recurring issues |
+| 3b. Summary quality | Pass rate on each of 5 checks (see §6) | ≥ \[TBD\]% each | Same sample; 3 checks by code, 2 by hand |
+| Guardrail | Ongoing API cost | ≤ $2/month | API billing |
+
+**Why recall comes first:** a missed plugin issue is never seen by the PM, while a false alarm can be dismissed in seconds by opening the source review.
+
+## 5. Requirements
+
+### Must have
+
+**1. Collect reviews**
+
+- Read the public reviews of the TikTok app on the Shopify App Store and save them locally.
+- For each review, keep the date, star rating, text, store name, country, and how long the store has used the app.
+- MVP scope: the most recent 9 two-week periods (about 18 weeks, \~1,500 reviews), so the latest 3 periods each have 3 months of history to compare against.
+- Each run only fetches new reviews. Each review version is processed only once. An edited review replaces its earlier version, counts in the period of its edit date, and is classified again.
+
+**2. Check the listing is healthy**
+
+- Check that the app page loads and shows the app's name.
+- Check that the Install button is shown, and that the install links behind it open without an error page. No sign-in or actual installation.
+- Simple rule-based checks, no AI involved.
+
+**3. Report on fixed two-week periods**
+
+- Each period runs from a Monday to the Sunday two weeks later. Periods never overlap.
+- Each review belongs to exactly one period, so trends are directly comparable.
+
+**4. Build the issue categories from the data**
+
+- Break each problem review into one short snippet per problem (a review about pixel and catalog becomes two snippets), group similar snippets together, then review each group by hand. The groups are only a starting point: the final list is set by product judgment, merging, splitting, or renaming groups as needed.
+- Name each group. Add a product-area layer above the groups, such as Signals or Catalog, only if there are too many groups to scan easily (more than 12).
+- Each category gets a one-line definition and 2–3 example reviews.
+- Always include an "Other plugin issue" category for problems that fit nowhere else.
+- Once set, the category list is fixed. Any change creates a new version and requires re-testing.
+- If the MVP window (the latest 18 weeks) has too few problem reviews to form clear groups, also use 1–3★ reviews from the past 12 months when building the groups. This does not change which reviews get classified.
+
+**5. Classify each review (AI)**
+
+- **Step 1:** Is this a plugin technical issue?
+  - Plugin issue: something in the integration fails, such as installation, account connection, catalog sync, pixel and event tracking, order sync, or shop creation.
+  - Not a plugin issue: TikTok platform policy or operations, such as ad account review, category approval, refunds, support response, or email volume.
+- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one.
+- **What the AI sees:** only the review text.
+  - It does not see the star rating, so a 5★ review that reports a real problem is not overlooked.
+  - It does not see the store name or country.
+- **What the AI returns:** yes / no, plus categories chosen only from the fixed list. Anything outside the list (a category name the AI made up) is caught, retried once, and otherwise filed under "Other plugin issue" and logged.
+- Each review is classified once and the result is saved.
+
+**6. Write a summary per category, per period (AI)**
+
+- The summary first answers two questions:
+  - **Spike:** do 2 or more reviews this period describe the same problem?
+  - **Recurring:** has a problem from this period also appeared 2 or more times in the previous 3 months?
+- Then it lists every other problem reported this period.
+- Each problem states the feature and what went wrong, with links to the reviews behind it.
+- It reports what merchants said. It does not guess at causes.
+- **What the AI sees:** this category's reviews from this period, plus the same category's reviews from the previous 3 months.
+- **What the AI returns:** a short summary in English, under 150 words.
+- Categories with no reviews this period show "No reports this period", without calling the AI.
+
+**7. Non-plugin reviews**
+
+- Shown as one count per period. Not categorized or summarized. To be revisited after the prototype: if the count is large but comes with no explanation, it may confuse the PM and could be removed from the dashboard.
+
+**8. Dashboard**
+
+- Listing health status
+- All-time average rating
+- Average rating per period, with the number of reviews behind each point
+- Number and share of 1–2★ reviews per period
+- Number of non-plugin reviews per period
+- For each category: issue count per period and the latest summary
+- Every problem links back to the original reviews.
+- Store names are partly hidden, such as "E\*\*\*\*\*a", but still findable on Shopify.
+- Charts, counts, and review lists can be filtered by any date range. Summaries are available for the fixed two-week periods only.
+
+**9. Running it**
+
+- After each period ends, one command runs everything: fetch reviews, check the listing, classify, summarize, and publish the dashboard.
+- During MVP and testing, it is run by hand, since prompts and models will change often.
+
+### Nice to have
+
+1. Generate a summary for any custom date range, for ad-hoc analysis, outside the public dashboard.
+2. Suggest likely causes for spikes and recurring problems, based on help-center articles and a list of known issues. Without that reference material, the AI would make up plausible but wrong explanations.
+3. Show the AI similar reviews that have already been labeled, as examples, and test whether this improves categorization.
+4. Use an AI judge to score summaries, but only after checking that it agrees with human scores.
+5. Run automatically on a schedule once prompts and models are stable.
+
+### Roadmap (after MVP)
+
+1. **More app marketplaces:** extend to other partner marketplaces once the pipeline is proven on Shopify.
+2. **12-month history:** backfill classification for the past 12 months once MVP quality is confirmed.
+3. **Non-plugin issues:** categorize and summarize them for teams beyond the plugin owners.
+4. **Custom-range summaries on the dashboard:** generate summaries for any date range on demand, with a server and cost controls in place.
+5. **Email digests:** send each period's report to the owning PMs.
+6. **Write-back actions:** reply to reviews or file tickets directly from the dashboard.
+
+
+## 6. Evaluation Plan
+
+Every model and prompt change is scored against hand-labeled data, one change at a time, so each score change can be traced to its cause.
+
+### Order of work
+
+1. Group problem reviews and set the v1 category list (§5, item 4).
+2. Hand-label the evaluation sets.
+3. Run each experiment and score it.
+4. Study the errors, change one thing, and run again.
+
+### Evaluation sets
+
+**Classification set (Layers 1 and 2)**
+
+- About 200 reviews from the MVP window, sampled more heavily from 1–3★ reviews so that at least 40–50 describe plugin issues.
+- Split into a **dev set** (\~120) and a **test set** (\~80).
+  - Dev set: used to study errors and improve prompts.
+  - Test set: kept aside and used only to report final scores, so prompts are not tuned to the same questions they are graded on.
+- Labeled by human, not by a model, using a prepared sheet.
+- Labels are set before seeing any model output, to avoid leaning toward the model's answers.
+
+**Summary set (Layer 3)**
+
+- 15–20 summaries, each covering one category in one two-week period (for example, Catalog sync for Sep 28–Oct 11), deliberately including periods with spikes and recurring issues.
+- Scored with the checks below. For each summary, a prepared sheet lists only that category's reviews from the current period and the previous 6 periods (about 3 months), so labeling does not require searching through all past reviews.
+
+### Summary checks (Layer 3)
+
+| Check | Pass when | Checked by |
+| --- | --- | --- |
+| Spike call | Model's call on "≥ 2 reviews with the same problem this period" matches the human label | Hand |
+| Recurring call | Model's call on "seen ≥ 2 times in the previous 6 periods" matches the human label | Hand |
+| Real review IDs | Every cited review exists and belongs to this category and time range | Code |
+| Nothing left out | Every review in this category and period is cited at least once | Code |
+| Counts match | "N users" equals the number of reviews cited for that point | Code |
+| Grounded | Each cited review actually describes the stated problem; no guessed causes | Hand |
+| Specific | Each problem names the feature and what went wrong | Hand |
+
+Each check gets its own pass rate, for example "Nothing left out: 18 of 20 summaries passed (90%)." The checks are not averaged into one overall score, so it stays clear which one needs work.
+
+### Model choice
+
+The starting assumption is **Haiku for classification** (many simple calls) and **Sonnet for summaries** (few calls that need more reasoning). The experiments confirm or overturn this. If Haiku writes summaries that pass the checks as well as Sonnet's, Haiku could be used for both.
+
+### Experiments
+
+Each version changes one thing from the one it builds on.
+
+| Version | Part | What changes | Question it answers |
+| --- | --- | --- | --- |
+| C1 | Classification | **Baseline:** Haiku, simple prompt | Where do we start? |
+| C2 | Classification | **Prompt improved** from dev-set errors | How much can prompt changes recover? |
+| C3 | Classification | C2 plus a fixed set of labeled examples, the same for every review **(static few-shot)** | Do examples help? |
+| S1 | Summary | Sonnet | Baseline summary quality |
+| S2 | Summary | Haiku, same prompt as S1 | Is Sonnet worth it for summaries? |
+
+Picking examples for each review by similarity (dynamic few-shot) is a Nice to have (§5), tested only if fixed examples leave clear gaps.
+
+### Error analysis
+
+- For classification, a confusion matrix per version shows which categories get mixed up, plus a read-through of every miss.
+- Each miss leads to one decision: change the prompt, change a category definition, or accept it.
+- If it is often unclear during labeling which of two categories a review belongs to, the categories are merged or redefined before blaming the model.
+
+### Improvement record
+
+| Version | What changed | Plugin recall | Plugin precision | Category scores | Notes |
+| --- | --- | --- | --- | --- | --- |
+| C1 | Baseline |  |  |  |  |
+
+### When to re-run
+
+- Any prompt, model, or category list change: re-run on the dev set.
+- Before reporting a final result: run once on the test set.
+- After the 12-month backfill: spot-check a fresh sample from the older reviews.
+
+## 7. Cost Prediction
+
+The first year costs an estimated $15–20 in API fees, well within the $50 build budget, and about $0.50 a month once running. All figures are estimates from assumed volumes and October 2026 list prices ([pricing](https://platform.claude.com/docs/en/about-claude/pricing)).
+
+### Models and prices
+
+| Use | Model | Price in / out (per million tokens) | Why this model |
+| --- | --- | --- | --- |
+| Grouping reviews into themes | Small multilingual text-similarity model run on the laptop | $0 | Claude models don't produce these similarity scores. A small local model is free, runs on 8GB of memory, and handles non-English reviews. |
+| Naming the groups | Claude | Negligible | One-time, a few calls. Claude drafts names and definitions; the final list is set by hand. |
+| Classification (Layers 1–2) | Claude Haiku 5.5 | $0.10 / $0.50 | Many short, simple calls. Haiku is built for high-volume classification and keeps ongoing cost under $2 a month. |
+| Summaries (Layer 3) | Claude Sonnet 5.5 | $2 / $10 | Few calls, each comparing 3 months of reviews and judging whether problems are the same, so reasoning matters more than price. This is the default; S1/S2 in §6 decide, and Haiku is used if it passes the checks equally well. |
+
+### Cost per unit \[ASSUMPTION: token counts\]
+
+- **One review classified:** about 1,700 tokens in (instructions, category definitions, the review) and 50 out ≈ **$0.0002**.
+- **One summary written:** about 6,000 tokens in (instructions, this period's reviews, 3 months of history) and 300 out ≈ **$0.015**.
+
+### Totals
+
+| Item | Volume | Cost |
+| --- | --- | --- |
+| MVP classification | \~1,500 reviews | \~$0.30 |
+| MVP summaries | 9 periods × up to 12 categories | \~$1.60 |
+| Experiments (classification) | \~10 runs × 200 reviews | \~$0.40 |
+| Experiments (summaries) | \~5 runs × 20 summaries, Sonnet and Haiku | \~$1.50 |
+| 12-month backfill | \~5,500 reviews + \~26 periods of summaries | \~$6 |
+| Ongoing | \~200 new reviews and \~2 periods a month | \~$0.50 / month |
+| Hosting | Static page on GitHub Pages | $0 |
+| **First year, with buffer** |  | **\~$15–20** |
+
+### Cost controls
+
+- Save every model result together with the prompt version and model used, so re-running a step never pays twice for the same work.
+- Set a monthly spend cap on the API account.
+- Use Haiku for the high-volume work and Sonnet only where the evaluation shows it is needed.
+
+**Sanity check:** at these amounts, cost is not worth optimizing further. If ongoing spend stays under $2 a month, no more work goes into it.
+
+## Open Questions
+
+Questions are settled during the prototype; assumptions are checked against real data and replaced with measured numbers.
+
+| # | Question or assumption | What it blocks |
+| --- | --- | --- |
+| Q1 | Resolved: an edited review counts in the period of its edit date, since the edit reflects the merchant's latest experience. | Period counts and trends |
+| Q2 | What are the target scores for each metric? Set after the C1 baseline. | Success criteria (§4) |
+| Q3 | Should the non-plugin review count stay on the dashboard? Decide after seeing the prototype. | Dashboard layout |
+| A1 | \[ASSUMPTION\] Each store can leave only one review, so the number of reviews cited equals the number of users. | "N users" counts in summaries |
+| A2 | \[ASSUMPTION\] Plugin issues are a small share of reviews, so the evaluation set must be sampled from low-star reviews to include 40–50 of them. | Evaluation set (§6) |
+| A3 | \[ASSUMPTION\] The MVP window has enough problem reviews to form clear groups; if not, 1–3★ reviews from 12 months are added. | Category list (§5) |
+| A4 | \[ASSUMPTION\] A category's 3 months of reviews fit in one summary prompt, so no retrieval is needed. | Summary design and cost |
+| A5 | \[ASSUMPTION\] Token counts per call (\~1,700 for classification, \~6,000 for a summary). | Cost estimate (§7) |
