@@ -1,0 +1,84 @@
+# CLAUDE.md — TikTok Shopify Plugin Health Monitor
+
+Read `docs/PRD.md` first. It is the source of truth for what to build and why. This file covers how to work and decisions not spelled out in the PRD.
+
+## About the owner
+
+- Former TikTok Ads PM building this as a job-search portfolio project to practice LLM application skills (clustering, prompt iteration, model comparison, evals).
+- Not an engineer. Claude Code writes the code; the owner makes product decisions.
+- Talk to the owner in **Chinese**, in plain language. Explain technical terms briefly when they first come up.
+- All code, comments, file contents, model prompts and model outputs are in **English**.
+
+## How to work
+
+- Before any multi-step task, state the plan in a few lines and wait for approval. For small, clearly scoped tasks, just do them.
+- One step at a time. After each step, say what changed and what the owner should check.
+- When a decision is a product judgment (category boundaries, thresholds, what the dashboard shows), ask; do not decide silently.
+- Never invent data, labels or metrics. Hand labels for evaluation come from the owner only, never from a model.
+
+## Environment
+
+- Project folder: `~/Claude/Projects/tiktok-shopify-plugin-monitor` (macOS, 8GB RAM, Python 3.14).
+- Always use the project virtual environment `.venv`. Install packages into it with `pip`. If a package does not support Python 3.14, say so and propose recreating `.venv` with Python 3.12.
+- The API key is in `.env` as `ANTHROPIC_API_KEY`, loaded with `python-dotenv`. **Never print, log or display the key.** Never write it anywhere else.
+- Git: commit freely with clear messages, but **do not push**. The owner pushes from GitHub Desktop.
+- Keep `.env`, `.venv/` and `.DS_Store` out of git.
+
+## Technical decisions
+
+**Models**
+- Classification (Layers 1–2) and splitting reviews into problem snippets: `claude-haiku-5-5`.
+- Period summaries (Layer 3): `claude-sonnet-5-5` by default; experiment S2 tests whether Haiku is good enough.
+- Clustering embeddings: a small **multilingual** sentence-transformers model run locally (free; reviews include non-English text). Claude does not produce embeddings.
+- Do not use any other vendor's models.
+
+**Data source**
+- Reviews: `https://apps.shopify.com/tiktok/reviews?sort_by=newest&page=N` (10 reviews per page, newest first). Listing: `https://apps.shopify.com/tiktok`.
+- ~15,960 reviews total; recently ~7/day (~100 per two-week period).
+- Each review shows date, store name, country, "time using the app", and text. Edited reviews show an "Edited <date>" date. Star ratings are not in the visible text; parse them from the page HTML.
+- Fetch politely (delay between requests), public pages only, no sign-in.
+
+**Storage and processing**
+- SQLite database in `data/`.
+- Store every model result with the model name and prompt version, so re-runs never pay twice for the same work.
+- Each store can leave one review; an edited review replaces the old version, counts in the period of its edit date, and is re-classified.
+
+**Periods**
+- Fixed, non-overlapping two-week periods, Monday to Sunday, from a fixed anchor Monday.
+- MVP scope: the most recent 9 periods (~18 weeks, ~1,500 reviews). Recurrence looks back over the previous 6 periods.
+
+**Category list (taxonomy)**
+1. Use Haiku to split each problem review into short snippets, one per problem; drop praise.
+2. Embed the snippets locally and cluster them (HDBSCAN or k-means).
+3. Use Claude to draft a name and definition for each cluster.
+4. The owner reviews, merges, splits and renames, and freezes the v1 list. Always include "Other plugin issue". Add a product-area layer only if there are more than 12 categories.
+- If the MVP window has too few problem reviews, also use 1–3★ reviews from the past 12 months for clustering only.
+
+**Model input and output**
+- Classification sees only the review text and an ID (no star rating, store name or country). It returns JSON: `is_plugin_issue` plus categories chosen only from the frozen list. An unknown category is retried once, then filed under "Other plugin issue" and logged.
+- Summaries return JSON items, each with type (`spike` / `recurring` / `isolated`), text, and the review IDs it cites. Under 150 words. No guessed causes.
+
+**Dashboard**
+- Static HTML in `site/`, published later with GitHub Pages.
+- Store names are masked except the first and last letter (e.g. "E*****a").
+
+## Evaluation (see PRD §6)
+
+- Classification eval set: ~200 reviews, oversampling 1–3★ so there are ≥ 40–50 plugin issues. Split into dev (~120) and test (~80). Never tune prompts on the test set.
+- Experiments, changing one thing at a time: C1 Haiku baseline → C2 improved prompt → C3 fixed few-shot examples; S1 Sonnet summaries vs S2 Haiku summaries.
+- Record every run (version, change, scores, notes) in `eval/`.
+
+## Folder layout
+
+```
+docs/   PRD and design notes
+src/    code: fetch, classify, summarize, build dashboard
+data/   SQLite database
+eval/   label sheets, experiment results, improvement record
+site/   generated dashboard
+```
+
+## Current status
+
+- Done: PRD, engineering setup (venv, `anthropic` and `python-dotenv` installed, API key tested with Haiku).
+- Next: fetch reviews for the MVP window into SQLite, then build the category list (clustering).
