@@ -1,6 +1,6 @@
 # PRD: Partner Plugin Health Monitor (Shopify MVP)
 
-Last updated: Oct 14, 2026
+Last updated: Oct 15, 2026
 
 ## 1. Background
 
@@ -80,7 +80,7 @@ This project measures model quality rather than business outcomes. Targets are s
   - It does not see the star rating, so a 5★ review that reports a real problem is not overlooked.
   - It does not see the store name or country.
 - **What the AI returns:** yes / no, plus categories chosen only from the fixed list. Anything outside the list (a category name the AI made up) is caught, retried once, and otherwise filed under "Other plugin issue" and logged.
-- Each review is classified once and the result is saved.
+- Each review is classified once and the result is saved. In the same call, a non-English review is also translated into English for display, so translation needs no extra call.
 
 **6. Write a summary per category, per period (AI)**
 
@@ -100,15 +100,18 @@ This project measures model quality rather than business outcomes. Targets are s
 
 **8. Dashboard**
 
-- Listing health status
-- All-time average rating
-- Average rating per period, with the number of reviews behind each point
-- Number and share of 1–2★ reviews per period
-- Number of non-plugin reviews per period
-- For each category: issue count per period and the latest summary
-- Every problem links back to the original reviews.
+- **Report selector** (top of page): picks which two-week report the page shows. It controls Data Overview and User Reviews by Issue Category.
+- **Data Overview:** App Store page check, overall rating, rating for the selected two weeks, negative reviews (1–2★), app technical problems, other complaints. Each internal concept has a plain-language label or a tooltip.
+- **User Reviews by Issue Category** (list and detail):
+  - Left: categories with reviews in the selected two weeks, "Needs attention" first, then by number of reviews. Categories with no reviews are folded into one line.
+  - Right: the selected category's summary as a bullet list (each point cites its review IDs), then its reviews.
+  - Both panels have a fixed height and scroll on their own; reviews show 10 per page.
+  - If no review points to an app technical problem, the section shows one clear message and links to the most recent report that had problems.
+  - If a summary fails to generate, a notice says so and the reviews are shown directly.
+- **Trends over time** (own range selector: last 18 weeks, 6 months, 12 months, custom): app technical problems (count and share), negative reviews (count and share), average rating. Values sit above each bar or dot; start and end dates sit below.
+- **Reviews:** every review is shown in English; translated reviews say "Translated from \<language>" with a link to the original. If translation fails, the original is shown with a note. Long reviews show two lines with "Read more". Each links to the original on Shopify.
 - Store names are partly hidden, such as "E\*\*\*\*\*a", but still findable on Shopify.
-- Charts, counts, and review lists can be filtered by any date range. Summaries are available for the fixed two-week periods only.
+- Summaries are available for the fixed two-week periods only.
 
 **9. Running it**
 
