@@ -13,7 +13,6 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 
 - Before any multi-step task, state the plan in a few lines and wait for approval. For small, clearly scoped tasks, just do them.
 - One step at a time. After each step, say what changed and what the owner should check.
-- After finishing each step, update Current status and commit.
 - When a decision is a product judgment (category boundaries, thresholds, what the dashboard shows), ask; do not decide silently.
 - Never invent data, labels or metrics. Hand labels for evaluation come from the owner only, never from a model.
 
@@ -56,12 +55,21 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 - If the MVP window has too few problem reviews, also use 1–3★ reviews from the past 12 months for clustering only.
 
 **Model input and output**
-- Classification sees only the review text and an ID (no star rating, store name or country). It returns JSON: `is_plugin_issue` plus categories chosen only from the frozen list. An unknown category is retried once, then filed under "Other plugin issue" and logged.
+- Classification sees only the review text and an ID (no star rating, store name or country). It returns JSON: `is_plugin_issue`, categories chosen only from the frozen list, and for non-English reviews the source language and an English translation (same call, no extra cost). An unknown category is retried once, then filed under "Other plugin issue" and logged.
 - Summaries return JSON items, each with type (`spike` / `recurring` / `isolated`), text, and the review IDs it cites. Under 150 words. No guessed causes.
 
-**Dashboard**
+**Dashboard** (follows the approved mockup; full description in PRD §5.8)
 - Static HTML in `site/`, published later with GitHub Pages.
 - Store names are masked except the first and last letter (e.g. "E*****a").
+- Page order: report selector (top) → Data Overview → User Reviews by Issue Category → Trends over time. The report selector controls the two sections directly below it; Trends has its own range selector (last 18 weeks, 6 months, 12 months, custom). No other date controls.
+- Copy: no internal terms on the page ("period", "layer", "recall", etc.). Show real start and end dates instead of period names. Internal concepts get a plain label or a tooltip. No captions that repeat the title or chart.
+- Issue section uses a list-and-detail layout:
+  - Left: categories that have reviews in the selected report, "Needs attention" first (spike or recurring merged into this one label), then by review count. Categories with no reviews are folded into one line ("No reports in these 2 weeks: …").
+  - Right: the selected category's summary as bullets, each citing its review IDs, then its reviews.
+  - Both panels have a fixed height and scroll on their own; reviews show 10 per page.
+- Charts: value printed above each bar or dot; start and end dates under each bar. App technical problems and negative reviews each get two charts (count and share). No decorative mini bars, no "latest" highlighting.
+- Reviews are always shown in English. The classification call also returns an English translation for non-English reviews; show "Translated from <language>" with a link to the original. If translation is missing, show the original with a note. Long reviews show two lines plus "Read more". Every review links to Shopify.
+- Edge states to build: no technical problems in the selected report (one clear message plus a link to the latest report that had problems), very few reviews, many categories and reviews, a failed summary (notice, then the reviews directly), long names and long text.
 
 ## Evaluation (see PRD §6)
 
@@ -81,5 +89,5 @@ site/   generated dashboard
 
 ## Current status
 
-- Done: PRD, engineering setup (venv, `anthropic` and `python-dotenv` installed, API key tested with Haiku), folder layout created.
+- Done: PRD, engineering setup (venv, `anthropic` and `python-dotenv` installed, API key tested with Haiku), dashboard mockup (list-and-detail layout approved).
 - Next: fetch reviews for the MVP window into SQLite, then build the category list (clustering).
