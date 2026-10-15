@@ -90,5 +90,6 @@ site/   generated dashboard
 
 ## Current status
 
-- Done: PRD, engineering setup (venv, `anthropic` and `python-dotenv` installed, API key tested with Haiku), dashboard mockup (list-and-detail layout approved).
-- Next: fetch reviews for the MVP window into SQLite, then build the category list (clustering).
+- Done: PRD, engineering setup (venv, `anthropic` and `python-dotenv` installed, API key tested with Haiku), dashboard mockup (list-and-detail layout approved), review fetch (`src/fetch_reviews.py`, 1,848 reviews in `data/reviews.db`; period anchor Monday 2026-01-05, MVP window Jun 8 – Oct 11, 2026) and data stats (`src/stats.py` → `docs/data-stats.md`).
+- Data findings: only ~30% of reviews have text; the MVP window has 68 reviews rated 1–3★ (47 with text), and the 12-month clustering pool has 160 1–3★ reviews with text.
+- Next: build the category list (clustering).
