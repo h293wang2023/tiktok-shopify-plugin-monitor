@@ -68,7 +68,7 @@ This project measures model quality rather than business outcomes. Targets are s
 - Each category gets a one-line definition and 2–3 example reviews.
 - Always include an "Other plugin issue" category for problems that fit nowhere else.
 - Once set, the category list is fixed. Any change creates a new version and requires re-testing.
-- If the MVP window (the latest 18 weeks) has too few problem reviews to form clear groups, also use 1–3★ reviews from the past 12 months when building the groups. This does not change which reviews get classified.
+- If the MVP window (the latest 18 weeks) has too few problem reviews to form clear groups, also use 1–3★ reviews from the past 12 months when building the groups. This does not change which reviews the pipeline classifies; older reviews are classified only as part of the evaluation set (§6).
 
 **5. Classify each review (AI)**
 
@@ -151,7 +151,7 @@ Every model and prompt change is scored against hand-labeled data, one change at
 
 **Classification set (Layers 1 and 2)**
 
-- About 200 reviews from the MVP window, sampled more heavily from 1–3★ reviews so that at least 40–50 describe plugin issues.
+- About 200 reviews, sampled more heavily from 1–3★ reviews so that at least 40–50 describe plugin issues. The MVP window has too few low-star reviews with text (47 rated 1–3★, Oct 2026 fetch), so the 1–3★ part is also drawn from the past 12 months; the rest comes from the MVP window.
 - Split into a **dev set** (\~120) and a **test set** (\~80).
   - Dev set: used to study errors and improve prompts.
   - Test set: kept aside and used only to report final scores, so prompts are not tuned to the same questions they are graded on.
@@ -262,7 +262,7 @@ Questions are settled during the prototype; assumptions are checked against real
 | Q2 | What are the target scores for each metric? Set after the C1 baseline. | Success criteria (§4) |
 | Q3 | Should the non-plugin review count stay on the dashboard? Decide after seeing the prototype. | Dashboard layout |
 | A1 | \[ASSUMPTION\] Each store can leave only one review, so the number of reviews cited equals the number of users. | "N users" counts in summaries |
-| A2 | \[ASSUMPTION\] Plugin issues are a small share of reviews, so the evaluation set must be sampled from low-star reviews to include 40–50 of them. | Evaluation set (§6) |
+| A2 | Resolved: low-star reviews are scarce (47 rated 1–3★ with text in the MVP window, 160 over 12 months), so the evaluation set samples 1–3★ reviews from the past 12 months to reach 40–50 plugin issues. | Evaluation set (§6) |
 | A3 | \[ASSUMPTION\] The MVP window has enough problem reviews to form clear groups; if not, 1–3★ reviews from 12 months are added. | Category list (§5) |
 | A4 | \[ASSUMPTION\] A category's 3 months of reviews fit in one summary prompt, so no retrieval is needed. | Summary design and cost |
 | A5 | \[ASSUMPTION\] Token counts per call (\~1,700 for classification, \~6,000 for a summary). | Cost estimate (§7) |

@@ -74,7 +74,7 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 
 ## Evaluation (see PRD §6)
 
-- Classification eval set: ~200 reviews, oversampling 1–3★ so there are ≥ 40–50 plugin issues. Split into dev (~120) and test (~80). Never tune prompts on the test set.
+- Classification eval set: ~200 reviews, oversampling 1–3★ so there are ≥ 40–50 plugin issues. The 1–3★ part is drawn from the past 12 months (the MVP window alone has too few); the rest from the MVP window. Split into dev (~120) and test (~80). Never tune prompts on the test set.
 - Experiments, changing one thing at a time: C1 Haiku baseline → C2 improved prompt → C3 fixed few-shot examples; S1 Sonnet summaries vs S2 Haiku summaries.
 - Record every run (version, change, scores, notes) in `eval/`.
 
