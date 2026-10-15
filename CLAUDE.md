@@ -13,6 +13,7 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 
 - Before any multi-step task, state the plan in a few lines and wait for approval. For small, clearly scoped tasks, just do them.
 - One step at a time. After each step, say what changed and what the owner should check.
+- After finishing each step, update Current status and commit.
 - When a decision is a product judgment (category boundaries, thresholds, what the dashboard shows), ask; do not decide silently.
 - Never invent data, labels or metrics. Hand labels for evaluation come from the owner only, never from a model.
 
@@ -22,7 +23,7 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 - Always use the project virtual environment `.venv`. Install packages into it with `pip`. If a package does not support Python 3.14, say so and propose recreating `.venv` with Python 3.12.
 - The API key is in `.env` as `ANTHROPIC_API_KEY`, loaded with `python-dotenv`. **Never print, log or display the key.** Never write it anywhere else.
 - Git: commit freely with clear messages, but **do not push**. The owner pushes from GitHub Desktop.
-- Keep `.env`, `.venv/` and `.DS_Store` out of git.
+- Keep `.env`, `.venv/`, `.DS_Store` and `data/*.db` out of git.
 
 ## Technical decisions
 
