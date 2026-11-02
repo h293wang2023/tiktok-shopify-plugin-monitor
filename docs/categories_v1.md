@@ -1,0 +1,71 @@
+# Category list v1
+
+Status: **frozen**, Nov 2, 2026. Any change creates v2 and requires re-running the
+classification evaluation (PRD §5.4, §6).
+
+Built from 200 problem snippets (526 reviews, test set excluded): snippets were assigned to
+product areas, clustered within each area, named with Sonnet, then merged, split and renamed
+by the owner. Source pages: `docs/taxonomy-review-by-area.html` (by area) and
+`docs/taxonomy-review-kmeans-k12.html` (first pass). Snippet counts are estimates from that
+run; the classifier recounts.
+
+## Placement rules
+
+- Every problem goes to one of four areas: **Marketing**, **TikTok Shop**,
+  **App & account setup**, **General**. Each area has its own categories.
+- Decide the area from the whole review, not one sentence alone.
+- Support complaints go to the support category of the area they are about. Support with no
+  context goes to General.
+- Catalog or product sync with no sign of ads vs shop: TikTok Shop.
+- Account or application denial with no sign of ads: TikTok Shop.
+- A problem with too little information to place anywhere is ignored, not categorized.
+- A review can belong to more than one category, in one or more areas.
+- A category name the classifier invents is retried once, then filed under the "Other"
+  category of the closest area and logged.
+
+## TikTok Shop
+
+| ID | Category | Definition | Example reviews | Est. snippets |
+| --- | --- | --- | --- | ---: |
+| S1 | Seller verification and approval | Identity or business verification and shop review before approval: documents rejected, verification loops, AI denials, slow or repeated review, seller registration that never completes. | 1922323, 2051727, 2002837 | ~37 |
+| S2 | Policy enforcement and suspensions | Listings or shops penalized after approval: counterfeit flags, product takedowns, shop suspended or deactivated, unclear prohibited-item or content rules. | 2207000, 1954514, 2268092 | ~8 |
+| S3 | New-seller limits and category access | Probation limits (daily upload caps, SKU or listing limits for new shops) and category approval requests. | 2028479, 2172203, 2338088 | ~10 |
+| S4 | Product sync and mapping | Products, images or inventory failing to sync to TikTok Shop, no way to choose which products sync, manual or broken product mapping, duplicates, extra product data to re-enter. | 2116517, 2290585, 2327003 | ~16 |
+| S5 | Orders, shipping and fulfilment | Orders or tracking numbers not syncing, missing order data, shipping options and delivery status problems, orders auto-cancelled. | 1971469, 2273299, 2308537 | ~9 |
+| S6 | Payouts and seller-funded promotions | Payout holds, delays and deductions; discounts, free shipping or creator samples pushed on sellers without consent. | 1957738, 2330462, 2019931 | ~7 |
+| S7 | Shop support | TikTok Shop support that is slow, bot-only, scripted or unable to resolve a shop problem. | 2152947, 2219697, 2165086 | ~25 |
+| S8 | Other TikTok Shop issue | Shop problems that fit no category above, e.g. checkout confusion, store reviews not shown on TikTok, no Shopify Collective support, Seller Center unstable. | 2302808, 2329944, 2048994 | ~5 |
+
+## App & account setup
+
+Problems with the app itself and with linking Shopify to TikTok accounts. These can affect
+ads, shop, or both.
+
+| ID | Category | Definition | Example reviews | Est. snippets |
+| --- | --- | --- | --- | ---: |
+| A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins. | 2130484, 2226869, 2264906 | ~22 |
+| A2 | App errors and installation | The app fails to install, load or run: error messages, stuck configuration, unsupported or outdated app warnings, slow performance. | 2213053, 2041833, 2230688 | ~11 |
+| A3 | Setup complexity and interface | Onboarding with too many steps or unclear instructions, and interface problems: cluttered or confusing layout, layout bugs, wrong language shown. | 2271284, 2073645, 2349503 | ~19 |
+| A4 | App and setup support | Support that is slow or unable to help with an app or account connection problem, or cannot be reached from the app. | 2156645, 2276915 | ~2 |
+| A5 | Other app and setup issue | App or setup problems that fit no category above. | — | ~1 |
+
+## Marketing
+
+TikTok ads run through the app. Few reviews so far (~10 snippets), so the categories follow
+product areas rather than clusters.
+
+| ID | Category | Definition | Example reviews | Est. snippets |
+| --- | --- | --- | --- | ---: |
+| M1 | Pixel and catalog issues | Pixel or event setup errors, conversions or sales not tracked, and problems with the product catalog used for ads (syncing, editing or deleting catalogs). | 1948915, 2044895, 2268185 | ~3 |
+| M2 | Ad creation and performance | Creating and managing campaigns in the app (limited control vs Ads Manager, targeting options, minimum or fixed ad spend) and ad results (poor or no results, high acquisition cost). | 2262040, 2356238, 2230099 | ~7 |
+| M3 | Marketing support and other | Support about ads, and marketing problems that fit no category above. | — | 0 |
+
+## General
+
+Problems where the review gives no context to tell the area.
+
+| ID | Category | Definition | Example reviews | Est. snippets |
+| --- | --- | --- | --- | ---: |
+| G1 | Support with no context | Support complaints where the review does not say what the problem was about. | 1927514, 2000895, 1920864 | ~12 |
+| G2 | Unwanted emails | Too many, irrelevant or foreign-language emails from TikTok. | 2338088, 2348037 | ~3 |
+| G3 | Other general issue | Anything else with no area, e.g. data privacy concerns. | 2235882 | ~1 |

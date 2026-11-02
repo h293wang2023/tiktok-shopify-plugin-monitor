@@ -1,6 +1,6 @@
 # PRD: Partner Plugin Health Monitor (Shopify MVP)
 
-Last updated: Oct 15, 2026
+Last updated: Nov 2, 2026
 
 ## 1. Background
 
@@ -31,13 +31,13 @@ This project measures model quality rather than business outcomes. Targets are s
 
 | Layer | Metric | Target | How it's measured |
 | --- | --- | --- | --- |
-| 1. Plugin issue detection | Recall (primary); precision (floor) | ≥ \[TBD\] / ≥ \[TBD\] | Hand-labeled eval set, sampled to include ≥ 40–50 plugin-issue reviews |
-| 2. Category assignment (multiple categories allowed) | Recall and precision for each category | ≥ \[TBD\] per category | Same eval set |
+| 1. Problem detection | Recall (primary); precision (floor) on "does this review report a problem?" | ≥ \[TBD\] / ≥ \[TBD\] | Hand-labeled eval set, sampled to include ≥ 40–50 reviews that report a problem |
+| 2. Area and category assignment (multiple categories allowed) | Recall and precision for each area and each category | ≥ \[TBD\] per category | Same eval set |
 | 3a. Pattern detection | Correctly flags a **spike** (≥ 2 reviews with the same problem in the current period) and a **recurring issue** (a current problem also seen ≥ 2 times in the previous 6 periods) | ≥ \[TBD\]% | 15–20 hand-labeled category-periods, including periods with spikes and recurring issues |
 | 3b. Summary quality | Pass rate on each of 5 checks (see §6) | ≥ \[TBD\]% each | Same sample; 3 checks by code, 2 by hand |
 | Guardrail | Ongoing API cost | ≤ $2/month | API billing |
 
-**Why recall comes first:** a missed plugin issue is never seen by the PM, while a false alarm can be dismissed in seconds by opening the source review.
+**Why recall comes first:** a missed problem is never seen by the PM, while a false alarm can be dismissed in seconds by opening the source review.
 
 ## 5. Requirements
 
@@ -64,22 +64,25 @@ This project measures model quality rather than business outcomes. Targets are s
 **4. Build the issue categories from the data**
 
 - Break each problem review into one short snippet per problem (a review about pixel and catalog becomes two snippets), group similar snippets together, then review each group by hand. The groups are only a starting point: the final list is set by product judgment, merging, splitting, or renaming groups as needed.
-- Name each group. Add a product-area layer above the groups, such as Signals or Catalog, only if there are too many groups to scan easily (more than 12).
-- Each category gets a one-line definition and 2–3 example reviews.
-- Always include an "Other plugin issue" category for problems that fit nowhere else.
+- Categories sit under four product areas: **Marketing** (TikTok ads through the app: pixel, catalog for ads, ad creation and results), **TikTok Shop** (shop creation, verification, listings, product and order sync, payouts, policy), **App & account setup** (the app itself and linking Shopify to TikTok accounts, which can affect ads, shop or both), and **General** (problems whose review gives no context to tell the area).
+- Name each group. Each category gets a one-line definition and 2–3 example reviews.
+- Each area has its own support category and its own "Other" category for problems that fit nowhere else.
+- The v1 list (19 categories, frozen Nov 2, 2026) and its placement rules are in `docs/categories_v1.md`.
 - Once set, the category list is fixed. Any change creates a new version and requires re-testing.
 - If the MVP window (the latest 18 weeks) has too few problem reviews to form clear groups, also use 1–3★ reviews from the past 12 months when building the groups. This does not change which reviews the pipeline classifies; older reviews are classified only as part of the evaluation set (§6).
 
 **5. Classify each review (AI)**
 
-- **Step 1:** Is this a plugin technical issue?
-  - Plugin issue: something in the integration fails, such as installation, account connection, catalog sync, pixel and event tracking, order sync, or shop creation.
-  - Not a plugin issue: TikTok platform policy or operations, such as ad account review, category approval, refunds, support response, or email volume.
-- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one.
+- **Step 1:** Does the review report a concrete problem? Praise, thanks and vague negativity with no concrete problem ("bad app") count as no problem.
+- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. Placement rules:
+  - Decide the area from the whole review.
+  - Support complaints go to the support category of the area they are about; support with no context goes to General.
+  - Catalog or product sync, and account or application denials, with no sign of ads go to TikTok Shop.
+  - A problem with too little information to place anywhere is ignored.
 - **What the AI sees:** only the review text.
   - It does not see the star rating, so a 5★ review that reports a real problem is not overlooked.
   - It does not see the store name or country.
-- **What the AI returns:** yes / no, plus categories chosen only from the fixed list. Anything outside the list (a category name the AI made up) is caught, retried once, and otherwise filed under "Other plugin issue" and logged.
+- **What the AI returns:** yes / no, plus categories chosen only from the fixed list. Anything outside the list (a category name the AI made up) is caught, retried once, and otherwise filed under the "Other" category of the closest area and logged.
 - Each review is classified once and the result is saved. In the same call, a non-English review is also translated into English for display, so translation needs no extra call.
 
 **6. Write a summary per category, per period (AI)**
@@ -94,21 +97,21 @@ This project measures model quality rather than business outcomes. Targets are s
 - **What the AI returns:** a short summary in English, under 150 words.
 - Categories with no reviews this period show "No reports this period", without calling the AI.
 
-**7. Non-plugin reviews**
+**7. Reviews with no problem**
 
-- Shown as one count per period. Not categorized or summarized. To be revisited after the prototype: if the count is large but comes with no explanation, it may confuse the PM and could be removed from the dashboard.
+- Praise, rating-only reviews and reviews with no concrete problem are counted in the period totals and ratings, but not categorized or summarized.
 
 **8. Dashboard**
 
 - **Report selector** (top of page): picks which two-week report the page shows. It controls Data Overview and User Reviews by Issue Category.
-- **Data Overview:** App Store page check, overall rating, rating for the selected two weeks, negative reviews (1–2★), app technical problems, other complaints. Each internal concept has a plain-language label or a tooltip.
+- **Data Overview:** App Store page check, overall rating, rating for the selected two weeks, negative reviews (1–2★), reviews reporting a problem in each area. \[TBD: the approved mockup shows "app technical problems" and "other complaints"; to be updated for areas, see Q4.\] Each internal concept has a plain-language label or a tooltip.
 - **User Reviews by Issue Category** (list and detail):
-  - Left: categories with reviews in the selected two weeks, "Needs attention" first, then by number of reviews. Categories with no reviews are folded into one line.
+  - Left: categories with reviews in the selected two weeks, grouped by area, "Needs attention" first, then by number of reviews. Categories with no reviews are folded into one line.
   - Right: the selected category's summary as a bullet list (each point cites its review IDs), then its reviews.
   - Both panels have a fixed height and scroll on their own; reviews show 10 per page.
-  - If no review points to an app technical problem, the section shows one clear message and links to the most recent report that had problems.
+  - If no review reports a problem, the section shows one clear message and links to the most recent report that had problems.
   - If a summary fails to generate, a notice says so and the reviews are shown directly.
-- **Trends over time** (own range selector: last 18 weeks, 6 months, 12 months, custom): app technical problems (count and share), negative reviews (count and share), average rating. Values sit above each bar or dot; start and end dates sit below.
+- **Trends over time** (own range selector: last 18 weeks, 6 months, 12 months, custom): reviews reporting a problem, by area (count and share), negative reviews (count and share), average rating. Values sit above each bar or dot; start and end dates sit below.
 - **Reviews:** every review is shown in English; translated reviews say "Translated from \<language>" with a link to the original. If translation fails, the original is shown with a note. Long reviews show two lines with "Read more". Each links to the original on Shopify.
 - Store names are partly hidden, such as "E\*\*\*\*\*a", but still findable on Shopify.
 - Summaries are available for the fixed two-week periods only.
@@ -130,10 +133,9 @@ This project measures model quality rather than business outcomes. Targets are s
 
 1. **More app marketplaces:** extend to other partner marketplaces once the pipeline is proven on Shopify.
 2. **12-month history:** backfill classification for the past 12 months once MVP quality is confirmed.
-3. **Non-plugin issues:** categorize and summarize them for teams beyond the plugin owners.
-4. **Custom-range summaries on the dashboard:** generate summaries for any date range on demand, with a server and cost controls in place.
-5. **Email digests:** send each period's report to the owning PMs.
-6. **Write-back actions:** reply to reviews or file tickets directly from the dashboard.
+3. **Custom-range summaries on the dashboard:** generate summaries for any date range on demand, with a server and cost controls in place.
+4. **Email digests:** send each period's report to the owning PMs, per area.
+5. **Write-back actions:** reply to reviews or file tickets directly from the dashboard.
 
 
 ## 6. Evaluation Plan
@@ -151,7 +153,7 @@ Every model and prompt change is scored against hand-labeled data, one change at
 
 **Classification set (Layers 1 and 2)**
 
-- About 200 reviews, sampled more heavily from 1–3★ reviews so that at least 40–50 describe plugin issues. The MVP window has too few low-star reviews with text (47 rated 1–3★, Oct 2026 fetch), so the 1–3★ part is also drawn from the past 12 months; the rest comes from the MVP window.
+- About 200 reviews, sampled more heavily from 1–3★ reviews so that at least 40–50 report a problem. The MVP window has too few low-star reviews with text (47 rated 1–3★, Oct 2026 fetch), so the 1–3★ part is also drawn from the past 12 months; the rest comes from the MVP window.
 - Split into a **dev set** (\~120) and a **test set** (\~80).
   - Dev set: used to study errors and improve prompts.
   - Test set: kept aside and used only to report final scores, so prompts are not tuned to the same questions they are graded on.
@@ -203,7 +205,7 @@ Picking examples for each review by similarity (dynamic few-shot) is a Nice to h
 
 ### Improvement record
 
-| Version | What changed | Plugin recall | Plugin precision | Category scores | Notes |
+| Version | What changed | Problem recall | Problem precision | Area and category scores | Notes |
 | --- | --- | --- | --- | --- | --- |
 | C1 | Baseline |  |  |  |  |
 
@@ -236,7 +238,7 @@ The first year costs an estimated $15–20 in API fees, well within the $50 buil
 | Item | Volume | Cost |
 | --- | --- | --- |
 | MVP classification | \~1,500 reviews | \~$0.30 |
-| MVP summaries | 9 periods × up to 12 categories | \~$1.60 |
+| MVP summaries | 9 periods × up to 19 categories (empty categories skip the AI) | \~$1.60–2.60 |
 | Experiments (classification) | \~10 runs × 200 reviews | \~$0.40 |
 | Experiments (summaries) | \~5 runs × 20 summaries, Sonnet and Haiku | \~$1.50 |
 | 12-month backfill | \~5,500 reviews + \~26 periods of summaries | \~$6 |
@@ -260,9 +262,10 @@ Questions are settled during the prototype; assumptions are checked against real
 | --- | --- | --- |
 | Q1 | Resolved: an edited review counts in the period of its edit date, since the edit reflects the merchant's latest experience. | Period counts and trends |
 | Q2 | What are the target scores for each metric? Set after the C1 baseline. | Success criteria (§4) |
-| Q3 | Should the non-plugin review count stay on the dashboard? Decide after seeing the prototype. | Dashboard layout |
+| Q3 | Resolved (Nov 2, 2026): the plugin / non-plugin split is dropped. Every problem is categorized under an area (Marketing, TikTok Shop, App & account setup, General). | Classification, dashboard |
+| Q4 | How do areas appear on the dashboard (area filter, per-area charts, area headings in the category list)? The approved mockup predates areas. | Dashboard layout (§5.8) |
 | A1 | \[ASSUMPTION\] Each store can leave only one review, so the number of reviews cited equals the number of users. | "N users" counts in summaries |
-| A2 | Resolved: low-star reviews are scarce (47 rated 1–3★ with text in the MVP window, 160 over 12 months), so the evaluation set samples 1–3★ reviews from the past 12 months to reach 40–50 plugin issues. | Evaluation set (§6) |
-| A3 | \[ASSUMPTION\] The MVP window has enough problem reviews to form clear groups; if not, 1–3★ reviews from 12 months are added. | Category list (§5) |
+| A2 | Resolved: low-star reviews are scarce (47 rated 1–3★ with text in the MVP window, 160 over 12 months), so the evaluation set samples 1–3★ reviews from the past 12 months to reach 40–50 problem reviews. | Evaluation set (§6) |
+| A3 | Resolved: the MVP window alone was too thin, so 1–3★ reviews from 12 months were added for building the categories (526 reviews, 200 problem snippets). | Category list (§5) |
 | A4 | \[ASSUMPTION\] A category's 3 months of reviews fit in one summary prompt, so no retrieval is needed. | Summary design and cost |
 | A5 | \[ASSUMPTION\] Token counts per call (\~1,700 for classification, \~6,000 for a summary). | Cost estimate (§7) |
