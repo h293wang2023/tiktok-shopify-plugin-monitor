@@ -8,6 +8,7 @@ have not been measured yet are marked as such.
 | # | Case | Project stage | Skills it shows | Added |
 | --- | --- | --- | --- | --- |
 | 1 | When clustering didn't find the categories, product judgment did | Category list (PRD §5.4) | Embeddings, clustering, prompt iteration, taxonomy design, product judgment | Nov 2, 2026 |
+| 2 | One mistranslated word, and choosing a model by the cost of its errors | Evaluation set (PRD §6) | Data quality checks, model selection, error analysis, eval hygiene | Nov 2, 2026 |
 
 ---
 
@@ -129,3 +130,87 @@ Embeddings and clustering are good at showing you what's in the data. They are n
 | How do you know your categories are right? | I don't yet. That's why the list is frozen and versioned, and the next step is a hand-labeled evaluation set. If labelers often can't tell two categories apart, I merge or redefine them before blaming the model. | 现在还不知道，所以才冻结并加版本号，下一步用人工标注来检验。如果标注时经常分不清两个类别，就先合并或重新定义类别，而不是先怪模型。 |
 | Isn't hand-defining categories just your bias? | The categories are grounded in 200 real snippets, and every one is traceable to source reviews. The judgment is in the structure and the edge cases. The test set was held out before clustering, so the categories were never fitted to the reviews used to grade the classifier. | 类别来自 200 个真实片段，每个都能追溯到原评论；人的判断用在结构和边界规则上。测试集在聚类前就留出来了，类别从没贴合过打分用的数据。 |
 | Why Haiku for labeling instead of the embedding model? | The embedding model only measures similarity. It can't follow rules like "decide the area from context" or "support with no context goes to General". Haiku follows written definitions and translates in the same call. | 小模型只能判断"像不像"，理解不了"看上下文定大类"这种规则；Haiku 能照着写好的定义判断，还能顺便翻译。 |
+
+---
+
+## Case 2: One mistranslated word, and choosing a model by the cost of its errors
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. Need | The owner hand-labels 200 evaluation reviews; about a quarter are not in English, so the label sheet needs English translations | 200 reviews (120 dev + 80 test), 54 non-English, 13 languages |
+| 2. Keep labels independent | Translation-only call: the model is never asked whether a review has a problem or which category fits, so it cannot steer the human labels | — |
+| 3. Cheapest model first | Haiku with low effort translated all 200 | Most translations fine |
+| 4. Spot-check finds a label-flipping error | Italian "Non importa più le informazioni dei clienti" came back as "Customer information no longer matters"; it means "It no longer imports customer information". A data-sync bug read as an opinion | 1 error found by reading a sample of 8 |
+| 5. Try to fix it cheaply | Added app context to the prompt, an explicit hint about "importa", and medium effort | Same mistranslation; did fix two smaller issues (a "Spanish" review that was Italian, "booooooo" marked as an unknown language) |
+| 6. Switch model for this step | Sonnet with the same prompt | Correct: "It no longer imports customer information"; other translations nearly identical; ~$0.3 for 200 reviews (estimate) |
+
+### Where it sits in the project
+
+```
+Fetch reviews → Build category list → [Hand-label eval set] → Classify (Haiku, C1–C3) → Summaries → Dashboard
+                                        ▲ this case
+```
+
+The hand labels are the ground truth every classifier experiment is scored against. An error
+here does not show up as a model mistake later; it silently becomes the "right answer".
+
+Open implication: the plan has the production classifier (Haiku) also return translations for
+the dashboard. This case says to check Haiku's translations of technical phrasing before
+relying on them there.
+
+### 中文版
+
+**背景（Situation）**
+我要人工标注 200 条评论作为评估集的"标准答案"，以后所有分类实验都拿它打分。其中约四分之一不是英文，涉及 13 种语言，所以标注表需要附上英文翻译。
+
+**任务（Task）**
+翻译要准确，而且不能影响人工判断。所以我只让模型做纯翻译，不问它"这条评论有没有问题""属于哪个类别"。
+
+**行动（Action）**
+1. **先用最便宜的模型。** Haiku 翻完 200 条，大部分没问题。
+2. **抽查。** 我抽看了 8 条，发现一条意大利语 "Non importa più le informazioni dei clienti" 被翻成"客户信息不再重要"，实际意思是"不再导入客户信息"。一个数据同步的功能故障，被翻成了一句情绪话。如果照这个翻译标注，这条评论可能会被标成"没有具体问题"，错误会直接写进标准答案。
+3. **先试便宜的修法。** 我在提示词里加了背景说明（这是 Shopify 和 TikTok 集成 app 的评论，常涉及导入、同步），甚至直接点明 "importa" 在这种语境下通常是"导入"，还提高了思考深度。顺带修好了两个小问题（一条意大利语被认成西班牙语，"booooooo" 被标成未知语言），但那个关键错误还在。
+4. **为这一步换模型。** 改用 Sonnet，同一个提示词，翻对了。其他翻译和 Haiku 几乎一样。200 条的成本约 $0.3（估算）。
+
+**结果（Result）**
+标注表用的是 Sonnet 的翻译。整个流水线的其他部分仍然默认用 Haiku，是否需要更强的模型由实验结果决定。
+
+**收获**
+选模型看的是"出错的代价"，不是一律选最便宜的。这一步是一次性的、量很小，而且它的输出会变成标准答案：错一条，以后所有实验都会被这条错误答案误导，而且没有人会发现。在这里多花 $0.3 是最划算的。反过来，每期都要跑、量大、错了能被评估发现的环节，才适合先用便宜模型，再用数据证明够不够用。
+
+**两分钟口述版（中文）**
+> "做评估集时，有四分之一评论不是英文，我先用最便宜的 Haiku 做纯翻译。抽查时发现它把意大利语的'不再导入客户信息'翻成了'客户信息不再重要'，一个功能故障变成了一句情绪话，照着标注会把错误写进标准答案。我先试了便宜的修法：加背景、直接提示这个词的意思、提高思考深度，都没用，于是这一步换成 Sonnet，翻对了，200 条才约 0.3 美元。我的原则是按出错的代价选模型：标准答案里的错误会悄悄污染之后所有实验，所以这里值得用更强的模型；而每期都跑、错误能被评估发现的环节，就先用便宜的，再用数据证明。"
+
+### English version
+
+**Situation**
+I was preparing 200 hand-labeled reviews as the ground truth that every classifier experiment would be scored against. About a quarter were in other languages, 13 in total, so the label sheet needed English translations.
+
+**Task**
+The translations had to be accurate, and they must not steer my labels. So the model only translated: it was never asked whether a review reported a problem or which category it fit.
+
+**Action**
+1. **Cheapest model first.** Claude Haiku translated all 200, and most were fine.
+2. **Spot-check.** Reading a sample of 8, I found one Italian review, "Non importa più le informazioni dei clienti", translated as "Customer information no longer matters". It actually means "It no longer imports customer information". A data-sync bug had turned into an opinion. Labeling from that translation could mark the review as having no concrete problem, and the error would go straight into the ground truth.
+3. **Cheap fixes first.** I added context to the prompt (this is an app that imports and syncs store data), named "importa" explicitly, and raised the reasoning effort. That fixed two smaller issues: an Italian review detected as Spanish, and "booooooo" marked as an unknown language. The key error stayed.
+4. **Switch the model for this step only.** Claude Sonnet with the same prompt got it right, and the other translations were nearly identical. The cost was about $0.30 for 200 reviews (estimated).
+
+**Result**
+The label sheet uses Sonnet's translations. The rest of the pipeline still defaults to Haiku, and whether any step needs a stronger model is decided by experiments.
+
+**What I learned**
+I choose models by the cost of their errors, not by defaulting to the cheapest. This step was one-time, small, and its output becomes the answer key: one wrong translation silently skews every later experiment, and nothing downstream would catch it. Spending $0.30 there is the best deal in the project. The steps that run every period at volume, where the evaluation will catch errors, are the ones to start cheap and upgrade only when the data says so.
+
+**2-minute spoken version**
+> "When I built the evaluation set, a quarter of the reviews weren't in English, so I had Haiku translate them, translation only, so it couldn't influence my labels. Spot-checking, I found it turned the Italian for 'it no longer imports customer information' into 'customer information no longer matters'. A sync bug became an opinion, and labeling from that would have put a wrong answer into my ground truth. Adding context, naming the word, and raising effort didn't fix it, so I switched that step to Sonnet: correct, for about thirty cents. My rule is to pick the model by the cost of its errors. A mistake in the answer key silently poisons every later experiment, so that's where a stronger model pays off. High-volume steps that the eval can check start cheap and get upgraded only if the numbers say so."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| You found this in a sample of 8. How do you know there aren't more? | I don't for certain. Haiku and Sonnet agreed on nearly everything else, and I label with the original text next to the translation, so I can check anything that reads oddly. The Review ID also links to the original. | 不能百分之百确定。但两个模型其余翻译几乎一致，标注表里原文和翻译并排，读着奇怪的可以对照原文，还能点链接看 Shopify 原评论。 |
+| Why not just use Sonnet everywhere? | Cost and need. Classification runs every period; Haiku is roughly 20x cheaper, and the evaluation set will show whether it is good enough. Upgrade decisions should come from measured errors, like this one. | 分类每期都跑，Haiku 便宜约 20 倍，够不够用由评估集来证明。升级模型应该基于实测出来的错误，就像这次一样。 |
+| Doesn't this affect production too? | Yes, it is an open question. The plan has the Haiku classifier return translations for the dashboard, so I will check its technical translations before relying on them. | 会，这是一个待验证的问题：计划里仪表盘的翻译由 Haiku 分类时顺便返回，上线前要专门检查它对技术用语的翻译。 |
+| Why translation-only, and not let the model pre-fill labels to save time? | Pre-filled labels anchor the labeler: you end up checking the model instead of judging the review, and the evaluation then measures agreement with the model, not accuracy. | 预填标签会让人"锚定"在模型的答案上，变成核对模型而不是独立判断，评估测出来的就成了"和模型一致的程度"，而不是准确率。 |
