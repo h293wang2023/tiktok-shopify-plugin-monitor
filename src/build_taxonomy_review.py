@@ -1,11 +1,14 @@
 """Build an HTML page for the owner to review the draft clusters.
 
-Shows each cluster's draft name, definition, scope and notes, then every snippet with
+Shows each cluster's draft name, definition and notes (grouped by product area when
+the runs are per area), then every snippet with
 its star rating, date, original review text and a link to the review on Shopify.
 Store names are left out.
 
 Usage:
-  python src/build_taxonomy_review.py --run kmeans-k12
+  python src/build_taxonomy_review.py --runs kmeans-k12
+  python src/build_taxonomy_review.py --out taxonomy-review-by-area.html \
+      --runs tiktok_shop-kmeans-k7 app_setup-kmeans-k4 marketing-kmeans-k2 general-kmeans-k2
 """
 
 import argparse
@@ -61,37 +64,62 @@ ul.snips li { border-top:1px solid var(--line); padding:10px 0; }
 .example { font-size:12px; font-weight:600; color:var(--plugin); margin-left:6px; }
 details { margin-top:4px; }
 summary { cursor:pointer; color:var(--muted); font-size:13px; }
+h2.area { font-size:22px; margin:36px 0 14px; }
 blockquote { margin:6px 0 0; padding:8px 12px; border-left:3px solid var(--line);
   white-space:pre-wrap; font-size:14px; }
 """
 
 
+AREA_NAMES = {
+    "tiktok_shop": "TikTok Shop",
+    "app_setup": "App & account setup",
+    "marketing": "Marketing",
+    "general": "General",
+}
+
+
+def area_of(run_id: str) -> str | None:
+    return next((a for a in AREA_NAMES if run_id.startswith(f"{a}-")), None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--run", default="kmeans-k12")
+    parser.add_argument("--runs", nargs="+", default=["kmeans-k12"],
+                        help="one clustering run, or one run per product area")
+    parser.add_argument("--out", help="output file name in docs/")
     args = parser.parse_args()
-    out_path = ROOT / "docs" / f"taxonomy-review-{args.run}.html"
+    run_set = "+".join(args.runs)
+    out_path = ROOT / "docs" / (args.out or f"taxonomy-review-{args.runs[0]}.html")
 
     conn = sqlite3.connect(DB_PATH)
     drafts_json, model = conn.execute(
         "SELECT drafts_json, model FROM cluster_drafts WHERE run_id = ? "
         "ORDER BY created_at DESC LIMIT 1",
-        (args.run,),
+        (run_set,),
     ).fetchone()
-    drafts = {d["cluster"]: d for d in json.loads(drafts_json)}
+    # Older drafts key groups by cluster number, newer ones by "area/cluster".
+    drafts = {str(d.get("group", d.get("cluster"))): d for d in json.loads(drafts_json)}
 
-    snippets = defaultdict(list)
-    for cluster, snippet, review_id, rating, review_date, body in conn.execute(
-        """SELECT c.cluster, c.snippet, r.review_id, r.rating, r.review_date, r.body
-           FROM clusters c JOIN reviews r USING (review_id)
-           WHERE c.run_id = ? ORDER BY c.cluster, r.rating, r.review_date DESC""",
-        (args.run,),
-    ):
-        snippets[cluster].append((snippet, review_id, rating, review_date, body))
+    sections = []  # (area name or None, {group key: [snippet rows]})
+    for run_id in args.runs:
+        area = area_of(run_id)
+        groups = defaultdict(list)
+        for cluster, snippet, review_id, rating, review_date, body in conn.execute(
+            """SELECT c.cluster, c.snippet, r.review_id, r.rating, r.review_date, r.body
+               FROM clusters c JOIN reviews r USING (review_id)
+               WHERE c.run_id = ? ORDER BY c.cluster, r.rating, r.review_date DESC""",
+            (run_id,),
+        ):
+            key = f"{area}/{cluster}" if area else str(cluster)
+            groups[key].append((snippet, review_id, rating, review_date, body))
+        sections.append((AREA_NAMES.get(area), groups))
 
-    order = sorted(snippets, key=lambda c: -len(snippets[c]))
-    total = sum(len(v) for v in snippets.values())
+    total = sum(len(v) for _, g in sections for v in g.values())
+    n_groups = sum(len(g) for _, g in sections)
     e = html.escape
+
+    def anchor(key):
+        return "g-" + key.replace("/", "-")
 
     parts = [
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>",
@@ -99,46 +127,51 @@ def main():
         f"<title>Category Draft Review</title><style>{CSS}</style></head><body><main>",
         "<h1>Category draft review</h1>",
         f"<p class='lead'>{total} problem snippets from merchant reviews, grouped automatically "
-        f"into {len(order)} clusters ({e(args.run)}). Names, definitions, scope and notes are "
-        f"drafts by {e(model)} for you to merge, split and rename. Test-set reviews are "
-        "excluded.</p>",
-        "<div class='tablewrap'><table><tr><th>#</th><th>Draft name</th><th>Scope</th><th>Snippets</th>"
+        f"into {n_groups} groups. Names, definitions and notes are drafts by {e(model)} for you "
+        "to merge, split and rename. Test-set reviews are excluded.</p>",
+        "<div class='tablewrap'><table><tr><th>Area</th><th>Draft name</th><th>Snippets</th>"
         "<th>Reviews</th></tr>",
     ]
-    for c in order:
-        d = drafts.get(c, {})
-        n_reviews = len({s[1] for s in snippets[c]})
-        parts.append(
-            f"<tr><td class='id'>{c}</td><td><a href='#c{c}'>{e(d.get('name', '(no draft)'))}</a>"
-            f"</td><td><span class='pill {e(d.get('scope', ''))}'>"
-            f"{SCOPE_LABEL.get(d.get('scope'), '')}</span></td>"
-            f"<td class='num'>{len(snippets[c])}</td><td class='num'>{n_reviews}</td></tr>"
-        )
+    for area_name, groups in sections:
+        for key in sorted(groups, key=lambda k: -len(groups[k])):
+            d = drafts.get(key, {})
+            n_reviews = len({s[1] for s in groups[key]})
+            parts.append(
+                f"<tr><td class='id'>{e(area_name or '')}</td>"
+                f"<td><a href='#{anchor(key)}'>{e(d.get('name', '(no draft)'))}</a></td>"
+                f"<td class='num'>{len(groups[key])}</td><td class='num'>{n_reviews}</td></tr>"
+            )
     parts.append("</table></div>")
 
-    for c in order:
-        d = drafts.get(c, {})
-        examples = set(d.get("example_review_ids", []))
-        parts.append(
-            f"<section class='card' id='c{c}'><div class='head'><span class='id'>#{c}</span>"
-            f"<h2>{e(d.get('name', '(no draft)'))}</h2><span class='pill {e(d.get('scope', ''))}'>"
-            f"{SCOPE_LABEL.get(d.get('scope'), '')}</span></div>"
-            f"<p class='def'>{e(d.get('definition', ''))}</p>"
-        )
-        if d.get("note"):
-            parts.append(f"<div class='note'><strong>Note:</strong> {e(d['note'])}</div>")
-        parts.append(f"<div class='meta'>{len(snippets[c])} snippets</div><ul class='snips'>")
-        for snippet, review_id, rating, review_date, body in snippets[c]:
-            tag = "<span class='example'>Example</span>" if review_id in examples else ""
+    for area_name, groups in sections:
+        if area_name:
+            n = sum(len(v) for v in groups.values())
+            parts.append(f"<h2 class='area'>{e(area_name)} <span class='id'>· {n} snippets</span></h2>")
+        for key in sorted(groups, key=lambda k: -len(groups[k])):
+            d = drafts.get(key, {})
+            examples = set(d.get("example_review_ids", []))
+            scope = d.get("scope")
+            pill = (f"<span class='pill {e(scope)}'>{SCOPE_LABEL.get(scope, '')}</span>"
+                    if scope else "")
             parts.append(
-                f"<li><div class='snip'>{e(snippet)}{tag}</div>"
-                f"<div class='meta'>{'★' * rating}{'☆' * (5 - rating)} · {review_date} · "
-                f"<a href='{REVIEW_URL.format(review_id)}' target='_blank' rel='noopener'>"
-                f"Review {review_id}</a></div>"
-                f"<details><summary>Original review</summary><blockquote>{e(body)}"
-                f"</blockquote></details></li>"
+                f"<section class='card' id='{anchor(key)}'><div class='head'>"
+                f"<span class='id'>{e(key)}</span><h2>{e(d.get('name', '(no draft)'))}</h2>{pill}"
+                f"</div><p class='def'>{e(d.get('definition', ''))}</p>"
             )
-        parts.append("</ul></section>")
+            if d.get("note"):
+                parts.append(f"<div class='note'><strong>Note:</strong> {e(d['note'])}</div>")
+            parts.append(f"<div class='meta'>{len(groups[key])} snippets</div><ul class='snips'>")
+            for snippet, review_id, rating, review_date, body in groups[key]:
+                tag = "<span class='example'>Example</span>" if review_id in examples else ""
+                parts.append(
+                    f"<li><div class='snip'>{e(snippet)}{tag}</div>"
+                    f"<div class='meta'>{'★' * rating}{'☆' * (5 - rating)} · {review_date} · "
+                    f"<a href='{REVIEW_URL.format(review_id)}' target='_blank' rel='noopener'>"
+                    f"Review {review_id}</a></div>"
+                    f"<details><summary>Original review</summary><blockquote>{e(body)}"
+                    f"</blockquote></details></li>"
+                )
+            parts.append("</ul></section>")
 
     parts.append("</main></body></html>")
     out_path.write_text("\n".join(parts))

@@ -9,6 +9,8 @@ Usage:
   python src/cluster_snippets.py --compare           # print scores for both methods
   python src/cluster_snippets.py --method kmeans --k 12   # save one clustering
   python src/cluster_snippets.py --method hdbscan --min-size 4
+  python src/cluster_snippets.py --area tiktok_shop --compare   # one product area only
+  python src/cluster_snippets.py --area tiktok_shop --method kmeans --k 8
 """
 
 import argparse
@@ -28,6 +30,7 @@ ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
 EMBED_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
 SNIPPET_PROMPT_VERSION = "snippets-v2"
+AREA_PROMPT_VERSION = "areas-v2"
 SEED = 42
 
 SCHEMA = """
@@ -43,7 +46,13 @@ CREATE TABLE IF NOT EXISTS clusters (
 """
 
 
-def load_snippets(conn) -> list[tuple[int, int, str]]:
+def load_snippets(conn, area: str | None = None) -> list[tuple[int, int, str]]:
+    if area:
+        return conn.execute(
+            "SELECT review_id, snippet_idx, snippet FROM snippet_areas "
+            "WHERE prompt_version = ? AND area = ? ORDER BY review_id, snippet_idx",
+            (AREA_PROMPT_VERSION, area),
+        ).fetchall()
     rows = conn.execute(
         "SELECT review_id, problems_json FROM snippet_runs WHERE prompt_version = ? "
         "ORDER BY review_id",
@@ -68,7 +77,9 @@ def hdbscan_labels(vectors, min_size):
 
 def compare(vectors):
     print("k-means (silhouette: higher = better separated, range -1 to 1)")
-    for k in range(6, 19, 2):
+    n = len(vectors)
+    ks = range(6, 19, 2) if n >= 150 else range(2, max(3, min(12, n // 5)) + 1)
+    for k in ks:
         labels = kmeans_labels(vectors, k)
         sizes = sorted(Counter(labels).values(), reverse=True)
         print(f"  k={k:2d}  silhouette={silhouette_score(vectors, labels):.3f}  sizes={sizes}")
@@ -91,11 +102,12 @@ def main():
     parser.add_argument("--method", choices=["kmeans", "hdbscan"])
     parser.add_argument("--k", type=int, default=12)
     parser.add_argument("--min-size", type=int, default=4)
+    parser.add_argument("--area", help="cluster only snippets assigned to this product area")
     args = parser.parse_args()
 
     conn = sqlite3.connect(DB_PATH)
     conn.executescript(SCHEMA)
-    snippets = load_snippets(conn)
+    snippets = load_snippets(conn, args.area)
     vectors = embed([s for _, _, s in snippets])
     print(f"{len(snippets)} snippets embedded with {EMBED_MODEL}")
 
@@ -107,6 +119,8 @@ def main():
         run_id, labels = f"kmeans-k{args.k}", kmeans_labels(vectors, args.k)
     else:
         run_id, labels = f"hdbscan-m{args.min_size}", hdbscan_labels(vectors, args.min_size)
+    if args.area:
+        run_id = f"{args.area}-{run_id}"
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     conn.execute("DELETE FROM clusters WHERE run_id = ?", (run_id,))
