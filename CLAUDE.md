@@ -16,6 +16,7 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 - After finishing each step, update Current status and commit.
 - When a decision is a product judgment (category boundaries, thresholds, what the dashboard shows), ask; do not decide silently.
 - Never invent data, labels or metrics. Hand labels for evaluation come from the owner only, never from a model.
+- Interview stories: when the project produces a case worth telling in a job interview (a pivot, a failed approach and what replaced it, a product judgment call, a measured improvement), ask the owner whether to add it to `docs/interview-stories.md`. Each case there has a timeline, its place in the project, Chinese and English versions (STAR plus a 2-minute spoken version), and likely follow-up questions. Use real project numbers only; mark unmeasured results as such. This file is the one exception to "file contents in English": it is bilingual by design.
 
 ## Environment
 
