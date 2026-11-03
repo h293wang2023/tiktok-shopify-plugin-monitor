@@ -60,7 +60,11 @@ run; the classifier recounts.
    TikTok Shop Seller Center: promotions and deals, promotional banners, creator or affiliate
    collaborations, payouts. Complaints about these go to TikTok Shop, even when the merchant
    says "this app".
-8. Catalog or product sync with no sign of ads vs shop: TikTok Shop.
+8. Catalog and product sync:
+   - Mentions a "catalog" with no sign of whether it is the shop's or the ads catalog: both
+     S4 and M1, so both owners see it. (The plugin creates a marketing catalog for ads per
+     market; merchants selling on TikTok Shop more often say products, listings or sync.)
+   - Product or listing sync with no "catalog" wording and no sign of ads: TikTok Shop (S4).
 9. Account or application denial with no sign of ads: TikTok Shop.
 10. Business verification:
    - With TikTok Shop signals (shop, seller, selling, Seller Center): S1.
