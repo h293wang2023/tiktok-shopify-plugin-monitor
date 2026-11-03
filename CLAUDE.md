@@ -11,6 +11,9 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 
 ## How to work
 
+- The owner's main goal is learning, not speed. Don't race ahead or draft everything for the owner to click through. After producing something the owner should understand (a prompt, a metric, a design choice), stop and ask them to read it closely, and point out what to look for and why it is the way it is (e.g. "read the first prompt; why is it this long?").
+- For every new task, say where it sits in the whole project and what role it plays.
+- Give a rough time estimate for each task (owner time and waiting time). At major milestones, lay out the timeline for the rest of the project.
 - Before any multi-step task, state the plan in a few lines and wait for approval. For small, clearly scoped tasks, just do them.
 - One step at a time. After each step, say what changed and what the owner should check.
 - After finishing each step, update Current status and commit.
