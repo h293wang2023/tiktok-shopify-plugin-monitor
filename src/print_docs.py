@@ -6,6 +6,7 @@ Output goes to docs/print/ (not tracked in git; re-run after the sources change)
 Usage:
   python src/print_docs.py                  # PRD + C1 prompt
   python src/print_docs.py --experiment C2  # PRD + C2 prompt
+  python src/print_docs.py --draft          # also the current draft prompt
 """
 
 import argparse
@@ -85,6 +86,8 @@ def to_pdf(md_text: str, title: str, out_name: str, header_html: str = "") -> Pa
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--experiment", default="C1")
+    parser.add_argument("--draft", action="store_true",
+                        help="also print the prompt as it would be built now, before any run")
     args = parser.parse_args()
     today = date.today().strftime("%b %-d, %Y")
 
@@ -112,6 +115,23 @@ def main():
     # The prompt's top-level "#" headings become section headings under the page title.
     prompt = prompt.replace("\n# ", "\n## ").replace("\n## Area: ", "\n### Area: ")
     to_pdf(prompt, f"Prompt {args.experiment}", f"prompt-{args.experiment}.pdf", header)
+
+    if args.draft:
+        import hashlib
+        import sys
+        sys.path.insert(0, str(Path(__file__).parent))
+        from classify import build_prompt
+        draft = build_prompt()
+        draft_hash = hashlib.sha256(draft.encode()).hexdigest()[:12]
+        draft_header = (
+            "<h1>Classifier prompt — current draft</h1>"
+            f"<div class='meta'>Printed {today}, built from docs/categories_v1.md and "
+            "src/classify.py as they are now. Not yet run.</div>"
+            f"<div class='box'><b>Hash:</b> {draft_hash}. Rules are numbered so changes can be "
+            "referred to by number; the numbers come from docs/categories_v1.md.</div>"
+        )
+        draft = draft.replace("\n# ", "\n## ").replace("\n## Area: ", "\n### Area: ")
+        to_pdf(draft, "Prompt draft", "prompt-draft.pdf", draft_header)
 
 
 if __name__ == "__main__":

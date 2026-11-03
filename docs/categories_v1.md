@@ -18,50 +18,50 @@ run; the classifier recounts.
 
 ## Placement rules
 
-- A review counts as reporting a problem only if it is specific enough to give a PM a to-do:
-  it names a feature, flow or product line and what went wrong. Generic complaints with no
-  detail ("too complex", "should be simpler", "no results", "no sales yet", "setup is a
-  nightmare") count as no problem and are filtered out, because
-  they do not say which product or what to fix. A specific problem that also mentions the
-  interface in passing can get the UI category as well. (Owner, Nov 2, 2026; the dashboard
-  is for PMs.)
-- Exception: every support complaint counts as a problem, even a one-liner like "no customer
-  support". It always has an owner to act on it, the support team, even when there is no
-  PM to-do.
-- Exception: every data-privacy concern counts as a problem, even a vague one like "you hand
-  over customer data to who knows who". The privacy and legal teams need to know about it,
-  even when there is no PM to-do. Clearly about TikTok Shop (e.g. shop data taken or
-  misused): S8. No area context: G3.
-- Every problem goes to one of four areas: **Marketing**, **TikTok Shop**,
-  **App & account setup**, **General**. Each area has its own categories.
-- Decide the area from the whole review, not one sentence alone.
-- Support complaints go to the support category of the area they are about. Support with no
-  context goes to General.
-- The plugin is a low-frequency data-sync tool. High-frequency operational features live in
-  TikTok Shop Seller Center: promotions and deals, promotional banners, creator or affiliate
-  collaborations, payouts. Complaints about these go to TikTok Shop, even when the merchant
-  says "this app".
-- Catalog or product sync with no sign of ads vs shop: TikTok Shop.
-- Account or application denial with no sign of ads: TikTok Shop.
-- Business verification:
-  - With TikTok Shop signals (shop, seller, selling, Seller Center): S1.
-  - Mentions of the ads system ("business account", Business Center, TikTok For Business
-    (TT4B), TikTok Ads Manager (TTAM), Ads Manager) or connecting from Shopify, with no shop
-    signal: TikTok Business Center (advertiser) verification, A1. Seller Center merchants
-    rarely use these terms.
-  - No signal at all for which system: both S1 and A1, so both owners see it.
-- Interface and ease-of-use complaints:
-  - Clearly about Seller Center's own interface (too many banners, ads, prompts pushing
-    discounts or deals): S8. Discounts or free shipping actually applied without consent
-    are S6, not an interface complaint.
-  - Everything else, including "too complex" or "too many steps" with no specific failure,
-    whichever system: A3. The install flow links many accounts (BC, TikTok account, TTAM,
-    TT4B), so complexity is a UI / UX problem.
-  - A merchant who says they cannot connect an account: A1, not A3.
-- A problem with too little information to place anywhere is ignored, not categorized.
-- A review can belong to more than one category, in one or more areas.
-- A category name the classifier invents is retried once, then filed under the "Other"
-  category of the closest area and logged.
+1. A review counts as reporting a problem only if it is specific enough to give a PM a to-do:
+   it names a feature, flow or product line and what went wrong. Generic complaints with no
+   detail ("too complex", "should be simpler", "no results", "no sales yet", "setup is a
+   nightmare") count as no problem and are filtered out, because
+   they do not say which product or what to fix. A specific problem that also mentions the
+   interface in passing can get the UI category as well. (Owner, Nov 2, 2026; the dashboard
+   is for PMs.)
+2. Exception: every support complaint counts as a problem, even a one-liner like "no customer
+   support". It always has an owner to act on it, the support team, even when there is no
+   PM to-do.
+3. Exception: every data-privacy concern counts as a problem, even a vague one like "you hand
+   over customer data to who knows who". The privacy and legal teams need to know about it,
+   even when there is no PM to-do. Clearly about TikTok Shop (e.g. shop data taken or
+   misused): S8. No area context: G3.
+4. Every problem goes to one of four areas: **Marketing**, **TikTok Shop**,
+   **App & account setup**, **General**. Each area has its own categories.
+5. Decide the area from the whole review, not one sentence alone.
+6. Support complaints go to the support category of the area they are about. Support with no
+   context goes to General.
+7. The plugin is a low-frequency data-sync tool. High-frequency operational features live in
+   TikTok Shop Seller Center: promotions and deals, promotional banners, creator or affiliate
+   collaborations, payouts. Complaints about these go to TikTok Shop, even when the merchant
+   says "this app".
+8. Catalog or product sync with no sign of ads vs shop: TikTok Shop.
+9. Account or application denial with no sign of ads: TikTok Shop.
+10. Business verification:
+   - With TikTok Shop signals (shop, seller, selling, Seller Center): S1.
+   - Mentions of the ads system ("business account", Business Center, TikTok For Business
+     (TT4B), TikTok Ads Manager (TTAM), Ads Manager) or connecting from Shopify, with no shop
+     signal: TikTok Business Center (advertiser) verification, A1. Seller Center merchants
+     rarely use these terms.
+   - No signal at all for which system: both S1 and A1, so both owners see it.
+11. Interface and ease-of-use complaints:
+   - Clearly about Seller Center's own interface (too many banners, ads, prompts pushing
+     discounts or deals): S8. Discounts or free shipping actually applied without consent
+     are S6, not an interface complaint.
+   - Everything else, including "too complex" or "too many steps" with no specific failure,
+     whichever system: A3. The install flow links many accounts (BC, TikTok account, TTAM,
+     TT4B), so complexity is a UI / UX problem.
+   - A merchant who says they cannot connect an account: A1, not A3.
+12. A problem with too little information to place anywhere is ignored, not categorized.
+13. A review can belong to more than one category, in one or more areas.
+14. A category name the classifier invents is retried once, then filed under the "Other"
+   category of the closest area and logged.
 
 ## TikTok Shop
 

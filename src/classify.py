@@ -52,11 +52,11 @@ TikTok accounts, syncs products and orders, and lets merchants run TikTok ads an
 TikTok Shop. Your results feed a dashboard that product managers use to find issues to fix.
 
 For each review:
-1. has_problem: does the review report a problem, as defined by the rules below?
-2. categories: if it does, every category it belongs to (one or more IDs from the list). \
+- has_problem: does the review report a problem, as defined by the rules below?
+- categories: if it does, every category it belongs to (one or more IDs from the list). \
 If it does not, an empty list. If it reports a problem with too little information to place \
 anywhere, has_problem is true and the list is empty.
-3. Language: if the review is in English, set is_english to true and leave translation \
+- Language: if the review is in English, set is_english to true and leave translation \
 empty. Otherwise give the language name in English and a faithful English translation."""
 
 
@@ -65,7 +65,8 @@ def build_prompt() -> str:
     text = CATEGORIES_PATH.read_text()
     rules = text.split("## Placement rules", 1)[1].split("\n## ", 1)[0].strip()
     # The schema already blocks invented categories, so this rule is not for the model.
-    rules = re.sub(r"- A category name the classifier invents.*?logged\.\n?", "", rules, flags=re.S)
+    rules = re.sub(r"(?:- |\d+\. )A category name the classifier invents.*?logged\.\n?", "", rules,
+                   flags=re.S)
     rules = re.sub(r" \(Owner, Nov 2, 2026; the dashboard\s+is for PMs\.\)", "", rules)
 
     sections = []
