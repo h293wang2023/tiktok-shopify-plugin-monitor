@@ -34,7 +34,7 @@ review_id,split,has_problem,categories,unsure,notes
 2328512,dev,No,,,
 1931813,test,Yes,A3,,
 2373926,dev,No,,,
-2066730,test,Yes,S4;S3;S2;S7;A3,,support issue on shop side also exist
+2066730,test,Yes,S4;S3;S2;S7;A3;S8,,support issue on shop side also exist
 2323797,dev,No,,,
 1999701,dev,Yes,S1;S7,,
 2307568,dev,No,,,
@@ -111,7 +111,7 @@ review_id,split,has_problem,categories,unsure,notes
 2362561,dev,Yes,S4;S7,,
 2352980,dev,Yes,G1,,
 2320989,test,No,,,
-2235882,dev,No,,,
+2235882,dev,Yes,G3,,
 2278084,dev,No,,,
 2263238,test,No,,,
 2377537,test,No,,,

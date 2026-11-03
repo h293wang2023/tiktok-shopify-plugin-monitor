@@ -4,7 +4,8 @@ Status: **frozen**, Nov 2, 2026. Any change creates v2 and requires re-running t
 classification evaluation (PRD §5.4, §6).
 
 Clarified Nov 2, 2026, after hand-labeling and before any classifier run: placement rules
-(including what counts as a problem) and the S1 / A1 / A3 / S8 / M2 definitions were made
+(including what counts as a problem, with support and data-privacy exceptions) and the
+S1 / A1 / A3 / S8 / M2 / G3 definitions were made
 explicit for boundaries found while labeling. No
 category was added, removed or renamed. Example reviews that the owner later labeled as no
 problem (2268185, 2230099, 2235882) were removed from the example columns. Details: `eval/labeling-notes.md`.
@@ -20,13 +21,17 @@ run; the classifier recounts.
 - A review counts as reporting a problem only if it is specific enough to give a PM a to-do:
   it names a feature, flow or product line and what went wrong. Generic complaints with no
   detail ("too complex", "should be simpler", "no results", "no sales yet", "setup is a
-  nightmare", vague data-privacy worries) count as no problem and are filtered out, because
+  nightmare") count as no problem and are filtered out, because
   they do not say which product or what to fix. A specific problem that also mentions the
   interface in passing can get the UI category as well. (Owner, Nov 2, 2026; the dashboard
   is for PMs.)
 - Exception: every support complaint counts as a problem, even a one-liner like "no customer
   support". It always has an owner to act on it, the support team, even when there is no
   PM to-do.
+- Exception: every data-privacy concern counts as a problem, even a vague one like "you hand
+  over customer data to who knows who". The privacy and legal teams need to know about it,
+  even when there is no PM to-do. Clearly about TikTok Shop (e.g. shop data taken or
+  misused): S8. No area context: G3.
 - Every problem goes to one of four areas: **Marketing**, **TikTok Shop**,
   **App & account setup**, **General**. Each area has its own categories.
 - Decide the area from the whole review, not one sentence alone.
@@ -70,7 +75,7 @@ run; the classifier recounts.
 | S5 | Orders, shipping and fulfilment | Orders or tracking numbers not syncing, missing order data, shipping options and delivery status problems, orders auto-cancelled. | 1971469, 2273299, 2308537 | ~9 |
 | S6 | Payouts and seller-funded promotions | Payout holds, delays and deductions; discounts, free shipping or creator samples pushed on sellers without consent. | 1957738, 2330462, 2019931 | ~7 |
 | S7 | Shop support | TikTok Shop support that is slow, bot-only, scripted or unable to resolve a shop problem. | 2152947, 2219697, 2165086 | ~25 |
-| S8 | Other TikTok Shop issue | Shop problems that fit no category above, e.g. checkout confusion, store reviews not shown on TikTok, no Shopify Collective support, Seller Center unstable, Seller Center cluttered with banners, ads or deal prompts. | 2302808, 2329944, 2048994 | ~5 |
+| S8 | Other TikTok Shop issue | Shop problems that fit no category above, e.g. checkout confusion, store reviews not shown on TikTok, no Shopify Collective support, Seller Center unstable, Seller Center cluttered with banners, ads or deal prompts, data-privacy concerns about TikTok Shop. | 2302808, 2329944, 2048994 | ~5 |
 
 ## App & account setup
 
@@ -106,4 +111,4 @@ Problems where the review gives no context to tell the area.
 | --- | --- | --- | --- | ---: |
 | G1 | Support with no context | Support complaints where the review does not say what the problem was about. Brief or general ones count too ("no customer support"): they route to the support team. | 1927514, 2000895, 1920864 | ~12 |
 | G2 | Unwanted emails | Too many, irrelevant or foreign-language emails from TikTok. | 2338088, 2348037 | ~3 |
-| G3 | Other general issue | Anything else with no area, e.g. a specific data-privacy issue (vague privacy worries count as no problem). | — | ~1 |
+| G3 | Other general issue | Anything else with no area, including data-privacy concerns with no area context, even vague ones. | — | ~1 |

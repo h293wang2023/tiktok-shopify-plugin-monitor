@@ -7,3 +7,5 @@ date,review_id,split,before,after,has_problem_after,decided_by,reason
 2026-11-02,2123094,test,G1,G1;A3,,owner,UI rule: 'this app is way more complex than it needs to be to properly setup' is a complexity complaint with no specific failure (A3)
 2026-11-02,2162953,dev,A3,,No,owner,Actionability rule: 'could be better at explaining things' is a generic complaint with no PM to-do
 2026-11-02,2186082,dev,A3,,No,owner,"Actionability rule: 'everything needs improving, too complex, too many steps' is a generic complaint with no PM to-do"
+2026-11-03,2235882,dev,,G3,Yes,owner,"Data-privacy rule: 'hand over business and customer data to god knows who' is a privacy concern with no area context (G3); privacy and legal teams need to know even when vague"
+2026-11-03,2066730,test,S4;S3;S2;S7;A3,S4;S3;S2;S7;A3;S8,,owner,"Data-privacy rule: 'snatch product data… steal your data and content, misuse your trademark' is a privacy concern clearly about TikTok Shop (S8)"

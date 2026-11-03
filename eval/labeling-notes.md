@@ -20,6 +20,8 @@ follow.
 
 | 4 | **Is a mild or generic complaint a problem?** | Many reviews add one vague line ("too complex", "no results so far", "good, but no sale recorded"). Haiku's snippet step flagged 14 dev reviews the owner labeled No, mostly these. | **Actionability rule** (owner, Nov 2): a problem must be specific enough to give a PM a to-do (feature or product line + what went wrong). Generic complaints are filtered out. A specific problem that mentions the UI in passing can also get A3. "No sales / no results" without ads context is too general for M2. | Decided and written into `docs/categories_v1.md`. Re-check of short Yes labels (Nov 2): 2162953 and 2186082 changed to No; 1931813 kept (repeated reloads may be a technical issue, seen in several reviews), 1999701 kept (names the identification process). Support complaints always count, even one-liners: they route to the support team. |
 
+| 5 | **Vague data-privacy concerns** | "You hand over customer data to who knows who" names no feature, so the actionability rule would filter it out. | **Privacy exception** (owner, Nov 3): every data-privacy concern counts, even vague, because the privacy and legal teams need to know. Clearly about TikTok Shop → S8; no area context → G3. Labels changed: 2235882 → Yes G3; 2066730 + S8. | Decided and written into `docs/categories_v1.md` |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]

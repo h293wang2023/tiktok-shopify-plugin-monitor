@@ -73,7 +73,7 @@ This project measures model quality rather than business outcomes. Targets are s
 
 **5. Classify each review (AI)**
 
-- **Step 1:** Does the review report a concrete problem? A problem must be specific enough to give a PM a to-do: it names a feature, flow or product line and what went wrong. Praise, thanks and generic complaints with no detail ("bad app", "too complex", "no results yet") count as no problem, since the dashboard is for PMs and these give them nothing to act on. Exception: every support complaint counts, because the support team can act on it.
+- **Step 1:** Does the review report a concrete problem? A problem must be specific enough to give a PM a to-do: it names a feature, flow or product line and what went wrong. Praise, thanks and generic complaints with no detail ("bad app", "too complex", "no results yet") count as no problem, since the dashboard is for PMs and these give them nothing to act on. Exceptions: every support complaint counts, because the support team can act on it, and every data-privacy concern counts, even a vague one, because the privacy and legal teams need to know.
 - **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. The full placement rules live in `docs/categories_v1.md` (one source, so the labels and the prompt never drift apart). The main ones:
   - Classify by the merchant's goal, not by which TikTok system failed; merchants describe the plugin and Seller Center as one journey.
   - Decide the area from the whole review. Support complaints go to the support category of the area they are about; support with no context goes to General.
@@ -161,7 +161,7 @@ Every model and prompt change is scored against hand-labeled data, one change at
 - Labeled by human, not by a model, using a prepared sheet. Dev and test are shuffled together with no split column, and star ratings are hidden, as they are from the classifier.
 - Labels are set before seeing any model output, to avoid leaning toward the model's answers.
 - Labels change only when they break a written rule, never because a model's answer sounds convincing. Every change is logged with its reason (`eval/label_changes.csv`); the experiments read the resulting answer key (`eval/labels_v1.csv`).
-- Status (Nov 3, 2026): labeled. 60 of 200 reviews report a problem: 44 in dev, 16 in test. With 16 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
+- Status (Nov 3, 2026): labeled. 61 of 200 reviews report a problem: 45 in dev, 16 in test. With 16 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
 
 **Summary set (Layer 3)**
 
