@@ -9,11 +9,16 @@ goal, so a separate plugin area never showed how many plugin problems there are.
 app issue), G2 (unwanted emails) and G3 merged into G3 "Other general issue". 3 areas,
 16 categories. Remaining IDs unchanged.
 
-Clarified Nov 3, 2026 (after C2a, before C2b; no category or label changed): rule 1, rule 11,
+Clarified Nov 3, 2026 (after C2a, before C2b; no category or label changed): rule 1, rule 11 (now rule 10),
 A3 and M2 aligned. Before, rule 11 and A3 told the model to tag general "too complex"
 complaints as A3 while rule 1 said to filter them out, and M2 counted "no results" as a
 complaint. Now general complexity complaints are filtered unless they come with a specific
 problem, and only explicit poor ad performance counts for M2.
+
+Clarified Nov 3, 2026: the old rule 9 ("account or application denial with no sign of ads:
+TikTok Shop") was removed because it conflicted with the verification rule. Denials now
+follow rule 9 (verification and review): shop signals → S1, ads signals → A1, no signal →
+both. Rules after it moved up by one.
 
 Changes from v1 (frozen Nov 2): A4 "App and setup support" merged into G1, which now holds
 support complaints that don't show whether they are about TikTok Shop or ads. A4 had no
@@ -42,7 +47,7 @@ run; the classifier recounts.
    they do not say which product or what to fix. A review whose only complaint is general
    ("too complex", "too many steps", "can't work it out") is filtered out. A review that
    reports a specific problem and also says it was too complex or had too many steps gets
-   A3 as well (rule 11). (Owner, Nov 2, 2026; the dashboard
+   A3 as well (rule 10). (Owner, Nov 2, 2026; the dashboard
    is for PMs.)
 2. Exception: every support complaint counts as a problem, even a one-liner like "no customer
    support". It always has an owner to act on it, the support team, even when there is no
@@ -65,8 +70,7 @@ run; the classifier recounts.
      S4 and M1, so both owners see it. (The plugin creates a marketing catalog for ads per
      market; merchants selling on TikTok Shop more often say products, listings or sync.)
    - Product or listing sync with no "catalog" wording and no sign of ads: TikTok Shop (S4).
-9. Account or application denial with no sign of ads: TikTok Shop.
-10. Business verification:
+9. Business verification and account or application review, including denials:
    - With TikTok Shop signals (shop, seller, selling, Seller Center): S1.
    - Mentions of the ads system (Business Center, TikTok Ads Manager (TTAM), Ads Manager),
      with no shop signal: TikTok Business Center (advertiser) verification, A1.
@@ -74,7 +78,7 @@ run; the classifier recounts.
      (merchants can register a TikTok Shop with a TT4B account too), and connecting from
      Shopify (the app connects Shopify to TikTok for both ads and shop).
    - No signal at all for which system: both S1 and A1, so both owners see it.
-11. Interface and ease-of-use complaints:
+10. Interface and ease-of-use complaints:
    - Clearly about Seller Center's own interface (too many banners, ads, prompts pushing
      discounts or deals): S8. Discounts or free shipping actually applied without consent
      are S6, not an interface complaint.
@@ -85,9 +89,9 @@ run; the classifier recounts.
      install flow links many accounts (BC, TikTok account, TTAM, TikTok For Business), so
      complexity alongside a real problem is a UI / UX signal.
    - A merchant who says they cannot connect an account: A1, not A3.
-12. A problem with too little information to place anywhere is ignored, not categorized.
-13. A review can belong to more than one category, in one or more areas.
-14. A category name the classifier invents is retried once, then filed under the "Other"
+11. A problem with too little information to place anywhere is ignored, not categorized.
+12. A review can belong to more than one category, in one or more areas.
+13. A category name the classifier invents is retried once, then filed under the "Other"
    category of the closest area and logged.
 
 ## TikTok Shop
@@ -125,6 +129,6 @@ and problems whose review doesn't show whether they are about TikTok Shop or ads
 | --- | --- | --- | --- | ---: |
 | A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins, and TikTok Business Center (advertiser) business verification that blocks linking. | 2130484, 2226869, 2264906 | ~22 |
 | A2 | App errors and installation | The app fails to install, load or run: error messages, stuck configuration, unsupported or outdated app warnings, slow performance. | 2213053, 2041833, 2230688 | ~11 |
-| A3 | Setup complexity and interface | Specific onboarding or interface problems: unclear instructions for a named step, cluttered or confusing layout, layout bugs, wrong language shown. "Too complex" or "too many steps" counts only alongside a specific problem with its own category (rule 11); Seller Center banner or deal-prompt clutter is S8. | 2271284, 2349503, 2165086 | ~19 |
+| A3 | Setup complexity and interface | Specific onboarding or interface problems: unclear instructions for a named step, cluttered or confusing layout, layout bugs, wrong language shown. "Too complex" or "too many steps" counts only alongside a specific problem with its own category (rule 10); Seller Center banner or deal-prompt clutter is S8. | 2271284, 2349503, 2165086 | ~19 |
 | G1 | Support, area unclear | Support complaints where the review doesn't show whether the problem is about TikTok Shop or ads. Brief or general ones count too ("no customer support"): they route to the support team. | 1927514, 2000895, 1920864 | ~12 |
 | G3 | Other general issue | Anything in this area that fits no category above: other app or setup problems, unwanted or foreign-language emails from TikTok, data-privacy concerns with no area context (even vague ones). | 2288779 | ~5 |

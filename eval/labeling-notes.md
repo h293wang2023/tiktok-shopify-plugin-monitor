@@ -41,6 +41,8 @@ follow.
 
 | 15 | **C2 category error review** (Nov 3) | The owner went through all 22 C2b "different categories" errors. | 15 dev labels changed (13 toward the model, 2 by the owner's own reading: 1999701 → S1 + A1 + G1, 2153666 → A1 + A3); each maps to a written rule or definition the original label missed (logged in `eval/label_changes.csv`). Kept the owner's label on 1977651 (seller storefront → S1), 2051727, 2130484, 2154909, 2362561; accepted 2352792 as a reasonable difference. New reading recorded: support about a verification with no system signal → G1. Because labels moved toward the model, dev category scores rose; the fair measure is the test set, which the owner will re-label blind. | Done |
 
+| 16 | **Rule 9 vs rule 10 conflict** (Nov 3) | Old rule 9 sent denials with no ads sign to TikTok Shop; rule 10 sent verification with no signal to both S1 and A1. A denial is a verification outcome, so one review could get two answers. | Owner removed old rule 9; denials follow the verification rule (now rule 9): shop signal → S1, ads signal → A1, none → both. Principle: unclear system → tag both, as with catalogs. No eval labels affected (the only denial without a shop signal, 2090236, is a post-approval penalty plus frozen funds). | Done |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]
