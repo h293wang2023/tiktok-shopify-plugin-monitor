@@ -68,6 +68,29 @@ category recall 80–84%, category precision 87–90%.
 | G3 Other general (4) | 25% / 100% | 75% / 100% | |
 | S2, S3, S5, S6, S8, M1, M2 (2–5 each) | unchanged | unchanged | Too few labels to read |
 
+### C2b errors by area (category labels within each area)
+
+| Area | Labels | Recall | Precision | Main issue |
+| --- | ---: | ---: | ---: | --- |
+| TikTok Shop | 44 | 84% | 97% | Missed labels |
+| General & app setup | 33 | 82% | 82% | Missed and extra labels |
+| Marketing | 4 | 100% | 100% | Too few to read |
+
+- **TikTok Shop misses:** S1 on verification with no system signal (1999701, 2154909; rule 9
+  says tag S1 + A1, the model tagged neither) and on "seller storefront" read as account
+  linking (1977651); S7 dropped or sent to G1 when a review's main problem is in the shop and
+  support comes up in passing (2051727, 2362561).
+- **General & app setup misses:** 3 of 6 are the accepted misses (2192202, 2288779,
+  2295675); 2 are the A1 half of the same no-signal verification reviews; 1 is new (2153666,
+  setup blocked by a missing field: A3 tagged, A1 missed).
+- **General & app setup extras:** A3 on "complex identification process" (1999701), two
+  accepted differences (2373926, 2352792), and single A1, A2, G1 extras (the G1 is 2362561,
+  which should be S7).
+- **Actionable patterns:** (1) the model does not apply "tag both when the system is unclear"
+  (rule 9); (2) shop problem + support complaint loses S7; (3) "complex" still pulls toward
+  A3. The rules for (1) and (2) already exist, so examples (C3) are the natural next lever.
+  Several reviews cause errors in two areas at once, so fixing one helps both.
+
 Most categories have fewer than 10 dev labels; one review moves a score by 10–50 points.
 Treat per-category numbers as indicative only.
 
