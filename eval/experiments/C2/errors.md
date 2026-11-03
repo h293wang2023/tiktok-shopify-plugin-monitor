@@ -1,12 +1,18 @@
 # C2 errors (dev set, claude-haiku-5-5, classify-v2 / df2093b9eaa5)
 
-## Missed problems (owner Yes, model No): 3
+## Missed problems (owner Yes, model No): 4
 
 ### 2192202 — missed problems
 - Owner: Yes A2
 - Model: No 
 - Review: i want to download again but there is any issue please help
 - Link: https://apps.shopify.com/reviews/2192202
+
+### 2230099 — missed problems
+- Owner: Yes M2
+- Model: No 
+- Review: Customer Acquisition Cost is extremely poor
+- Link: https://apps.shopify.com/reviews/2230099
 
 ### 2288779 — missed problems
 - Owner: Yes G3

@@ -27,19 +27,13 @@
 - Review: i was confused at first with the 5 different sectors of TikTok...but after some clarification, i appreciated how they all integrate with each other for a well-rounded platform
 - Link: https://apps.shopify.com/reviews/2295675
 
-## Extra problems (owner No, model Yes): 3
+## Extra problems (owner No, model Yes): 2
 
 ### 2204720 — extra problems
 - Owner: No 
 - Model: Yes A3
 - Review: there is a lot of set up for a simple integration
 - Link: https://apps.shopify.com/reviews/2204720
-
-### 2230099 — extra problems
-- Owner: No 
-- Model: Yes M2
-- Review: Customer Acquisition Cost is extremely poor
-- Link: https://apps.shopify.com/reviews/2230099
 
 ### 2373926 — extra problems
 - Owner: No 

@@ -34,3 +34,10 @@ changes are within noise.
 
 Next: the owner reads `errors.md`, focusing on A3 and G1 over-prediction and S7 misses,
 before deciding round b.
+
+## Rescored (Nov 3, after 2230099 → Yes M2)
+
+One more label changed after C2a (M2 clarified; see `eval/label_changes.csv`). Both runs
+rescored on the same key: C1 recall 92% / precision 96%, category labels 74% / 69%;
+C2a recall 92% / precision 90%, category labels 72% / 64%. `metrics.json` and `errors.md`
+hold these numbers. C2a (rescored) is the baseline for C2b.

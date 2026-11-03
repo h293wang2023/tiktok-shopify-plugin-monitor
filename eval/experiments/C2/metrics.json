@@ -8,10 +8,10 @@
   "categories source": "categories_v3.md",
   "reviews": 120,
   "layer1_problem_detection": {
-    "recall": 0.936,
+    "recall": 0.917,
     "recall_95ci": [
-      0.828,
-      0.978
+      0.804,
+      0.967
     ],
     "precision": 0.898,
     "precision_95ci": [
@@ -19,18 +19,18 @@
       0.956
     ],
     "tp": 44,
-    "fn": 3,
+    "fn": 4,
     "fp": 5,
-    "labeled": 47,
+    "labeled": 48,
     "predicted": 49,
-    "tn": 68,
-    "accuracy": 0.933
+    "tn": 67,
+    "accuracy": 0.925
   },
   "layer2_all_category_labels": {
-    "recall": 0.735,
+    "recall": 0.725,
     "recall_95ci": [
-      0.62,
-      0.826
+      0.61,
+      0.816
     ],
     "precision": 0.641,
     "precision_95ci": [
@@ -38,9 +38,9 @@
       0.739
     ],
     "tp": 50,
-    "fn": 18,
+    "fn": 19,
     "fp": 28,
-    "labeled": 68,
+    "labeled": 69,
     "predicted": 78
   },
   "layer2_exact_category_match_when_both_yes": {
@@ -67,10 +67,10 @@
       "predicted": 25
     },
     "Marketing": {
-      "recall": 0.5,
+      "recall": 0.333,
       "recall_95ci": [
-        0.095,
-        0.905
+        0.061,
+        0.792
       ],
       "precision": 0.333,
       "precision_95ci": [
@@ -78,9 +78,9 @@
         0.792
       ],
       "tp": 1,
-      "fn": 1,
+      "fn": 2,
       "fp": 2,
-      "labeled": 2,
+      "labeled": 3,
       "predicted": 3
     },
     "General & app setup": {
@@ -256,10 +256,10 @@
       "predicted": 1
     },
     "M2": {
-      "recall": 1.0,
+      "recall": 0.5,
       "recall_95ci": [
-        0.207,
-        1.0
+        0.095,
+        0.905
       ],
       "precision": 0.5,
       "precision_95ci": [
@@ -267,9 +267,9 @@
         0.905
       ],
       "tp": 1,
-      "fn": 0,
+      "fn": 1,
       "fp": 1,
-      "labeled": 1,
+      "labeled": 2,
       "predicted": 2
     },
     "M3": {

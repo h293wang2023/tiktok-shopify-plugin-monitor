@@ -16,3 +16,4 @@ date,review_id,split,before,after,has_problem_after,decided_by,reason
 2026-11-03,2288779,dev,A4,A5,,owner,"'I want a Japanese translation' is a language request about the app, not a support complaint; A4 is support, so A5 (other app and setup issue)"
 2026-11-03,2288779,dev,A5,G3,,owner,"Category list v3: A5 (other app and setup issue) merged into G3 (other general issue)"
 2026-11-03,2073645,dev,S6;G2;S8,S6;S8;G3,,owner,"Category list v3: G2 (unwanted emails) merged into G3 (other general issue)"
+2026-11-03,2230099,dev,,M2,Yes,owner,"M2 clarified: explicit poor ad performance counts; 'Customer Acquisition Cost is extremely poor' is an explicit ad-performance complaint (M2)"
