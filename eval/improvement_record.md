@@ -1,0 +1,9 @@
+# Improvement record
+
+One row per experiment, each changing one thing from the version it builds on (PRD §6).
+Dev-set scores unless noted; the test set is scored once, at the end. Details in
+`eval/experiments/<version>/`.
+
+| Version | Date | What changed | Problem recall | Problem precision | Category labels R / P | Exact category match | Cost | Notes |
+| --- | --- | --- | ---: | ---: | --- | ---: | ---: | --- |
+| C1 | Nov 3, 2026 | Baseline: Haiku, prompt generated from `categories_v1.md`, no examples, default effort | 93% (82–98%) | 89% (77–95%) | 75% / 65% | 21 / 41 | ~$0.05 | S7 under-detected, A3 / S8 over-applied, S1 / A1 swaps |

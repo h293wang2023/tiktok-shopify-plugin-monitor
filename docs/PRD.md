@@ -271,4 +271,4 @@ Questions are settled during the prototype; assumptions are checked against real
 | A2 | Resolved: low-star reviews are scarce (47 rated 1–3★ with text in the MVP window, 160 over 12 months), so the evaluation set samples 1–3★ reviews from the past 12 months to reach 40–50 problem reviews. | Evaluation set (§6) |
 | A3 | Resolved: the MVP window alone was too thin, so 1–3★ reviews from 12 months were added for building the categories (526 reviews, 200 problem snippets). | Category list (§5) |
 | A4 | \[ASSUMPTION\] A category's 3 months of reviews fit in one summary prompt, so no retrieval is needed. | Summary design and cost |
-| A5 | \[ASSUMPTION\] Token counts per call (\~1,700 for classification, \~6,000 for a summary). | Cost estimate (§7) |
+| A5 | Partly measured (C1, Nov 3, 2026): classification uses \~3,200 input and \~150 output tokens per review (\~$0.0004), about double the 1,700 assumed, because the placement rules are long. MVP classification is still \~$0.60. Summary tokens (\~6,000) not yet measured. | Cost estimate (§7) |

@@ -1,0 +1,6 @@
+model: claude-haiku-5-5
+prompt_version: classify-v1
+prompt_hash: 63be91f86bd5
+effort: default (not set)
+set: dev
+categories source: categories_v1.md

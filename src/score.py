@@ -1,0 +1,196 @@
+"""Score a classification experiment against the owner's answer key.
+
+Reads the run settings from eval/experiments/<name>/config.txt, the model's results from
+the classifications table and the answer key from eval/labels_v1.csv. Writes:
+  metrics.json      - problem detection, area and category scores
+  errors.md         - every disagreement, grouped, with the review text, for error analysis
+  translations.md   - the model's translations next to the Sonnet ones used for labeling
+
+Usage:
+  python src/score.py --experiment C1
+"""
+
+import argparse
+import csv
+import json
+import math
+import sqlite3
+from pathlib import Path
+
+ROOT = Path(__file__).parent.parent
+DB_PATH = ROOT / "data" / "reviews.db"
+LABELS_PATH = ROOT / "eval" / "labels_v1.csv"
+REFERENCE_TRANSLATION = ("claude-sonnet-5-5", "translate-v2")
+AREAS = {"S": "TikTok Shop", "A": "App & account setup", "M": "Marketing", "G": "General"}
+CATEGORY_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "A1", "A2", "A3", "A4", "A5",
+                  "M1", "M2", "M3", "G1", "G2", "G3"]
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> list:
+    """95% confidence interval for a proportion k/n."""
+    if n == 0:
+        return [None, None]
+    p = k / n
+    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return [round(centre - half, 3), round(centre + half, 3)]
+
+
+def rate(k: int, n: int):
+    return round(k / n, 3) if n else None
+
+
+def pr(tp: int, fn: int, fp: int) -> dict:
+    return {"recall": rate(tp, tp + fn), "recall_95ci": wilson(tp, tp + fn),
+            "precision": rate(tp, tp + fp), "precision_95ci": wilson(tp, tp + fp),
+            "tp": tp, "fn": fn, "fp": fp, "labeled": tp + fn, "predicted": tp + fp}
+
+
+def read_config(path: Path) -> dict:
+    return dict(line.split(": ", 1) for line in path.read_text().splitlines() if ": " in line)
+
+
+def pct(x):
+    return "-" if x is None else f"{100 * x:.0f}%"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--experiment", required=True)
+    args = parser.parse_args()
+    out_dir = ROOT / "eval" / "experiments" / args.experiment
+    cfg = read_config(out_dir / "config.txt")
+
+    with LABELS_PATH.open() as f:
+        labels = {int(r["review_id"]): r for r in csv.DictReader(f) if r["split"] == cfg["set"]}
+
+    conn = sqlite3.connect(DB_PATH)
+    preds = {}
+    for rid, has_problem, cats, is_english, language, translation in conn.execute(
+        """SELECT c.review_id, c.has_problem, c.categories, c.is_english, c.language, c.translation
+           FROM classifications c JOIN reviews r
+             ON r.review_id = c.review_id AND r.content_hash = c.content_hash
+           WHERE c.model = ? AND c.prompt_version = ? AND c.prompt_hash = ?""",
+        (cfg["model"], cfg["prompt_version"], cfg["prompt_hash"]),
+    ):
+        if rid in labels:
+            preds[rid] = {"has_problem": bool(has_problem), "cats": set(filter(None, cats.split(";"))),
+                          "is_english": bool(is_english), "language": language,
+                          "translation": translation}
+    missing = sorted(set(labels) - set(preds))
+    if missing:
+        raise SystemExit(f"No results for {len(missing)} reviews, e.g. {missing[:5]}. Run classify.py first.")
+
+    def text_of(rid):
+        body = conn.execute("SELECT body FROM reviews WHERE review_id = ?", (rid,)).fetchone()[0]
+        row = conn.execute(
+            "SELECT translation FROM translations WHERE review_id = ? AND model = ? AND prompt_version = ?",
+            (rid, *REFERENCE_TRANSLATION)).fetchone()
+        return body, row[0] if row and row[0] else None
+
+    gold = {rid: {"has_problem": l["has_problem"] == "Yes",
+                  "cats": set(filter(None, l["categories"].split(";"))),
+                  "notes": l["notes"], "unsure": l["unsure"]} for rid, l in labels.items()}
+
+    # Layer 1: does the review report a problem?
+    tp = sum(gold[r]["has_problem"] and preds[r]["has_problem"] for r in gold)
+    fn = sum(gold[r]["has_problem"] and not preds[r]["has_problem"] for r in gold)
+    fp = sum(not gold[r]["has_problem"] and preds[r]["has_problem"] for r in gold)
+    tn = len(gold) - tp - fn - fp
+    layer1 = {**pr(tp, fn, fp), "tn": tn, "accuracy": rate(tp + tn, len(gold))}
+
+    # Layer 2: categories and areas, counted per review.
+    def counts(keys, to_key):
+        out = {}
+        for k in keys:
+            g = {r for r in gold if k in {to_key(c) for c in gold[r]["cats"]}}
+            p = {r for r in preds if k in {to_key(c) for c in preds[r]["cats"]}}
+            out[k] = pr(len(g & p), len(g - p), len(p - g))
+        return out
+
+    per_category = counts(CATEGORY_ORDER, lambda c: c)
+    per_area = counts(list(AREAS), lambda c: c[0])
+    all_tp = sum(len(gold[r]["cats"] & preds[r]["cats"]) for r in gold)
+    all_fn = sum(len(gold[r]["cats"] - preds[r]["cats"]) for r in gold)
+    all_fp = sum(len(preds[r]["cats"] - gold[r]["cats"]) for r in gold)
+    both_yes = [r for r in gold if gold[r]["has_problem"] and preds[r]["has_problem"]]
+    exact = sum(gold[r]["cats"] == preds[r]["cats"] for r in both_yes)
+
+    metrics = {
+        "experiment": args.experiment, **cfg, "reviews": len(gold),
+        "layer1_problem_detection": layer1,
+        "layer2_all_category_labels": pr(all_tp, all_fn, all_fp),
+        "layer2_exact_category_match_when_both_yes": {"match": exact, "of": len(both_yes),
+                                                      "rate": rate(exact, len(both_yes))},
+        "per_area": {AREAS[k]: v for k, v in per_area.items()},
+        "per_category": per_category,
+    }
+    (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
+
+    # Error list for analysis.
+    def entry(rid, why):
+        body, tr = text_of(rid)
+        g, p = gold[rid], preds[rid]
+        lines = [f"### {rid} — {why}",
+                 f"- Owner: {'Yes' if g['has_problem'] else 'No'} {';'.join(sorted(g['cats'])) or ''}"
+                 + (" (Unsure)" if g["unsure"] else "") + (f" — note: {g['notes']}" if g["notes"] else ""),
+                 f"- Model: {'Yes' if p['has_problem'] else 'No'} {';'.join(sorted(p['cats'])) or ''}",
+                 f"- Review: {' '.join(body.split())}"]
+        if tr:
+            lines.append(f"- Translation (Sonnet): {' '.join(tr.split())}")
+        lines.append(f"- Link: https://apps.shopify.com/reviews/{rid}")
+        return "\n".join(lines)
+
+    groups = {
+        "Missed problems (owner Yes, model No)": [r for r in gold if gold[r]["has_problem"] and not preds[r]["has_problem"]],
+        "Extra problems (owner No, model Yes)": [r for r in gold if not gold[r]["has_problem"] and preds[r]["has_problem"]],
+        "Different categories (both Yes)": [r for r in both_yes if gold[r]["cats"] != preds[r]["cats"]],
+    }
+    md = [f"# {args.experiment} errors ({cfg['set']} set, {cfg['model']}, {cfg['prompt_version']} / {cfg['prompt_hash']})", ""]
+    for title, rids in groups.items():
+        md += [f"## {title}: {len(rids)}", ""]
+        for rid in sorted(rids):
+            g, p = gold[rid]["cats"], preds[rid]["cats"]
+            why = ""
+            if title.startswith("Different"):
+                parts = []
+                if g - p:
+                    parts.append("missing " + ";".join(sorted(g - p)))
+                if p - g:
+                    parts.append("extra " + ";".join(sorted(p - g)))
+                why = ", ".join(parts)
+            md += [entry(rid, why or title.split(" (")[0].lower()), ""]
+    (out_dir / "errors.md").write_text("\n".join(md))
+
+    # Translations: model vs the Sonnet reference used on the label sheet.
+    tr_md = [f"# {args.experiment} translations vs Sonnet reference", ""]
+    for rid in sorted(gold):
+        body, ref = text_of(rid)
+        p = preds[rid]
+        if ref or not p["is_english"]:
+            tr_md += [f"### {rid} ({p['language'] or 'English per model'})",
+                      f"- Original: {' '.join(body.split())}",
+                      f"- Sonnet: {' '.join((ref or '(treated as English)').split())}",
+                      f"- {cfg['model']}: {' '.join((p['translation'] or '(treated as English)').split())}", ""]
+    (out_dir / "translations.md").write_text("\n".join(tr_md))
+
+    # Console summary
+    l1 = layer1
+    print(f"{args.experiment} on {cfg['set']} ({len(gold)} reviews)")
+    print(f"  Problem detection: recall {pct(l1['recall'])} (95% CI {pct(l1['recall_95ci'][0])}-{pct(l1['recall_95ci'][1])}), "
+          f"precision {pct(l1['precision'])} (95% CI {pct(l1['precision_95ci'][0])}-{pct(l1['precision_95ci'][1])}); "
+          f"TP {tp} FN {fn} FP {fp} TN {tn}")
+    a = metrics["layer2_all_category_labels"]
+    print(f"  All category labels: recall {pct(a['recall'])}, precision {pct(a['precision'])}; "
+          f"exact match when both Yes: {exact}/{len(both_yes)}")
+    print("  Per area:      " + " | ".join(f"{AREAS[k]} R {pct(v['recall'])} P {pct(v['precision'])} (n={v['labeled']})"
+                                         for k, v in per_area.items()))
+    print("  Per category (owner count / model count / both):")
+    for k, v in per_category.items():
+        if v["labeled"] or v["predicted"]:
+            print(f"    {k}: {v['labeled']:2d} / {v['predicted']:2d} / {v['tp']:2d}   R {pct(v['recall'])}  P {pct(v['precision'])}")
+    print(f"  Wrote metrics.json, errors.md, translations.md to {out_dir}")
+
+
+if __name__ == "__main__":
+    main()

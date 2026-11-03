@@ -6,7 +6,8 @@ classification evaluation (PRD §5.4, §6).
 Clarified Nov 2, 2026, after hand-labeling and before any classifier run: placement rules
 (including what counts as a problem) and the S1 / A1 / A3 / S8 / M2 definitions were made
 explicit for boundaries found while labeling. No
-category was added, removed or renamed. Details: `eval/labeling-notes.md`.
+category was added, removed or renamed. Example reviews that the owner later labeled as no
+problem (2268185, 2230099, 2235882) were removed from the example columns. Details: `eval/labeling-notes.md`.
 
 Built from 200 problem snippets (526 reviews, test set excluded): snippets were assigned to
 product areas, clustered within each area, named with Sonnet, then merged, split and renamed
@@ -93,8 +94,8 @@ product areas rather than clusters.
 
 | ID | Category | Definition | Example reviews | Est. snippets |
 | --- | --- | --- | --- | ---: |
-| M1 | Pixel and catalog issues | Pixel or event setup errors, conversions or sales not tracked, and problems with the product catalog used for ads (syncing, editing or deleting catalogs). | 1948915, 2044895, 2268185 | ~3 |
-| M2 | Ad creation and performance | Creating and managing campaigns in the app (limited control vs Ads Manager, targeting options, minimum or fixed ad spend) and ad results (poor or no results, high acquisition cost) when the review clearly ties them to ads, e.g. campaigns or ad spend. "No sales" or "no results" with no ads context is too general to place. | 2262040, 2356238, 2230099 | ~7 |
+| M1 | Pixel and catalog issues | Pixel or event setup errors, conversions or sales not tracked, and problems with the product catalog used for ads (syncing, editing or deleting catalogs). | 1948915, 2044895 | ~3 |
+| M2 | Ad creation and performance | Creating and managing campaigns in the app (limited control vs Ads Manager, targeting options, minimum or fixed ad spend) and ad results (poor or no results, high acquisition cost) when the review clearly ties them to ads, e.g. campaigns or ad spend. "No sales" or "no results" with no ads context is too general to place. | 2262040, 2356238, 2221126 | ~7 |
 | M3 | Marketing support and other | Support about ads, and marketing problems that fit no category above. | — | 0 |
 
 ## General
@@ -105,4 +106,4 @@ Problems where the review gives no context to tell the area.
 | --- | --- | --- | --- | ---: |
 | G1 | Support with no context | Support complaints where the review does not say what the problem was about. Brief or general ones count too ("no customer support"): they route to the support team. | 1927514, 2000895, 1920864 | ~12 |
 | G2 | Unwanted emails | Too many, irrelevant or foreign-language emails from TikTok. | 2338088, 2348037 | ~3 |
-| G3 | Other general issue | Anything else with no area, e.g. data privacy concerns. | 2235882 | ~1 |
+| G3 | Other general issue | Anything else with no area, e.g. a specific data-privacy issue (vague privacy worries count as no problem). | — | ~1 |
