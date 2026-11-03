@@ -75,7 +75,6 @@ This project measures model quality rather than business outcomes. Targets are s
 
 - **Step 1:** Does the review report a concrete problem? A problem must be specific enough to give a PM a to-do: it names a feature, flow or product line and what went wrong. Praise, thanks and generic complaints with no detail ("bad app", "too complex", "no results yet") count as no problem, since the dashboard is for PMs and these give them nothing to act on. Exceptions: every support complaint counts, because the support team can act on it, and every data-privacy concern counts, even a vague one, because the privacy and legal teams need to know.
 - **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. The full placement rules live in `docs/categories_v1.md` (one source, so the labels and the prompt never drift apart). The main ones:
-  - Classify by the merchant's goal, not by which TikTok system failed; merchants describe the plugin and Seller Center as one journey.
   - Decide the area from the whole review. Support complaints go to the support category of the area they are about; support with no context goes to General.
   - Seller Center operational features (promotions, banners, creator collaborations, payouts) go to TikTok Shop, even when the merchant says "this app".
   - Unclear cases have written defaults: catalog sync and account denials with no sign of ads go to TikTok Shop; business verification with no system signal goes to both the Shop and the account-connection category.

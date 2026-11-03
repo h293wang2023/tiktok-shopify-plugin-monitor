@@ -37,8 +37,6 @@ run; the classifier recounts.
 - Decide the area from the whole review, not one sentence alone.
 - Support complaints go to the support category of the area they are about. Support with no
   context goes to General.
-- Classify by the merchant's goal, not by which TikTok system failed. A merchant selling on
-  TikTok Shop experiences the plugin and Seller Center as one journey.
 - The plugin is a low-frequency data-sync tool. High-frequency operational features live in
   TikTok Shop Seller Center: promotions and deals, promotional banners, creator or affiliate
   collaborations, payouts. Complaints about these go to TikTok Shop, even when the merchant
@@ -47,9 +45,10 @@ run; the classifier recounts.
 - Account or application denial with no sign of ads: TikTok Shop.
 - Business verification:
   - With TikTok Shop signals (shop, seller, selling, Seller Center): S1.
-  - Saying "business account" or connecting from Shopify, with no shop signal: TikTok
-    Business Center (advertiser) verification, A1. Seller Center merchants rarely say
-    "business account".
+  - Mentions of the ads system ("business account", Business Center, TikTok For Business
+    (TT4B), TikTok Ads Manager (TTAM), Ads Manager) or connecting from Shopify, with no shop
+    signal: TikTok Business Center (advertiser) verification, A1. Seller Center merchants
+    rarely use these terms.
   - No signal at all for which system: both S1 and A1, so both owners see it.
 - Interface and ease-of-use complaints:
   - Clearly about Seller Center's own interface (too many banners, ads, prompts pushing

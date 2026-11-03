@@ -24,6 +24,9 @@ follow.
 
 | 6 | **Category examples vs labels** | S8's definition used "checkout confusion" and "store reviews not shown on TikTok" as examples, taken from two dev reviews the owner had labeled No. C1 flagged both as S8, following the definition. | Owner kept the examples and aligned the labels (Nov 3): 2302808 and 2329944 → Yes S8. Lesson: examples in a definition teach the model; they must match the labels. | Done |
 
+| 7 | **Principles vs rules** (prompt review, Nov 3) | "Classify by the merchant's goal, not by which system failed" gave the model nothing to act on. | Owner removed it from the placement rules. It stays as the design rationale for the areas: merchants experience the plugin and Seller Center as one journey, which is why Seller Center features go to TikTok Shop. No labels changed. | Done |
+| 8 | **Ads-system signals for verification** (prompt review, Nov 3) | Only "business account" and "connecting from Shopify" counted as Business Center signals. | Owner widened the signals: "business account", Business Center, TikTok For Business (TT4B), TikTok Ads Manager (TTAM), Ads Manager → A1. In the eval set only 2165086 has such a signal and it is already A1, so no labels changed. | Done |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]
