@@ -23,6 +23,13 @@ follow.
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]
   correctly… the system sends me back to the beginning" (review likely 2165086). No shop
   signal → BC → A1.
+- **#1, no system signal at all:** "I don't get verification without an HRA number. In
+  Germany, though, that is not a MUST! Then there are other error messages as well." (review
+  likely 2248767). HRA is a German commercial register number many small businesses legally
+  don't have; both BC and Seller Center can ask for company registration data. Unlike the
+  example above, it does not even say "from Shopify". Owner could not tell the system. Open
+  question: does the "no shop signal → A1" default apply here, or should such reviews stay
+  Unsure until the rule covers "no signal at all"?
 - **#3:** "Awful app, too busy and confusing, bombarded with ads… always asking you to give
   product away free to influencers… flashy banners… deals deals deals" (review 2073645).
   Banners, creator samples and deals point to Seller Center.
