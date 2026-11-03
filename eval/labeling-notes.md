@@ -14,9 +14,9 @@ follow.
 
 | # | Ambiguity | Why it is hard | Current rule or decision | Status |
 | --- | --- | --- | --- | --- |
-| 1 | **Verification: TikTok Shop Seller Center or Business Center (BC)?** | Both ask merchants to upload business documents and both can reject or loop. Merchants say "business account" for either. | No mention of a shop, seller or selling → BC verification → **A1 Account connection and login** (it blocks linking accounts from Shopify). Shop signals → **S1**. Owner's experience: BC verification is complex and blocks many merchants. | Decided Nov 2 (no signal at all → both S1 and A1); definitions not yet updated (A1, S1, area prompt) |
+| 1 | **Verification: TikTok Shop Seller Center or Business Center (BC)?** | Both ask merchants to upload business documents and both can reject or loop. Merchants say "business account" for either. | No mention of a shop, seller or selling → BC verification → **A1 Account connection and login** (it blocks linking accounts from Shopify). Shop signals → **S1**. Owner's experience: BC verification is complex and blocks many merchants. | Decided and written into `docs/categories_v1.md` (Nov 2) |
 | 2 | **Catalog sync: TikTok Shop catalog or ads catalog?** | The plugin syncs products to both: listings for TikTok Shop and a marketing catalog for ads. Merchants just say "catalog" or "products don't sync". | No sign of ads vs shop → **TikTok Shop** (S4); clear ads context (catalog ads, shopping ads) → **M1**. Already in `docs/categories_v1.md`. | Rule exists; watch how often it is used |
-| 3 | **UI complaints: plugin interface or Seller Center interface?** | "Too busy", "confusing", "flashy banners" can describe either. | Owner's product knowledge: the plugin is a low-frequency sync tool with little promotional content; promotions, banners, creator collaborations and payouts live in Seller Center. Banner / promotion complaints → **TikTok Shop**. Plain interface complaints with no other signal: **no rule yet**. | Partly decided; rule for plain UI complaints open |
+| 3 | **UI complaints: plugin interface or Seller Center interface?** | "Too busy", "confusing", "flashy banners" can describe either. | Owner's product knowledge: the plugin is a low-frequency sync tool with little promotional content; promotions, banners, creator collaborations and payouts live in Seller Center. Banner / promotion complaints → **TikTok Shop**. Plain interface complaints with no other signal: **no rule yet**. | Banner / promotion rule written into `docs/categories_v1.md` (Nov 2); plain UI complaints open |
 
 ## Examples
 
@@ -52,5 +52,9 @@ follow.
 
 - Count how many labels used each default and how many were marked Unsure, to see whether
   any boundary needs a category change rather than a rule.
-- Write the decided rules into `docs/categories_v1.md` (dated clarification) and the
-  classifier prompt, together with the other pending rules.
+- Done Nov 2: decided rules written into `docs/categories_v1.md` as a dated clarification.
+  They go into the classifier prompt when it is built (C1). `src/assign_areas.py` (areas-v2)
+  still says verification → TikTok Shop; it was only used to build the categories and is
+  superseded by `docs/categories_v1.md`.
+- Still open: plain UI complaints with no signal; whether "both when unclear" also replaces
+  the catalog default (TikTok Shop).

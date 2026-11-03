@@ -3,6 +3,10 @@
 Status: **frozen**, Nov 2, 2026. Any change creates v2 and requires re-running the
 classification evaluation (PRD §5.4, §6).
 
+Clarified Nov 2, 2026, after hand-labeling and before any classifier run: placement rules
+and the S1 / A1 definitions were made explicit for boundaries found while labeling. No
+category was added, removed or renamed. Details: `eval/labeling-notes.md`.
+
 Built from 200 problem snippets (526 reviews, test set excluded): snippets were assigned to
 product areas, clustered within each area, named with Sonnet, then merged, split and renamed
 by the owner. Source pages: `docs/taxonomy-review-by-area.html` (by area) and
@@ -16,8 +20,20 @@ run; the classifier recounts.
 - Decide the area from the whole review, not one sentence alone.
 - Support complaints go to the support category of the area they are about. Support with no
   context goes to General.
+- Classify by the merchant's goal, not by which TikTok system failed. A merchant selling on
+  TikTok Shop experiences the plugin and Seller Center as one journey.
+- The plugin is a low-frequency data-sync tool. High-frequency operational features live in
+  TikTok Shop Seller Center: promotions and deals, promotional banners, creator or affiliate
+  collaborations, payouts. Complaints about these go to TikTok Shop, even when the merchant
+  says "this app".
 - Catalog or product sync with no sign of ads vs shop: TikTok Shop.
 - Account or application denial with no sign of ads: TikTok Shop.
+- Business verification:
+  - With TikTok Shop signals (shop, seller, selling, Seller Center): S1.
+  - Saying "business account" or connecting from Shopify, with no shop signal: TikTok
+    Business Center (advertiser) verification, A1. Seller Center merchants rarely say
+    "business account".
+  - No signal at all for which system: both S1 and A1, so both owners see it.
 - A problem with too little information to place anywhere is ignored, not categorized.
 - A review can belong to more than one category, in one or more areas.
 - A category name the classifier invents is retried once, then filed under the "Other"
@@ -27,7 +43,7 @@ run; the classifier recounts.
 
 | ID | Category | Definition | Example reviews | Est. snippets |
 | --- | --- | --- | --- | ---: |
-| S1 | Seller verification and approval | Identity or business verification and shop review before approval: documents rejected, verification loops, AI denials, slow or repeated review, seller registration that never completes. | 1922323, 2051727, 2002837 | ~37 |
+| S1 | Seller verification and approval | TikTok Shop (Seller Center) identity or business verification and shop review before approval: documents rejected, verification loops, AI denials, slow or repeated review, seller registration that never completes. Business Center verification is A1. | 1922323, 2051727, 2002837 | ~37 |
 | S2 | Policy enforcement and suspensions | Listings or shops penalized after approval: counterfeit flags, product takedowns, shop suspended or deactivated, unclear prohibited-item or content rules. | 2207000, 1954514, 2268092 | ~8 |
 | S3 | New-seller limits and category access | Probation limits (daily upload caps, SKU or listing limits for new shops) and category approval requests. | 2028479, 2172203, 2338088 | ~10 |
 | S4 | Product sync and mapping | Products, images or inventory failing to sync to TikTok Shop, no way to choose which products sync, manual or broken product mapping, duplicates, extra product data to re-enter. | 2116517, 2290585, 2327003 | ~16 |
@@ -39,11 +55,13 @@ run; the classifier recounts.
 ## App & account setup
 
 Problems with the app itself and with linking Shopify to TikTok accounts. These can affect
-ads, shop, or both.
+ads, shop, or both. Kept as its own area because the plugin's core job is the install flow
+that links TikTok Business Center (BC), TikTok Ads Manager (TTAM) and TikTok accounts; when
+that fails, it is the plugin's own defect, whatever the merchant's goal.
 
 | ID | Category | Definition | Example reviews | Est. snippets |
 | --- | --- | --- | --- | ---: |
-| A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins. | 2130484, 2226869, 2264906 | ~22 |
+| A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins, and TikTok Business Center (advertiser) business verification that blocks linking. | 2130484, 2226869, 2264906 | ~22 |
 | A2 | App errors and installation | The app fails to install, load or run: error messages, stuck configuration, unsupported or outdated app warnings, slow performance. | 2213053, 2041833, 2230688 | ~11 |
 | A3 | Setup complexity and interface | Onboarding with too many steps or unclear instructions, and interface problems: cluttered or confusing layout, layout bugs, wrong language shown. | 2271284, 2073645, 2349503 | ~19 |
 | A4 | App and setup support | Support that is slow or unable to help with an app or account connection problem, or cannot be reached from the app. | 2156645, 2276915 | ~2 |
