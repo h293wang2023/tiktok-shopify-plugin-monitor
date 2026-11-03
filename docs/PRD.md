@@ -1,6 +1,6 @@
 # PRD: Partner Plugin Health Monitor (Shopify MVP)
 
-Last updated: Nov 2, 2026
+Last updated: Nov 3, 2026
 
 ## 1. Background
 
@@ -74,10 +74,11 @@ This project measures model quality rather than business outcomes. Targets are s
 **5. Classify each review (AI)**
 
 - **Step 1:** Does the review report a concrete problem? A problem must be specific enough to give a PM a to-do: it names a feature, flow or product line and what went wrong. Praise, thanks and generic complaints with no detail ("bad app", "too complex", "no results yet") count as no problem, since the dashboard is for PMs and these give them nothing to act on. Exception: every support complaint counts, because the support team can act on it.
-- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. Placement rules:
-  - Decide the area from the whole review.
-  - Support complaints go to the support category of the area they are about; support with no context goes to General.
-  - Catalog or product sync, and account or application denials, with no sign of ads go to TikTok Shop.
+- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. The full placement rules live in `docs/categories_v1.md` (one source, so the labels and the prompt never drift apart). The main ones:
+  - Classify by the merchant's goal, not by which TikTok system failed; merchants describe the plugin and Seller Center as one journey.
+  - Decide the area from the whole review. Support complaints go to the support category of the area they are about; support with no context goes to General.
+  - Seller Center operational features (promotions, banners, creator collaborations, payouts) go to TikTok Shop, even when the merchant says "this app".
+  - Unclear cases have written defaults: catalog sync and account denials with no sign of ads go to TikTok Shop; business verification with no system signal goes to both the Shop and the account-connection category.
   - A problem with too little information to place anywhere is ignored.
 - **What the AI sees:** only the review text.
   - It does not see the star rating, so a 5★ review that reports a real problem is not overlooked.
@@ -157,8 +158,10 @@ Every model and prompt change is scored against hand-labeled data, one change at
 - Split into a **dev set** (\~120) and a **test set** (\~80).
   - Dev set: used to study errors and improve prompts.
   - Test set: kept aside and used only to report final scores, so prompts are not tuned to the same questions they are graded on.
-- Labeled by human, not by a model, using a prepared sheet.
+- Labeled by human, not by a model, using a prepared sheet. Dev and test are shuffled together with no split column, and star ratings are hidden, as they are from the classifier.
 - Labels are set before seeing any model output, to avoid leaning toward the model's answers.
+- Labels change only when they break a written rule, never because a model's answer sounds convincing. Every change is logged with its reason (`eval/label_changes.csv`); the experiments read the resulting answer key (`eval/labels_v1.csv`).
+- Status (Nov 3, 2026): labeled. 60 of 200 reviews report a problem: 44 in dev, 16 in test. With 16 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
 
 **Summary set (Layer 3)**
 
