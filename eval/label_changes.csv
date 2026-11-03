@@ -12,3 +12,4 @@ date,review_id,split,before,after,has_problem_after,decided_by,reason
 2026-11-03,2302808,dev,,S8,Yes,owner,"S8 definition keeps 'checkout confusion' as an example; owner aligned the label: customers can't figure out how to check out is a specific TikTok Shop issue (S8)"
 2026-11-03,2329944,dev,,S8,Yes,owner,"S8 definition keeps 'store reviews not shown on TikTok' as an example; owner aligned the label: store reviews not used on TikTok is a specific TikTok Shop issue (S8)"
 2026-11-03,2165086,dev,A1;M3;A3,A1;S1;A3,,owner,"Rule 10 revised: 'business account' and connecting from Shopify are not system signals (TT4B accounts can register a TikTok Shop), so this verification loop has no signal: both S1 and A1; M3 removed since ads intent is no longer implied"
+2026-11-03,2352792,dev,A1,A1;S1,,owner,"Rule 10 revised: 'identify yourself so many times, took me 4 times' is verification with no system signal, so S1 is added next to A1"
