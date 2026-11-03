@@ -4,7 +4,8 @@ Status: **frozen**, Nov 2, 2026. Any change creates v2 and requires re-running t
 classification evaluation (PRD §5.4, §6).
 
 Clarified Nov 2, 2026, after hand-labeling and before any classifier run: placement rules
-and the S1 / A1 / A3 / S8 definitions were made explicit for boundaries found while labeling. No
+(including what counts as a problem) and the S1 / A1 / A3 / S8 / M2 definitions were made
+explicit for boundaries found while labeling. No
 category was added, removed or renamed. Details: `eval/labeling-notes.md`.
 
 Built from 200 problem snippets (526 reviews, test set excluded): snippets were assigned to
@@ -15,6 +16,13 @@ run; the classifier recounts.
 
 ## Placement rules
 
+- A review counts as reporting a problem only if it is specific enough to give a PM a to-do:
+  it names a feature, flow or product line and what went wrong. Generic complaints with no
+  detail ("too complex", "should be simpler", "no results", "no sales yet", "setup is a
+  nightmare", vague data-privacy worries) count as no problem and are filtered out, because
+  they do not say which product or what to fix. A specific problem that also mentions the
+  interface in passing can get the UI category as well. (Owner, Nov 2, 2026; the dashboard
+  is for PMs.)
 - Every problem goes to one of four areas: **Marketing**, **TikTok Shop**,
   **App & account setup**, **General**. Each area has its own categories.
 - Decide the area from the whole review, not one sentence alone.
@@ -83,7 +91,7 @@ product areas rather than clusters.
 | ID | Category | Definition | Example reviews | Est. snippets |
 | --- | --- | --- | --- | ---: |
 | M1 | Pixel and catalog issues | Pixel or event setup errors, conversions or sales not tracked, and problems with the product catalog used for ads (syncing, editing or deleting catalogs). | 1948915, 2044895, 2268185 | ~3 |
-| M2 | Ad creation and performance | Creating and managing campaigns in the app (limited control vs Ads Manager, targeting options, minimum or fixed ad spend) and ad results (poor or no results, high acquisition cost). | 2262040, 2356238, 2230099 | ~7 |
+| M2 | Ad creation and performance | Creating and managing campaigns in the app (limited control vs Ads Manager, targeting options, minimum or fixed ad spend) and ad results (poor or no results, high acquisition cost) when the review clearly ties them to ads, e.g. campaigns or ad spend. "No sales" or "no results" with no ads context is too general to place. | 2262040, 2356238, 2230099 | ~7 |
 | M3 | Marketing support and other | Support about ads, and marketing problems that fit no category above. | — | 0 |
 
 ## General
