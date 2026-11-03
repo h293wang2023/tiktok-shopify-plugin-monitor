@@ -18,3 +18,18 @@ date,review_id,split,before,after,has_problem_after,decided_by,reason
 2026-11-03,2073645,dev,S6;G2;S8,S6;S8;G3,,owner,"Category list v3: G2 (unwanted emails) merged into G3 (other general issue)"
 2026-11-03,2230099,dev,,M2,Yes,owner,"M2 clarified: explicit poor ad performance counts; 'Customer Acquisition Cost is extremely poor' is an explicit ad-performance complaint (M2)"
 2026-11-03,2044895,dev,S4,S4;M1,,owner,"Rule 8 revised: 'Can't delete catalogs by country' mentions a catalog with no sign of shop or ads, so both S4 and M1"
+2026-11-03,1948915,dev,M1,A2;M1,,owner,C2 error review: 'an error message is displayed' is an app error (A2 definition) next to the event-value problem (M1)
+2026-11-03,1957738,dev,S6;S5,A3;S5;S6,,owner,C2 error review: 'added unnecessary steps to my existing fulfilment process' is complexity alongside specific problems (rule 11 → A3)
+2026-11-03,1979618,dev,S1;S7,S1;S2;S7,,owner,"C2 error review: 'we got the ok, then they took us down' is penalized after approval (S2 definition)"
+2026-11-03,1997985,dev,S7,S7;S8,,owner,"C2 error review: 'Seller Center… completely unstable, nothing works' is in the S8 definition (Seller Center unstable)"
+2026-11-03,1999701,dev,S1;S7,A1;G1;S1,,owner,C2 error review: identification with no system signal → S1 + A1 (rule 10); support about it can't be placed shop or ads → G1 (rule 6)
+2026-11-03,2033062,dev,A1,G3,,owner,C2 error review: 'impossible to fill out for Puerto Rico residents' names no system or flow that A1 covers; other general issue (G3)
+2026-11-03,2152439,dev,S1;S7,A1;G1;S1,,owner,C2 error review: verification loop with no system signal → S1 + A1 (rule 10); support about it → G1 (rule 6)
+2026-11-03,2153666,dev,A1,A1;A3,,owner,C2 error review: birthday field disappears during corporate setup: account setup blocked (A1) and a specific interface bug (A3)
+2026-11-03,2165086,dev,A1;S1;A3,A1;G1;S1,,owner,"C2 error review: support complaint ('total lack of support') about a verification with no system signal → G1 (rule 6); the 'poorly designed' remark is general, no A3"
+2026-11-03,2216256,dev,S1;S7,A1;G1;S1,,owner,C2 error review: verification with no system signal → S1 + A1 (rule 10); support about it → G1 (rule 6)
+2026-11-03,2268092,dev,S4;S7,S2;S7,,owner,"C2 error review: 'store was approved… but my products were taken down' is a takedown after approval (S2), not a sync failure"
+2026-11-03,2273299,dev,S4;S5,S4;S5;S7,,owner,"C2 error review: 'Support does not get back to me' about sync and orders → Shop support (rule 6, S7)"
+2026-11-03,2290866,dev,S4;S7,A2;G1,,owner,C2 error review: 'keep getting errors while syncing' read as app errors (A2); 'support kick me to Shopify' with no shop or ads context → G1
+2026-11-03,2304646,dev,S2,S2;S8,,owner,C2 error review: 'looking to get information from Americans' is a data-privacy concern about TikTok Shop (rule 3 → S8)
+2026-11-03,2330462,dev,S3,S3;S6,,owner,C2 error review: '30 days before getting paid… orders on hold' is a payout hold (S6 definition)

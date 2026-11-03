@@ -27,33 +27,33 @@
     "accuracy": 0.925
   },
   "layer2_all_category_labels": {
-    "recall": 0.725,
+    "recall": 0.84,
     "recall_95ci": [
-      0.61,
-      0.816
+      0.745,
+      0.904
     ],
-    "precision": 0.641,
+    "precision": 0.872,
     "precision_95ci": [
-      0.53,
-      0.739
+      0.78,
+      0.929
     ],
-    "tp": 50,
-    "fn": 19,
-    "fp": 28,
-    "labeled": 69,
+    "tp": 68,
+    "fn": 13,
+    "fp": 10,
+    "labeled": 81,
     "predicted": 78
   },
   "layer2_exact_category_match_when_both_yes": {
-    "match": 24,
+    "match": 34,
     "of": 44,
-    "rate": 0.545
+    "rate": 0.773
   },
   "per_area": {
     "TikTok Shop": {
-      "recall": 0.833,
+      "recall": 0.862,
       "recall_95ci": [
-        0.664,
-        0.927
+        0.694,
+        0.945
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -61,43 +61,43 @@
         1.0
       ],
       "tp": 25,
-      "fn": 5,
+      "fn": 4,
       "fp": 0,
-      "labeled": 30,
+      "labeled": 29,
       "predicted": 25
     },
     "Marketing": {
-      "recall": 0.333,
+      "recall": 0.5,
       "recall_95ci": [
-        0.061,
-        0.792
+        0.15,
+        0.85
       ],
-      "precision": 0.333,
+      "precision": 0.667,
       "precision_95ci": [
-        0.061,
-        0.792
+        0.208,
+        0.939
       ],
-      "tp": 1,
+      "tp": 2,
       "fn": 2,
-      "fp": 2,
-      "labeled": 3,
+      "fp": 1,
+      "labeled": 4,
       "predicted": 3
     },
     "General & app setup": {
-      "recall": 0.857,
+      "recall": 0.889,
       "recall_95ci": [
-        0.654,
-        0.95
+        0.719,
+        0.961
       ],
-      "precision": 0.621,
+      "precision": 0.828,
       "precision_95ci": [
-        0.44,
-        0.773
+        0.655,
+        0.924
       ],
-      "tp": 18,
+      "tp": 24,
       "fn": 3,
-      "fp": 11,
-      "labeled": 21,
+      "fp": 5,
+      "labeled": 27,
       "predicted": 29
     }
   },
@@ -122,18 +122,18 @@
     "S2": {
       "recall": 1.0,
       "recall_95ci": [
-        0.207,
+        0.438,
         1.0
       ],
-      "precision": 0.333,
+      "precision": 1.0,
       "precision_95ci": [
-        0.061,
-        0.792
+        0.438,
+        1.0
       ],
-      "tp": 1,
+      "tp": 3,
       "fn": 0,
-      "fp": 2,
-      "labeled": 1,
+      "fp": 0,
+      "labeled": 3,
       "predicted": 3
     },
     "S3": {
@@ -154,10 +154,10 @@
       "predicted": 2
     },
     "S4": {
-      "recall": 0.667,
+      "recall": 0.857,
       "recall_95ci": [
-        0.354,
-        0.879
+        0.487,
+        0.974
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -165,9 +165,9 @@
         1.0
       ],
       "tp": 6,
-      "fn": 3,
+      "fn": 1,
       "fp": 0,
-      "labeled": 9,
+      "labeled": 7,
       "predicted": 6
     },
     "S5": {
@@ -190,69 +190,69 @@
     "S6": {
       "recall": 1.0,
       "recall_95ci": [
-        0.342,
+        0.438,
         1.0
       ],
-      "precision": 0.667,
+      "precision": 1.0,
       "precision_95ci": [
-        0.208,
-        0.939
+        0.438,
+        1.0
       ],
-      "tp": 2,
+      "tp": 3,
       "fn": 0,
-      "fp": 1,
-      "labeled": 2,
+      "fp": 0,
+      "labeled": 3,
       "predicted": 3
     },
     "S7": {
-      "recall": 0.5,
+      "recall": 0.857,
       "recall_95ci": [
-        0.237,
-        0.763
+        0.487,
+        0.974
       ],
-      "precision": 0.714,
+      "precision": 0.857,
       "precision_95ci": [
-        0.359,
-        0.918
+        0.487,
+        0.974
       ],
-      "tp": 5,
-      "fn": 5,
-      "fp": 2,
-      "labeled": 10,
+      "tp": 6,
+      "fn": 1,
+      "fp": 1,
+      "labeled": 7,
       "predicted": 7
     },
     "S8": {
       "recall": 1.0,
       "recall_95ci": [
-        0.438,
+        0.566,
         1.0
       ],
-      "precision": 0.6,
+      "precision": 1.0,
       "precision_95ci": [
-        0.231,
-        0.882
+        0.566,
+        1.0
       ],
-      "tp": 3,
+      "tp": 5,
       "fn": 0,
-      "fp": 2,
-      "labeled": 3,
+      "fp": 0,
+      "labeled": 5,
       "predicted": 5
     },
     "M1": {
-      "recall": 0.0,
+      "recall": 0.5,
       "recall_95ci": [
-        0.0,
-        0.793
+        0.095,
+        0.905
       ],
-      "precision": 0.0,
+      "precision": 1.0,
       "precision_95ci": [
-        0.0,
-        0.793
+        0.207,
+        1.0
       ],
-      "tp": 0,
+      "tp": 1,
       "fn": 1,
-      "fp": 1,
-      "labeled": 1,
+      "fp": 0,
+      "labeled": 2,
       "predicted": 1
     },
     "M2": {
@@ -290,78 +290,78 @@
       "predicted": 0
     },
     "A1": {
-      "recall": 0.75,
+      "recall": 0.786,
       "recall_95ci": [
-        0.468,
-        0.911
+        0.524,
+        0.924
       ],
-      "precision": 0.75,
+      "precision": 0.917,
       "precision_95ci": [
-        0.468,
-        0.911
+        0.646,
+        0.985
       ],
-      "tp": 9,
+      "tp": 11,
       "fn": 3,
-      "fp": 3,
-      "labeled": 12,
+      "fp": 1,
+      "labeled": 14,
       "predicted": 12
     },
     "A2": {
-      "recall": 0.5,
+      "recall": 0.75,
       "recall_95ci": [
-        0.095,
-        0.905
+        0.301,
+        0.954
       ],
-      "precision": 0.333,
+      "precision": 1.0,
       "precision_95ci": [
-        0.061,
-        0.792
+        0.438,
+        1.0
       ],
-      "tp": 1,
+      "tp": 3,
       "fn": 1,
-      "fp": 2,
-      "labeled": 2,
+      "fp": 0,
+      "labeled": 4,
       "predicted": 3
     },
     "A3": {
-      "recall": 0.5,
-      "recall_95ci": [
-        0.095,
-        0.905
-      ],
-      "precision": 0.1,
-      "precision_95ci": [
-        0.018,
-        0.404
-      ],
-      "tp": 1,
-      "fn": 1,
-      "fp": 9,
-      "labeled": 2,
-      "predicted": 10
-    },
-    "G1": {
       "recall": 1.0,
       "recall_95ci": [
         0.438,
         1.0
       ],
-      "precision": 0.375,
+      "precision": 0.3,
       "precision_95ci": [
-        0.137,
-        0.694
+        0.108,
+        0.603
       ],
       "tp": 3,
       "fn": 0,
-      "fp": 5,
+      "fp": 7,
       "labeled": 3,
+      "predicted": 10
+    },
+    "G1": {
+      "recall": 1.0,
+      "recall_95ci": [
+        0.676,
+        1.0
+      ],
+      "precision": 1.0,
+      "precision_95ci": [
+        0.676,
+        1.0
+      ],
+      "tp": 8,
+      "fn": 0,
+      "fp": 0,
+      "labeled": 8,
       "predicted": 8
     },
     "G3": {
-      "recall": 0.667,
+      "recall": 0.5,
       "recall_95ci": [
-        0.208,
-        0.939
+        0.15,
+        0.85
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -369,9 +369,9 @@
         1.0
       ],
       "tp": 2,
-      "fn": 1,
+      "fn": 2,
       "fp": 0,
-      "labeled": 3,
+      "labeled": 4,
       "predicted": 2
     }
   }

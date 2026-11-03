@@ -39,6 +39,8 @@ follow.
 
 | 14 | **Catalog: shop or ads, revisited** (Nov 3) | The model tagged 2044895 ("Can't delete catalogs by country") as M1 in all 4 runs; the owner had S4 by the Shop default. The plugin creates a per-market marketing catalog for ads, so "catalog" may point to ads. | Owner revised rule 8: a "catalog" with no sign of shop or ads → both S4 and M1; product or listing sync without "catalog" wording and no ads sign → S4. Only 2044895 in the eval set mentions a catalog; relabeled S4 → S4;M1. | Done |
 
+| 15 | **C2 category error review** (Nov 3) | The owner went through all 22 C2b "different categories" errors. | 15 dev labels changed (13 toward the model, 2 by the owner's own reading: 1999701 → S1 + A1 + G1, 2153666 → A1 + A3); each maps to a written rule or definition the original label missed (logged in `eval/label_changes.csv`). Kept the owner's label on 1977651 (seller storefront → S1), 2051727, 2130484, 2154909, 2362561; accepted 2352792 as a reasonable difference. New reading recorded: support about a verification with no system signal → G1. Because labels moved toward the model, dev category scores rose; the fair measure is the test set, which the owner will re-label blind. | Done |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]
