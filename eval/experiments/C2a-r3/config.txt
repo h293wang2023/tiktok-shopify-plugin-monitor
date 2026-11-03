@@ -1,0 +1,6 @@
+model: claude-haiku-5-5
+prompt_version: classify-v2-r3
+prompt_hash: df2093b9eaa5
+effort: default (not set)
+set: dev
+prompt source: eval/experiments/C2/prompt.txt

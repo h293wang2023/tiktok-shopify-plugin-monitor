@@ -10,6 +10,9 @@ is stored with the model, prompt version and prompt hash, so re-runs never pay t
 
 Usage:
   python src/classify.py --set dev --experiment C1
+  # Re-run a saved prompt to measure run-to-run noise (the repeat number forces fresh calls):
+  python src/classify.py --set dev --experiment C2a-r2 \
+      --prompt-file eval/experiments/C2/prompt.txt --prompt-version classify-v2 --repeat 2
 """
 
 import argparse
@@ -31,7 +34,7 @@ DB_PATH = ROOT / "data" / "reviews.db"
 CATEGORIES_PATH = ROOT / "docs" / "categories_v3.md"
 SET_PATHS = {"dev": ROOT / "eval" / "dev_set_ids.csv", "test": ROOT / "eval" / "test_set_ids.csv"}
 MODEL = "claude-haiku-5-5"
-PROMPT_VERSION = "classify-v2"
+PROMPT_VERSION = "classify-v3"
 WORKERS = 4
 
 CategoryId = Literal["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8",
@@ -111,16 +114,29 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--set", choices=list(SET_PATHS), required=True)
     parser.add_argument("--experiment", required=True, help="e.g. C1; output goes to eval/experiments/<name>/")
+    parser.add_argument("--prompt-file", help="use this saved prompt instead of building one now")
+    parser.add_argument("--prompt-version", help="version label for --prompt-file")
+    parser.add_argument("--repeat", type=int, help="repeat number, to re-run the same prompt")
     args = parser.parse_args()
 
-    prompt = build_prompt()
+    if args.prompt_file:
+        if not args.prompt_version:
+            parser.error("--prompt-file needs --prompt-version")
+        prompt = Path(args.prompt_file).read_text()
+        version = args.prompt_version
+    else:
+        prompt = build_prompt()
+        version = PROMPT_VERSION
+    if args.repeat:
+        version = f"{version}-r{args.repeat}"
     prompt_hash = hashlib.sha256(prompt.encode()).hexdigest()[:12]
     out_dir = ROOT / "eval" / "experiments" / args.experiment
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "prompt.txt").write_text(prompt)
     (out_dir / "config.txt").write_text(
-        f"model: {MODEL}\nprompt_version: {PROMPT_VERSION}\nprompt_hash: {prompt_hash}\n"
-        f"effort: default (not set)\nset: {args.set}\ncategories source: {CATEGORIES_PATH.name}\n"
+        f"model: {MODEL}\nprompt_version: {version}\nprompt_hash: {prompt_hash}\n"
+        f"effort: default (not set)\nset: {args.set}\n"
+        f"prompt source: {args.prompt_file or CATEGORIES_PATH.name}\n"
     )
 
     with SET_PATHS[args.set].open() as f:
@@ -133,10 +149,10 @@ def main():
                 SELECT 1 FROM classifications c
                 WHERE c.review_id = r.review_id AND c.content_hash = r.content_hash
                   AND c.model = ? AND c.prompt_version = ? AND c.prompt_hash = ?)""",
-        (*ids, MODEL, PROMPT_VERSION, prompt_hash),
+        (*ids, MODEL, version, prompt_hash),
     ).fetchall()
     print(f"{len(todo)} of {len(ids)} {args.set} reviews to classify "
-          f"({MODEL} / {PROMPT_VERSION} / {prompt_hash})")
+          f"({MODEL} / {version} / {prompt_hash})")
 
     load_dotenv(ROOT / ".env")
     client = anthropic.Anthropic()
@@ -169,7 +185,7 @@ def main():
             cats = list(dict.fromkeys(c.categories))  # drop repeats, keep order
             conn.execute(
                 "INSERT INTO classifications VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (review_id, content_hash, MODEL, PROMPT_VERSION, prompt_hash,
+                (review_id, content_hash, MODEL, version, prompt_hash,
                  int(c.has_problem), ";".join(cats), int(c.is_english),
                  None if c.is_english else c.language,
                  None if c.is_english else c.translation,
