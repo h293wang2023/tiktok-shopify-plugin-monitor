@@ -14,7 +14,7 @@ follow.
 
 | # | Ambiguity | Why it is hard | Current rule or decision | Status |
 | --- | --- | --- | --- | --- |
-| 1 | **Verification: TikTok Shop Seller Center or Business Center (BC)?** | Both ask merchants to upload business documents and both can reject or loop. Merchants say "business account" for either. | No mention of a shop, seller or selling → BC verification → **A1 Account connection and login** (it blocks linking accounts from Shopify). Shop signals → **S1**. Owner's experience: BC verification is complex and blocks many merchants. | Decided Nov 2; definitions not yet updated (A1, S1, area prompt) |
+| 1 | **Verification: TikTok Shop Seller Center or Business Center (BC)?** | Both ask merchants to upload business documents and both can reject or loop. Merchants say "business account" for either. | No mention of a shop, seller or selling → BC verification → **A1 Account connection and login** (it blocks linking accounts from Shopify). Shop signals → **S1**. Owner's experience: BC verification is complex and blocks many merchants. | Decided Nov 2 (no signal at all → both S1 and A1); definitions not yet updated (A1, S1, area prompt) |
 | 2 | **Catalog sync: TikTok Shop catalog or ads catalog?** | The plugin syncs products to both: listings for TikTok Shop and a marketing catalog for ads. Merchants just say "catalog" or "products don't sync". | No sign of ads vs shop → **TikTok Shop** (S4); clear ads context (catalog ads, shopping ads) → **M1**. Already in `docs/categories_v1.md`. | Rule exists; watch how often it is used |
 | 3 | **UI complaints: plugin interface or Seller Center interface?** | "Too busy", "confusing", "flashy banners" can describe either. | Owner's product knowledge: the plugin is a low-frequency sync tool with little promotional content; promotions, banners, creator collaborations and payouts live in Seller Center. Banner / promotion complaints → **TikTok Shop**. Plain interface complaints with no other signal: **no rule yet**. | Partly decided; rule for plain UI complaints open |
 
@@ -34,6 +34,14 @@ follow.
   Verification with **no system signal at all** (like the HRA review) is a separate case,
   rule still open: ignore (has problem, no category), mark Unsure, or a fixed default
   (S1 or A1). Count these after labeling before deciding.
+- **#1 decided (owner, Nov 2):** verification with no system signal gets **both S1 and A1**,
+  so both the Shop and the plugin owners see it (recall first: a missed issue is worse than
+  one extra review in each list). Label both, note "no system signal" so these can be
+  counted; no Unsure needed since the rule is explicit. Differs on purpose from support with
+  no context (→ General only): a verification failure is a concrete problem someone has to
+  fix. Consequence: area counts overlap, so dashboard totals must count unique reviews. Open:
+  whether "both when unclear" also replaces the catalog default (Shop) and covers plain UI
+  complaints.
 - **#3:** "Awful app, too busy and confusing, bombarded with ads… always asking you to give
   product away free to influencers… flashy banners… deals deals deals" (review 2073645).
   Banners, creator samples and deals point to Seller Center.
