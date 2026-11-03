@@ -43,6 +43,8 @@ follow.
 
 | 16 | **Rule 9 vs rule 10 conflict** (Nov 3) | Old rule 9 sent denials with no ads sign to TikTok Shop; rule 10 sent verification with no signal to both S1 and A1. A denial is a verification outcome, so one review could get two answers. | Owner removed old rule 9; denials follow the verification rule (now rule 9): shop signal → S1, ads signal → A1, none → both. Principle: unclear system → tag both, as with catalogs. No eval labels affected (the only denial without a shop signal, 2090236, is a post-approval penalty plus frozen funds). | Done |
 
+| 17 | **Other shop-or-ads ambiguities** (Nov 3) | Besides verification and catalogs, other topics could belong to either side: account suspended after approval (S2 vs M3), content rejected or taken down (S2 vs M2/M3), fees or charges (S6 vs M2), "tracking" (S5 shipment vs M1 pixel). In the eval set, every such review had a clear signal. | Owner decided not to add a general "tag both" rule now; add one when real data shows a case. Support (G1 when unclear) and privacy (G3 when unclear) keep their own "unclear" categories. | Decided; revisit when cases appear |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]
