@@ -6,6 +6,10 @@ and optionally "has problem"). Each change
 must start from the label it records as "before", so changes are never applied twice or
 out of order. The sheet itself is left as the owner filled it.
 
+The test set was re-labeled from a blank v3 sheet on Nov 3 (eval/label_sheet_test_v2.xlsx).
+Its labels replace the first test labels in the output; the first labels and their logged
+changes are still checked, so the history stays consistent.
+
 Usage:
   python src/export_labels.py
 """
@@ -22,6 +26,9 @@ SHEET_PATH = ROOT / "eval" / "label_sheet_v1.xlsx"
 OUT_PATH = ROOT / "eval" / "labels_v1.csv"
 SET_PATHS = {"dev": ROOT / "eval" / "dev_set_ids.csv", "test": ROOT / "eval" / "test_set_ids.csv"}
 CHANGES_PATH = ROOT / "eval" / "label_changes.csv"
+TEST_V2_PATH = ROOT / "eval" / "label_sheet_test_v2.xlsx"
+# Categories the owner wrote in Notes on the test re-label (more than 3 columns' worth).
+TEST_V2_EXTRA = {2257828: ["S7"], 2066730: ["S7"]}  # notes: "there is also S7", "also S7"
 
 
 def main():
@@ -72,6 +79,32 @@ def main():
                 problems.append(f"change for {change['review_id']}: No, but categories {row['categories']}")
             problems += [f"change for {change['review_id']}: unknown category {c}"
                          for c in change["after"].split(";") if c and c not in valid]
+
+    # Test set: the blank v3 re-label replaces the first labels.
+    wb2 = load_workbook(TEST_V2_PATH, data_only=True)
+    ws2 = wb2["Labels"]
+    header2 = [c.value for c in ws2[1]]
+    valid2 = {c.split(" · ")[0] for (c,) in wb2["Lists"].iter_rows(values_only=True) if c}
+    seen = set()
+    for values in ws2.iter_rows(min_row=2, values_only=True):
+        r = dict(zip(header2, values))
+        review_id = int(r["Review ID"])
+        has_problem = (r["Has problem?"] or "").strip()
+        cats = [r[k].split(" · ")[0] for k in ("Category 1", "Category 2", "Category 3") if r[k]]
+        cats += [c for c in TEST_V2_EXTRA.get(review_id, []) if c not in cats]
+        if split.get(review_id) != "test":
+            problems.append(f"test re-label {review_id}: not a test review")
+            continue
+        if has_problem not in ("Yes", "No") or (has_problem == "No" and cats):
+            problems.append(f"test re-label {review_id}: '{has_problem}' with {cats}")
+        problems += [f"test re-label {review_id}: unknown category {c}" for c in cats if c not in valid2]
+        by_id[review_id].update({"has_problem": has_problem, "categories": ";".join(cats),
+                                 "unsure": "Yes" if r["Unsure?"] else "",
+                                 "notes": (r["Notes"] or "").strip()})
+        seen.add(review_id)
+    missing_test = sorted(i for i, sp in split.items() if sp == "test" and i not in seen)
+    if missing_test:
+        problems.append(f"test re-label is missing {len(missing_test)} test reviews")
 
     if problems:
         sys.exit("Fix these rows first:\n" + "\n".join(problems))

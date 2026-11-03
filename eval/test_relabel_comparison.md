@@ -34,4 +34,4 @@ detection (kappa 0.93) is a reliable answer key.
 | 2316315 | No | S8 |
 | 2330417 | S1;S4 | S1;S2 |
 
-Owner to confirm the final test labels.
+Owner's decision (Nov 3): use the re-label for all 11 differences. The answer key's test part now comes from `eval/label_sheet_test_v2.xlsx`.
