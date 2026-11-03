@@ -9,6 +9,7 @@ have not been measured yet are marked as such.
 | --- | --- | --- | --- | --- |
 | 1 | When clustering didn't find the categories, product judgment did | Category list (PRD §5.4) | Embeddings, clustering, prompt iteration, taxonomy design, product judgment | Nov 2, 2026 |
 | 2 | One mistranslated word, and choosing a model by the cost of its errors | Evaluation set (PRD §6) | Data quality checks, model selection, error analysis, eval hygiene | Nov 2, 2026 |
+| 3 | Hand-labeling turned fuzzy boundaries into written rules | Evaluation set (PRD §6) | Labeling guidelines, domain judgment, actionability, eval hygiene | Nov 2, 2026 |
 
 ---
 
@@ -214,3 +215,110 @@ I choose models by the cost of their errors, not by defaulting to the cheapest. 
 | Why not just use Sonnet everywhere? | Cost and need. Classification runs every period; Haiku is roughly 20x cheaper, and the evaluation set will show whether it is good enough. Upgrade decisions should come from measured errors, like this one. | 分类每期都跑，Haiku 便宜约 20 倍，够不够用由评估集来证明。升级模型应该基于实测出来的错误，就像这次一样。 |
 | Doesn't this affect production too? | Yes, it is an open question. The plan has the Haiku classifier return translations for the dashboard, so I will check its technical translations before relying on them. | 会，这是一个待验证的问题：计划里仪表盘的翻译由 Haiku 分类时顺便返回，上线前要专门检查它对技术用语的翻译。 |
 | Why translation-only, and not let the model pre-fill labels to save time? | Pre-filled labels anchor the labeler: you end up checking the model instead of judging the review, and the evaluation then measures agreement with the model, not accuracy. | 预填标签会让人"锚定"在模型的答案上，变成核对模型而不是独立判断，评估测出来的就成了"和模型一致的程度"，而不是准确率。 |
+
+---
+
+## Case 3: Hand-labeling turned fuzzy boundaries into written rules
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. Label blind | The owner labeled the evaluation set: dev and test shuffled together with no split column, star ratings hidden (the classifier doesn't see them either), non-English reviews shown with a translation | 200 reviews: 100 rated 1–3★, 100 rated 4–5★ |
+| 2. Boundaries appear | Boundaries anticipated when designing the categories became concrete only with real reviews. Merchants describe one journey and rarely say which TikTok system failed | 3 recurring ambiguities (below) |
+| 3. Verification: Seller Center or Business Center? | Both ask for business documents and both can loop or reject. Signal found in the wording: Seller Center merchants say seller, shop or store; "business account" points to Business Center | "business account" or connecting from Shopify → A1; shop signals → S1; no signal at all (e.g. a German HRA register number) → both S1 and A1, so both owners see it |
+| 4. Catalog: shop or ads? | The plugin syncs products to both a shop catalog and an ads catalog | No signal → TikTok Shop default (Shop dominates the data) |
+| 5. UI: plugin or Seller Center? | Product knowledge settled it: the plugin is a low-frequency sync tool; banners, deal prompts, creator collaborations and payouts live in Seller Center | Banner / ad / deal-prompt clutter → S8; other UI and "too complex" → A3; "cannot connect my account" → A1 |
+| 6. What counts as a problem? | A rough check of Haiku's snippet output against the dev labels flagged 14 reviews the owner had labeled No, mostly one vague line ("too complex", "no results so far", "good, but no sale recorded") | ~93% recall, ~75% precision on has-problem (informal, not the classifier) |
+| 7. Actionability rule | A problem must give a PM a to-do: a feature or product line plus what went wrong. Generic complaints are filtered out. Exception: every support complaint counts, because the support team can act on it | 44 of 100 low-star reviews had no actionable problem; 4 of 100 high-star reviews did |
+| 8. Write it down, keep it honest | Rules added to `docs/categories_v1.md` as a dated clarification before any classifier run; existing labels re-checked against each new rule by the owner, item by item; every change logged with its reason | 8 logged label changes (2 changed to No); 1 label marked Unsure; final answer key: 60 problem reviews (dev 44, test 16) |
+
+Not yet measured: the classifier's accuracy against this answer key (experiment C1).
+
+### Where it sits in the project
+
+```
+Fetch reviews → Build category list → [Hand-label eval set] → Classify (Haiku, C1–C3) → Summaries → Dashboard
+                                        ▲ this case
+```
+
+The labels are the answer key for every classifier experiment, and the written rules go
+into the classifier prompt. If labels and prompt followed different rules, C1 would measure
+the gap between the rules, not the model.
+
+### 中文版
+
+**背景（Situation）**
+类别列表定好后，我亲自标注了 200 条评论作为评估集的标准答案。开发集和测试集打乱混在一起，不标明哪条属于哪组；星级也隐藏了，因为分类模型同样看不到星级。
+
+**任务（Task）**
+每条评论标"有没有问题"，有的话标属于哪些类别（可以多选）。设计类别时，我已经预想到了一些边界，但真正落到具体评论上，才发现很难判断。
+
+**行动（Action）**
+1. **发现商家不区分系统。** 商家把评论写在插件页面下，描述的却是从插件到 Seller Center 的整段开店经历，很少说清楚是哪个系统出了问题。由此出现了三类反复遇到的模糊情况。
+2. **验证问题：是 Seller Center 还是 Business Center（BC）？** 两边都要上传营业执照、都可能卡住。我从措辞里找到了线索：开店的商家一般说 seller、shop、store，而 "business account" 更像 BC 那一套的叫法。由此定出规则：
+   - 说 "business account" 或"从 Shopify 连接"、没提开店的 → 归账号连接（A1）。
+   - 有开店线索的 → 归开店审核（S1）。
+   - 完全没有线索的（比如只说德国 HRA 商业登记号的问题）→ 两边都标，让两个团队都能看到。
+3. **商品目录：是 Shop 的还是广告的？** 插件会把商品同时同步到两边。看不出来时默认归 Shop，因为数据里绝大多数是 Shop。
+4. **界面问题：是插件还是 Seller Center？** 这一点靠产品知识解决：插件是低频使用的同步工具，横幅、促销提示、达人合作、回款这些高频功能都在 Seller Center。所以：
+   - 抱怨横幅、广告、催着打折的 → 归 Seller Center 的类别。
+   - 其他界面问题和"太复杂" → 归插件的界面类别。
+   - 明确说"连不上账号"的 → 归账号连接。
+5. **"什么才算问题"。** 我拿 Haiku 建类别时拆出的片段，和我的开发集标注粗略对比了一下：召回率约 93%，但它多报了 14 条我标"没问题"的。看下来，这些大多是一句笼统的话，比如"太复杂了"、"还没效果"、"挺好的，就是还没卖出去"。我定了一条规则：**一条评论算"有问题"，必须能给 PM 一个可以做的事**，也就是指出了哪个功能或产品线、出了什么问题。笼统的抱怨直接筛掉。唯一的例外是客服投诉，哪怕只有一句"没有客服"也保留，因为客服部门可以据此行动。
+6. **写下来，保持诚实。** 在跑任何分类实验之前，把所有规则写进类别列表，作为一份带日期的补充说明。每定一条新规则，就回头逐条检查已有的标签。每次改标签都记录原标签、新标签和原因，只按规则改，不因为"AI 说得也有道理"而改。
+
+**结果（Result）**
+- **规则：** 4 类边界情况都有了明文规则，标注和以后的分类提示词用同一套。
+- **标签：** 共记录 8 次修改（其中 2 条改成"没问题"），只有 1 条标了"不确定"。
+- **最终答案：** 60 条问题评论，开发集 44 条，测试集 16 条。
+- **一个发现：** 1–3★ 的低星评论里，有 44% 其实没有任何 PM 能行动的具体问题；而 4–5★ 的好评里，有 4% 藏着具体问题。
+
+**收获**
+类别设计在纸上看起来很清楚，只有落到真实数据上，边界才会暴露出来。标注不只是给模型准备答案，它本身就是在打磨产品定义。我判断"算不算问题"，最后回到这个工具的用户：PM 看了能不能行动。
+
+**两分钟口述版（中文）**
+> "定好类别后，我盲标了 200 条评论作为标准答案：打乱顺序、隐藏星级。真正标的时候才发现，商家描述的是一整段开店经历，很少说是哪个系统出的问题。比如验证失败，可能是 Seller Center，也可能是 Business Center。我从措辞里找线索，'business account' 基本就是 BC；完全没线索的就两边都标。界面问题靠产品知识判断：横幅、促销都在 Seller Center，插件本身很少用。我还拿模型的输出和我的标注粗略对比，发现分歧大多是'太复杂了'这种笼统抱怨，于是定了一条规则：只有能给 PM 一个待办事项的才算问题，客服投诉例外，因为客服团队能处理。所有规则都在跑分类实验之前写下来，每次改标签都记录原因。结果，最终 60 条问题评论；低星评论里有 44% 其实没有可行动的问题。"
+
+### English version
+
+**Situation**
+Once the categories were frozen, I hand-labeled 200 reviews as the answer key for the classifier. Dev and test were shuffled together with no split column, and star ratings were hidden, because the classifier doesn't see them either.
+
+**Task**
+For each review: does it report a problem, and which categories does it belong to (multi-label)? I had anticipated some boundaries when designing the categories, but they only became concrete once I was looking at real reviews.
+
+**Action**
+1. **Merchants don't name the system.** They write on the plugin's page but describe their whole journey through the plugin and TikTok Shop Seller Center, rarely saying which system failed. Three ambiguities kept coming back.
+2. **Verification: Seller Center or Business Center?** Both ask for business documents, and both can loop or reject. I found a signal in the wording: shop merchants say seller, shop or store, while "business account" points to Business Center. So the rules became:
+   - "business account" or connecting from Shopify, with no shop signal → account connection (A1).
+   - Shop signals → shop verification (S1).
+   - No signal at all, like a complaint about a German commercial-register number → both, so both teams see it.
+3. **Catalog: shop or ads?** The plugin syncs products to both. With no signal, it defaults to Shop, which dominates the data.
+4. **UI: plugin or Seller Center?** Product knowledge settled this one. The plugin is a low-frequency sync tool; banners, deal prompts, creator collaborations and payouts live in Seller Center. So:
+   - Banner, ad and deal-prompt clutter → a Seller Center category.
+   - Other UI and "too complex" complaints → the plugin's interface category.
+   - "I can't connect my account" → account connection.
+5. **What counts as a problem?** A rough comparison of an LLM's earlier output against my dev labels showed about 93% recall but 14 extra flags, mostly one vague line: "too complex", "no results yet", "good, but no sale recorded". I set a rule: **a review reports a problem only if it gives a PM a to-do**, a feature or product line plus what went wrong. Generic complaints are filtered out. The one exception is support complaints, even a one-liner like "no customer support", because the support team can act on them.
+6. **Write it down, keep it honest.** All rules went into the category list as a dated clarification before any classifier run. After each new rule, I re-checked existing labels item by item. Every change was logged with the old label, the new label and the reason, and labels changed only when they broke a written rule, never because a model's answer sounded convincing.
+
+**Result**
+- **Rules:** four boundary types now have written rules, shared by the labels and the future classifier prompt.
+- **Labels:** 8 logged changes (2 turned to "no problem"), and only 1 label marked unsure.
+- **Final answer key:** 60 problem reviews, 44 in dev and 16 in test.
+- **A finding:** 44% of 1–3★ reviews contained no actionable problem, and 4% of 4–5★ reviews did.
+
+**What I learned**
+A taxonomy looks clean on paper. Its boundaries only show up in real data. Labeling isn't just preparing answers for a model; it's how the product definition gets sharpened. When I had to decide what even counts as a problem, I went back to the user of the tool: can a PM act on it?
+
+**2-minute spoken version**
+> "After freezing the categories, I blind-labeled 200 reviews as the answer key: shuffled, star ratings hidden. Real data exposed boundaries I'd only half-anticipated. Merchants describe one journey and rarely say which system failed. A verification failure could be Seller Center or Business Center, so I looked for signals in the wording: 'business account' almost always means Business Center, and with no signal at all I tag both, so both teams see it. For UI complaints I used product knowledge: banners and deal prompts live in Seller Center, not the plugin. A rough comparison with an LLM's output showed most disagreements were vague one-liners like 'too complex', so I set a rule: it's a problem only if it gives a PM a to-do, except support complaints, which the support team can act on. Every rule was written down before any classifier run, and every label change was logged with a reason. The final answer key has 60 problem reviews, and 44% of low-star reviews turned out to have nothing actionable."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| You changed labels after seeing model output. Isn't that biased? | Only on dev, only when a label broke a rule written down first, and every change is logged with its reason. "The model sounds right" was never a reason. The test set's labels were checked only against the same written rules, and they are reported as logged changes. | 只在规则写下之后、标签违反规则时才改，每次改动都有记录；"模型说得有道理"从来不是改的理由。测试集只按同样的明文规则检查，改动全部记录在案。 |
+| Why filter out generic complaints? Isn't negative sentiment useful? | The dashboard is for PMs to find issues to fix. "Too complex" gives no feature and no failure, so it adds noise to category counts. Overall sentiment is still visible in ratings and the negative-review charts. | 仪表盘是给 PM 找要修的问题用的。"太复杂"没说哪个功能、出了什么错，只会给类别数字添噪音。整体情绪仍然能从评分和差评图表里看到。 |
+| Why tag both categories when unclear, instead of picking one? | Recall comes first: a missed issue never reaches its owner, while an extra review in a list costs seconds to dismiss. Counts already overlap because reviews are multi-label, so totals count unique reviews. | 召回优先：漏掉的问题永远到不了负责人手里，多一条评论只需几秒就能划掉。本来就允许多标签，总数按去重后的评论计算。 |
+| With only 16 problem reviews in the test set, how reliable is the final score? | Not very precise: roughly ±20 points on recall. I'll report the range, not a single number, and treat per-category scores for small categories as indicative only. | 不够精确，召回率大约有 ±20 个百分点的误差。报告时给出范围而不是单个数字，小类别的分数只作参考。 |
