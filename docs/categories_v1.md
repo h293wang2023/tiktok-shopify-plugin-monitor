@@ -45,10 +45,11 @@ run; the classifier recounts.
 9. Account or application denial with no sign of ads: TikTok Shop.
 10. Business verification:
    - With TikTok Shop signals (shop, seller, selling, Seller Center): S1.
-   - Mentions of the ads system ("business account", Business Center, TikTok For Business
-     (TT4B), TikTok Ads Manager (TTAM), Ads Manager) or connecting from Shopify, with no shop
-     signal: TikTok Business Center (advertiser) verification, A1. Seller Center merchants
-     rarely use these terms.
+   - Mentions of the ads system (Business Center, TikTok Ads Manager (TTAM), Ads Manager),
+     with no shop signal: TikTok Business Center (advertiser) verification, A1.
+   - Not signals for either system: "TikTok For Business (TT4B)" or "business account"
+     (merchants can register a TikTok Shop with a TT4B account too), and connecting from
+     Shopify (the app connects Shopify to TikTok for both ads and shop).
    - No signal at all for which system: both S1 and A1, so both owners see it.
 11. Interface and ease-of-use complaints:
    - Clearly about Seller Center's own interface (too many banners, ads, prompts pushing

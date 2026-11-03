@@ -226,7 +226,7 @@ I choose models by the cost of their errors, not by defaulting to the cheapest. 
 | --- | --- | --- |
 | 1. Label blind | The owner labeled the evaluation set: dev and test shuffled together with no split column, star ratings hidden (the classifier doesn't see them either), non-English reviews shown with a translation | 200 reviews: 100 rated 1–3★, 100 rated 4–5★ |
 | 2. Boundaries appear | Boundaries anticipated when designing the categories became concrete only with real reviews. Merchants describe one journey and rarely say which TikTok system failed | 3 recurring ambiguities (below) |
-| 3. Verification: Seller Center or Business Center? | Both ask for business documents and both can loop or reject. Signal found in the wording: Seller Center merchants say seller, shop or store; "business account" points to Business Center | "business account" or connecting from Shopify → A1; shop signals → S1; no signal at all (e.g. a German HRA register number) → both S1 and A1, so both owners see it |
+| 3. Verification: Seller Center or Business Center? | Both ask for business documents and both can loop or reject. First rule from the wording: "business account" seemed to point to Business Center. Later research (Shopify's setup guide, a setup video) showed TikTok Shop can be registered with a TikTok For Business account too, so the rule was corrected | Final: Business Center / Ads Manager → A1; shop signals → S1; "business account", TT4B and "connecting from Shopify" signal neither; no signal (e.g. a German HRA register number) → both S1 and A1 |
 | 4. Catalog: shop or ads? | The plugin syncs products to both a shop catalog and an ads catalog | No signal → TikTok Shop default (Shop dominates the data) |
 | 5. UI: plugin or Seller Center? | Product knowledge settled it: the plugin is a low-frequency sync tool; banners, deal prompts, creator collaborations and payouts live in Seller Center | Banner / ad / deal-prompt clutter → S8; other UI and "too complex" → A3; "cannot connect my account" → A1 |
 | 6. What counts as a problem? | A rough check of Haiku's snippet output against the dev labels flagged 14 reviews the owner had labeled No, mostly one vague line ("too complex", "no results so far", "good, but no sale recorded") | ~93% recall, ~75% precision on has-problem (informal, not the classifier) |
@@ -256,10 +256,11 @@ the gap between the rules, not the model.
 
 **行动（Action）**
 1. **发现商家不区分系统。** 商家把评论写在插件页面下，描述的却是从插件到 Seller Center 的整段开店经历，很少说清楚是哪个系统出了问题。由此出现了三类反复遇到的模糊情况。
-2. **验证问题：是 Seller Center 还是 Business Center（BC）？** 两边都要上传营业执照、都可能卡住。我从措辞里找到了线索：开店的商家一般说 seller、shop、store，而 "business account" 更像 BC 那一套的叫法。由此定出规则：
-   - 说 "business account" 或"从 Shopify 连接"、没提开店的 → 归账号连接（A1）。
+2. **验证问题：是 Seller Center 还是 Business Center（BC）？** 两边都要上传营业执照、都可能卡住。我先从措辞里找线索，定了一条规则："business account" 指向 BC。后来查 Shopify 的官方设置说明、看了接入视频，发现**用 TikTok for Business 账户也能注册 TikTok Shop**，而且插件本来就是"从 Shopify 连接 TikTok"，开店和投广告都要走这一步。于是我修正了规则：
+   - 只有提到 Business Center、Ads Manager 的 → 归账号连接（A1）。
    - 有开店线索的 → 归开店审核（S1）。
-   - 完全没有线索的（比如只说德国 HRA 商业登记号的问题）→ 两边都标，让两个团队都能看到。
+   - "business account"、TT4B、"从 Shopify 连接"都不算任何一边的线索；完全没有线索的（比如只说德国 HRA 商业登记号的问题）→ 两边都标，让两个团队都能看到。
+   - 当初定下那条规则的评论，也按修正后的规则改了标签，并记录了原因。
 3. **商品目录：是 Shop 的还是广告的？** 插件会把商品同时同步到两边。看不出来时默认归 Shop，因为数据里绝大多数是 Shop。
 4. **界面问题：是插件还是 Seller Center？** 这一点靠产品知识解决：插件是低频使用的同步工具，横幅、促销提示、达人合作、回款这些高频功能都在 Seller Center。所以：
    - 抱怨横幅、广告、催着打折的 → 归 Seller Center 的类别。
@@ -290,10 +291,11 @@ For each review: does it report a problem, and which categories does it belong t
 
 **Action**
 1. **Merchants don't name the system.** They write on the plugin's page but describe their whole journey through the plugin and TikTok Shop Seller Center, rarely saying which system failed. Three ambiguities kept coming back.
-2. **Verification: Seller Center or Business Center?** Both ask for business documents, and both can loop or reject. I found a signal in the wording: shop merchants say seller, shop or store, while "business account" points to Business Center. So the rules became:
-   - "business account" or connecting from Shopify, with no shop signal → account connection (A1).
+2. **Verification: Seller Center or Business Center?** Both ask for business documents, and both can loop or reject. My first rule came from the wording: "business account" seemed to point to Business Center. Then I checked Shopify's setup guide and watched the onboarding flow: a TikTok Shop can be registered with a TikTok For Business account too, and every merchant "connects from Shopify", whether for ads or shop. So I corrected the rule:
+   - Only Business Center or Ads Manager mentions → account connection (A1).
    - Shop signals → shop verification (S1).
-   - No signal at all, like a complaint about a German commercial-register number → both, so both teams see it.
+   - "business account", TT4B and "connecting from Shopify" signal neither; with no signal at all, like a complaint about a German commercial-register number → both, so both teams see it.
+   - The review that had prompted the first rule was relabeled under the corrected one, with the reason logged.
 3. **Catalog: shop or ads?** The plugin syncs products to both. With no signal, it defaults to Shop, which dominates the data.
 4. **UI: plugin or Seller Center?** Product knowledge settled this one. The plugin is a low-frequency sync tool; banners, deal prompts, creator collaborations and payouts live in Seller Center. So:
    - Banner, ad and deal-prompt clutter → a Seller Center category.
