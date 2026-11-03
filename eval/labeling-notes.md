@@ -35,6 +35,8 @@ follow.
 
 | 12 | **Rule conflict found in C2a errors** (Nov 3) | Rule 11 and A3 still said general "too complex" complaints go to A3, while rule 1 (written later the same day) said to filter them out; the labels followed rule 1, the prompt kept both. M2 counted "no results" as a complaint. C2a tagged 4 general complaints A3 and 1 "no results yet" M2. | Owner restated: a review that is general throughout is filtered; "too complex / too many steps" gets A3 only next to a specific problem with its own category. M2 counts only explicit poor ad performance (e.g. low performance, high acquisition cost); "no results yet" is not a complaint. Rule 1, rule 11, A3 and M2 rewritten. Lesson: when adding a rule, re-check older rules for conflicts. | Done; tested in C2b |
 
+| 13 | **Accepted ambiguity: 2373926** (Nov 3) | "Horrible, confusing, makes you do a bunch of tedious stuff that's already on my website." The owner labeled No (general complaint); the model reads it as duplicate data entry, which S4 includes ("extra product data to re-enter"). | Owner kept the label No and accepts the disagreement as reasonable: both readings are defensible. Outcome type "accept" (PRD §6 error analysis); no rule or label change. | Accepted |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]

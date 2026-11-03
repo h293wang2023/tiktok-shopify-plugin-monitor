@@ -33,7 +33,8 @@
   of the same C2a prompt, so C2a's original errors on them were partly chance. 2373926 is
   still flagged (S4 + A3): the model reads "makes you do tedious stuff that's already on my
   website" as duplicate data entry, which S4's definition includes ("extra product data to
-  re-enter"); worth an owner check.
+  re-enter"). Owner reviewed it: label stays No, the disagreement is accepted as a
+  reasonable reading (no rule or label change).
 - The three earlier misses (2192202, 2288779, 2295675) are missed in all four runs, as
   predicted: C2b did not target them.
 
