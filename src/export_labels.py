@@ -1,8 +1,9 @@
 """Export the owner's hand labels from the Excel sheet into a CSV the experiments read.
 
-Checks every row (Yes/No filled, categories valid, no categories on "No" rows) and adds
-categories the owner wrote in Notes because the 3 category columns were full. Those
-extras are listed in EXTRA_CATEGORIES by hand, after reading the notes.
+Checks every row (Yes/No filled, categories valid, no categories on "No" rows), then
+applies the owner's later label changes from eval/label_changes.csv in order. Each change
+must start from the label it records as "before", so changes are never applied twice or
+out of order. The sheet itself is left as the owner filled it.
 
 Usage:
   python src/export_labels.py
@@ -19,12 +20,7 @@ ROOT = Path(__file__).parent.parent
 SHEET_PATH = ROOT / "eval" / "label_sheet_v1.xlsx"
 OUT_PATH = ROOT / "eval" / "labels_v1.csv"
 SET_PATHS = {"dev": ROOT / "eval" / "dev_set_ids.csv", "test": ROOT / "eval" / "test_set_ids.csv"}
-
-# Categories the owner named in Notes beyond the 3 columns (review_id -> category IDs).
-EXTRA_CATEGORIES = {
-    2051727: ["S7"],  # note: "also include TT shop support problem"
-    2066730: ["S7"],  # note: "support issue on shop side also exist"
-}
+CHANGES_PATH = ROOT / "eval" / "label_changes.csv"
 
 
 def main():
@@ -46,7 +42,6 @@ def main():
         review_id = int(r["Review ID"])
         has_problem = (r["Has problem?"] or "").strip()
         cats = [r[k].split(" · ")[0] for k in ("Category 1", "Category 2", "Category 3") if r[k]]
-        cats += [c for c in EXTRA_CATEGORIES.get(review_id, []) if c not in cats]
         if has_problem not in ("Yes", "No"):
             problems.append(f"#{r['#']} ({review_id}): Has problem? is '{has_problem}'")
         if has_problem == "No" and cats:
@@ -60,6 +55,18 @@ def main():
             "unsure": "Yes" if r["Unsure?"] else "",
             "notes": (r["Notes"] or "").strip(),
         })
+
+    by_id = {row["review_id"]: row for row in out}
+    with CHANGES_PATH.open() as f:
+        for change in csv.DictReader(f):
+            row = by_id[int(change["review_id"])]
+            if row["categories"] != change["before"]:
+                problems.append(f"change for {change['review_id']}: expected '{change['before']}', "
+                                f"found '{row['categories']}'")
+                continue
+            row["categories"] = change["after"]
+            problems += [f"change for {change['review_id']}: unknown category {c}"
+                         for c in change["after"].split(";") if c and c not in valid]
 
     if problems:
         sys.exit("Fix these rows first:\n" + "\n".join(problems))
