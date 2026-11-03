@@ -210,7 +210,7 @@ Picking examples for each review by similarity (dynamic few-shot) is a Nice to h
 
 | Version | What changed | Problem recall | Problem precision | Area and category scores | Notes |
 | --- | --- | --- | --- | --- | --- |
-| C1 | Baseline |  |  |  |  |
+| C1 | Baseline | 93% (82–98%) | 89% (77–95%) | Category labels R 75% / P 65% | Dev set, Nov 3, 2026. Full record: `eval/improvement_record.md` |
 
 ### When to re-run
 
@@ -231,18 +231,18 @@ The first year costs an estimated $15–20 in API fees, well within the $50 buil
 | Classification (Layers 1–2) | Claude Haiku 5.5 | $0.10 / $0.50 | Many short, simple calls. Haiku is built for high-volume classification and keeps ongoing cost under $2 a month. |
 | Summaries (Layer 3) | Claude Sonnet 5.5 | $2 / $10 | Few calls, each comparing 3 months of reviews and judging whether problems are the same, so reasoning matters more than price. This is the default; S1/S2 in §6 decide, and Haiku is used if it passes the checks equally well. |
 
-### Cost per unit \[ASSUMPTION: token counts\]
+### Cost per unit
 
-- **One review classified:** about 1,700 tokens in (instructions, category definitions, the review) and 50 out ≈ **$0.0002**.
-- **One summary written:** about 6,000 tokens in (instructions, this period's reviews, 3 months of history) and 300 out ≈ **$0.015**.
+- **One review classified:** about 3,200 tokens in (instructions, placement rules, category definitions, the review) and 150 out ≈ **$0.0004**. Measured in C1 (Nov 3, 2026); the first estimate was 1,700 tokens.
+- **One summary written** \[ASSUMPTION, not yet measured\]: about 6,000 tokens in (instructions, this period's reviews, 3 months of history) and 300 out ≈ **$0.015**.
 
 ### Totals
 
 | Item | Volume | Cost |
 | --- | --- | --- |
-| MVP classification | \~1,500 reviews | \~$0.30 |
+| MVP classification | \~1,500 reviews | \~$0.60 |
 | MVP summaries | 9 periods × up to 19 categories (empty categories skip the AI) | \~$1.60–2.60 |
-| Experiments (classification) | \~10 runs × 200 reviews | \~$0.40 |
+| Experiments (classification) | \~10 runs × 200 reviews | \~$0.80 |
 | Experiments (summaries) | \~5 runs × 20 summaries, Sonnet and Haiku | \~$1.50 |
 | 12-month backfill | \~5,500 reviews + \~26 periods of summaries | \~$6 |
 | Ongoing | \~200 new reviews and \~2 periods a month | \~$0.50 / month |
