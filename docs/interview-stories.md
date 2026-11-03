@@ -10,6 +10,8 @@ have not been measured yet are marked as such.
 | 1 | When clustering didn't find the categories, product judgment did | Category list (PRD §5.4) | Embeddings, clustering, prompt iteration, taxonomy design, product judgment | Nov 2, 2026 |
 | 2 | One mistranslated word, and choosing a model by the cost of its errors | Evaluation set (PRD §6) | Data quality checks, model selection, error analysis, eval hygiene | Nov 2, 2026 |
 | 3 | Hand-labeling turned fuzzy boundaries into written rules | Evaluation set (PRD §6) | Labeling guidelines, domain judgment, actionability, eval hygiene | Nov 2, 2026 |
+| 4 | Measure before you trust a score: confounding, noise and self-consistency | Classification experiments (PRD §6) | Experiment design, noise measurement, label bias, honest reporting | Nov 3, 2026 |
+| 5 | When the model is inconsistent, check your rules first | Classification prompt (PRD §5.5) | Prompt review, rule conflicts, taxonomy pruning, restraint | Nov 3, 2026 |
 
 ---
 
@@ -324,3 +326,197 @@ A taxonomy looks clean on paper. Its boundaries only show up in real data. Label
 | Why filter out generic complaints? Isn't negative sentiment useful? | The dashboard is for PMs to find issues to fix. "Too complex" gives no feature and no failure, so it adds noise to category counts. Overall sentiment is still visible in ratings and the negative-review charts. | 仪表盘是给 PM 找要修的问题用的。"太复杂"没说哪个功能、出了什么错，只会给类别数字添噪音。整体情绪仍然能从评分和差评图表里看到。 |
 | Why tag both categories when unclear, instead of picking one? | Recall comes first: a missed issue never reaches its owner, while an extra review in a list costs seconds to dismiss. Counts already overlap because reviews are multi-label, so totals count unique reviews. | 召回优先：漏掉的问题永远到不了负责人手里，多一条评论只需几秒就能划掉。本来就允许多标签，总数按去重后的评论计算。 |
 | With only 16 problem reviews in the test set, how reliable is the final score? | Not very precise: roughly ±20 points on recall. I'll report the range, not a single number, and treat per-category scores for small categories as indicative only. | 不够精确，召回率大约有 ±20 个百分点的误差。报告时给出范围而不是单个数字，小类别的分数只作参考。 |
+
+---
+
+## Case 4: Measure before you trust a score: confounding, noise and self-consistency
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. Baseline | C1: Haiku with a prompt generated from the category list, 120 dev reviews | Problem recall 93%, precision 89%; category labels 75% / 65% (original answer key) |
+| 2. A big round of changes | The owner's prompt review changed the category list (19 → 16 categories, 4 → 3 areas), several rules, some labels and the prompt wording, then C2a ran | On the same (rescored) answer key, C2a was flat against C1 |
+| 3. Recognize the confound | Categories, labels and prompt had all moved at once, so no change could be credited | — |
+| 4. Reset | Froze categories and answer key; rescored old runs on the same key (retired categories mapped to their new ones); C2a became the clean baseline; one change per round from then on | — |
+| 5. Measure noise | Re-ran the identical C2a prompt twice | Same prompt: problem recall 90–94%, precision 90–96%, category scores ±2–3 points; A3 predictions 7–10 |
+| 6. Re-read the errors | 3 of the 5 false alarms analyzed in C2a flipped between identical runs | A single run had overstated those patterns |
+| 7. One controlled change | C2b: aligned three conflicting rules | Precision 98% (just above the band), A3 over-use down, one error fixed in every run; the rest within noise |
+| 8. Know the answer key's bias | Dev labels had moved toward the model during error review, so dev scores flatter it; the test set was re-labeled blind | Self-consistency vs first labels: has-problem 98% (Cohen's kappa 0.93), category overlap 64% |
+| 9. Stop when gains stop | 3 reviews were missed in every run; widening the rule risked new errors elsewhere | Misses accepted; C2c not run |
+
+Not yet measured: the final score on the blind test set.
+
+### Where it sits in the project
+
+```
+Fetch → Categories → Hand labels → [Classifier experiments C1 → C2b] → (test set, once) → Summaries → Dashboard
+                                     ▲ this case
+```
+
+The classifier's numbers decide whether the dashboard can be trusted. This case is about
+making those numbers mean something before acting on them.
+
+### 中文版
+
+**背景（Situation）**
+我用 Haiku 给商家评论分类：先判断有没有问题，再分进 16 个类别之一。我用一份人工标注的开发集（120 条）来测每一版提示词。
+
+**任务（Task）**
+找出哪些提示词修改真正提高了准确率。
+
+**行动（Action）**
+1. **基线：** C1 的问题召回率 93%、精确率 89%。
+2. **一大轮修改之后，结果持平：** 审阅提示词时，我同时改了类别列表（19 类改成 16 类）、好几条规则、一部分标签和提示词措辞，然后跑了 C2a。按同一份标准答案重新打分后，和 C1 基本持平。
+3. **意识到实验被混淆了：** 类别、标签、提示词三样同时在变，任何变化都没法归因到某一处修改。于是我停下来重设实验：冻结类别和标准答案，把旧的运行结果按同一份答案重新打分，已删除的类别映射到它们的新归属；以 C2a 为新的基线；之后每一轮只改一处。
+4. **测随机波动：** 把同一个提示词原样再跑两次。什么都不改，召回率在 90%–94% 之间、精确率在 90%–96% 之间跳动；某个类别的预测次数在 7 到 10 次之间变化。
+5. **回头看错误：** 我之前分析的 C2a 的 5 条"多报"里，有 3 条在同一个提示词下也时对时错。只跑一次就分析错误，会把运气当成规律。
+6. **做一次受控的修改：** C2b 只修正了三条互相矛盾的规则。精确率 98%，刚好高出波动范围；被滥用的类别减少了；有一条在三次运行中都判错的评论被修好了。其余变化都在波动范围内，我如实报告"没有可测量的变化"。
+7. **认清标准答案本身的偏差：** 看错误时，我把开发集的一部分标签改向了模型的答案，每条都对应一条之前漏用的规则。这会让开发集的分数偏向模型。所以我在一张空白表上**盲标了测试集**。和第一次的标签对比，"有没有问题"的一致率是 98%（kappa 0.93），类别重合只有 64%。这说明第一层的分数可信，而类别本身就有一定模糊，可以作为设定目标值的参考。
+8. **该停就停：** 有 3 条评论每次都被漏掉。补充规则可以修好它们，但规则会变复杂、可能带来新的错误。我选择接受这 3 条已知的漏报，不再继续调。
+
+**结果（Result）**
+- **第一层：** 问题召回率稳定在 92%。
+- **类别：** 召回率 / 精确率从 76% / 84% 提高到 84% / 91%，同时如实标注了这个提升里有多少是可信的。
+- **测试集：** 按最终规则独立标注好，留到最后只跑一次。
+
+**收获**
+一个分数在知道它的波动范围之前，没有意义。一次只改一处、先测波动、警惕标准答案向模型靠拢，这些比多调几轮提示词更重要。
+
+**两分钟口述版（中文）**
+> "我在调分类提示词的时候，第一轮同时改了类别、规则、标签和提示词，结果分数持平，我意识到这个实验什么也说明不了。于是我冻结了类别和标准答案，把旧结果按同一份答案重新打分，之后每轮只改一处。我还把同一个提示词原样重跑了两次，发现什么都不改，分数也会跳两三个百分点，而我之前分析的 5 条错误里有 3 条其实是随机的。之后那一轮受控修改，我只把超出波动范围的变化算作提升。我还发现自己看错误时把一部分开发集标签改向了模型，所以盲标了测试集来做最终评估，前后两次'有没有问题'的一致性是 kappa 0.93，类别重合 64%，这也成了我设定目标的参考。"
+
+### English version
+
+**Situation**
+I built a Haiku classifier that decides whether a merchant review reports a problem and which of 16 categories it belongs to, and I scored each prompt version against a 120-review hand-labeled dev set.
+
+**Task**
+Find out which prompt changes actually improved accuracy.
+
+**Action**
+1. **Baseline:** C1 reached 93% recall and 89% precision on problem detection.
+2. **A flat result after a big round:** in one review round I changed the category list (19 to 16 categories), several rules, some labels and the prompt wording, then ran C2a. Rescored on the same answer key, it was flat against C1.
+3. **Recognizing the confound:** categories, labels and prompt had all moved at once, so nothing could be credited to any one change. I reset the experiment: froze the categories and the answer key, rescored the old runs on that same key (mapping retired categories to their new homes), made C2a the clean baseline, and allowed one change per round from then on.
+4. **Measuring noise:** I re-ran the identical prompt twice. With nothing changed, recall moved between 90% and 94% and precision between 90% and 96%, and one category's predictions ranged from 7 to 10.
+5. **Re-reading the errors:** three of the five false alarms I had analyzed in C2a flipped between identical runs. A single run had made luck look like a pattern.
+6. **One controlled change:** C2b only fixed three contradictory rules. Precision reached 98%, just above the noise band; over-use of one category dropped; one error that had appeared in every run was fixed. Everything else stayed within noise, and I reported it as "no measurable change".
+7. **Knowing the answer key's bias:** while reviewing errors, I had moved some dev labels toward the model's answers, each tied to a rule the first label had missed. That flatters the model on dev. So I re-labeled the test set blind from a blank sheet. Against my first labels, problem detection agreed 98% (Cohen's kappa 0.93), but category overlap was only 64%. Layer-1 scores are trustworthy; categories have real ambiguity, which sets a realistic ceiling for targets.
+8. **Stopping when gains stop:** three reviews were missed in every run. A broader rule could catch them but would make the prompt more complex and risk new errors, so I accepted them as known misses.
+
+**Result**
+- **Layer 1:** problem recall held at 92%.
+- **Categories:** recall and precision rose from 76% / 84% to 84% / 91%, with an honest note on how much of that gain is real.
+- **Test set:** re-labeled blind under the final rules, kept for one final run.
+
+**What I learned**
+A score means nothing until you know how much it moves on its own. One change at a time, measuring noise, and watching for labels drifting toward the model mattered more than more rounds of prompt tweaking.
+
+**2-minute spoken version**
+> "My first prompt-review round changed the categories, rules, labels and prompt all at once, and the score came out flat, so I realized the experiment couldn't tell me anything. I froze the categories and the answer key, rescored old runs on that same key, and allowed one change per round. Then I re-ran the identical prompt twice: with nothing changed, scores moved two to three points, and three of the five errors I had analyzed turned out to be random. From then on I only counted changes outside that noise band as gains. I also noticed I'd moved some dev labels toward the model during error review, so I re-labeled the test set blind for the final evaluation. My own agreement was kappa 0.93 on problem detection but only 64% on categories, which became my reference for realistic targets."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| Why not just run more prompt iterations? | Without knowing the noise band, I couldn't tell a better prompt from a lucky run. Two extra runs cost about $0.10 and changed how I read every result after. | 不知道波动范围，就分不清是提示词更好还是运气好。多跑两次只花约 0.1 美元，却改变了之后对每个结果的解读。 |
+| Isn't changing labels after seeing model output cheating? | It can be. I only changed labels that broke a written rule, logged every change with its reason, said openly that dev scores now flatter the model, and kept a blind test set for the real score. | 有可能变成作弊。所以只改违反明文规则的标签，每次都记录原因，公开说明开发集分数因此偏高，并留了盲标的测试集来报真实分数。 |
+| What does 64% self-agreement on categories mean for the model? | Categories have real ambiguity; part of the 64% also comes from rules changing between my two labelings. I won't set a category target near 100%; the model's category scores should be judged against human consistency. | 类别本身有模糊，64% 里也有一部分来自两次标注之间规则的变化。所以不会把类别目标定在接近 100%，模型的类别分数要和人的一致性相比。 |
+| Why accept known misses? | Each extra rule makes the prompt longer and can shift other decisions. Three stable misses with a clear cause were cheaper to accept and report than to fix with a rule that might break more. | 每加一条规则，提示词就更长，还可能影响其他判断。3 条原因清楚的稳定漏报，接受并如实报告，比用一条可能带来更多问题的规则去修更划算。 |
+
+---
+
+## Case 5: When the model is inconsistent, check your rules first
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. A puzzling pattern | The model seemed both too strict (3 real problems missed) and too lenient (5 general complaints flagged) | C2a dev errors |
+| 2. Found the cause in the prompt | Rule 1 said general "too complex" complaints are filtered out; rule 11 and the A3 definition said to tag them A3. Both were written the same day; the labels had been updated to the later rule, the prompt kept both | 4 of the 5 false alarms matched rule 11 word for word |
+| 3. Aligned the rules | "Too complex" counts only alongside a specific problem; "no results yet" is not an ad complaint | C2b fixed the most stable of these errors |
+| 4. Numbered the rules | So changes could be discussed precisely; a printable draft prompt after every change | 13 numbered rules (later 12) |
+| 5. Second conflict | Reading the numbered rules, the owner spotted that "denials → Shop" contradicted "verification with no signal → both" | Rule removed; one principle: when the system is unclear, tag both |
+| 6. Definition examples matter | A category definition used two reviews the owner had labeled "no problem" as examples; the model followed the definition | Owner aligned labels with the examples |
+| 7. Principles are not rules | "Classify by the merchant's goal" told the model nothing it could act on | Removed from the rules, kept as design rationale |
+| 8. Prune empty categories | Criteria: is there data, would anyone act on it, does it confuse the model. App support (A4) failed all three | 19 → 18 → 16 categories, 4 → 3 areas |
+| 9. Restraint | Declined a general "tag both sides" rule for cases with no real examples; declined to widen rule 1 for 3 misses | Rules only for real cases |
+
+### Where it sits in the project
+
+```
+Categories → Hand labels → [Classifier prompt review, C2a → C2b] → Test set → Summaries → Dashboard
+                            ▲ this case
+```
+
+The prompt is generated from the category list, so the same rules drive both the labels
+and the classifier. Keeping those rules consistent is what makes the evaluation fair.
+
+### 中文版
+
+**背景（Situation）**
+我的分类提示词由一份类别列表自动生成，里面有 16 个类别和十几条归类规则。这些规则是在几天的标注过程中，一条条根据真实评论加进去的。
+
+**任务（Task）**
+从错误中找出提示词该怎么改。
+
+**行动（Action）**
+1. **一个让人困惑的现象：** 模型看起来既太严（漏掉了 3 条真实问题），又太松（把 5 条笼统的抱怨标成了问题）。
+2. **在提示词里找到原因：** 规则 1 说"太复杂"这类笼统抱怨要筛掉，规则 11 和一个类别的定义却说要给它们打标签。两条规则是同一天先后写的；标签按后来的规则改了，提示词里新旧规则却同时存在。5 条多报里有 4 条，几乎就是规则 11 的原话。
+3. **对齐规则：** "太复杂"只有伴随一个具体问题时才打标签；"还没效果"不算广告抱怨。之后的 C2b，修好了其中最稳定的那条错误。
+4. **给规则编号：** 方便准确讨论改哪一条；每次修改后都重新打印一份草稿提示词。
+5. **第二处冲突：** 规则编号后，我在通读时发现"被拒默认归 Shop"和"看不出是哪边的验证问题两边都标"互相矛盾。删掉前一条，统一成一个原则：看不出是哪个系统，就两边都标。
+6. **定义里的例子会教模型：** 一个类别的定义里用了两条我标为"没问题"的评论当例子，模型照着定义判断。我保留了例子，把标签改成和例子一致。
+7. **原则不等于规则：** "按商家目标分类"这句话对人有道理，模型却没法据此做出判断。我把它从规则里删掉，作为设计理由保留在文档里。
+8. **删掉空类别：** 判断标准有三个：有没有数据、有没有人会因此行动、会不会干扰模型。插件客服这个类别三项都不占，于是合并。类别从 19 个减到 16 个，大类从 4 个减到 3 个。
+9. **克制：** 拒绝为还没出现过的情况写通用规则；也拒绝为 3 条漏报把规则 1 写得更复杂。
+
+**结果（Result）**
+- **规则：** 从 13 条减到 12 条，不再互相矛盾；类别从 19 个减到 16 个。
+- **效果：** 唯一一次受控的修改（对齐规则），修好了最稳定的那类错误。
+- **方法：** 每次改规则，都回头检查有没有冲突，并把受影响的标签对齐。
+
+**收获**
+模型表现得前后不一致时，第一反应不该是"模型太严"或"太松"，而是去提示词里找互相矛盾的地方。规则是一点点加出来的，加新规则时必须回头读旧规则。好的提示词靠删减和一致性，而不是不停地往上加。
+
+**两分钟口述版（中文）**
+> "调分类器时，模型看起来既漏报又多报，像是前后矛盾。我回到提示词里找，发现两条规则在打架：一条说笼统的'太复杂'要筛掉，另一条说要打界面标签。它们是同一天先后写的，我更新了标签，却没删旧规则。对齐之后，最稳定的那类错误就修好了。之后我给规则编了号，通读时又发现一处冲突，于是统一成'看不出是哪个系统就两边都标'。我还删掉了一条对模型没有指导意义的原则，合并了没有数据、也没人会据此行动的类别，并且没有为还没出现的情况去写规则。我的结论是：提示词要靠一致和删减，而不是一直往上加。"
+
+### English version
+
+**Situation**
+My classifier prompt is generated from a category list with 16 categories and about a dozen placement rules, added one by one over several days of labeling real reviews.
+
+**Task**
+Work out from the errors how the prompt should change.
+
+**Action**
+1. **A puzzling pattern:** the model looked both too strict (it missed 3 real problems) and too lenient (it flagged 5 general complaints).
+2. **The cause was in the prompt:** rule 1 said general "too complex" complaints are filtered out, while rule 11 and a category definition said to tag them. Both rules were written the same day; I had updated the labels to the later one, but the prompt still held both. Four of the five false alarms matched rule 11 almost word for word.
+3. **Aligning the rules:** "too complex" now counts only alongside a specific problem, and "no results yet" is not an ad complaint. The next run, C2b, fixed the most stable of those errors.
+4. **Numbering the rules:** so changes could be discussed precisely, with a printable draft prompt after every change.
+5. **A second conflict:** reading the numbered rules end to end, I spotted that "denials default to Shop" contradicted "verification with no signal goes to both". I removed the first and kept one principle: when the system is unclear, tag both.
+6. **Definition examples teach:** a category definition used two reviews I had labeled "no problem" as its examples, and the model followed the definition. I kept the examples and aligned the labels.
+7. **Principles aren't rules:** "classify by the merchant's goal" made sense to a person but gave the model nothing to act on. I removed it from the rules and kept it as design rationale.
+8. **Pruning empty categories:** three tests: is there data, would anyone act on it, does it confuse the model. The app-support category failed all three and was merged. Categories went from 19 to 16 and areas from 4 to 3.
+9. **Restraint:** I declined a general rule for cases with no real examples yet, and declined to complicate rule 1 to catch three misses.
+
+**Result**
+- **Rules:** 12 rules instead of 13, with no conflicts; 16 categories instead of 19.
+- **Effect:** the one controlled change, aligning the rules, fixed the most stable class of error.
+- **Method:** every rule change now comes with a conflict check and with aligning the affected labels.
+
+**What I learned**
+When a model seems inconsistent, look for contradictions in the prompt before calling it too strict or too lenient. Rules accumulate, so every new rule means re-reading the old ones. Good prompts come from consistency and pruning, not from piling on more instructions.
+
+**2-minute spoken version**
+> "While tuning the classifier, the model seemed to miss real problems and flag vague ones at the same time. I went back to the prompt and found two rules fighting: one said to filter general 'too complex' complaints, another said to tag them as UI issues. They were written the same day; I'd updated my labels but never removed the old rule. Aligning them fixed the most stable error. I then numbered the rules, spotted a second conflict while reading them end to end, and replaced both with one principle: when the system is unclear, tag both sides. I also cut a rule that was a principle rather than an instruction, merged categories that had no data and no owner to act on them, and refused to write rules for cases that hadn't appeared yet. My takeaway: prompts get better through consistency and pruning, not by adding more."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| How do you catch rule conflicts before they cost you? | Number the rules, re-read all of them after every change, and ask for each rule: could any other rule send the same review somewhere else? The prompt is also generated from one source, so labels and prompt can't drift. | 给规则编号，每次修改后通读全部规则，问自己：同一条评论会不会被别的规则指向别处？提示词由同一份文件生成，标签和提示词不会各说各话。 |
+| Why merge categories instead of adding more? | An empty category adds prompt length and a wrong option for the model, and nobody acts on it. Fewer, clearer categories helped the model and the dashboard's readers. | 空类别只会增加提示词长度、多一个选错的机会，而且没人会据此行动。少而清楚的类别对模型和看仪表盘的人都更好。 |
+| Why not write rules for every edge case? | Rules for imagined cases can't be tested and make the prompt harder to follow. I add a rule when real data shows the case. | 为想象的情况写规则，既测不出效果，又让提示词更难遵循。等真实数据出现了再加。 |
+| Wasn't "tag both when unclear" double counting? | Reviews already carry up to three categories, so counts overlap anyway; totals count unique reviews. Recall comes first: a missed issue never reaches its owner. | 本来就允许多标签，数字本来就会重叠，总数按去重后的评论计算。召回优先：漏掉的问题永远到不了负责人手里。 |

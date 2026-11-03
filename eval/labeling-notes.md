@@ -45,6 +45,8 @@ follow.
 
 | 17 | **Other shop-or-ads ambiguities** (Nov 3) | Besides verification and catalogs, other topics could belong to either side: account suspended after approval (S2 vs M3), content rejected or taken down (S2 vs M2/M3), fees or charges (S6 vs M2), "tracking" (S5 shipment vs M1 pixel). In the eval set, every such review had a clear signal. | Owner decided not to add a general "tag both" rule now; add one when real data shows a case. Support (G1 when unclear) and privacy (G3 when unclear) keep their own "unclear" categories. | Decided; revisit when cases appear |
 
+| 18 | **Accepted misses: rule 1 not widened** (Nov 3) | 2192202 (short: reinstall problem), 2288779 (feature request: Japanese), 2295675 (resolved confusion about linked accounts) are labeled Yes but missed in all 4 runs. | Owner decided not to widen rule 1 (C2c not run): a longer, more complex rule risks new errors elsewhere. These are known, accepted misses; report them with recall. | Accepted |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]
