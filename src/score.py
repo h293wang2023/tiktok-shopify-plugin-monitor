@@ -21,12 +21,13 @@ ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
 LABELS_PATH = ROOT / "eval" / "labels_v1.csv"
 REFERENCE_TRANSLATION = ("claude-sonnet-5-5", "translate-v2")
-AREAS = {"S": "TikTok Shop", "A": "App & account setup", "M": "Marketing", "G": "General"}
+# Area of each category, by ID prefix (v3: A and G share one area).
+AREAS = {"S": "TikTok Shop", "M": "Marketing", "A": "General & app setup", "G": "General & app setup"}
 # Categories retired in later list versions, mapped to where they went, so older runs
-# can be scored against the current answer key (v2 merged A4 into G1).
-RETIRED = {"A4": "G1"}
-CATEGORY_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "A1", "A2", "A3", "A5",
-                  "M1", "M2", "M3", "G1", "G2", "G3"]
+# can be scored against the current answer key (v2: A4 into G1; v3: A5 and G2 into G3).
+RETIRED = {"A4": "G1", "A5": "G3", "G2": "G3"}
+CATEGORY_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "M1", "M2", "M3",
+                  "A1", "A2", "A3", "G1", "G3"]
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> list:
@@ -113,7 +114,7 @@ def main():
         return out
 
     per_category = counts(CATEGORY_ORDER, lambda c: c)
-    per_area = counts(list(AREAS), lambda c: c[0])
+    per_area = counts(list(dict.fromkeys(AREAS.values())), lambda c: AREAS[c[0]])
     all_tp = sum(len(gold[r]["cats"] & preds[r]["cats"]) for r in gold)
     all_fn = sum(len(gold[r]["cats"] - preds[r]["cats"]) for r in gold)
     all_fp = sum(len(preds[r]["cats"] - gold[r]["cats"]) for r in gold)
@@ -126,7 +127,7 @@ def main():
         "layer2_all_category_labels": pr(all_tp, all_fn, all_fp),
         "layer2_exact_category_match_when_both_yes": {"match": exact, "of": len(both_yes),
                                                       "rate": rate(exact, len(both_yes))},
-        "per_area": {AREAS[k]: v for k, v in per_area.items()},
+        "per_area": per_area,
         "per_category": per_category,
     }
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
@@ -187,7 +188,7 @@ def main():
     a = metrics["layer2_all_category_labels"]
     print(f"  All category labels: recall {pct(a['recall'])}, precision {pct(a['precision'])}; "
           f"exact match when both Yes: {exact}/{len(both_yes)}")
-    print("  Per area:      " + " | ".join(f"{AREAS[k]} R {pct(v['recall'])} P {pct(v['precision'])} (n={v['labeled']})"
+    print("  Per area:      " + " | ".join(f"{k} R {pct(v['recall'])} P {pct(v['precision'])} (n={v['labeled']})"
                                          for k, v in per_area.items()))
     print("  Per category (owner count / model count / both):")
     for k, v in per_category.items():

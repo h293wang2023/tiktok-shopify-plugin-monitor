@@ -21,7 +21,22 @@ Per area (recall / precision, owner count): TikTok Shop 85% / 85% (26), App & ac
 75% / 60% (16), Marketing 67% / 50% (3), General 100% / 67% (4). Per-category scores are in
 `metrics.json`; most categories have 1–4 dev reviews, so treat them as indicative.
 
-## First look at the errors (`errors.md`, 28 reviews)
+## Rescored against the current answer key (Nov 3, category list v3)
+
+The answer key changed after C1 ran: data-privacy exception, S8 examples aligned, rule 10
+corrected, A4 → G1 (v2), A5 / G2 → G3 (v3); see `eval/label_changes.csv`. C1's results are
+unchanged; old A4 / A5 / G2 predictions are mapped to their new categories by `src/score.py`.
+`metrics.json` and `errors.md` now hold the rescored numbers, which are the baseline C2 is
+compared against.
+
+| Metric | Original (v1 labels) | Rescored (v3 labels) |
+| --- | ---: | ---: |
+| Problem detection recall | 93% (41 / 44) | 92% (43 / 47) |
+| Problem detection precision | 89% (41 / 46) | 94% (43 / 46) |
+| Category labels recall / precision | 75% / 65% | 74% / 68% |
+| Exact category match when both Yes | 21 / 41 | 23 / 43 |
+
+## First look at the errors (original run) (`errors.md`, 28 reviews)
 
 - 3 missed problems, 5 extra problems, 20 reviews with different categories.
 - Patterns to check with the owner, not yet decided:

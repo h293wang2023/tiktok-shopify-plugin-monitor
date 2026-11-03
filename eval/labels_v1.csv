@@ -10,7 +10,7 @@ review_id,split,has_problem,categories,unsure,notes
 2268185,dev,No,,,
 2302997,test,No,,,
 2090236,test,Yes,S2;S6;S7,,
-2288779,dev,Yes,A5,,
+2288779,dev,Yes,G3,,
 2264988,dev,No,,,
 2252767,dev,No,,,
 2314364,test,No,,,
@@ -27,7 +27,7 @@ review_id,split,has_problem,categories,unsure,notes
 2240699,test,No,,,
 2271113,dev,No,,,
 2295978,dev,No,,,
-2073645,dev,Yes,S6;G2;S8,,"“banners/influencer/deals likely in Seller Center, not the plugin”"
+2073645,dev,Yes,S6;S8;G3,,"“banners/influencer/deals likely in Seller Center, not the plugin”"
 2308730,dev,Yes,G1,,
 2270387,dev,No,,,
 2162953,dev,No,,,

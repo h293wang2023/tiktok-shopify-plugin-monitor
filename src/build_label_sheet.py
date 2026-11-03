@@ -22,7 +22,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
 SET_PATHS = [ROOT / "eval" / "dev_set_ids.csv", ROOT / "eval" / "test_set_ids.csv"]
-CATEGORIES_PATH = ROOT / "docs" / "categories_v2.md"
+CATEGORIES_PATH = ROOT / "docs" / "categories_v3.md"
 OUT_PATH = ROOT / "eval" / "label_sheet_v1.xlsx"
 TRANSLATION_MODEL = "claude-sonnet-5-5"
 TRANSLATION_PROMPT = "translate-v2"
@@ -88,8 +88,8 @@ def main():
         sys.exit(f"Missing reviews or translations for: {missing}")
 
     categories = load_categories()
-    if len(categories) != 18:
-        sys.exit(f"Expected 18 categories in {CATEGORIES_PATH}, found {len(categories)}")
+    if len(categories) != 16:
+        sys.exit(f"Expected 16 categories in {CATEGORIES_PATH}, found {len(categories)}")
     choices = [f"{c['id']} · {c['name']}" for c in categories]
 
     wb = Workbook()

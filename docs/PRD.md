@@ -64,17 +64,17 @@ This project measures model quality rather than business outcomes. Targets are s
 **4. Build the issue categories from the data**
 
 - Break each problem review into one short snippet per problem (a review about pixel and catalog becomes two snippets), group similar snippets together, then review each group by hand. The groups are only a starting point: the final list is set by product judgment, merging, splitting, or renaming groups as needed.
-- Categories sit under four product areas: **Marketing** (TikTok ads through the app: pixel, catalog for ads, ad creation and results), **TikTok Shop** (shop creation, verification, listings, product and order sync, payouts, policy), **App & account setup** (the app itself and linking Shopify to TikTok accounts, which can affect ads, shop or both), and **General** (problems whose review gives no context to tell the area).
+- Categories sit under three product areas: **TikTok Shop** (shop creation, verification, listings, product and order sync, payouts, policy), **Marketing** (TikTok ads through the app: pixel, catalog for ads, ad creation and results), and **General & app setup** (the app itself and linking Shopify to TikTok accounts, which can affect ads, shop or both, plus problems whose review doesn't show whether they are about the shop or ads).
 - Name each group. Each category gets a one-line definition and 2–3 example reviews.
 - Support has three categories: TikTok Shop support, ads support, and support where the review doesn't show which. Each area has its own "Other" category for problems that fit nowhere else.
-- The current list is v2 (18 categories, frozen Nov 3, 2026), with its placement rules, in `docs/categories_v2.md`. v1 (19 categories, Nov 2) had a separate app-support category, merged into "support, area unclear" because it held no reviews.
+- The current list is v3 (16 categories, frozen Nov 3, 2026), with its placement rules, in `docs/categories_v3.md`. Earlier versions: v1 (19 categories, 4 areas, Nov 2) and v2 (18; app support merged into "support, area unclear"). v3 merged the app-setup and general areas, since plugin problems already go to TikTok Shop or Marketing by the merchant's goal.
 - Once set, the category list is fixed. Any change creates a new version and requires re-testing.
 - If the MVP window (the latest 18 weeks) has too few problem reviews to form clear groups, also use 1–3★ reviews from the past 12 months when building the groups. This does not change which reviews the pipeline classifies; older reviews are classified only as part of the evaluation set (§6).
 
 **5. Classify each review (AI)**
 
 - **Step 1:** Does the review report a concrete problem? A problem must be specific enough to give a PM a to-do: it names a feature, flow or product line and what went wrong. Praise, thanks and generic complaints with no detail ("bad app", "too complex", "no results yet") count as no problem, since the dashboard is for PMs and these give them nothing to act on. Exceptions: every support complaint counts, because the support team can act on it, and every data-privacy concern counts, even a vague one, because the privacy and legal teams need to know.
-- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. The full placement rules live in `docs/categories_v2.md` (one source, so the labels and the prompt never drift apart). The main ones:
+- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. The full placement rules live in `docs/categories_v3.md` (one source, so the labels and the prompt never drift apart). The main ones:
   - Decide the area from the whole review. Support complaints go to Shop support or ads support when the review shows which; otherwise to "support, area unclear".
   - Seller Center operational features (promotions, banners, creator collaborations, payouts) go to TikTok Shop, even when the merchant says "this app".
   - Unclear cases have written defaults: catalog sync and account denials with no sign of ads go to TikTok Shop; business verification with no system signal goes to both the Shop and the account-connection category.
@@ -240,7 +240,7 @@ The first year costs an estimated $15–20 in API fees, well within the $50 buil
 | Item | Volume | Cost |
 | --- | --- | --- |
 | MVP classification | \~1,500 reviews | \~$0.60 |
-| MVP summaries | 9 periods × up to 18 categories (empty categories skip the AI) | \~$1.60–2.60 |
+| MVP summaries | 9 periods × up to 16 categories (empty categories skip the AI) | \~$1.60–2.60 |
 | Experiments (classification) | \~10 runs × 200 reviews | \~$0.80 |
 | Experiments (summaries) | \~5 runs × 20 summaries, Sonnet and Haiku | \~$1.50 |
 | 12-month backfill | \~5,500 reviews + \~26 periods of summaries | \~$6 |
@@ -264,7 +264,7 @@ Questions are settled during the prototype; assumptions are checked against real
 | --- | --- | --- |
 | Q1 | Resolved: an edited review counts in the period of its edit date, since the edit reflects the merchant's latest experience. | Period counts and trends |
 | Q2 | What are the target scores for each metric? Set after the C1 baseline. | Success criteria (§4) |
-| Q3 | Resolved (Nov 2, 2026): the plugin / non-plugin split is dropped. Every problem is categorized under an area (Marketing, TikTok Shop, App & account setup, General). | Classification, dashboard |
+| Q3 | Resolved (Nov 2, 2026): the plugin / non-plugin split is dropped. Every problem is categorized under an area (now TikTok Shop, Marketing, General & app setup). | Classification, dashboard |
 | Q4 | How do areas appear on the dashboard (area filter, per-area charts, area headings in the category list)? The approved mockup predates areas. | Dashboard layout (§5.8) |
 | A1 | \[ASSUMPTION\] Each store can leave only one review, so the number of reviews cited equals the number of users. | "N users" counts in summaries |
 | A2 | Resolved: low-star reviews are scarce (47 rated 1–3★ with text in the MVP window, 160 over 12 months), so the evaluation set samples 1–3★ reviews from the past 12 months to reach 40–50 problem reviews. | Evaluation set (§6) |

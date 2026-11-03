@@ -1,7 +1,13 @@
-# Category list v2
+# Category list v3
 
-Status: **v2, frozen** Nov 3, 2026. Any change creates a new version and requires
+Status: **v3, frozen** Nov 3, 2026. Any change creates a new version and requires
 re-running the classification evaluation (PRD §5.4, §6).
+
+Changes from v2: the App & account setup and General areas merged into one area, General &
+app setup, because plugin problems already go to TikTok Shop or Marketing by the merchant's
+goal, so a separate plugin area never showed how many plugin problems there are. A5 (other
+app issue), G2 (unwanted emails) and G3 merged into G3 "Other general issue". 3 areas,
+16 categories. Remaining IDs unchanged.
 
 Changes from v1 (frozen Nov 2): A4 "App and setup support" merged into G1, which now holds
 support complaints that don't show whether they are about TikTok Shop or ads. A4 had no
@@ -37,8 +43,8 @@ run; the classifier recounts.
    over customer data to who knows who". The privacy and legal teams need to know about it,
    even when there is no PM to-do. Clearly about TikTok Shop (e.g. shop data taken or
    misused): S8. No area context: G3.
-4. Every problem goes to one of four areas: **Marketing**, **TikTok Shop**,
-   **App & account setup**, **General**. Each area has its own categories.
+4. Every problem goes to one of three areas: **TikTok Shop**, **Marketing**,
+   **General & app setup**. Each area has its own categories.
 5. Decide the area from the whole review, not one sentence alone.
 6. Support complaints: about TikTok Shop → S7; about ads → M3; the review doesn't show
    which → G1.
@@ -82,19 +88,6 @@ run; the classifier recounts.
 | S7 | Shop support | TikTok Shop support that is slow, bot-only, scripted or unable to resolve a shop problem. | 2152947, 2219697, 2276915 | ~25 |
 | S8 | Other TikTok Shop issue | Shop problems that fit no category above, e.g. checkout confusion, store reviews not shown on TikTok, no Shopify Collective support, Seller Center unstable, Seller Center cluttered with banners, ads or deal prompts, data-privacy concerns about TikTok Shop. | 2302808, 2329944, 2048994 | ~5 |
 
-## App & account setup
-
-Problems with the app itself and with linking Shopify to TikTok accounts. These can affect
-ads, shop, or both. Kept as its own area because the plugin's core job is the install flow
-that links TikTok Business Center (BC), TikTok Ads Manager (TTAM) and TikTok accounts; when
-that fails, it is the plugin's own defect, whatever the merchant's goal.
-
-| ID | Category | Definition | Example reviews | Est. snippets |
-| --- | --- | --- | --- | ---: |
-| A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins, and TikTok Business Center (advertiser) business verification that blocks linking. | 2130484, 2226869, 2264906 | ~22 |
-| A2 | App errors and installation | The app fails to install, load or run: error messages, stuck configuration, unsupported or outdated app warnings, slow performance. | 2213053, 2041833, 2230688 | ~11 |
-| A3 | Setup complexity and interface | Onboarding with too many steps or unclear instructions, and interface problems: cluttered or confusing layout, layout bugs, wrong language shown. Includes "too complex" with no specific failure, whichever system; Seller Center banner or deal-prompt clutter is S8. | 2271284, 2073645, 2349503 | ~19 |
-| A5 | Other app and setup issue | App or setup problems that fit no category above. | — | ~1 |
 
 ## Marketing
 
@@ -107,12 +100,16 @@ product areas rather than clusters.
 | M2 | Ad creation and performance | Creating and managing campaigns in the app (limited control vs Ads Manager, targeting options, minimum or fixed ad spend) and ad results (poor or no results, high acquisition cost) when the review clearly ties them to ads, e.g. campaigns or ad spend. "No sales" or "no results" with no ads context is too general to place. | 2262040, 2356238, 2221126 | ~7 |
 | M3 | Marketing support and other | Support about ads, and marketing problems that fit no category above. | — | 0 |
 
-## General
+## General & app setup
 
-Problems where the review gives no context to tell the area.
+Problems with the app itself and with linking Shopify to TikTok accounts (TikTok Business
+Center (BC), TikTok Ads Manager (TTAM), TikTok accounts), which can affect ads, shop or both,
+and problems whose review doesn't show whether they are about TikTok Shop or ads.
 
 | ID | Category | Definition | Example reviews | Est. snippets |
 | --- | --- | --- | --- | ---: |
+| A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins, and TikTok Business Center (advertiser) business verification that blocks linking. | 2130484, 2226869, 2264906 | ~22 |
+| A2 | App errors and installation | The app fails to install, load or run: error messages, stuck configuration, unsupported or outdated app warnings, slow performance. | 2213053, 2041833, 2230688 | ~11 |
+| A3 | Setup complexity and interface | Onboarding with too many steps or unclear instructions, and interface problems: cluttered or confusing layout, layout bugs, wrong language shown. Includes "too complex" with no specific failure, whichever system; Seller Center banner or deal-prompt clutter is S8. | 2271284, 2349503, 2165086 | ~19 |
 | G1 | Support, area unclear | Support complaints where the review doesn't show whether the problem is about TikTok Shop or ads. Brief or general ones count too ("no customer support"): they route to the support team. | 1927514, 2000895, 1920864 | ~12 |
-| G2 | Unwanted emails | Too many, irrelevant or foreign-language emails from TikTok. | 2338088, 2348037 | ~3 |
-| G3 | Other general issue | Anything else with no area, including data-privacy concerns with no area context, even vague ones. | — | ~1 |
+| G3 | Other general issue | Anything in this area that fits no category above: other app or setup problems, unwanted or foreign-language emails from TikTok, data-privacy concerns with no area context (even vague ones). | 2288779 | ~5 |
