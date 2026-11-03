@@ -27,9 +27,13 @@ follow.
   Germany, though, that is not a MUST! Then there are other error messages as well." (review
   likely 2248767). HRA is a German commercial register number many small businesses legally
   don't have; both BC and Seller Center can ask for company registration data. Unlike the
-  example above, it does not even say "from Shopify". Owner could not tell the system. Open
-  question: does the "no shop signal → A1" default apply here, or should such reviews stay
-  Unsure until the rule covers "no signal at all"?
+  example above, it does not even say "from Shopify". Owner could not tell the system.
+- **#1 refinement (owner, Nov 2):** the wording "business account" is itself a signal for
+  BC / TikTok For Business: Seller Center merchants tend to say seller account, shop or store.
+  So the A1 default needs a signal (e.g. "business account", connecting from Shopify).
+  Verification with **no system signal at all** (like the HRA review) is a separate case,
+  rule still open: ignore (has problem, no category), mark Unsure, or a fixed default
+  (S1 or A1). Count these after labeling before deciding.
 - **#3:** "Awful app, too busy and confusing, bombarded with ads… always asking you to give
   product away free to influencers… flashy banners… deals deals deals" (review 2073645).
   Banners, creator samples and deals point to Seller Center.
