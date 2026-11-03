@@ -1,13 +1,16 @@
 """Build the Excel sheet the owner uses to hand-label the evaluation set.
 
-All dev and test reviews are shuffled into one list with no split column, so both are
-labeled the same way. Star ratings are hidden, because the classifier does not see them
-either. Non-English reviews get an English translation (Sonnet, translation only).
+Reviews are shuffled with no split column, so dev and test are labeled the same way, and
+earlier labels are never shown. Star ratings are hidden, because the classifier does not
+see them either. Non-English reviews get an English translation (Sonnet, translation only).
 
 Usage:
-  python src/build_label_sheet.py
+  python src/build_label_sheet.py                       # v1 sheet: dev + test (done Nov 2)
+  python src/build_label_sheet.py --sets test --seed 20261104 \
+      --out eval/label_sheet_test_v2.xlsx               # blank re-label of the test set
 """
 
+import argparse
 import csv
 import random
 import re
@@ -21,7 +24,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
-SET_PATHS = [ROOT / "eval" / "dev_set_ids.csv", ROOT / "eval" / "test_set_ids.csv"]
+SET_PATHS = {"dev": ROOT / "eval" / "dev_set_ids.csv", "test": ROOT / "eval" / "test_set_ids.csv"}
 CATEGORIES_PATH = ROOT / "docs" / "categories_v3.md"
 OUT_PATH = ROOT / "eval" / "label_sheet_v1.xlsx"
 TRANSLATION_MODEL = "claude-sonnet-5-5"
@@ -49,28 +52,37 @@ def load_categories() -> list[dict]:
 
 
 def load_rules() -> list[str]:
+    """Numbered rules and their sub-points, one entry per line, as in the prompt."""
     text = CATEGORIES_PATH.read_text()
     block = text.split("## Placement rules", 1)[1].split("\n## ", 1)[0]
-    rules, current = [], None
+    rules = []
     for line in block.splitlines():
-        if line.startswith("- "):
-            current = line[2:].strip()
-            rules.append(current)
-        elif line.startswith("  ") and rules:
-            rules[-1] += " " + line.strip()
+        stripped = line.strip()
+        if re.match(r"(\d+\.|- )", line):
+            rules.append(stripped)
+        elif re.match(r"\s+- ", line):
+            rules.append("      • " + stripped[2:])
+        elif stripped and rules:
+            rules[-1] += " " + stripped
     # Rules about the classifier's own behavior do not apply to human labelers.
     return [re.sub(r"\*\*(.+?)\*\*", r"\1", r) for r in rules if "classifier" not in r]
 
 
 def main():
-    if OUT_PATH.exists():
-        sys.exit(f"{OUT_PATH} already exists; rename or remove it before rebuilding.")
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--sets", default="dev,test", help="comma-separated: dev, test")
+    parser.add_argument("--out", default=str(OUT_PATH))
+    parser.add_argument("--seed", type=int, default=SEED)
+    args = parser.parse_args()
+    out_path = Path(args.out)
+    if out_path.exists():
+        sys.exit(f"{out_path} already exists; rename or remove it before rebuilding.")
 
     ids = []
-    for path in SET_PATHS:
-        with path.open() as f:
+    for name in args.sets.split(","):
+        with SET_PATHS[name.strip()].open() as f:
             ids += [int(r["review_id"]) for r in csv.DictReader(f)]
-    random.Random(SEED).shuffle(ids)
+    random.Random(args.seed).shuffle(ids)
 
     conn = sqlite3.connect(DB_PATH)
     rows = {}
@@ -101,16 +113,18 @@ def main():
         ("How to label", True),
         ("", False),
         ("1. Go to the Labels sheet. Read each review (and the English translation if there is one).", False),
-        ("2. Has problem?  Yes if the review reports at least one concrete problem. No for praise, "
-         "thanks, or vague negativity with no concrete problem (e.g. \"bad app\").", False),
+        ("2. Has problem?  Yes if the review reports a problem as defined in rule 1 below (specific "
+         "enough to give a PM a to-do), or any support complaint or data-privacy concern (rules 2-3). "
+         "No for praise, thanks, or general complaints with no detail.", False),
         ("3. Category 1-3: if Yes, pick every category the review belongs to (up to 3). Use the "
-         "Categories sheet. Leave empty if No, or if the problem has too little information to place.", False),
+         "Categories sheet. If more than 3 apply, write the rest in Notes. Leave empty if No, or if "
+         "the problem has too little information to place.", False),
         ("4. Unsure? Mark Yes when you are not confident; add a short note on why.", False),
         ("5. Decide from the review text only. Star ratings are hidden on purpose.", False),
         ("6. Label on your own judgment. Do not check what a model would say.", False),
         ("", False),
         ("Placement rules", True),
-    ] + [(f"- {r}", False) for r in load_rules()]
+    ] + [(r, False) for r in load_rules()]
     for i, (text, bold) in enumerate(lines, start=1):
         cell = guide.cell(row=i, column=1, value=text)
         cell.font = Font(bold=bold, size=14 if bold and i == 1 else 11)
@@ -175,9 +189,9 @@ def main():
     ref.freeze_panes = "A2"
 
     wb.active = wb.index(ws)
-    wb.save(OUT_PATH)
+    wb.save(out_path)
     translated = sum(1 for i in ids if not rows[i][1])
-    print(f"Wrote {OUT_PATH}: {len(ids)} reviews ({translated} translated), "
+    print(f"Wrote {out_path}: {len(ids)} reviews ({translated} translated), "
           f"{len(categories)} categories")
 
 
