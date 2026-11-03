@@ -1,0 +1,7 @@
+model: claude-haiku-5-5
+prompt_version: classify-v4+fewshot-v1
+prompt_hash: 723f7ec29cb8
+effort: default (not set)
+set: dev
+prompt source: categories_v3.md
+examples: eval/fewshot_examples_v1.json

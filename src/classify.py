@@ -10,6 +10,7 @@ is stored with the model, prompt version and prompt hash, so re-runs never pay t
 
 Usage:
   python src/classify.py --set dev --experiment C1
+  python src/classify.py --set dev --experiment C3 --examples eval/fewshot_examples_v1.json
   # Re-run a saved prompt to measure run-to-run noise (the repeat number forces fresh calls):
   python src/classify.py --set dev --experiment C2a-r2 \
       --prompt-file eval/experiments/C2/prompt.txt --prompt-version classify-v2 --repeat 2
@@ -18,6 +19,7 @@ Usage:
 import argparse
 import csv
 import hashlib
+import json
 import re
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
@@ -34,7 +36,7 @@ DB_PATH = ROOT / "data" / "reviews.db"
 CATEGORIES_PATH = ROOT / "docs" / "categories_v3.md"
 SET_PATHS = {"dev": ROOT / "eval" / "dev_set_ids.csv", "test": ROOT / "eval" / "test_set_ids.csv"}
 MODEL = "claude-haiku-5-5"
-PROMPT_VERSION = "classify-v3"
+PROMPT_VERSION = "classify-v4"
 WORKERS = 4
 
 CategoryId = Literal["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8",
@@ -90,6 +92,22 @@ def build_prompt() -> str:
     return f"{INTRO}\n\n# Rules\n\n{rules}\n\n# Categories\n\n" + "\n\n".join(sections)
 
 
+def examples_block(path: Path) -> tuple[str, str]:
+    """Format fixed few-shot examples (the same for every review) as a prompt section."""
+    data = json.loads(path.read_text())
+    parts = ["# Examples",
+             "Worked examples showing how the rules apply. Use them to understand the rules, "
+             "not as a list to match word for word."]
+    for ex in data["examples"]:
+        cats = ", ".join(ex["categories"]) if ex["categories"] else "none"
+        parts.append(
+            f"<review id=\"{ex['review_id']}\">\n{ex['text']}\n</review>\n"
+            f"has_problem: {'true' if ex['has_problem'] else 'false'}; categories: {cats}\n"
+            f"Why: {ex['why']}"
+        )
+    return "\n\n".join(parts), data["version"]
+
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS classifications (
     review_id      INTEGER NOT NULL,
@@ -117,6 +135,7 @@ def main():
     parser.add_argument("--prompt-file", help="use this saved prompt instead of building one now")
     parser.add_argument("--prompt-version", help="version label for --prompt-file")
     parser.add_argument("--repeat", type=int, help="repeat number, to re-run the same prompt")
+    parser.add_argument("--examples", help="JSON file of fixed few-shot examples to append")
     args = parser.parse_args()
 
     if args.prompt_file:
@@ -127,6 +146,10 @@ def main():
     else:
         prompt = build_prompt()
         version = PROMPT_VERSION
+    if args.examples:
+        block, ex_version = examples_block(Path(args.examples))
+        prompt = f"{prompt}\n\n{block}"
+        version = f"{version}+{ex_version}"
     if args.repeat:
         version = f"{version}-r{args.repeat}"
     prompt_hash = hashlib.sha256(prompt.encode()).hexdigest()[:12]
@@ -137,6 +160,7 @@ def main():
         f"model: {MODEL}\nprompt_version: {version}\nprompt_hash: {prompt_hash}\n"
         f"effort: default (not set)\nset: {args.set}\n"
         f"prompt source: {args.prompt_file or CATEGORIES_PATH.name}\n"
+        f"examples: {args.examples or 'none'}\n"
     )
 
     with SET_PATHS[args.set].open() as f:
