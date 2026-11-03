@@ -15,7 +15,7 @@ follow.
 | # | Ambiguity | Why it is hard | Current rule or decision | Status |
 | --- | --- | --- | --- | --- |
 | 1 | **Verification: TikTok Shop Seller Center or Business Center (BC)?** | Both ask merchants to upload business documents and both can reject or loop. Merchants say "business account" for either. | No mention of a shop, seller or selling → BC verification → **A1 Account connection and login** (it blocks linking accounts from Shopify). Shop signals → **S1**. Owner's experience: BC verification is complex and blocks many merchants. | Decided and written into `docs/categories_v1.md` (Nov 2) |
-| 2 | **Catalog sync: TikTok Shop catalog or ads catalog?** | The plugin syncs products to both: listings for TikTok Shop and a marketing catalog for ads. Merchants just say "catalog" or "products don't sync". | No sign of ads vs shop → **TikTok Shop** (S4); clear ads context (catalog ads, shopping ads) → **M1**. Already in `docs/categories_v1.md`. | Rule exists; watch how often it is used |
+| 2 | **Catalog sync: TikTok Shop catalog or ads catalog?** | The plugin syncs products to both: listings for TikTok Shop and a marketing catalog for ads. Merchants just say "catalog" or "products don't sync". | No sign of ads vs shop → **TikTok Shop** (S4); clear ads context (catalog ads, shopping ads) → **M1**. Already in `docs/categories_v1.md`. | Confirmed after labeling (Nov 2): keep the TikTok Shop default |
 | 3 | **UI complaints: plugin interface or Seller Center interface?** | "Too busy", "confusing", "flashy banners" can describe either. | Owner's product knowledge: the plugin is a low-frequency sync tool with little promotional content; promotions, banners, creator collaborations and payouts live in Seller Center. Banner / promotion complaints → **TikTok Shop**. Plain interface complaints with no other signal: **no rule yet**. | Decided and written into `docs/categories_v1.md` (Nov 2): Seller Center banner / ad / deal-prompt clutter → S8; all other UI and "too complex" complaints → A3, whichever system; cannot connect an account → A1 |
 
 ## Examples
@@ -56,7 +56,7 @@ follow.
   They go into the classifier prompt when it is built (C1). `src/assign_areas.py` (areas-v2)
   still says verification → TikTok Shop; it was only used to build the categories and is
   superseded by `docs/categories_v1.md`.
-- Still open: whether "both when unclear" also replaces the catalog default (TikTok Shop).
+- Decided Nov 2: catalog sync with no ads-or-shop signal keeps the TikTok Shop default (S4); "both when unclear" applies only to verification.
 - Post-labeling UI review (Nov 2): the owner re-checked 11 reviews mentioning interface or
   complexity; A3 added to 2066730 and 2165086, others kept. All label changes are logged in
   `eval/label_changes.csv` and applied by `src/export_labels.py`.
