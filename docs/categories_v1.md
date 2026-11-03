@@ -4,7 +4,7 @@ Status: **frozen**, Nov 2, 2026. Any change creates v2 and requires re-running t
 classification evaluation (PRD §5.4, §6).
 
 Clarified Nov 2, 2026, after hand-labeling and before any classifier run: placement rules
-and the S1 / A1 definitions were made explicit for boundaries found while labeling. No
+and the S1 / A1 / A3 / S8 definitions were made explicit for boundaries found while labeling. No
 category was added, removed or renamed. Details: `eval/labeling-notes.md`.
 
 Built from 200 problem snippets (526 reviews, test set excluded): snippets were assigned to
@@ -34,6 +34,14 @@ run; the classifier recounts.
     Business Center (advertiser) verification, A1. Seller Center merchants rarely say
     "business account".
   - No signal at all for which system: both S1 and A1, so both owners see it.
+- Interface and ease-of-use complaints:
+  - Clearly about Seller Center's own interface (too many banners, ads, prompts pushing
+    discounts or deals): S8. Discounts or free shipping actually applied without consent
+    are S6, not an interface complaint.
+  - Everything else, including "too complex" or "too many steps" with no specific failure,
+    whichever system: A3. The install flow links many accounts (BC, TikTok account, TTAM,
+    TT4B), so complexity is a UI / UX problem.
+  - A merchant who says they cannot connect an account: A1, not A3.
 - A problem with too little information to place anywhere is ignored, not categorized.
 - A review can belong to more than one category, in one or more areas.
 - A category name the classifier invents is retried once, then filed under the "Other"
@@ -50,7 +58,7 @@ run; the classifier recounts.
 | S5 | Orders, shipping and fulfilment | Orders or tracking numbers not syncing, missing order data, shipping options and delivery status problems, orders auto-cancelled. | 1971469, 2273299, 2308537 | ~9 |
 | S6 | Payouts and seller-funded promotions | Payout holds, delays and deductions; discounts, free shipping or creator samples pushed on sellers without consent. | 1957738, 2330462, 2019931 | ~7 |
 | S7 | Shop support | TikTok Shop support that is slow, bot-only, scripted or unable to resolve a shop problem. | 2152947, 2219697, 2165086 | ~25 |
-| S8 | Other TikTok Shop issue | Shop problems that fit no category above, e.g. checkout confusion, store reviews not shown on TikTok, no Shopify Collective support, Seller Center unstable. | 2302808, 2329944, 2048994 | ~5 |
+| S8 | Other TikTok Shop issue | Shop problems that fit no category above, e.g. checkout confusion, store reviews not shown on TikTok, no Shopify Collective support, Seller Center unstable, Seller Center cluttered with banners, ads or deal prompts. | 2302808, 2329944, 2048994 | ~5 |
 
 ## App & account setup
 
@@ -63,7 +71,7 @@ that fails, it is the plugin's own defect, whatever the merchant's goal.
 | --- | --- | --- | --- | ---: |
 | A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins, and TikTok Business Center (advertiser) business verification that blocks linking. | 2130484, 2226869, 2264906 | ~22 |
 | A2 | App errors and installation | The app fails to install, load or run: error messages, stuck configuration, unsupported or outdated app warnings, slow performance. | 2213053, 2041833, 2230688 | ~11 |
-| A3 | Setup complexity and interface | Onboarding with too many steps or unclear instructions, and interface problems: cluttered or confusing layout, layout bugs, wrong language shown. | 2271284, 2073645, 2349503 | ~19 |
+| A3 | Setup complexity and interface | Onboarding with too many steps or unclear instructions, and interface problems: cluttered or confusing layout, layout bugs, wrong language shown. Includes "too complex" with no specific failure, whichever system; Seller Center banner or deal-prompt clutter is S8. | 2271284, 2073645, 2349503 | ~19 |
 | A4 | App and setup support | Support that is slow or unable to help with an app or account connection problem, or cannot be reached from the app. | 2156645, 2276915 | ~2 |
 | A5 | Other app and setup issue | App or setup problems that fit no category above. | — | ~1 |
 
