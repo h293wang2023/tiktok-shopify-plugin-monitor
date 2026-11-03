@@ -22,6 +22,8 @@ follow.
 
 | 5 | **Vague data-privacy concerns** | "You hand over customer data to who knows who" names no feature, so the actionability rule would filter it out. | **Privacy exception** (owner, Nov 3): every data-privacy concern counts, even vague, because the privacy and legal teams need to know. Clearly about TikTok Shop → S8; no area context → G3. Labels changed: 2235882 → Yes G3; 2066730 + S8. | Decided and written into `docs/categories_v1.md` |
 
+| 6 | **Category examples vs labels** | S8's definition used "checkout confusion" and "store reviews not shown on TikTok" as examples, taken from two dev reviews the owner had labeled No. C1 flagged both as S8, following the definition. | Owner kept the examples and aligned the labels (Nov 3): 2302808 and 2329944 → Yes S8. Lesson: examples in a definition teach the model; they must match the labels. | Done |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]

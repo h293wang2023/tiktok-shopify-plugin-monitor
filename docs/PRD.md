@@ -161,7 +161,7 @@ Every model and prompt change is scored against hand-labeled data, one change at
 - Labeled by human, not by a model, using a prepared sheet. Dev and test are shuffled together with no split column, and star ratings are hidden, as they are from the classifier.
 - Labels are set before seeing any model output, to avoid leaning toward the model's answers.
 - Labels change only when they break a written rule, never because a model's answer sounds convincing. Every change is logged with its reason (`eval/label_changes.csv`); the experiments read the resulting answer key (`eval/labels_v1.csv`).
-- Status (Nov 3, 2026): labeled. 61 of 200 reviews report a problem: 45 in dev, 16 in test. With 16 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
+- Status (Nov 3, 2026): labeled. 63 of 200 reviews report a problem: 47 in dev, 16 in test. With 16 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
 
 **Summary set (Layer 3)**
 
