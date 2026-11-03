@@ -1,7 +1,12 @@
-# Category list v1
+# Category list v2
 
-Status: **frozen**, Nov 2, 2026. Any change creates v2 and requires re-running the
-classification evaluation (PRD §5.4, §6).
+Status: **v2, frozen** Nov 3, 2026. Any change creates a new version and requires
+re-running the classification evaluation (PRD §5.4, §6).
+
+Changes from v1 (frozen Nov 2): A4 "App and setup support" merged into G1, which now holds
+support complaints that don't show whether they are about TikTok Shop or ads. A4 had no
+labels in the evaluation set, and C1's two A4 predictions were both wrong. Other IDs are
+unchanged (A5 keeps its ID), so no labels had to be renumbered. 18 categories.
 
 Clarified Nov 2, 2026, after hand-labeling and before any classifier run: placement rules
 (including what counts as a problem, with support and data-privacy exceptions) and the
@@ -35,8 +40,8 @@ run; the classifier recounts.
 4. Every problem goes to one of four areas: **Marketing**, **TikTok Shop**,
    **App & account setup**, **General**. Each area has its own categories.
 5. Decide the area from the whole review, not one sentence alone.
-6. Support complaints go to the support category of the area they are about. Support with no
-   context goes to General.
+6. Support complaints: about TikTok Shop → S7; about ads → M3; the review doesn't show
+   which → G1.
 7. The plugin is a low-frequency data-sync tool. High-frequency operational features live in
    TikTok Shop Seller Center: promotions and deals, promotional banners, creator or affiliate
    collaborations, payouts. Complaints about these go to TikTok Shop, even when the merchant
@@ -74,7 +79,7 @@ run; the classifier recounts.
 | S4 | Product sync and mapping | Products, images or inventory failing to sync to TikTok Shop, no way to choose which products sync, manual or broken product mapping, duplicates, extra product data to re-enter. | 2116517, 2290585, 2327003 | ~16 |
 | S5 | Orders, shipping and fulfilment | Orders or tracking numbers not syncing, missing order data, shipping options and delivery status problems, orders auto-cancelled. | 1971469, 2273299, 2308537 | ~9 |
 | S6 | Payouts and seller-funded promotions | Payout holds, delays and deductions; discounts, free shipping or creator samples pushed on sellers without consent. | 1957738, 2330462, 2019931 | ~7 |
-| S7 | Shop support | TikTok Shop support that is slow, bot-only, scripted or unable to resolve a shop problem. | 2152947, 2219697, 2165086 | ~25 |
+| S7 | Shop support | TikTok Shop support that is slow, bot-only, scripted or unable to resolve a shop problem. | 2152947, 2219697, 2276915 | ~25 |
 | S8 | Other TikTok Shop issue | Shop problems that fit no category above, e.g. checkout confusion, store reviews not shown on TikTok, no Shopify Collective support, Seller Center unstable, Seller Center cluttered with banners, ads or deal prompts, data-privacy concerns about TikTok Shop. | 2302808, 2329944, 2048994 | ~5 |
 
 ## App & account setup
@@ -89,7 +94,6 @@ that fails, it is the plugin's own defect, whatever the merchant's goal.
 | A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins, and TikTok Business Center (advertiser) business verification that blocks linking. | 2130484, 2226869, 2264906 | ~22 |
 | A2 | App errors and installation | The app fails to install, load or run: error messages, stuck configuration, unsupported or outdated app warnings, slow performance. | 2213053, 2041833, 2230688 | ~11 |
 | A3 | Setup complexity and interface | Onboarding with too many steps or unclear instructions, and interface problems: cluttered or confusing layout, layout bugs, wrong language shown. Includes "too complex" with no specific failure, whichever system; Seller Center banner or deal-prompt clutter is S8. | 2271284, 2073645, 2349503 | ~19 |
-| A4 | App and setup support | Support that is slow or unable to help with an app or account connection problem, or cannot be reached from the app. | 2156645, 2276915 | ~2 |
 | A5 | Other app and setup issue | App or setup problems that fit no category above. | — | ~1 |
 
 ## Marketing
@@ -109,6 +113,6 @@ Problems where the review gives no context to tell the area.
 
 | ID | Category | Definition | Example reviews | Est. snippets |
 | --- | --- | --- | --- | ---: |
-| G1 | Support with no context | Support complaints where the review does not say what the problem was about. Brief or general ones count too ("no customer support"): they route to the support team. | 1927514, 2000895, 1920864 | ~12 |
+| G1 | Support, area unclear | Support complaints where the review doesn't show whether the problem is about TikTok Shop or ads. Brief or general ones count too ("no customer support"): they route to the support team. | 1927514, 2000895, 1920864 | ~12 |
 | G2 | Unwanted emails | Too many, irrelevant or foreign-language emails from TikTok. | 2338088, 2348037 | ~3 |
 | G3 | Other general issue | Anything else with no area, including data-privacy concerns with no area context, even vague ones. | — | ~1 |

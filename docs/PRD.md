@@ -66,16 +66,16 @@ This project measures model quality rather than business outcomes. Targets are s
 - Break each problem review into one short snippet per problem (a review about pixel and catalog becomes two snippets), group similar snippets together, then review each group by hand. The groups are only a starting point: the final list is set by product judgment, merging, splitting, or renaming groups as needed.
 - Categories sit under four product areas: **Marketing** (TikTok ads through the app: pixel, catalog for ads, ad creation and results), **TikTok Shop** (shop creation, verification, listings, product and order sync, payouts, policy), **App & account setup** (the app itself and linking Shopify to TikTok accounts, which can affect ads, shop or both), and **General** (problems whose review gives no context to tell the area).
 - Name each group. Each category gets a one-line definition and 2–3 example reviews.
-- Each area has its own support category and its own "Other" category for problems that fit nowhere else.
-- The v1 list (19 categories, frozen Nov 2, 2026) and its placement rules are in `docs/categories_v1.md`.
+- Support has three categories: TikTok Shop support, ads support, and support where the review doesn't show which. Each area has its own "Other" category for problems that fit nowhere else.
+- The current list is v2 (18 categories, frozen Nov 3, 2026), with its placement rules, in `docs/categories_v2.md`. v1 (19 categories, Nov 2) had a separate app-support category, merged into "support, area unclear" because it held no reviews.
 - Once set, the category list is fixed. Any change creates a new version and requires re-testing.
 - If the MVP window (the latest 18 weeks) has too few problem reviews to form clear groups, also use 1–3★ reviews from the past 12 months when building the groups. This does not change which reviews the pipeline classifies; older reviews are classified only as part of the evaluation set (§6).
 
 **5. Classify each review (AI)**
 
 - **Step 1:** Does the review report a concrete problem? A problem must be specific enough to give a PM a to-do: it names a feature, flow or product line and what went wrong. Praise, thanks and generic complaints with no detail ("bad app", "too complex", "no results yet") count as no problem, since the dashboard is for PMs and these give them nothing to act on. Exceptions: every support complaint counts, because the support team can act on it, and every data-privacy concern counts, even a vague one, because the privacy and legal teams need to know.
-- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. The full placement rules live in `docs/categories_v1.md` (one source, so the labels and the prompt never drift apart). The main ones:
-  - Decide the area from the whole review. Support complaints go to the support category of the area they are about; support with no context goes to General.
+- **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. The full placement rules live in `docs/categories_v2.md` (one source, so the labels and the prompt never drift apart). The main ones:
+  - Decide the area from the whole review. Support complaints go to Shop support or ads support when the review shows which; otherwise to "support, area unclear".
   - Seller Center operational features (promotions, banners, creator collaborations, payouts) go to TikTok Shop, even when the merchant says "this app".
   - Unclear cases have written defaults: catalog sync and account denials with no sign of ads go to TikTok Shop; business verification with no system signal goes to both the Shop and the account-connection category.
   - A problem with too little information to place anywhere is ignored.
@@ -240,7 +240,7 @@ The first year costs an estimated $15–20 in API fees, well within the $50 buil
 | Item | Volume | Cost |
 | --- | --- | --- |
 | MVP classification | \~1,500 reviews | \~$0.60 |
-| MVP summaries | 9 periods × up to 19 categories (empty categories skip the AI) | \~$1.60–2.60 |
+| MVP summaries | 9 periods × up to 18 categories (empty categories skip the AI) | \~$1.60–2.60 |
 | Experiments (classification) | \~10 runs × 200 reviews | \~$0.80 |
 | Experiments (summaries) | \~5 runs × 20 summaries, Sonnet and Haiku | \~$1.50 |
 | 12-month backfill | \~5,500 reviews + \~26 periods of summaries | \~$6 |

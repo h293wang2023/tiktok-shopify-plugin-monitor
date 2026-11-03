@@ -1,7 +1,7 @@
 # C1: Haiku baseline classifier
 
 - **Date:** Nov 3, 2026
-- **What changed:** baseline. Prompt `classify-v1` is generated from `docs/categories_v1.md`
+- **What changed:** baseline. Prompt `classify-v1` is generated from `docs/categories_v1.md` (now v2)
   (placement rules + category definitions, no examples); model `claude-haiku-5-5`, default
   effort; output schema constrains category IDs. See `config.txt` and `prompt.txt`.
 - **Set:** dev, 120 reviews (44 with a problem per the owner's labels). Test set not used.

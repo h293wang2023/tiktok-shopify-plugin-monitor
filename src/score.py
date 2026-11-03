@@ -22,7 +22,10 @@ DB_PATH = ROOT / "data" / "reviews.db"
 LABELS_PATH = ROOT / "eval" / "labels_v1.csv"
 REFERENCE_TRANSLATION = ("claude-sonnet-5-5", "translate-v2")
 AREAS = {"S": "TikTok Shop", "A": "App & account setup", "M": "Marketing", "G": "General"}
-CATEGORY_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "A1", "A2", "A3", "A4", "A5",
+# Categories retired in later list versions, mapped to where they went, so older runs
+# can be scored against the current answer key (v2 merged A4 into G1).
+RETIRED = {"A4": "G1"}
+CATEGORY_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "A1", "A2", "A3", "A5",
                   "M1", "M2", "M3", "G1", "G2", "G3"]
 
 
@@ -74,7 +77,8 @@ def main():
         (cfg["model"], cfg["prompt_version"], cfg["prompt_hash"]),
     ):
         if rid in labels:
-            preds[rid] = {"has_problem": bool(has_problem), "cats": set(filter(None, cats.split(";"))),
+            preds[rid] = {"has_problem": bool(has_problem),
+                          "cats": {RETIRED.get(c, c) for c in cats.split(";") if c},
                           "is_english": bool(is_english), "language": language,
                           "translation": translation}
     missing = sorted(set(labels) - set(preds))

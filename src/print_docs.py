@@ -105,7 +105,7 @@ def main():
         f"<b>Prompt version:</b> {html.escape(cfg.get('prompt_version', ''))} &nbsp; "
         f"<b>Hash:</b> {html.escape(cfg.get('prompt_hash', ''))} &nbsp; "
         f"<b>Effort:</b> {html.escape(cfg.get('effort', ''))}<br>"
-        "This is the system prompt sent to the model, generated from docs/categories_v1.md by "
+        "This is the system prompt sent to the model, generated from docs/categories_v2.md by "
         "src/classify.py. Each review is sent separately as "
         "<code>&lt;review id=\"…\"&gt;text&lt;/review&gt;</code>, and the answer must match the "
         "output schema: has_problem, categories (IDs from the list), is_english, language, "
@@ -125,10 +125,10 @@ def main():
         draft_hash = hashlib.sha256(draft.encode()).hexdigest()[:12]
         draft_header = (
             "<h1>Classifier prompt — current draft</h1>"
-            f"<div class='meta'>Printed {today}, built from docs/categories_v1.md and "
+            f"<div class='meta'>Printed {today}, built from docs/categories_v2.md and "
             "src/classify.py as they are now. Not yet run.</div>"
             f"<div class='box'><b>Hash:</b> {draft_hash}. Rules are numbered so changes can be "
-            "referred to by number; the numbers come from docs/categories_v1.md.</div>"
+            "referred to by number; the numbers come from docs/categories_v2.md.</div>"
         )
         draft = draft.replace("\n# ", "\n## ").replace("\n## Area: ", "\n### Area: ")
         to_pdf(draft, "Prompt draft", "prompt-draft.pdf", draft_header)

@@ -26,7 +26,7 @@ have not been measured yet are marked as such.
 | 5. Change the axis | Dropped "plugin issue vs not a plugin issue"; reorganized by business line, matching team ownership | 4 areas: Marketing, TikTok Shop, App & account setup, General |
 | 6. Write edge cases as rules | Support goes to the area it is about; catalog sync and account denials with no sign of ads default to Shop; no-information problems are ignored | Haiku area assignment v1 → v2 fixed "influencer samples" landing in Marketing because of the word "marketing" |
 | 7. Design where data is thin | Marketing categories defined top-down from feature areas | Only 11 Marketing snippets |
-| 8. Freeze | Versioned v1 list with definitions, examples and placement rules (`docs/categories_v1.md`) | 19 categories; ~$0.15 API cost for the whole phase |
+| 8. Freeze | Versioned v1 list with definitions, examples and placement rules (now `docs/categories_v2.md`) | 19 categories; ~$0.15 API cost for the whole phase |
 
 Not yet measured: classifier accuracy against the taxonomy (next step: hand-labeled evaluation
 set, experiment C1).
@@ -231,7 +231,7 @@ I choose models by the cost of their errors, not by defaulting to the cheapest. 
 | 5. UI: plugin or Seller Center? | Product knowledge settled it: the plugin is a low-frequency sync tool; banners, deal prompts, creator collaborations and payouts live in Seller Center | Banner / ad / deal-prompt clutter → S8; other UI and "too complex" → A3; "cannot connect my account" → A1 |
 | 6. What counts as a problem? | A rough check of Haiku's snippet output against the dev labels flagged 14 reviews the owner had labeled No, mostly one vague line ("too complex", "no results so far", "good, but no sale recorded") | ~93% recall, ~75% precision on has-problem (informal, not the classifier) |
 | 7. Actionability rule | A problem must give a PM a to-do: a feature or product line plus what went wrong. Generic complaints are filtered out. Exception: every support complaint counts, because the support team can act on it | 44 of 100 low-star reviews had no actionable problem; 4 of 100 high-star reviews did |
-| 8. Write it down, keep it honest | Rules added to `docs/categories_v1.md` as a dated clarification before any classifier run; existing labels re-checked against each new rule by the owner, item by item; every change logged with its reason | 8 logged label changes (2 changed to No); 1 label marked Unsure; final answer key: 60 problem reviews (dev 44, test 16) |
+| 8. Write it down, keep it honest | Rules added to the category list (now `docs/categories_v2.md`) as a dated clarification before any classifier run; existing labels re-checked against each new rule by the owner, item by item; every change logged with its reason | 8 logged label changes (2 changed to No); 1 label marked Unsure; final answer key: 60 problem reviews (dev 44, test 16) |
 
 Not yet measured: the classifier's accuracy against this answer key (experiment C1).
 

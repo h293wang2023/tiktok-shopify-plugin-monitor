@@ -1,6 +1,6 @@
 """Classify reviews against the frozen category list (Haiku).
 
-The prompt is built from docs/categories_v1.md (placement rules, area descriptions and
+The prompt is built from docs/categories_v2.md (placement rules, area descriptions and
 category definitions), so the labels and the classifier follow one written source. The
 model sees only the review ID and text: no star rating, store name or country. Category
 IDs are constrained by the output schema, so the model cannot invent a category.
@@ -28,14 +28,14 @@ from pydantic import BaseModel
 
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
-CATEGORIES_PATH = ROOT / "docs" / "categories_v1.md"
+CATEGORIES_PATH = ROOT / "docs" / "categories_v2.md"
 SET_PATHS = {"dev": ROOT / "eval" / "dev_set_ids.csv", "test": ROOT / "eval" / "test_set_ids.csv"}
 MODEL = "claude-haiku-5-5"
-PROMPT_VERSION = "classify-v1"
+PROMPT_VERSION = "classify-v2"
 WORKERS = 4
 
 CategoryId = Literal["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8",
-                     "A1", "A2", "A3", "A4", "A5", "M1", "M2", "M3", "G1", "G2", "G3"]
+                     "A1", "A2", "A3", "A5", "M1", "M2", "M3", "G1", "G2", "G3"]
 
 
 class Classification(BaseModel):
