@@ -73,7 +73,7 @@ This project measures model quality rather than business outcomes. Targets are s
 
 **5. Classify each review (AI)**
 
-- **Step 1:** Does the review report a concrete problem? Praise, thanks and vague negativity with no concrete problem ("bad app") count as no problem.
+- **Step 1:** Does the review report a concrete problem? A problem must be specific enough to give a PM a to-do: it names a feature, flow or product line and what went wrong. Praise, thanks and generic complaints with no detail ("bad app", "too complex", "no results yet") count as no problem, since the dashboard is for PMs and these give them nothing to act on. Exception: every support complaint counts, because the support team can act on it.
 - **Step 2:** If yes, which categories does it belong to? A review can belong to more than one, in one or more areas. Placement rules:
   - Decide the area from the whole review.
   - Support complaints go to the support category of the area they are about; support with no context goes to General.

@@ -1,7 +1,9 @@
-date,review_id,split,before,after,decided_by,reason
-2026-11-02,2051727,dev,S1;S3;S4,S1;S3;S4;S7,owner,"Owner's note: also a TikTok Shop support problem; 3 category columns were full"
-2026-11-02,2066730,test,S4;S3;S2,S4;S3;S2;S7,owner,"Owner's note: support issue on the shop side also exists; 3 category columns were full"
-2026-11-02,2066730,test,S4;S3;S2;S7,S4;S3;S2;S7;A3,owner,"Post-labeling UI review: 'Seller Centre is a nightmare to use... poorly designed... super complicated' is a UI / UX complaint"
-2026-11-02,2165086,dev,A1;M3,A1;M3;A3,owner,"Post-labeling UI review: 'a completely frustrating and poorly designed experience' when connecting from Shopify is a UI / UX complaint"
-2026-11-02,2073645,dev,S6;G2,S6;G2;S8,owner,"UI rule: 'flashy banners', ads and deal prompts are Seller Center interface clutter (S8)"
-2026-11-02,2123094,test,G1,G1;A3,owner,"UI rule: 'this app is way more complex than it needs to be to properly setup' is a complexity complaint with no specific failure (A3)"
+date,review_id,split,before,after,has_problem_after,decided_by,reason
+2026-11-02,2051727,dev,S1;S3;S4,S1;S3;S4;S7,,owner,Owner's note: also a TikTok Shop support problem; 3 category columns were full
+2026-11-02,2066730,test,S4;S3;S2,S4;S3;S2;S7,,owner,Owner's note: support issue on the shop side also exists; 3 category columns were full
+2026-11-02,2066730,test,S4;S3;S2;S7,S4;S3;S2;S7;A3,,owner,Post-labeling UI review: 'Seller Centre is a nightmare to use... poorly designed... super complicated' is a UI / UX complaint
+2026-11-02,2165086,dev,A1;M3,A1;M3;A3,,owner,Post-labeling UI review: 'a completely frustrating and poorly designed experience' when connecting from Shopify is a UI / UX complaint
+2026-11-02,2073645,dev,S6;G2,S6;G2;S8,,owner,"UI rule: 'flashy banners', ads and deal prompts are Seller Center interface clutter (S8)"
+2026-11-02,2123094,test,G1,G1;A3,,owner,UI rule: 'this app is way more complex than it needs to be to properly setup' is a complexity complaint with no specific failure (A3)
+2026-11-02,2162953,dev,A3,,No,owner,Actionability rule: 'could be better at explaining things' is a generic complaint with no PM to-do
+2026-11-02,2186082,dev,A3,,No,owner,"Actionability rule: 'everything needs improving, too complex, too many steps' is a generic complaint with no PM to-do"

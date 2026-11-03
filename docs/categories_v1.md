@@ -23,6 +23,9 @@ run; the classifier recounts.
   they do not say which product or what to fix. A specific problem that also mentions the
   interface in passing can get the UI category as well. (Owner, Nov 2, 2026; the dashboard
   is for PMs.)
+- Exception: every support complaint counts as a problem, even a one-liner like "no customer
+  support". It always has an owner to act on it, the support team, even when there is no
+  PM to-do.
 - Every problem goes to one of four areas: **Marketing**, **TikTok Shop**,
   **App & account setup**, **General**. Each area has its own categories.
 - Decide the area from the whole review, not one sentence alone.
@@ -100,6 +103,6 @@ Problems where the review gives no context to tell the area.
 
 | ID | Category | Definition | Example reviews | Est. snippets |
 | --- | --- | --- | --- | ---: |
-| G1 | Support with no context | Support complaints where the review does not say what the problem was about. | 1927514, 2000895, 1920864 | ~12 |
+| G1 | Support with no context | Support complaints where the review does not say what the problem was about. Brief or general ones count too ("no customer support"): they route to the support team. | 1927514, 2000895, 1920864 | ~12 |
 | G2 | Unwanted emails | Too many, irrelevant or foreign-language emails from TikTok. | 2338088, 2348037 | ~3 |
 | G3 | Other general issue | Anything else with no area, e.g. data privacy concerns. | 2235882 | ~1 |

@@ -1,7 +1,8 @@
 """Export the owner's hand labels from the Excel sheet into a CSV the experiments read.
 
 Checks every row (Yes/No filled, categories valid, no categories on "No" rows), then
-applies the owner's later label changes from eval/label_changes.csv in order. Each change
+applies the owner's later label changes from eval/label_changes.csv in order (categories,
+and optionally "has problem"). Each change
 must start from the label it records as "before", so changes are never applied twice or
 out of order. The sheet itself is left as the owner filled it.
 
@@ -65,6 +66,10 @@ def main():
                                 f"found '{row['categories']}'")
                 continue
             row["categories"] = change["after"]
+            if change.get("has_problem_after"):
+                row["has_problem"] = change["has_problem_after"]
+            if row["has_problem"] == "No" and row["categories"]:
+                problems.append(f"change for {change['review_id']}: No, but categories {row['categories']}")
             problems += [f"change for {change['review_id']}: unknown category {c}"
                          for c in change["after"].split(";") if c and c not in valid]
 
