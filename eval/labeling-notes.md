@@ -39,7 +39,9 @@ follow.
   one extra review in each list). Label both, note "no system signal" so these can be
   counted; no Unsure needed since the rule is explicit. Differs on purpose from support with
   no context (→ General only): a verification failure is a concrete problem someone has to
-  fix. Consequence: area counts overlap, so dashboard totals must count unique reviews. Open:
+  fix. Counts already overlap because a review can have up to 3 categories (owner's point);
+  this only extends the overlap across areas. Dashboard totals count unique reviews either
+  way. Open:
   whether "both when unclear" also replaces the catalog default (Shop) and covers plain UI
   complaints.
 - **#3:** "Awful app, too busy and confusing, bombarded with ads… always asking you to give
