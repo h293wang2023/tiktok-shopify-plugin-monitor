@@ -33,6 +33,8 @@ follow.
 
 | 11 | **Areas merged** (Nov 3) | A separate App & account setup area never showed how many plugin problems there are, because plugin problems already go to TikTok Shop or Marketing by the merchant's goal. A5, G2 and G3 held 1 label each. | Owner merged App & account setup and General into **General & app setup**, and A5 / G2 / G3 into G3 "Other general issue" → category list **v3** (3 areas, 16 categories). Labels changed: 2288779 A5 → G3; 2073645 G2 → G3. | Done |
 
+| 12 | **Rule conflict found in C2a errors** (Nov 3) | Rule 11 and A3 still said general "too complex" complaints go to A3, while rule 1 (written later the same day) said to filter them out; the labels followed rule 1, the prompt kept both. M2 counted "no results" as a complaint. C2a tagged 4 general complaints A3 and 1 "no results yet" M2. | Owner restated: a review that is general throughout is filtered; "too complex / too many steps" gets A3 only next to a specific problem with its own category. M2 counts only explicit poor ad performance (e.g. low performance, high acquisition cost); "no results yet" is not a complaint. Rule 1, rule 11, A3 and M2 rewritten. Lesson: when adding a rule, re-check older rules for conflicts. | Done; tested in C2b |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]

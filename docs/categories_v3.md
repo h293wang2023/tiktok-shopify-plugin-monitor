@@ -9,6 +9,12 @@ goal, so a separate plugin area never showed how many plugin problems there are.
 app issue), G2 (unwanted emails) and G3 merged into G3 "Other general issue". 3 areas,
 16 categories. Remaining IDs unchanged.
 
+Clarified Nov 3, 2026 (after C2a, before C2b; no category or label changed): rule 1, rule 11,
+A3 and M2 aligned. Before, rule 11 and A3 told the model to tag general "too complex"
+complaints as A3 while rule 1 said to filter them out, and M2 counted "no results" as a
+complaint. Now general complexity complaints are filtered unless they come with a specific
+problem, and only explicit poor ad performance counts for M2.
+
 Changes from v1 (frozen Nov 2): A4 "App and setup support" merged into G1, which now holds
 support complaints that don't show whether they are about TikTok Shop or ads. A4 had no
 labels in the evaluation set, and C1's two A4 predictions were both wrong. Other IDs are
@@ -33,8 +39,10 @@ run; the classifier recounts.
    it names a feature, flow or product line and what went wrong. Generic complaints with no
    detail ("too complex", "should be simpler", "no results", "no sales yet", "setup is a
    nightmare") count as no problem and are filtered out, because
-   they do not say which product or what to fix. A specific problem that also mentions the
-   interface in passing can get the UI category as well. (Owner, Nov 2, 2026; the dashboard
+   they do not say which product or what to fix. A review whose only complaint is general
+   ("too complex", "too many steps", "can't work it out") is filtered out. A review that
+   reports a specific problem and also says it was too complex or had too many steps gets
+   A3 as well (rule 11). (Owner, Nov 2, 2026; the dashboard
    is for PMs.)
 2. Exception: every support complaint counts as a problem, even a one-liner like "no customer
    support". It always has an owner to act on it, the support team, even when there is no
@@ -66,9 +74,12 @@ run; the classifier recounts.
    - Clearly about Seller Center's own interface (too many banners, ads, prompts pushing
      discounts or deals): S8. Discounts or free shipping actually applied without consent
      are S6, not an interface complaint.
-   - Everything else, including "too complex" or "too many steps" with no specific failure,
-     whichever system: A3. The install flow links many accounts (BC, TikTok account, TTAM,
-     TT4B), so complexity is a UI / UX problem.
+   - Specific interface problems, whichever system (a layout bug, a screen element that is
+     too small, wrong language shown, a named step that is confusing): A3.
+   - "Too complex" or "too many steps": A3 only when the same review also reports a specific
+     problem that has its own category. On their own they are filtered out (rule 1). The
+     install flow links many accounts (BC, TikTok account, TTAM, TikTok For Business), so
+     complexity alongside a real problem is a UI / UX signal.
    - A merchant who says they cannot connect an account: A1, not A3.
 12. A problem with too little information to place anywhere is ignored, not categorized.
 13. A review can belong to more than one category, in one or more areas.
@@ -97,7 +108,7 @@ product areas rather than clusters.
 | ID | Category | Definition | Example reviews | Est. snippets |
 | --- | --- | --- | --- | ---: |
 | M1 | Pixel and catalog issues | Pixel or event setup errors, conversions or sales not tracked, and problems with the product catalog used for ads (syncing, editing or deleting catalogs). | 1948915, 2044895 | ~3 |
-| M2 | Ad creation and performance | Creating and managing campaigns in the app (limited control vs Ads Manager, targeting options, minimum or fixed ad spend) and ad results (poor or no results, high acquisition cost) when the review clearly ties them to ads, e.g. campaigns or ad spend. "No sales" or "no results" with no ads context is too general to place. | 2262040, 2356238, 2221126 | ~7 |
+| M2 | Ad creation and performance | Creating and managing campaigns in the app (limited control vs Ads Manager, targeting options, minimum or fixed ad spend) and ad performance complaints only when the merchant explicitly says ads perform poorly (e.g. low performance, high acquisition cost). "No results yet" or "no sales yet" is not a complaint: the merchant may have just started. | 2262040, 2356238, 2221126 | ~7 |
 | M3 | Marketing support and other | Support about ads, and marketing problems that fit no category above. | — | 0 |
 
 ## General & app setup
@@ -110,6 +121,6 @@ and problems whose review doesn't show whether they are about TikTok Shop or ads
 | --- | --- | --- | --- | ---: |
 | A1 | Account connection and login | Connecting, linking, disconnecting or logging in to TikTok accounts from the Shopify store: connection errors, account not recognized, account linked to another store, repeated logins, and TikTok Business Center (advertiser) business verification that blocks linking. | 2130484, 2226869, 2264906 | ~22 |
 | A2 | App errors and installation | The app fails to install, load or run: error messages, stuck configuration, unsupported or outdated app warnings, slow performance. | 2213053, 2041833, 2230688 | ~11 |
-| A3 | Setup complexity and interface | Onboarding with too many steps or unclear instructions, and interface problems: cluttered or confusing layout, layout bugs, wrong language shown. Includes "too complex" with no specific failure, whichever system; Seller Center banner or deal-prompt clutter is S8. | 2271284, 2349503, 2165086 | ~19 |
+| A3 | Setup complexity and interface | Specific onboarding or interface problems: unclear instructions for a named step, cluttered or confusing layout, layout bugs, wrong language shown. "Too complex" or "too many steps" counts only alongside a specific problem with its own category (rule 11); Seller Center banner or deal-prompt clutter is S8. | 2271284, 2349503, 2165086 | ~19 |
 | G1 | Support, area unclear | Support complaints where the review doesn't show whether the problem is about TikTok Shop or ads. Brief or general ones count too ("no customer support"): they route to the support team. | 1927514, 2000895, 1920864 | ~12 |
 | G3 | Other general issue | Anything in this area that fits no category above: other app or setup problems, unwanted or foreign-language emails from TikTok, data-privacy concerns with no area context (even vague ones). | 2288779 | ~5 |
