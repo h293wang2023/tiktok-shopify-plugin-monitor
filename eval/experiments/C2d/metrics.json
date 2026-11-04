@@ -44,6 +44,21 @@
     "labeled": 81,
     "predicted": 76
   },
+  "team_reach_rate": {
+    "reached": 40,
+    "of": 44,
+    "rate": 0.909,
+    "rate_95ci": [
+      0.788,
+      0.964
+    ],
+    "not_reached": [
+      1977651,
+      2044895,
+      2352792,
+      2393695
+    ]
+  },
   "layer2_exact_category_match_when_both_yes": {
     "match": 35,
     "of": 44,

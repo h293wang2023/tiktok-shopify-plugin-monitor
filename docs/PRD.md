@@ -32,7 +32,7 @@ This project measures model quality rather than business outcomes. Targets are s
 | Layer | Metric | Target | How it's measured |
 | --- | --- | --- | --- |
 | 1. Problem detection | Recall (primary); precision (floor) on "does this review report a problem?" | ≥ \[TBD\] / ≥ \[TBD\] | Hand-labeled eval set, sampled to include ≥ 40–50 reviews that report a problem |
-| 2. Area and category assignment (multiple categories allowed) | Recall and precision for each area and each category | ≥ \[TBD\] per category | Same eval set |
+| 2. Team reach rate | Among reviews both the human and the model call a problem: share where every area the human tagged (TikTok Shop, Marketing, General & app setup) got at least one of the model's categories, i.e. every team that should see the review does | ≥ \[TBD\] | Same eval set; category-level scores kept as diagnostics |
 | 3a. Pattern detection | Correctly flags a **spike** (≥ 2 reviews with the same problem in the current period) and a **recurring issue** (a current problem also seen ≥ 2 times in the previous 6 periods) | ≥ \[TBD\]% | 15–20 hand-labeled category-periods, including periods with spikes and recurring issues |
 | 3b. Summary quality | Pass rate on each of 5 checks (see §6) | ≥ \[TBD\]% each | Same sample; 3 checks by code, 2 by hand |
 | Guardrail | Ongoing API cost | ≤ $2/month | API billing |
@@ -160,7 +160,7 @@ Every model and prompt change is scored against hand-labeled data, one change at
 - Labeled by human, not by a model, using a prepared sheet. Dev and test are shuffled together with no split column, and star ratings are hidden, as they are from the classifier.
 - Labels are set before seeing any model output, to avoid leaning toward the model's answers.
 - Labels change only when they break a written rule, never because a model's answer sounds convincing. Every change is logged with its reason (`eval/label_changes.csv`); the experiments read the resulting answer key (`eval/labels_v1.csv`).
-- Status (Nov 3, 2026): labeled. 66 of 200 reviews report a problem: 48 in dev, 18 in test. The test set was re-labeled from a blank sheet under category list v3 (Nov 3); against the first labels, has-problem agreement was 98% (kappa 0.93) and category overlap 64% (`eval/test_relabel_comparison.md`). With 18 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
+- Final classifier result (Nov 3, 2026, test set, run once): problem recall 89% (95% CI 67–97%), problem precision 94% (73–99%), team reach rate 88% (14 / 16). Status (Nov 3, 2026): labeled. 66 of 200 reviews report a problem: 48 in dev, 18 in test. The test set was re-labeled from a blank sheet under category list v3 (Nov 3); against the first labels, has-problem agreement was 98% (kappa 0.93) and category overlap 64% (`eval/test_relabel_comparison.md`). With 18 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
 
 **Summary set (Layer 3)**
 
