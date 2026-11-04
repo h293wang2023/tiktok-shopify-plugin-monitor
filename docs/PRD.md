@@ -31,8 +31,8 @@ This project measures model quality rather than business outcomes. Targets are s
 
 | Layer | Metric | Target | How it's measured |
 | --- | --- | --- | --- |
-| 1. Problem detection | Recall (primary); precision (floor) on "does this review report a problem?" | ≥ \[TBD\] / ≥ \[TBD\] | Hand-labeled eval set, sampled to include ≥ 40–50 reviews that report a problem |
-| 2. Category match rate | Among reviews both the human and the model call a problem: share where every area the human tagged (TikTok Shop, Marketing, General & app setup) got at least one of the model's categories, i.e. every team that should see the review does | ≥ \[TBD\] | Same eval set; category-level scores kept as diagnostics |
+| 1. Problem detection | Recall (primary); precision (floor) on "does this review report a problem?" | ≥ 90% / ≥ 80% | Hand-labeled eval set, sampled to include ≥ 40–50 reviews that report a problem |
+| 2. Category match rate | Among reviews both the human and the model call a problem: share where every area the human tagged (TikTok Shop, Marketing, General & app setup) got at least one of the model's categories, i.e. every team that should see the review does | ≥ 85% | Same eval set; category-level scores kept as diagnostics |
 | 3a. Pattern detection | Correctly flags a **spike** (≥ 2 reviews with the same problem in the current period) and a **recurring issue** (a current problem also seen ≥ 2 times in the previous 6 periods) | ≥ \[TBD\]% | 15–20 hand-labeled category-periods, including periods with spikes and recurring issues |
 | 3b. Summary quality | Pass rate on each of 5 checks (see §6) | ≥ \[TBD\]% each | Same sample; 3 checks by code, 2 by hand |
 | Guardrail | Ongoing API cost | ≤ $2/month | API billing |
@@ -284,7 +284,7 @@ Questions are settled during the prototype; assumptions are checked against real
 | # | Question or assumption | What it blocks |
 | --- | --- | --- |
 | Q1 | Resolved: an edited review counts in the period of its edit date, since the edit reflects the merchant's latest experience. | Period counts and trends |
-| Q2 | What are the target scores for each metric? Set after the C1 baseline. | Success criteria (§4) |
+| Q2 | Partly resolved (Nov 3, 2026): problem recall ≥ 90%, precision ≥ 80%, category match rate ≥ 85%. Summary targets (layer 3) set after the S1 baseline (provisional: spike / recurring calls ≥ 80%, code checks 100%, hand checks ≥ 90%). The first test set (18 problem reviews) is too small to judge a 90% target; a larger test set is needed. | Success criteria (§4) |
 | Q3 | Resolved (Nov 2, 2026): the plugin / non-plugin split is dropped. Every problem is categorized under an area (now TikTok Shop, Marketing, General & app setup). | Classification, dashboard |
 | Q4 | How do areas appear on the dashboard (area filter, per-area charts, area headings in the category list)? The approved mockup predates areas. | Dashboard layout (§5.8) |
 | A1 | \[ASSUMPTION\] Each store can leave only one review, so the number of reviews cited equals the number of users. | "N users" counts in summaries |
