@@ -12,6 +12,7 @@ have not been measured yet are marked as such.
 | 3 | Hand-labeling turned fuzzy boundaries into written rules | Evaluation set (PRD §6) | Labeling guidelines, domain judgment, actionability, eval hygiene | Nov 2, 2026 |
 | 4 | Measure before you trust a score: confounding, noise and self-consistency | Classification experiments (PRD §6) | Experiment design, noise measurement, label bias, honest reporting | Nov 3, 2026 |
 | 5 | When the model is inconsistent, check your rules first | Classification prompt (PRD §5.5) | Prompt review, rule conflicts, taxonomy pruning, restraint | Nov 3, 2026 |
+| 6 | A stronger model as labeler, and scoring only what the text can tell | Test set v2 (PRD §6) | LLM-as-labeler calibration, correlated errors, review design, metric definition | Nov 4, 2026 |
 
 ---
 
@@ -520,3 +521,104 @@ When a model seems inconsistent, look for contradictions in the prompt before ca
 | Why merge categories instead of adding more? | An empty category adds prompt length and a wrong option for the model, and nobody acts on it. Fewer, clearer categories helped the model and the dashboard's readers. | 空类别只会增加提示词长度、多一个选错的机会，而且没人会据此行动。少而清楚的类别对模型和看仪表盘的人都更好。 |
 | Why not write rules for every edge case? | Rules for imagined cases can't be tested and make the prompt harder to follow. I add a rule when real data shows the case. | 为想象的情况写规则，既测不出效果，又让提示词更难遵循。等真实数据出现了再加。 |
 | Wasn't "tag both when unclear" double counting? | Reviews already carry up to three categories, so counts overlap anyway; totals count unique reviews. Recall comes first: a missed issue never reaches its owner. | 本来就允许多标签，数字本来就会重叠，总数按去重后的评论计算。召回优先：漏掉的问题永远到不了负责人手里。 |
+
+---
+
+## Case 6: A stronger model as labeler, and scoring only what the text can tell
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. Test set too small | The final classifier's recall on the first test set could not be told apart from the 90% target | 89% recall, 95% CI 67–97%, only 18 problem reviews |
+| 2. Bigger pool, labeling cost | Fetched older low-star reviews; every review never used for categories or tuning went into test set v2 | 201 reviews (138 rated 1–3★); ~90 problem reviews expected |
+| 3. Changed the labeling rule, with conditions | Owner allowed a stronger model to draft labels only if it passed calibration against the owner's labels and the owner then reviewed; the classifier never drafts its own key | Rule written into the project instructions |
+| 4. Calibrated Opus against the owner | Same prompt as the classifier, on the 200 reviews the owner had hand-labeled; bar set against the owner's own consistency between two labelings | Has-problem kappa 0.98 / 0.97 (owner vs self 0.93): pass. Category match rate 87% / 89% (bar 90%): just below, no better than Haiku. Cost $3.19 |
+| 5. Found correlated errors | Opus's only 2 has-problem disagreements with the owner were the same calls Haiku made | Opus and Haiku agree on 195 of 200 |
+| 6. Designed the review around that | Since checking only model disagreements would miss shared errors, the owner reviews where shared errors hide: every low-star review Opus called no-problem, a random sample of high-star ones, and all categories | 159 of 201 reviewed (70 has-problem checks, 89 category checks); 42 keep Opus's label, marked as not reviewed. Draft cost $3.37 |
+| 7. Reviewing exposed two unfair scoring rules | "Unclear system → tag both" (verification S1 + A1, catalog S4 + M1) is a routing rule, but scoring required both; A3 (interface / complexity) can be read into many complaints that never state it | Owner: either category of a pair counts; A3 not scored. Labels and classifier unchanged |
+| 8. Rescored every run, both directions | Applied to all past runs; documented before and after | C2d dev category match 91% → 96% → 93%; test 88% → 94%; category precision up in every run; best classifier unchanged |
+| 9. Result on test set v2 | C2d runs once after the owner's review | **Not measured yet** |
+
+### Where it sits in the project
+
+```
+Categories → Labels → Classifier experiments → [Test set v2: labeler calibration, review, scoring rules] → Summaries → Dashboard
+                                                ▲ this case
+```
+
+The test set is the only honest measure of the classifier. This case is about making it
+large enough to trust without the owner labeling 200 reviews from scratch, and about making
+sure the score measures what a model can actually read from a review.
+
+### 中文版
+
+**背景（Situation）**
+我的评论分类器在第一个测试集上的问题召回率是 89%，目标是 90%。但测试集里只有 18 条问题评论，95% 置信区间是 67%–97%，根本分不出 89% 和 90%。我需要一个大得多的测试集，而手工标注 200 条要花很多时间。
+
+**任务（Task）**
+在不降低标准答案可信度的前提下，用更强的模型帮忙标注，并确保评分公平。
+
+**行动（Action）**
+1. **先改规则，再用模型：** 我允许更强的模型起草标签，但有两个条件：先在我手工标过的数据上通过校准，再由我审核。被评估的分类器永远不能给自己出答案。
+2. **校准 Opus：** 用和分类器相同的提示词，在我标过的 200 条评论上跑 Opus。及格线参照我自己两次标注之间的一致性来定。判断"有没有问题"的 kappa 达到 0.98 和 0.97，高于我自己的 0.93，通过；类别匹配率 87% 和 89%，略低于 90% 的及格线，也不比 Haiku 好。
+3. **发现错误是相关的：** Opus 和我不一致的只有 2 条，而这 2 条 Haiku 也判错了，判法一模一样。两个模型在 200 条里有 195 条判断一致。所以只检查"两个模型意见不同"的评论，会漏掉它们共同的错误。
+4. **按这个发现设计审核：** 我审核共同错误最可能藏的地方：所有被 Opus 判为"没问题"的 1–3★ 评论、随机抽取的一部分 4–5★ 评论，以及所有评论的类别。201 条里我审 159 条，剩下 42 条沿用 Opus 的标签，并标记为"未审核"。
+5. **审核时发现评分不公平：** 有两类情况，评分要求的是从评论里读不出来的东西。
+   - "看不出是哪个系统就两边都标"本来是为了让两边团队都看到，属于路由规则，评分却要求模型两边都标对。
+   - 界面复杂度（A3）可以从很多抱怨里"解读"出来，但用户并没有直接说。
+   我决定：两边都标的情况，标对一个就算对；A3 不计分。标注规则和分类器都不变。
+6. **所有实验按新口径重算，并记录前后对比：** 分数有升有降。dev 的类别匹配率 91% → 96% → 93%，测试集 88% → 94%；每一轮的类别精确率都上升了；最佳分类器仍然是同一个。
+
+**结果（Result）**
+- **省下的时间：** 审核 159 条、大部分是预填好的，比从零标 201 条省时间。具体省了多少**还没测量**。
+- **花费：** 模型费用 $3.19（校准）+ $3.37（起草）。
+- **口径：** 评分规则在新测试集出结果之前就定好了。
+- **新测试集上的召回率：** **还没测量**。
+
+**收获**
+用 LLM 当标注员，"它和人一致"不够，还要看它的错误和被评估的模型是否相关。相关的话，审核就要放在共同错误会藏的地方。评分口径本身也是产品决定：它应该衡量模型从文本里能读出来的东西，而不是我们的路由惯例。改口径时要对所有实验统一重算，升和降都要记录。
+
+**两分钟口述版（中文）**
+> "我的分类器在测试集上召回率 89%，但测试集只有 18 条问题评论，置信区间从 67% 到 97%，没法判断有没有达到 90% 的目标。要建一个更大的测试集，我考虑用更强的模型帮忙标注，但先定了规矩：必须在我标过的数据上通过校准，而且我要审核。校准结果是，Opus 判断'有没有问题'比我自己前后两次标注还一致，但类别并不比被测的 Haiku 好。更关键的是，Opus 判错的两条，Haiku 也错在同一处，说明它们的错误是相关的。所以我没有只看'两个模型意见不同'的评论，而是去审共同错误最可能藏的地方：所有被判为没问题的差评。审核过程中我还发现评分本身不公平：有些类别要求模型读出评论里根本没写的东西。我改了口径，对所有实验统一重算，分数有升有降，结论不变。最终在新测试集上的结果还在等我审完。"
+
+### English version
+
+**Situation**
+My review classifier scored 89% problem recall on the first test set against a 90% target, but that set had only 18 problem reviews: the 95% confidence interval ran from 67% to 97%, so 89% and 90% were indistinguishable. I needed a much larger test set, and hand-labeling 200 reviews takes a lot of time.
+
+**Task**
+Use a stronger model to help label without weakening trust in the answer key, and make sure the scoring is fair.
+
+**Action**
+1. **Rule first, model second:** I allowed a stronger model to draft labels only if it first passed calibration against my own hand labels and I then reviewed its drafts. The classifier being evaluated never drafts its own answer key.
+2. **Calibrating Opus:** I ran Opus with the classifier's exact prompt on the 200 reviews I had hand-labeled, with the bar set against my own consistency between two labelings. On "does this review report a problem" it reached kappa 0.98 and 0.97, above my own 0.93: pass. On categories it reached 87% and 89% match, just under the 90% bar and no better than Haiku.
+3. **Correlated errors:** Opus disagreed with me on only 2 reviews, and Haiku made exactly the same calls on both. The two models agreed on 195 of 200. Checking only the reviews where the models disagree would miss their shared mistakes.
+4. **Review designed around that:** I review where shared errors hide: every low-star review Opus called no-problem, a random sample of high-star ones, and every category. That's 159 of 201 reviews; the other 42 keep Opus's label and are marked as not reviewed.
+5. **Reviewing exposed unfair scoring:** in two places the score asked for something the review text can't tell.
+   - "Tag both when the system is unclear" is a routing rule, so both teams see the review, but scoring required the model to get both.
+   - Interface complexity (A3) can be read into many complaints that never state it.
+   I made either category of a pair count as correct and stopped scoring A3. The labeling rules and the classifier stayed the same.
+6. **Rescored every run, before and after on record:** scores moved both ways. Dev category match went 91% → 96% → 93%, and test went 88% → 94%. Category precision rose in every run, and the best classifier stayed the same.
+
+**Result**
+- **Time saved:** reviewing 159 mostly pre-filled labels instead of labeling 201 from scratch. **How much time this saves is not measured yet.**
+- **Cost:** $3.19 in model costs for calibration plus $3.37 for drafting.
+- **Scoring:** the rules were fixed before the new test set was scored.
+- **Recall on the new test set:** **not measured yet.**
+
+**What I learned**
+For an LLM labeler, agreement with humans isn't enough. Check whether its errors correlate with the model you're evaluating, and if they do, put human review where the shared errors hide. The scoring definition is a product decision too: it should measure what a model can read from the text, not your routing conventions. When you change it, rescore everything and report movement in both directions.
+
+**2-minute spoken version**
+> "My classifier hit 89% recall on the test set, but with only 18 problem reviews the confidence interval was 67 to 97%, so I couldn't tell whether it met a 90% target. To build a larger set, I considered having a stronger model draft labels, but set conditions first: it had to pass calibration against my own labels, and I'd review its work. Opus agreed with me on whether a review reports a problem more than I agreed with myself across two labeling passes, but it was no better than Haiku on categories. More importantly, the two reviews Opus got wrong were the same ones Haiku got wrong, so their errors were correlated. Instead of only checking where the models disagreed, I reviewed where shared errors would hide, starting with every negative review both called fine. While reviewing, I also realized parts of my scoring asked the model to read things the review never says, so I changed those rules, rescored every past run, and reported scores that went up and down. The new test result is pending my review."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| Isn't changing the scoring after seeing results moving the goalposts? | The changes follow from what the text can tell, not from which model wins; they were applied to every past run, moved scores both up and down, didn't change the chosen classifier, and were fixed before the new test set is scored. The before and after numbers are on record. | 改口径的理由是"文本能不能判断"，不是"哪个模型赢"；对所有实验统一重算，分数有升有降，选中的分类器不变；而且在新测试集评分之前就定好了，前后数字都有记录。 |
+| Why not let Opus label everything if it agrees so well? | Its has-problem agreement passed, but categories were below the bar, and its errors correlate with the classifier's. Unreviewed shared errors would make the classifier look better than it is. | "有没有问题"通过了，但类别没过线，而且错误和被测模型相关。没审核的共同错误，会让分类器看起来比实际更好。 |
+| Doesn't reviewing pre-filled labels anchor you? | Yes, that's a known risk. The sheet says to read the review and decide before looking at the draft, and the low-star checks use star rating, a signal independent of either model, to choose what to review. | 会，这是已知风险。审核表要求先读评论、自己判断，再看预填答案；挑选审核哪些评论时用的是星级，这个信号和两个模型都无关。 |
+| Why are 42 reviews not reviewed? | They are high-star reviews Opus called no-problem, where both models rarely err; a random sample of 20 from that group is reviewed to check that. Their labels are marked so results can be reported with and without them. | 这些是 Opus 判为没问题的高星评论，两个模型在这类评论上很少出错；从这一组里随机抽了 20 条审核，用来验证这一点。它们都做了标记，结果可以分别报告包含和不包含这部分时的数字。 |
+| Why does a tie-breaking rule like "tag both" exist at all? | Routing: if a verification complaint could belong to either the Shop or the Ads team, both should see it. That's a dashboard decision, separate from whether the model read the review correctly. | 为了路由：一条认证抱怨可能属于 Shop 或广告团队，就让两边都看到。这是仪表盘的决定，和模型有没有读懂评论是两回事。 |
