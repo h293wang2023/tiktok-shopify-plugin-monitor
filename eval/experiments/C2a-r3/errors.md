@@ -43,7 +43,7 @@
 - Review: Horrible, confusing, makes you do a bunch of tedious stuff that's already on my website. Not doing it.
 - Link: https://apps.shopify.com/reviews/2373926
 
-## Different categories (both Yes): 11
+## Different categories (both Yes): 10
 
 ### 1948915 — missing M1
 - Owner: Yes A2;M1
@@ -83,12 +83,6 @@
 - Review: imposible de llenar para los recidentes de PR
 - Translation (Sonnet): Impossible to fill out for Puerto Rico residents
 - Link: https://apps.shopify.com/reviews/2033062
-
-### 2044895 — missing S4
-- Owner: Yes M1;S4
-- Model: Yes M1
-- Review: Can't delete catalogs by country!!!
-- Link: https://apps.shopify.com/reviews/2044895
 
 ### 2051727 — missing S7
 - Owner: Yes S1;S3;S4;S7 — note: This issue also include TT shop support problem (the customer support agent does not work).

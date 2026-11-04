@@ -29,7 +29,7 @@
 - Review: Apart from the usual sign in issues across all social media platforms I find TikTok Ads creator to be ahead of its time. TiKToK is fast and easy to use. Step by step configuration steps with brief to the point notes, would be a game changer for the newbies. But Overall its an amazing Platform
 - Link: https://apps.shopify.com/reviews/2307568
 
-## Different categories (both Yes): 14
+## Different categories (both Yes): 13
 
 ### 1957738 — missing A3, extra S3;S7
 - Owner: Yes A3;S5;S6
@@ -63,12 +63,6 @@
 - Translation (Sonnet): Impossible to fill out for Puerto Rico residents
 - Link: https://apps.shopify.com/reviews/2033062
 
-### 2044895 — missing S4
-- Owner: Yes M1;S4
-- Model: Yes M1
-- Review: Can't delete catalogs by country!!!
-- Link: https://apps.shopify.com/reviews/2044895
-
 ### 2051727 — missing S7
 - Owner: Yes S1;S3;S4;S7 — note: This issue also include TT shop support problem (the customer support agent does not work).
 - Model: Yes S1;S3;S4
@@ -95,8 +89,8 @@
 - Translation (Sonnet): every time you go out to get a document you have to repeat everything
 - Link: https://apps.shopify.com/reviews/2154909
 
-### 2224204 — missing S1, extra A2
-- Owner: Yes A1;S1
+### 2224204 — extra A2
+- Owner: Yes A1
 - Model: Yes A1;A2
 - Review: just doesnt work. wont connect, wont log in, wont verify. just save your time, its a disaster in this digital age, its shocking it doesnt work
 - Link: https://apps.shopify.com/reviews/2224204

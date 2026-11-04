@@ -43,6 +43,12 @@ as diagnostics. Until Nov 3 the headline category metrics were category recall a
 precision; the owner replaced them with category match rate because they gave no clear
 action.
 
+**Either-or pairs (owner, Nov 4):** rules 8 and 9 tag both S4 + M1 (a "catalog" with no
+shop or ads signal) and both S1 + A1 (verification with no system signal) so both teams see
+the review. Which system it is cannot be read from the review, so in scoring, when the answer
+key has both and the model gave one of them, that one counts as the full answer. The rules
+for the classifier and for labeling are unchanged (still tag both). Test-set scores did not
+change.
 ## 3. What each run changed
 
 | Run | Prompt | Change from the run before |
@@ -61,17 +67,21 @@ action.
 
 | Run | Problem recall | Problem precision | Category match rate | Category R / P (diagnostic) | Exact match |
 | --- | ---: | ---: | ---: | --- | ---: |
-| C1 | 92% | 96% | 84% (37 / 44) | 77% / 84% | 31 / 44 |
-| C2a | 92% | 90% | 89% (39 / 44) | 84% / 87% | 34 / 44 |
-| C2a-r2 | 90% | 96% | 91% (39 / 43) | 80% / 90% | 33 / 43 |
-| C2a-r3 | 94% | 94% | 87% (39 / 45) | 80% / 89% | 34 / 45 |
-| C2b | 92% | 98% | 91% (40 / 44) | 84% / 91% | 35 / 44 |
-| **C2d** | **92%** | **100%** | **91% (40 / 44)** | **85% / 91%** | **35 / 44** |
-| C3 | 94% | 98% | 84% (38 / 45) | 79% / 83% | 31 / 45 |
-| C3a | 94% | 100% | 91% (41 / 45) | 80% / 89% | 31 / 45 |
+| C1 | 92% | 96% | 91% (40 / 44) | 80% / 84% | 33 / 44 |
+| C2a | 92% | 90% | 93% (41 / 44) | 86% / 87% | 36 / 44 |
+| C2a-r2 | 90% | 96% | 93% (40 / 43) | 81% / 90% | 34 / 43 |
+| C2a-r3 | 94% | 94% | 89% (40 / 45) | 81% / 89% | 35 / 45 |
+| C2b | 92% | 98% | 93% (41 / 44) | 85% / 91% | 36 / 44 |
+| **C2d** | **92%** | **100%** | **96% (42 / 44)** | **87% / 91%** | **36 / 44** |
+| C3 | 94% | 98% | 89% (40 / 45) | 81% / 83% | 32 / 45 |
+| C3a | 94% | 100% | 93% (42 / 45) | 82% / 89% | 32 / 45 |
+
+**Scoring note (Nov 4):** all runs rescored with the either-or rule for rules 8 and 9 (see
+section 2). Before it, C2d's dev category match rate was 91% (40 / 44); the change touched 1–3
+reviews per run (2044895 in every dev run).
 
 **Noise band** (C2a prompt, three runs): recall 90–94%, precision 90–96%, category match rate
-87–91%, category recall 80–84%, category precision 87–90%. With 48 problem reviews, one
+89–93%, category recall 81–86%, category precision 87–90%. With 48 problem reviews, one
 review moves recall by about 2 points.
 
 For reference, C1 scored against the original answer key (before any label revisions) was
@@ -81,7 +91,7 @@ For reference, C1 scored against the original answer key (before any label revis
 
 | Area | Labels | Recall | Precision |
 | --- | ---: | ---: | ---: |
-| TikTok Shop | 44 | 84% | 100% |
+| TikTok Shop | 42 | 88% | 100% |
 | General & app setup | 33 | 85% | 80% |
 | Marketing | 4 | 100% | 100% |
 
@@ -97,7 +107,7 @@ For reference, C1 scored against the original answer key (before any label revis
 4. **Controlled changes had small, real effects.** C2b fixed the most stable false alarm and
    reduced A3 over-use; C2d kept the scores while adding the latest rules.
 5. **Few-shot examples did not help.** C3 (8 examples) lowered category precision below the
-   noise band; C3a (4 examples) recovered precision but lost category recall (80% vs 85%).
+   noise band; C3a (4 examples) recovered precision but lost category recall (82% vs 87%).
    Examples fixed one S7 miss but the model copied example labels onto look-alike reviews
    (for example "approved, then taken down" took the "shop denied → S1 + S7" example's
    labels and lost S2), and with fewer verification examples A1 recall fell.
@@ -124,8 +134,8 @@ For reference, C1 scored against the original answer key (before any label revis
 | --- | --- | ---: | ---: | --- |
 | Problem recall | ≥ 90% | 92% | **89% (16 / 18), CI 67–97%** | 1 point below; not distinguishable with 18 reviews |
 | Problem precision | ≥ 80% | 100% | **94% (16 / 17), CI 73–99%** | Yes |
-| Category match rate | ≥ 85% | 91% | **88% (14 / 16), CI 64–96%** | Yes |
-| Category R / P (diagnostic) | — | 85% / 91% | 75% / 71% | — |
+| Category match rate | ≥ 85% | 96% | **88% (14 / 16), CI 64–96%** | Yes |
+| Category R / P (diagnostic) | — | 87% / 91% | 75% / 71% | — |
 
 - **Problem detection carries over** to unseen reviews.
 - **Category scores fall 10–20 points from dev,** reflecting tuning and label drift on dev.

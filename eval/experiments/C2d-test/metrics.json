@@ -8,6 +8,7 @@
   "prompt source": "eval/experiments/C2d/prompt.txt",
   "examples": "none",
   "reviews": 80,
+  "either_or_pairs_applied": [],
   "layer1_problem_detection": {
     "recall": 0.889,
     "recall_95ci": [

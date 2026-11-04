@@ -7,6 +7,9 @@
   "set": "dev",
   "prompt source": "eval/experiments/C2/prompt.txt",
   "reviews": 120,
+  "either_or_pairs_applied": [
+    2044895
+  ],
   "layer1_problem_detection": {
     "recall": 0.896,
     "recall_95ci": [
@@ -27,10 +30,10 @@
     "accuracy": 0.942
   },
   "layer2_all_category_labels": {
-    "recall": 0.802,
+    "recall": 0.812,
     "recall_95ci": [
-      0.703,
-      0.875
+      0.713,
+      0.883
     ],
     "precision": 0.903,
     "precision_95ci": [
@@ -38,37 +41,36 @@
       0.952
     ],
     "tp": 65,
-    "fn": 16,
+    "fn": 15,
     "fp": 7,
-    "labeled": 81,
+    "labeled": 80,
     "predicted": 72
   },
   "category_match_rate": {
-    "reached": 39,
+    "reached": 40,
     "of": 43,
-    "rate": 0.907,
+    "rate": 0.93,
     "rate_95ci": [
-      0.784,
-      0.963
+      0.814,
+      0.976
     ],
     "not_reached": [
       1948915,
       1977651,
-      1999701,
-      2044895
+      1999701
     ]
   },
   "layer2_exact_category_match_when_both_yes": {
-    "match": 33,
+    "match": 34,
     "of": 43,
-    "rate": 0.767
+    "rate": 0.791
   },
   "per_area": {
     "TikTok Shop": {
-      "recall": 0.862,
+      "recall": 0.893,
       "recall_95ci": [
-        0.694,
-        0.945
+        0.728,
+        0.963
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -76,9 +78,9 @@
         1.0
       ],
       "tp": 25,
-      "fn": 4,
+      "fn": 3,
       "fp": 0,
-      "labeled": 29,
+      "labeled": 28,
       "predicted": 25
     },
     "Marketing": {
@@ -169,10 +171,10 @@
       "predicted": 2
     },
     "S4": {
-      "recall": 0.857,
+      "recall": 1.0,
       "recall_95ci": [
-        0.487,
-        0.974
+        0.61,
+        1.0
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -180,9 +182,9 @@
         1.0
       ],
       "tp": 6,
-      "fn": 1,
+      "fn": 0,
       "fp": 0,
-      "labeled": 7,
+      "labeled": 6,
       "predicted": 6
     },
     "S5": {

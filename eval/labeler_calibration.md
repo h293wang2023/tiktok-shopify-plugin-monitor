@@ -17,13 +17,17 @@ reviews instead of labeling from scratch?
 
 ## Results
 
+Rescored Nov 4 with the either-or rule for rules 8 and 9 (`src/score.py`): when the
+key has both S4 + M1 or both S1 + A1, either one counts. Before it, Opus dev was 87% (41/47)
+and Haiku dev 91% (40/44); 2044895 (unclear "catalog") now counts as correct for both.
+
 | Measure | Opus, dev (120) | Opus, test (80) | Haiku C2d, dev | Haiku C2d, test | Criterion |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Problem recall | 98% (47/48) | 100% (18/18) | 92% | 89% | — |
 | Problem precision | 100% | 95% (18/19) | 100% | 94% | — |
 | Has-problem kappa | 0.98 | 0.97 | — | — | ≥ 0.85: **pass** |
-| Category match rate | 87% (41/47) | 89% (16/18) | 91% (40/44) | 88% (14/16) | ≥ 90%: **just below** (test: 1 review short) |
-| Category labels R / P | 83% / 87% | 78% / 72% | 85% / 91% | 75% / 71% | diagnostic |
+| Category match rate | 89% (42/47) | 89% (16/18) | 96% (42/44) | 88% (14/16) | ≥ 90%: **just below** (test: 1 review short) |
+| Category labels R / P | 84% / 87% | 78% / 72% | 87% / 91% | 75% / 71% | diagnostic |
 
 ## Findings
 
@@ -35,11 +39,20 @@ reviews instead of labeling from scratch?
    dev and 2 on test, Opus 1 and 0). Checking only reviews where the two models disagree
    would therefore miss shared errors.
 3. **Categories: Opus is not better than Haiku.** Its misses are the known boundary
-   cases: dropping a secondary tag (A3, A2, G3), an unclear "catalog" tagged M1 only
-   (rule 8 says S4 + M1, 2044895), a verification complaint with no system signal tagged
+   cases: dropping a secondary tag (A3, A2, G3), a verification complaint with no system signal tagged
    G1 only (rule 9 says S1 + A1, 1999701). Category disagreement reflects ambiguity in the
    categories more than model strength.
 
 ## Decision
 
-Pending (owner).
+Hybrid scheme (owner, Nov 3):
+
+- Opus drafts every label for test set v2 (`L1-test-v2`, $3.37, 89 problems of 201).
+- The owner checks has-problem on every review Opus called no-problem rated 1–3 stars (50)
+  plus 20 random ones rated 4–5 stars, and checks categories on all 89 Opus problems
+  (`eval/review_sheet_test_v2.xlsx`).
+- The other 42 (4–5 stars, Opus no-problem) keep Opus's label, marked `opus_not_reviewed`
+  in `eval/labels_test_v2.csv`.
+- Reason: Opus passes on has-problem, so the owner's time goes where shared model errors
+  hide (low-star reviews called no-problem) and to categories, where Opus is not better
+  than Haiku.

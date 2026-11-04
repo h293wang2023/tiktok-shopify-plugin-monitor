@@ -7,6 +7,10 @@
   "set": "dev",
   "categories source": "categories_v3.md",
   "reviews": 120,
+  "either_or_pairs_applied": [
+    2044895,
+    2154909
+  ],
   "layer1_problem_detection": {
     "recall": 0.917,
     "recall_95ci": [
@@ -27,10 +31,10 @@
     "accuracy": 0.925
   },
   "layer2_all_category_labels": {
-    "recall": 0.84,
+    "recall": 0.861,
     "recall_95ci": [
-      0.745,
-      0.904
+      0.768,
+      0.92
     ],
     "precision": 0.872,
     "precision_95ci": [
@@ -38,38 +42,36 @@
       0.929
     ],
     "tp": 68,
-    "fn": 13,
+    "fn": 11,
     "fp": 10,
-    "labeled": 81,
+    "labeled": 79,
     "predicted": 78
   },
   "category_match_rate": {
-    "reached": 39,
+    "reached": 41,
     "of": 44,
-    "rate": 0.886,
+    "rate": 0.932,
     "rate_95ci": [
-      0.76,
-      0.95
+      0.818,
+      0.977
     ],
     "not_reached": [
       1948915,
       1977651,
-      1999701,
-      2044895,
-      2154909
+      1999701
     ]
   },
   "layer2_exact_category_match_when_both_yes": {
-    "match": 34,
+    "match": 36,
     "of": 44,
-    "rate": 0.773
+    "rate": 0.818
   },
   "per_area": {
     "TikTok Shop": {
-      "recall": 0.862,
+      "recall": 0.926,
       "recall_95ci": [
-        0.694,
-        0.945
+        0.766,
+        0.979
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -77,9 +79,9 @@
         1.0
       ],
       "tp": 25,
-      "fn": 4,
+      "fn": 2,
       "fp": 0,
-      "labeled": 29,
+      "labeled": 27,
       "predicted": 25
     },
     "Marketing": {
@@ -119,10 +121,10 @@
   },
   "per_category": {
     "S1": {
-      "recall": 0.769,
+      "recall": 0.833,
       "recall_95ci": [
-        0.497,
-        0.918
+        0.552,
+        0.953
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -130,9 +132,9 @@
         1.0
       ],
       "tp": 10,
-      "fn": 3,
+      "fn": 2,
       "fp": 0,
-      "labeled": 13,
+      "labeled": 12,
       "predicted": 10
     },
     "S2": {
@@ -170,10 +172,10 @@
       "predicted": 2
     },
     "S4": {
-      "recall": 0.857,
+      "recall": 1.0,
       "recall_95ci": [
-        0.487,
-        0.974
+        0.61,
+        1.0
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -181,9 +183,9 @@
         1.0
       ],
       "tp": 6,
-      "fn": 1,
+      "fn": 0,
       "fp": 0,
-      "labeled": 7,
+      "labeled": 6,
       "predicted": 6
     },
     "S5": {

@@ -8,6 +8,10 @@
   "prompt source": "categories_v3.md",
   "examples": "eval/fewshot_examples_v2.json",
   "reviews": 120,
+  "either_or_pairs_applied": [
+    2044895,
+    2248767
+  ],
   "layer1_problem_detection": {
     "recall": 0.938,
     "recall_95ci": [
@@ -28,10 +32,10 @@
     "accuracy": 0.975
   },
   "layer2_all_category_labels": {
-    "recall": 0.802,
+    "recall": 0.823,
     "recall_95ci": [
-      0.703,
-      0.875
+      0.724,
+      0.891
     ],
     "precision": 0.89,
     "precision_95ci": [
@@ -39,37 +43,36 @@
       0.943
     ],
     "tp": 65,
-    "fn": 16,
+    "fn": 14,
     "fp": 8,
-    "labeled": 81,
+    "labeled": 79,
     "predicted": 73
   },
   "category_match_rate": {
-    "reached": 41,
+    "reached": 42,
     "of": 45,
-    "rate": 0.911,
+    "rate": 0.933,
     "rate_95ci": [
-      0.793,
-      0.965
+      0.821,
+      0.977
     ],
     "not_reached": [
       1977651,
       1999701,
-      2044895,
       2154909
     ]
   },
   "layer2_exact_category_match_when_both_yes": {
-    "match": 31,
+    "match": 32,
     "of": 45,
-    "rate": 0.689
+    "rate": 0.711
   },
   "per_area": {
     "TikTok Shop": {
-      "recall": 0.862,
+      "recall": 0.893,
       "recall_95ci": [
-        0.694,
-        0.945
+        0.728,
+        0.963
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -77,9 +80,9 @@
         1.0
       ],
       "tp": 25,
-      "fn": 4,
+      "fn": 3,
       "fp": 0,
-      "labeled": 29,
+      "labeled": 28,
       "predicted": 25
     },
     "Marketing": {
@@ -100,20 +103,20 @@
       "predicted": 4
     },
     "General & app setup": {
-      "recall": 0.852,
+      "recall": 0.846,
       "recall_95ci": [
-        0.675,
-        0.941
+        0.665,
+        0.939
       ],
-      "precision": 0.958,
+      "precision": 0.917,
       "precision_95ci": [
-        0.798,
-        0.993
+        0.742,
+        0.977
       ],
-      "tp": 23,
+      "tp": 22,
       "fn": 4,
-      "fp": 1,
-      "labeled": 27,
+      "fp": 2,
+      "labeled": 26,
       "predicted": 24
     }
   },
@@ -170,10 +173,10 @@
       "predicted": 2
     },
     "S4": {
-      "recall": 0.857,
+      "recall": 1.0,
       "recall_95ci": [
-        0.487,
-        0.974
+        0.61,
+        1.0
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -181,9 +184,9 @@
         1.0
       ],
       "tp": 6,
-      "fn": 1,
+      "fn": 0,
       "fp": 0,
-      "labeled": 7,
+      "labeled": 6,
       "predicted": 6
     },
     "S5": {
@@ -306,10 +309,10 @@
       "predicted": 0
     },
     "A1": {
-      "recall": 0.643,
+      "recall": 0.692,
       "recall_95ci": [
-        0.388,
-        0.837
+        0.424,
+        0.873
       ],
       "precision": 0.9,
       "precision_95ci": [
@@ -317,9 +320,9 @@
         0.982
       ],
       "tp": 9,
-      "fn": 5,
+      "fn": 4,
       "fp": 1,
-      "labeled": 14,
+      "labeled": 13,
       "predicted": 10
     },
     "A2": {

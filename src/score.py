@@ -8,6 +8,13 @@ reviews both the owner and the model call a problem, the share where every area 
 tagged got at least one of the model's categories (every team that should see the review
 does). Category-level recall and precision are still written to metrics.json.
 
+Either-or pairs (owner, Nov 4, 2026): rules 8 and 9 tag both S4 + M1 (unclear "catalog")
+and both S1 + A1 (verification with no system signal) so both teams see the review. That
+is a routing rule, not something the review text can settle, so when the answer key has
+both categories of a pair and the model gave exactly one, the one it gave counts as the
+full answer (the other is dropped from the key for that review, for every metric). Any
+review whose key holds both is treated this way.
+
 Writes:
   metrics.json      - problem detection, area and category scores
   errors.md         - every disagreement, grouped, with the review text, for error analysis
@@ -35,6 +42,8 @@ AREAS = {"S": "TikTok Shop", "M": "Marketing", "A": "General & app setup", "G": 
 RETIRED = {"A4": "G1", "A5": "G3", "G2": "G3"}
 CATEGORY_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "M1", "M2", "M3",
                   "A1", "A2", "A3", "G1", "G3"]
+# Category pairs where either one counts as the full answer (see module docstring).
+EITHER_OR_PAIRS = [frozenset({"S4", "M1"}), frozenset({"S1", "A1"})]
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> list:
@@ -104,6 +113,14 @@ def main():
                   "cats": set(filter(None, l["categories"].split(";"))),
                   "notes": l["notes"], "unsure": l["unsure"]} for rid, l in labels.items()}
 
+    either_or = []
+    for r in gold:
+        for pair in EITHER_OR_PAIRS:
+            given = pair & preds[r]["cats"]
+            if pair <= gold[r]["cats"] and len(given) == 1:
+                gold[r]["cats"] = gold[r]["cats"] - (pair - given)
+                either_or.append(r)
+
     # Layer 1: does the review report a problem?
     tp = sum(gold[r]["has_problem"] and preds[r]["has_problem"] for r in gold)
     fn = sum(gold[r]["has_problem"] and not preds[r]["has_problem"] for r in gold)
@@ -136,6 +153,7 @@ def main():
 
     metrics = {
         "experiment": args.experiment, **cfg, "reviews": len(gold),
+        "either_or_pairs_applied": sorted(either_or),
         "layer1_problem_detection": layer1,
         "layer2_all_category_labels": pr(all_tp, all_fn, all_fp),
         "category_match_rate": {"reached": len(reached), "of": len(both_yes),

@@ -61,7 +61,7 @@
 - Review: Horrible, confusing, makes you do a bunch of tedious stuff that's already on my website. Not doing it.
 - Link: https://apps.shopify.com/reviews/2373926
 
-## Different categories (both Yes): 10
+## Different categories (both Yes): 8
 
 ### 1948915 — missing M1
 - Owner: Yes A2;M1
@@ -96,12 +96,6 @@
 - Translation (Sonnet): Impossible to fill out for Puerto Rico residents
 - Link: https://apps.shopify.com/reviews/2033062
 
-### 2044895 — missing S4
-- Owner: Yes M1;S4
-- Model: Yes M1
-- Review: Can't delete catalogs by country!!!
-- Link: https://apps.shopify.com/reviews/2044895
-
 ### 2051727 — missing S7
 - Owner: Yes S1;S3;S4;S7 — note: This issue also include TT shop support problem (the customer support agent does not work).
 - Model: Yes S1;S3;S4
@@ -114,13 +108,6 @@
 - Review: corporateを選んでセットアップを進めているけど誕生日入力欄が消えて入力できず、手詰まり。
 - Translation (Sonnet): I chose "corporate" and am proceeding with the setup, but the birthday input field has disappeared so I can't enter it, and I'm stuck.
 - Link: https://apps.shopify.com/reviews/2153666
-
-### 2154909 — missing S1
-- Owner: Yes A1;S1
-- Model: Yes A1
-- Review: cada vez que sales a por un documento tienes q repetir todo
-- Translation (Sonnet): every time you go out to get a document you have to repeat everything
-- Link: https://apps.shopify.com/reviews/2154909
 
 ### 2352792 — extra A3
 - Owner: Yes A1;S1

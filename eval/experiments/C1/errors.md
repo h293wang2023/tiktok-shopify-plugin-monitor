@@ -41,7 +41,7 @@
 - Review: Horrible, confusing, makes you do a bunch of tedious stuff that's already on my website. Not doing it.
 - Link: https://apps.shopify.com/reviews/2373926
 
-## Different categories (both Yes): 13
+## Different categories (both Yes): 11
 
 ### 1977651 — missing S1, extra A1
 - Owner: Yes S1
@@ -62,12 +62,6 @@
 - Review: imposible de llenar para los recidentes de PR
 - Translation (Sonnet): Impossible to fill out for Puerto Rico residents
 - Link: https://apps.shopify.com/reviews/2033062
-
-### 2044895 — missing S4
-- Owner: Yes M1;S4
-- Model: Yes M1
-- Review: Can't delete catalogs by country!!!
-- Link: https://apps.shopify.com/reviews/2044895
 
 ### 2051727 — missing S7
 - Owner: Yes S1;S3;S4;S7 — note: This issue also include TT shop support problem (the customer support agent does not work).
@@ -95,13 +89,6 @@
 - Translation (Sonnet): every time you go out to get a document you have to repeat everything
 - Link: https://apps.shopify.com/reviews/2154909
 
-### 2165086 — missing S1
-- Owner: Yes A1;G1;S1
-- Model: Yes A1;G1
-- Review: Intentar conectar mi cuenta de TikTok Business desde Shopify ha sido una experiencia completamente frustrante y mal diseñada. Estoy intentando registrar una cuenta business y el proceso de verificación es un caos total. Me piden documentos, los subo correctamente, todo parece ir bien… y de repente el sistema me devuelve al inicio como si no hubiera hecho absolutamente nada. Llevo más de dos meses repitiendo exactamente el mismo proceso, en más de cinco intentos, siempre con el mismo resultado. Es un bucle sin sentido que solo hace perder tiempo. Lo peor no es solo el error, sino la falta total de soporte. Nadie te explica qué está fallando, no hay seguimiento del caso y no existe una solución clara. Te dejan completamente solo frente a un sistema que simplemente no funciona. Es inaceptable que plataformas como TikTok tenga una integración tan mal ejecutada para algo tan básico como crear una cuenta business. Si este es el nivel de experiencia para empezar, sinceramente hace cuestionar seriamente seguir usando estas herramientas.
-- Translation (Sonnet): Trying to connect my TikTok Business account from Shopify has been a completely frustrating and poorly designed experience. I'm trying to register a business account and the verification process is total chaos. They ask me for documents, I upload them correctly, everything seems to go well… and suddenly the system sends me back to the beginning as if I had done absolutely nothing. I've been repeating exactly the same process for more than two months, in more than five attempts, always with the same result. It's a senseless loop that only wastes time. The worst thing is not just the error, but the total lack of support. Nobody explains what is failing, there is no follow-up on the case and there is no clear solution. They leave you completely alone facing a system that simply doesn't work. It's unacceptable that platforms like TikTok have such a poorly executed integration for something as basic as creating a business account. If this is the level of experience just to get started, it honestly makes you seriously question continuing to use these tools.
-- Link: https://apps.shopify.com/reviews/2165086
-
 ### 2290866 — missing A2;G1, extra S4;S7
 - Owner: Yes A2;G1
 - Model: Yes S4;S7
@@ -114,8 +101,8 @@
 - Review: It approved my store and then they deactivated my account and wanted me to create a bunch on videos showing my location and products. This is a SCAM Company looking for get information from Americans about our homeland.
 - Link: https://apps.shopify.com/reviews/2304646
 
-### 2352792 — missing S1, extra A3
-- Owner: Yes A1;S1
+### 2352792 — extra A3
+- Owner: Yes A1
 - Model: Yes A1;A3
 - Review: it difficult to change a store name and connect shopify and to identify yourself so many times took me 4 times
 - Link: https://apps.shopify.com/reviews/2352792

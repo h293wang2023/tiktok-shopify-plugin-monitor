@@ -91,3 +91,8 @@ follow.
 - Post-labeling UI review (Nov 2): the owner re-checked 11 reviews mentioning interface or
   complexity; A3 added to 2066730 and 2165086, others kept. All label changes are logged in
   `eval/label_changes.csv` and applied by `src/export_labels.py`.
+- Decided Nov 4 (scoring, not labeling): when the system is unclear, keep tagging both
+  (S1 + A1 under rule 9, S4 + M1 under rule 8) so both teams see the review. In scoring,
+  the model gets full credit for either one of the pair (`src/score.py`, `EITHER_OR_PAIRS`).
+  Owner's reason: the review text can't tell which system it is, so requiring both
+  measures a routing convention, not the model's reading.

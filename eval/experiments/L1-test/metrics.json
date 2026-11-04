@@ -8,6 +8,7 @@
   "prompt source": "categories_v3.md",
   "examples": "none",
   "reviews": 80,
+  "either_or_pairs_applied": [],
   "layer1_problem_detection": {
     "recall": 1.0,
     "recall_95ci": [

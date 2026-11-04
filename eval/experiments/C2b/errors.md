@@ -35,7 +35,7 @@
 - Review: Horrible, confusing, makes you do a bunch of tedious stuff that's already on my website. Not doing it.
 - Link: https://apps.shopify.com/reviews/2373926
 
-## Different categories (both Yes): 9
+## Different categories (both Yes): 8
 
 ### 1977651 — missing S1, extra A1
 - Owner: Yes S1
@@ -49,12 +49,6 @@
 - Review: Processo d'identificazione complesso e farragginoso, assistenza al cliente pessima
 - Translation (Sonnet): Complex and cumbersome identification process, terrible customer service
 - Link: https://apps.shopify.com/reviews/1999701
-
-### 2044895 — missing S4
-- Owner: Yes M1;S4
-- Model: Yes M1
-- Review: Can't delete catalogs by country!!!
-- Link: https://apps.shopify.com/reviews/2044895
 
 ### 2051727 — missing S7
 - Owner: Yes S1;S3;S4;S7 — note: This issue also include TT shop support problem (the customer support agent does not work).

@@ -23,7 +23,7 @@
 
 ## Extra problems (owner No, model Yes): 0
 
-## Different categories (both Yes): 14
+## Different categories (both Yes): 13
 
 ### 1957738 — extra S7
 - Owner: Yes A3;S5;S6
@@ -57,12 +57,6 @@
 - Translation (Sonnet): Impossible to fill out for Puerto Rico residents
 - Link: https://apps.shopify.com/reviews/2033062
 
-### 2044895 — missing S4
-- Owner: Yes M1;S4
-- Model: Yes M1
-- Review: Can't delete catalogs by country!!!
-- Link: https://apps.shopify.com/reviews/2044895
-
 ### 2051727 — missing S7
 - Owner: Yes S1;S3;S4;S7 — note: This issue also include TT shop support problem (the customer support agent does not work).
 - Model: Yes S1;S3;S4
@@ -95,8 +89,8 @@
 - Review: It seems literally impossible to be "verified" no matter what hoops they have you jump through. The hours my team and I have spent trying to figure it out is ridiculous. Customer support is a joke and there is really no actual person in existence to speak to, it's an absolute joke!
 - Link: https://apps.shopify.com/reviews/2216256
 
-### 2248767 — missing A1, extra A2
-- Owner: Yes A1;S1 (Unsure) — note: verification, BC or Seller Center unclear
+### 2248767 — extra A2
+- Owner: Yes S1 (Unsure) — note: verification, BC or Seller Center unclear
 - Model: Yes A2;S1
 - Review: Leider erhalte ich ohne HRA Nummer kein Verifizierung. In DE ist das aber kein MUSS! Dann sind noch andere Fehlermeldungen. Eine Katastrophe! Noch nie habe ich eine Bewertung geschrieben, aber das macht mich so richtig sauer.
 - Translation (Sonnet): Unfortunately, I don't get verification without an HRA number. In Germany, though, that is not a MUST! Then there are other error messages as well. A catastrophe! I have never written a review before, but this really makes me angry.

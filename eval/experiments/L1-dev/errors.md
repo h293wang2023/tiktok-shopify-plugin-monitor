@@ -10,7 +10,7 @@
 
 ## Extra problems (owner No, model Yes): 0
 
-## Different categories (both Yes): 14
+## Different categories (both Yes): 13
 
 ### 1948915 — missing A2
 - Owner: Yes A2;M1
@@ -44,12 +44,6 @@
 - Review: imposible de llenar para los recidentes de PR
 - Translation (Sonnet): Impossible to fill out for Puerto Rico residents
 - Link: https://apps.shopify.com/reviews/2033062
-
-### 2044895 — missing S4
-- Owner: Yes M1;S4
-- Model: Yes M1
-- Review: Can't delete catalogs by country!!!
-- Link: https://apps.shopify.com/reviews/2044895
 
 ### 2051727 — missing S7
 - Owner: Yes S1;S3;S4;S7 — note: This issue also include TT shop support problem (the customer support agent does not work).
