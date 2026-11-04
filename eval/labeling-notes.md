@@ -47,6 +47,8 @@ follow.
 
 | 18 | **Accepted misses: rule 1 not widened** (Nov 3) | 2192202 (short: reinstall problem), 2288779 (feature request: Japanese), 2295675 (resolved confusion about linked accounts) are labeled Yes but missed in all 4 runs. | Owner decided not to widen rule 1 (C2c not run): a longer, more complex rule risks new errors elsewhere. These are known, accepted misses; report them with recall. | Accepted |
 
+| 19 | **Test-set error review** (Nov 3, after the final run) | Owner read the 12 test errors: 4 real errors, 8 acceptable differences (details in `eval/experiments/C2d-test/README.md`). | Candidate rule for a later version: loading forever / needing to reload pages → A2 (~1% of reviews). Not applied to C2d; a new version must be validated on a fresh test set. | Backlog |
+
 ## Examples
 
 - **#1:** "Trying to connect my TikTok Business account from Shopify… I upload [documents]

@@ -34,3 +34,30 @@ By area (recall / precision): TikTok Shop 81% / 74% (21 labels), General & app s
   and loading problems (1920571, 1923163: the same boundary the owner's two labelings
   disagreed on); 2 missed problems (1928436, 1931813); 1 false alarm (2150599, a general
   complaint with "can't help you fix anything"); S8 vs S6 on "financial discipline" (2316315).
+
+## Owner's review of the 12 test errors (Nov 3, after the run)
+
+Read for patterns only; the official score above is unchanged and test labels were not edited.
+
+| Review | Owner | Model | Owner's view |
+| --- | --- | --- | --- |
+| 1928436 | M3 | No | Real miss: asked to provide information the merchant doesn't have is a legitimate problem |
+| 1931813 | A2 | No | Real miss: pages needing reloads is an app problem (A2) |
+| 1920571 | A1;A2 | A1;G1 | Real error: loading forever is A2; G1 acceptable either way |
+| 2107878 | S1;S2 | S1 | Real error: approved, then deleted, is S2 |
+| 1923163 | A1 | A2 | Acceptable: A1 or A2 both fit |
+| 2150599 | No | G1 | Acceptable |
+| 2066730 | S2;S4;S7;S8 | +A1;S1;S3;S5 | Acceptable: a very long review; the extra labels are defensible |
+| 2257828 | S2;S5;S6;S7 | S2;S5;S7;S8 | Acceptable |
+| 2275649 | S2 | G3 | Acceptable: sarcastic, hard to read from the text |
+| 2292667 | A3;S4;S7 | S4;S7 | Acceptable, minor |
+| 2316315 | S8 | S6 | Acceptable: S6 fits too |
+| 2330417 | S1;S2 | S1;S2;S4 | Acceptable |
+
+**Owner-adjudicated view (post-hoc, for context only):** 4 of the 12 reviews are real
+errors (2 missed problems, 2 missing categories); 8 are differences the owner accepts.
+Problem recall stays 89% (the 2 misses are real); the one false alarm is accepted.
+
+Candidate for the next prompt version (not applied to C2d, would need a fresh test set):
+"loading forever / pages need reloading → A2". Frequency check: about 6 of 624 reviews with
+text mention loading or reloading (~1%); 3 of them happen to be in the test set.
