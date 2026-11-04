@@ -14,6 +14,8 @@ Usage:
   # Re-run a saved prompt to measure run-to-run noise (the repeat number forces fresh calls):
   python src/classify.py --set dev --experiment C2a-r2 \
       --prompt-file eval/experiments/C2/prompt.txt --prompt-version classify-v2 --repeat 2
+  # A stronger model as a labeler, with the same rules (calibration against owner labels):
+  python src/classify.py --set dev --experiment L1-dev --model claude-opus-5-5 --effort high
 """
 
 import argparse
@@ -34,8 +36,13 @@ from pydantic import BaseModel
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
 CATEGORIES_PATH = ROOT / "docs" / "categories_v3.md"
-SET_PATHS = {"dev": ROOT / "eval" / "dev_set_ids.csv", "test": ROOT / "eval" / "test_set_ids.csv"}
+SET_PATHS = {"dev": ROOT / "eval" / "dev_set_ids.csv", "test": ROOT / "eval" / "test_set_ids.csv",
+             "test_v2": ROOT / "eval" / "test_v2_set_ids.csv"}
+# The classifier must not see test set v2 until its labels are final.
+TEST_V2_LABELS = ROOT / "eval" / "labels_test_v2.csv"
 MODEL = "claude-haiku-5-5"
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00),
+          "claude-opus-5-5": (4.00, 20.00)}  # $ per million tokens, input / output
 PROMPT_VERSION = "classify-v4"
 WORKERS = 4
 
@@ -136,7 +143,14 @@ def main():
     parser.add_argument("--prompt-version", help="version label for --prompt-file")
     parser.add_argument("--repeat", type=int, help="repeat number, to re-run the same prompt")
     parser.add_argument("--examples", help="JSON file of fixed few-shot examples to append")
+    parser.add_argument("--model", default=MODEL, choices=list(PRICES),
+                        help="default: the classifier model; a stronger model is used as a labeler")
+    parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"],
+                        help="default: the model's own default")
     args = parser.parse_args()
+    model = args.model
+    if args.set == "test_v2" and model == MODEL and not TEST_V2_LABELS.exists():
+        parser.error("test set v2 has no final labels yet; the classifier must not run on it")
 
     if args.prompt_file:
         if not args.prompt_version:
@@ -157,8 +171,8 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "prompt.txt").write_text(prompt)
     (out_dir / "config.txt").write_text(
-        f"model: {MODEL}\nprompt_version: {version}\nprompt_hash: {prompt_hash}\n"
-        f"effort: default (not set)\nset: {args.set}\n"
+        f"model: {model}\nprompt_version: {version}\nprompt_hash: {prompt_hash}\n"
+        f"effort: {args.effort or 'default (not set)'}\nset: {args.set}\n"
         f"prompt source: {args.prompt_file or CATEGORIES_PATH.name}\n"
         f"examples: {args.examples or 'none'}\n"
     )
@@ -173,10 +187,11 @@ def main():
                 SELECT 1 FROM classifications c
                 WHERE c.review_id = r.review_id AND c.content_hash = r.content_hash
                   AND c.model = ? AND c.prompt_version = ? AND c.prompt_hash = ?)""",
-        (*ids, MODEL, version, prompt_hash),
+        (*ids, model, version, prompt_hash),
     ).fetchall()
     print(f"{len(todo)} of {len(ids)} {args.set} reviews to classify "
-          f"({MODEL} / {version} / {prompt_hash})")
+          f"({model} / {version} / {prompt_hash} / effort {args.effort or 'default'})")
+    extra = {"output_config": {"effort": args.effort}} if args.effort else {}
 
     load_dotenv(ROOT / ".env")
     client = anthropic.Anthropic()
@@ -185,12 +200,13 @@ def main():
         review_id, content_hash, body = row
         try:
             response = client.messages.parse(
-                model=MODEL,
-                max_tokens=4096,
+                model=model,
+                max_tokens=16000,
                 system=prompt,
                 messages=[{"role": "user",
                            "content": f"<review id=\"{review_id}\">\n{body}\n</review>"}],
                 output_format=Classification,
+                **extra,
             )
             if response.stop_reason == "refusal" or response.parsed_output is None:
                 raise RuntimeError(f"no parsed output ({response.stop_reason})")
@@ -209,7 +225,7 @@ def main():
             cats = list(dict.fromkeys(c.categories))  # drop repeats, keep order
             conn.execute(
                 "INSERT INTO classifications VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                (review_id, content_hash, MODEL, version, prompt_hash,
+                (review_id, content_hash, model, version, prompt_hash,
                  int(c.has_problem), ";".join(cats), int(c.is_english),
                  None if c.is_english else c.language,
                  None if c.is_english else c.translation,
@@ -219,9 +235,10 @@ def main():
             tokens_in += usage.input_tokens
             tokens_out += usage.output_tokens
 
-    cost = tokens_in * 0.10 / 1e6 + tokens_out * 0.50 / 1e6
+    price_in, price_out = PRICES[model]
+    cost = tokens_in * price_in / 1e6 + tokens_out * price_out / 1e6
     print(f"Done: {len(todo) - failed} saved, {failed} failed. Tokens in/out: "
-          f"{tokens_in}/{tokens_out} (~${cost:.3f} at Haiku 5.5 list price)")
+          f"{tokens_in}/{tokens_out} (~${cost:.3f} at {model} list price)")
 
 
 if __name__ == "__main__":
