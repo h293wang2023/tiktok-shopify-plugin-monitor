@@ -1,13 +1,13 @@
 # Classification experiments: report
 
-Last updated: Nov 3, 2026. Scope: the review classifier (PRD §5.5, layers 1–2).
+Last updated: Nov 4, 2026. Scope: the review classifier (PRD §5.5, layers 1–2).
 
 ## Summary
 
 - **Final classifier: C2d** (`claude-haiku-5-5`, prompt `classify-v4` generated from
   `docs/categories_v3.md`, no examples, default effort).
 - **Test set, run once:** problem recall 89% (95% CI 67–97%), problem precision 94%
-  (73–99%), category match rate 88% (14 / 16).
+  (73–99%), category match rate 94% (15 / 16; scoring as of Nov 4, see section 2).
 - **Against targets** (PRD §4): precision (≥ 80%) and category match rate (≥ 85%) met;
   recall (≥ 90%) one point below. The owner accepts this for now: the test set has only 18
   problem reviews, too few to tell 89% from 90%. A larger test set is planned.
@@ -49,6 +49,13 @@ the review. Which system it is cannot be read from the review, so in scoring, wh
 key has both and the model gave one of them, that one counts as the full answer. The rules
 for the classifier and for labeling are unchanged (still tag both). Test-set scores did not
 change.
+
+**A3 not scored (owner, Nov 4):** A3 (setup complexity and interface) can be read into
+many complaints that never state it, so neither the owner nor a model tags it reliably. It
+is removed from the key and the model's answer for every category metric; its own
+per-category line stays as a diagnostic. A review whose only category is A3 counts for
+problem detection only. The classifier and labeling rules still use A3. On the test set,
+2292667 (key S4 + A3 + S7, model S4 + S7) became a match: 88% → 94%.
 ## 3. What each run changed
 
 | Run | Prompt | Change from the run before |
@@ -67,21 +74,24 @@ change.
 
 | Run | Problem recall | Problem precision | Category match rate | Category R / P (diagnostic) | Exact match |
 | --- | ---: | ---: | ---: | --- | ---: |
-| C1 | 92% | 96% | 91% (40 / 44) | 80% / 84% | 33 / 44 |
-| C2a | 92% | 90% | 93% (41 / 44) | 86% / 87% | 36 / 44 |
-| C2a-r2 | 90% | 96% | 93% (40 / 43) | 81% / 90% | 34 / 43 |
-| C2a-r3 | 94% | 94% | 89% (40 / 45) | 81% / 89% | 35 / 45 |
-| C2b | 92% | 98% | 93% (41 / 44) | 85% / 91% | 36 / 44 |
-| **C2d** | **92%** | **100%** | **96% (42 / 44)** | **87% / 91%** | **36 / 44** |
-| C3 | 94% | 98% | 89% (40 / 45) | 81% / 83% | 32 / 45 |
-| C3a | 94% | 100% | 93% (42 / 45) | 82% / 89% | 32 / 45 |
+| C1 | 92% | 96% | 91% (39 / 43) | 80% / 88% | 35 / 44 |
+| C2a | 92% | 90% | 88% (38 / 43) | 86% / 96% | 37 / 44 |
+| C2a-r2 | 90% | 96% | 88% (37 / 42) | 80% / 95% | 34 / 43 |
+| C2a-r3 | 94% | 94% | 86% (38 / 44) | 82% / 96% | 36 / 45 |
+| C2b | 92% | 98% | 91% (39 / 43) | 84% / 94% | 37 / 44 |
+| **C2d** | **92%** | **100%** | **93% (40 / 43)** | **87% / 94%** | **38 / 44** |
+| C3 | 94% | 98% | 89% (39 / 44) | 82% / 86% | 33 / 45 |
+| C3a | 94% | 100% | 89% (39 / 44) | 82% / 92% | 33 / 45 |
 
-**Scoring note (Nov 4):** all runs rescored with the either-or rule for rules 8 and 9 (see
-section 2). Before it, C2d's dev category match rate was 91% (40 / 44); the change touched 1–3
-reviews per run (2044895 in every dev run).
+**Scoring notes (Nov 4):** all runs rescored twice (see section 2). The either-or rule for
+rules 8 and 9 raised C2d's dev category match rate from 91% (40 / 44) to 96% (42 / 44). Not
+scoring A3 then brought it to 93% (40 / 43): 2183191 (A3 only) left the denominator, and
+2153666 (key A1 + A3, model A3) now counts as a miss. In C2a and C3a, 2033062 also became a
+miss: the model's A3 had reached the General area by luck where the key has G3. Category
+precision rose in every run because A3 over-use was the main source of extra labels.
 
 **Noise band** (C2a prompt, three runs): recall 90–94%, precision 90–96%, category match rate
-89–93%, category recall 81–86%, category precision 87–90%. With 48 problem reviews, one
+86–88%, category recall 80–86%, category precision 95–96%. With 48 problem reviews, one
 review moves recall by about 2 points.
 
 For reference, C1 scored against the original answer key (before any label revisions) was
@@ -92,7 +102,7 @@ For reference, C1 scored against the original answer key (before any label revis
 | Area | Labels | Recall | Precision |
 | --- | ---: | ---: | ---: |
 | TikTok Shop | 42 | 88% | 100% |
-| General & app setup | 33 | 85% | 80% |
+| General & app setup (A3 not scored) | 30 | 83% | 86% |
 | Marketing | 4 | 100% | 100% |
 
 ## 5. What the experiments show
@@ -108,6 +118,7 @@ For reference, C1 scored against the original answer key (before any label revis
    reduced A3 over-use; C2d kept the scores while adding the latest rules.
 5. **Few-shot examples did not help.** C3 (8 examples) lowered category precision below the
    noise band; C3a (4 examples) recovered precision but lost category recall (82% vs 87%).
+   (Numbers as rescored Nov 4; the original comparison was 79–80% vs 85%.)
    Examples fixed one S7 miss but the model copied example labels onto look-alike reviews
    (for example "approved, then taken down" took the "shop denied → S1 + S7" example's
    labels and lost S2), and with fewer verification examples A1 recall fell.
@@ -134,12 +145,12 @@ For reference, C1 scored against the original answer key (before any label revis
 | --- | --- | ---: | ---: | --- |
 | Problem recall | ≥ 90% | 92% | **89% (16 / 18), CI 67–97%** | 1 point below; not distinguishable with 18 reviews |
 | Problem precision | ≥ 80% | 100% | **94% (16 / 17), CI 73–99%** | Yes |
-| Category match rate | ≥ 85% | 96% | **88% (14 / 16), CI 64–96%** | Yes |
-| Category R / P (diagnostic) | — | 87% / 91% | 75% / 71% | — |
+| Category match rate | ≥ 85% | 93% | **94% (15 / 16), CI 72–99%** | Yes |
+| Category R / P (diagnostic) | — | 87% / 94% | 76% / 70% | — |
 
 - **Problem detection carries over** to unseen reviews.
 - **Category scores fall 10–20 points from dev,** reflecting tuning and label drift on dev.
-  The test category match rate (88%) is close to the owner's own agreement between two
+  The test category match rate (94%; 88% before the Nov 4 scoring changes) is close to the owner's own agreement between two
   labelings of the test set (94% on the same measure; average category overlap 0.68 for the
   owner vs 0.64 for the model).
 - **Owner's review of the 12 test errors** (post-hoc, score unchanged): 4 real errors (2

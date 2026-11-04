@@ -30,20 +30,13 @@
 
 ## Extra problems (owner No, model Yes): 0
 
-## Different categories (both Yes): 8
+## Different categories (both Yes): 6
 
-### 1977651 — missing S1, extra A1;A3
+### 1977651 — missing S1, extra A1
 - Owner: Yes S1
-- Model: Yes A1;A3
+- Model: Yes A1
 - Review: Make sure you set up your seller storefront first. NOT the actual tik tok profile. It's a pain to get them linked if you do it all online instead of from a phone. The seller side will custom make a tik tok page for you. Probably just user error but it made my brain hurt with all the verification codes. lol
 - Link: https://apps.shopify.com/reviews/1977651
-
-### 1999701 — extra A3
-- Owner: Yes A1;G1;S1
-- Model: Yes A1;A3;G1;S1
-- Review: Processo d'identificazione complesso e farragginoso, assistenza al cliente pessima
-- Translation (Sonnet): Complex and cumbersome identification process, terrible customer service
-- Link: https://apps.shopify.com/reviews/1999701
 
 ### 2051727 — missing S7
 - Owner: Yes S1;S3;S4;S7 — note: This issue also include TT shop support problem (the customer support agent does not work).
@@ -52,8 +45,8 @@
 - Link: https://apps.shopify.com/reviews/2051727
 
 ### 2153666 — missing A1
-- Owner: Yes A1;A3
-- Model: Yes A3
+- Owner: Yes A1
+- Model: Yes 
 - Review: corporateを選んでセットアップを進めているけど誕生日入力欄が消えて入力できず、手詰まり。
 - Translation (Sonnet): I chose "corporate" and am proceeding with the setup, but the birthday input field has disappeared so I can't enter it, and I'm stuck.
 - Link: https://apps.shopify.com/reviews/2153666
@@ -64,12 +57,6 @@
 - Review: Leider erhalte ich ohne HRA Nummer kein Verifizierung. In DE ist das aber kein MUSS! Dann sind noch andere Fehlermeldungen. Eine Katastrophe! Noch nie habe ich eine Bewertung geschrieben, aber das macht mich so richtig sauer.
 - Translation (Sonnet): Unfortunately, I don't get verification without an HRA number. In Germany, though, that is not a MUST! Then there are other error messages as well. A catastrophe! I have never written a review before, but this really makes me angry.
 - Link: https://apps.shopify.com/reviews/2248767
-
-### 2352792 — extra A3
-- Owner: Yes A1
-- Model: Yes A1;A3
-- Review: it difficult to change a store name and connect shopify and to identify yourself so many times took me 4 times
-- Link: https://apps.shopify.com/reviews/2352792
 
 ### 2362561 — missing S7, extra G1
 - Owner: Yes S4;S7

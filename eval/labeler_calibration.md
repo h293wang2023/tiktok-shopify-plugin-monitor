@@ -20,14 +20,17 @@ reviews instead of labeling from scratch?
 Rescored Nov 4 with the either-or rule for rules 8 and 9 (`src/score.py`): when the
 key has both S4 + M1 or both S1 + A1, either one counts. Before it, Opus dev was 87% (41/47)
 and Haiku dev 91% (40/44); 2044895 (unclear "catalog") now counts as correct for both.
+Then rescored without A3 (owner, Nov 4; see `src/score.py`). Before that, Opus was 89% / 89%
+and Haiku 96% / 88% (dev / test). The calibration decision was made on the earlier numbers
+("just below" on both sets); it still holds, since dev stays below the bar.
 
 | Measure | Opus, dev (120) | Opus, test (80) | Haiku C2d, dev | Haiku C2d, test | Criterion |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Problem recall | 98% (47/48) | 100% (18/18) | 92% | 89% | — |
 | Problem precision | 100% | 95% (18/19) | 100% | 94% | — |
 | Has-problem kappa | 0.98 | 0.97 | — | — | ≥ 0.85: **pass** |
-| Category match rate | 89% (42/47) | 89% (16/18) | 96% (42/44) | 88% (14/16) | ≥ 90%: **just below** (test: 1 review short) |
-| Category labels R / P | 84% / 87% | 78% / 72% | 87% / 91% | 75% / 71% | diagnostic |
+| Category match rate | 87% (40/46) | 94% (17/18) | 93% (40/43) | 94% (15/16) | ≥ 90%: dev below, test above |
+| Category labels R / P | 84% / 92% | 82% / 76% | 87% / 94% | 76% / 70% | diagnostic |
 
 ## Findings
 

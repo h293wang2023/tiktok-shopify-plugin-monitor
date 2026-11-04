@@ -10,7 +10,7 @@
 
 ## Extra problems (owner No, model Yes): 0
 
-## Different categories (both Yes): 13
+## Different categories (both Yes): 10
 
 ### 1948915 — missing A2
 - Owner: Yes A2;M1
@@ -19,15 +19,9 @@
 - Translation (Sonnet): Doesn't work!!!! An error message is displayed regarding the value of my event, but I can't access it.
 - Link: https://apps.shopify.com/reviews/1948915
 
-### 1957738 — missing A3
-- Owner: Yes A3;S5;S6
-- Model: Yes S5;S6
-- Review: **This platform has been incredibly frustrating.** I connected the TikTok app to my Shopify store—which was already performing well—because I wanted to increase product visibility and direct customers to my Shopify store from TikTok (similar to FB&IG). I assumed that orders placed through TikTok would be managed via Shopify, but I was very wrong. TikTok prioritises customer engagement on its app, which means it applies discounts and free shipping to sellers’ listings without giving sellers the option to opt in or out. After receiving two orders where customers were granted free shipping—despite my shipping profiles being correctly set up—I had no choice but to cancel the orders, as they were placed without any shipping fees being paid. The seller also bears the cost of free shipping, and deductions are made from your payout in 5 BUSINESS DAYS. I initially thought the shipping setup was incorrect, so I contacted support. Upon further investigation, I discovered that TikTok had automatically listed all my products at 40% off, with free shipping on orders over £22. None of these settings were configured on my end. I strongly believe that sellers should have full control over what discounts and offers are applied to their products/services. Additionally, having shipping managed through TikTok’s platform added unnecessary steps to my existing Shopify fulfilment process, complicating operations that were already running smoothly. These are my personal views, but ultimately, I chose to deactivate my TikTok store. Based on this experience, I don’t believe selling on the platform is currently viable or profitable for my business—either now or in the long term.
-- Link: https://apps.shopify.com/reviews/1957738
-
-### 1977651 — missing S1, extra A1;A3
+### 1977651 — missing S1, extra A1
 - Owner: Yes S1
-- Model: Yes A1;A3
+- Model: Yes A1
 - Review: Make sure you set up your seller storefront first. NOT the actual tik tok profile. It's a pain to get them linked if you do it all online instead of from a phone. The seller side will custom make a tik tok page for you. Probably just user error but it made my brain hurt with all the verification codes. lol
 - Link: https://apps.shopify.com/reviews/1977651
 
@@ -58,17 +52,11 @@
 - Link: https://apps.shopify.com/reviews/2073645
 
 ### 2153666 — missing A1
-- Owner: Yes A1;A3
-- Model: Yes A3
+- Owner: Yes A1
+- Model: Yes 
 - Review: corporateを選んでセットアップを進めているけど誕生日入力欄が消えて入力できず、手詰まり。
 - Translation (Sonnet): I chose "corporate" and am proceeding with the setup, but the birthday input field has disappeared so I can't enter it, and I'm stuck.
 - Link: https://apps.shopify.com/reviews/2153666
-
-### 2216256 — extra A3
-- Owner: Yes A1;G1;S1
-- Model: Yes A1;A3;G1;S1
-- Review: It seems literally impossible to be "verified" no matter what hoops they have you jump through. The hours my team and I have spent trying to figure it out is ridiculous. Customer support is a joke and there is really no actual person in existence to speak to, it's an absolute joke!
-- Link: https://apps.shopify.com/reviews/2216256
 
 ### 2226869 — extra S7
 - Owner: Yes A1
@@ -76,9 +64,9 @@
 - Review: Your TikTok Shop account is connected to another Shopify store or e-commerce platform. Please disconnect it before connecting to this Shopify store. I keep getting this freakin error when my account isn't connected to anything and tiktok and shopify DOES NOT KNOW HOW TO FIX IT
 - Link: https://apps.shopify.com/reviews/2226869
 
-### 2288779 — missing G3, extra A3
+### 2288779 — missing G3
 - Owner: Yes G3
-- Model: Yes A3
+- Model: Yes 
 - Review: 日本語訳が欲しい。
 - Translation (Sonnet): I want a Japanese translation.
 - Link: https://apps.shopify.com/reviews/2288779
@@ -88,9 +76,3 @@
 - Model: Yes S4;S7
 - Review: I Keep getting errors while syncing, when reached out to TikTok support they kick me to Shopify. Garbage.
 - Link: https://apps.shopify.com/reviews/2290866
-
-### 2352792 — extra A3
-- Owner: Yes A1;S1
-- Model: Yes A1;A3;S1
-- Review: it difficult to change a store name and connect shopify and to identify yourself so many times took me 4 times
-- Link: https://apps.shopify.com/reviews/2352792

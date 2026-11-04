@@ -31,42 +31,46 @@
     "accuracy": 0.992
   },
   "layer2_all_category_labels": {
-    "recall": 0.838,
+    "recall": 0.844,
     "recall_95ci": [
-      0.742,
-      0.903
+      0.747,
+      0.909
     ],
-    "precision": 0.87,
+    "precision": 0.915,
     "precision_95ci": [
-      0.777,
-      0.928
+      0.828,
+      0.961
     ],
-    "tp": 67,
-    "fn": 13,
-    "fp": 10,
-    "labeled": 80,
-    "predicted": 77
+    "tp": 65,
+    "fn": 12,
+    "fp": 6,
+    "labeled": 77,
+    "predicted": 71
   },
+  "categories_not_scored": [
+    "A3"
+  ],
   "category_match_rate": {
-    "reached": 42,
-    "of": 47,
-    "rate": 0.894,
+    "reached": 40,
+    "of": 46,
+    "rate": 0.87,
     "rate_95ci": [
-      0.774,
-      0.954
+      0.743,
+      0.939
     ],
     "not_reached": [
       1948915,
-      1957738,
       1977651,
       1999701,
+      2153666,
+      2288779,
       2290866
     ]
   },
   "layer2_exact_category_match_when_both_yes": {
-    "match": 34,
+    "match": 37,
     "of": 47,
-    "rate": 0.723
+    "rate": 0.787
   },
   "per_area": {
     "TikTok Shop": {
@@ -104,21 +108,21 @@
       "predicted": 4
     },
     "General & app setup": {
-      "recall": 0.852,
+      "recall": 0.8,
       "recall_95ci": [
-        0.675,
-        0.941
+        0.609,
+        0.911
       ],
-      "precision": 0.958,
+      "precision": 0.952,
       "precision_95ci": [
-        0.798,
-        0.993
+        0.773,
+        0.992
       ],
-      "tp": 23,
-      "fn": 4,
+      "tp": 20,
+      "fn": 5,
       "fp": 1,
-      "labeled": 27,
-      "predicted": 24
+      "labeled": 25,
+      "predicted": 21
     }
   },
   "per_category": {

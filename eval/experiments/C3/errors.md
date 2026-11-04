@@ -29,17 +29,17 @@
 - Review: Apart from the usual sign in issues across all social media platforms I find TikTok Ads creator to be ahead of its time. TiKToK is fast and easy to use. Step by step configuration steps with brief to the point notes, would be a game changer for the newbies. But Overall its an amazing Platform
 - Link: https://apps.shopify.com/reviews/2307568
 
-## Different categories (both Yes): 13
+## Different categories (both Yes): 12
 
-### 1957738 — missing A3, extra S3;S7
-- Owner: Yes A3;S5;S6
+### 1957738 — extra S3;S7
+- Owner: Yes S5;S6
 - Model: Yes S3;S5;S6;S7
 - Review: **This platform has been incredibly frustrating.** I connected the TikTok app to my Shopify store—which was already performing well—because I wanted to increase product visibility and direct customers to my Shopify store from TikTok (similar to FB&IG). I assumed that orders placed through TikTok would be managed via Shopify, but I was very wrong. TikTok prioritises customer engagement on its app, which means it applies discounts and free shipping to sellers’ listings without giving sellers the option to opt in or out. After receiving two orders where customers were granted free shipping—despite my shipping profiles being correctly set up—I had no choice but to cancel the orders, as they were placed without any shipping fees being paid. The seller also bears the cost of free shipping, and deductions are made from your payout in 5 BUSINESS DAYS. I initially thought the shipping setup was incorrect, so I contacted support. Upon further investigation, I discovered that TikTok had automatically listed all my products at 40% off, with free shipping on orders over £22. None of these settings were configured on my end. I strongly believe that sellers should have full control over what discounts and offers are applied to their products/services. Additionally, having shipping managed through TikTok’s platform added unnecessary steps to my existing Shopify fulfilment process, complicating operations that were already running smoothly. These are my personal views, but ultimately, I chose to deactivate my TikTok store. Based on this experience, I don’t believe selling on the platform is currently viable or profitable for my business—either now or in the long term.
 - Link: https://apps.shopify.com/reviews/1957738
 
-### 1977651 — missing S1, extra A1;A3
+### 1977651 — missing S1, extra A1
 - Owner: Yes S1
-- Model: Yes A1;A3
+- Model: Yes A1
 - Review: Make sure you set up your seller storefront first. NOT the actual tik tok profile. It's a pain to get them linked if you do it all online instead of from a phone. The seller side will custom make a tik tok page for you. Probably just user error but it made my brain hurt with all the verification codes. lol
 - Link: https://apps.shopify.com/reviews/1977651
 
@@ -49,9 +49,9 @@
 - Review: I am not sure who submitted this, but it we have been trying to get on TicTok since may, I have had heatied conversations with your personell who acknowledged the problem but kept sending me back to go. I lost a lot of valuable time, and money trying to get approved (and I still get emails saying I am not approved) and not being able to sell. This is my prime season and I am just getting up and running. While TikToc is a good tool, the process is ridiculous. I am a legitimate business with my own location, not selling out of my kitchen or bedroom I have had the hardest time because I use my home address as ,my mailing address- (I have a office at home) fmy licensed kitchen is a different address May, June, July, August, Sept, Oct, Nov... We go the ok, then thy took us down ... we cannot talk with a live person, only a bot We are still not in and it's been a year!
 - Link: https://apps.shopify.com/reviews/1979618
 
-### 1999701 — missing A1;S1, extra A3
+### 1999701 — missing A1;S1
 - Owner: Yes A1;G1;S1
-- Model: Yes A3;G1
+- Model: Yes G1
 - Review: Processo d'identificazione complesso e farragginoso, assistenza al cliente pessima
 - Translation (Sonnet): Complex and cumbersome identification process, terrible customer service
 - Link: https://apps.shopify.com/reviews/1999701
@@ -76,8 +76,8 @@
 - Link: https://apps.shopify.com/reviews/2130484
 
 ### 2153666 — missing A1
-- Owner: Yes A1;A3
-- Model: Yes A3
+- Owner: Yes A1
+- Model: Yes 
 - Review: corporateを選んでセットアップを進めているけど誕生日入力欄が消えて入力できず、手詰まり。
 - Translation (Sonnet): I chose "corporate" and am proceeding with the setup, but the birthday input field has disappeared so I can't enter it, and I'm stuck.
 - Link: https://apps.shopify.com/reviews/2153666
@@ -100,12 +100,6 @@
 - Model: Yes G3;S2
 - Review: It approved my store and then they deactivated my account and wanted me to create a bunch on videos showing my location and products. This is a SCAM Company looking for get information from Americans about our homeland.
 - Link: https://apps.shopify.com/reviews/2304646
-
-### 2352792 — extra A3
-- Owner: Yes A1;S1
-- Model: Yes A1;A3;S1
-- Review: it difficult to change a store name and connect shopify and to identify yourself so many times took me 4 times
-- Link: https://apps.shopify.com/reviews/2352792
 
 ### 2393695 — missing S5, extra G3
 - Owner: Yes S5

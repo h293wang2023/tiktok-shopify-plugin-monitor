@@ -31,11 +31,11 @@
 
 ### 2373926 — extra problems
 - Owner: No 
-- Model: Yes A3;S4
+- Model: Yes S4
 - Review: Horrible, confusing, makes you do a bunch of tedious stuff that's already on my website. Not doing it.
 - Link: https://apps.shopify.com/reviews/2373926
 
-## Different categories (both Yes): 8
+## Different categories (both Yes): 7
 
 ### 1977651 — missing S1, extra A1
 - Owner: Yes S1
@@ -43,9 +43,9 @@
 - Review: Make sure you set up your seller storefront first. NOT the actual tik tok profile. It's a pain to get them linked if you do it all online instead of from a phone. The seller side will custom make a tik tok page for you. Probably just user error but it made my brain hurt with all the verification codes. lol
 - Link: https://apps.shopify.com/reviews/1977651
 
-### 1999701 — missing A1;S1, extra A3
+### 1999701 — missing A1;S1
 - Owner: Yes A1;G1;S1
-- Model: Yes A3;G1
+- Model: Yes G1
 - Review: Processo d'identificazione complesso e farragginoso, assistenza al cliente pessima
 - Translation (Sonnet): Complex and cumbersome identification process, terrible customer service
 - Link: https://apps.shopify.com/reviews/1999701
@@ -63,8 +63,8 @@
 - Link: https://apps.shopify.com/reviews/2130484
 
 ### 2153666 — missing A1
-- Owner: Yes A1;A3
-- Model: Yes A3
+- Owner: Yes A1
+- Model: Yes 
 - Review: corporateを選んでセットアップを進めているけど誕生日入力欄が消えて入力できず、手詰まり。
 - Translation (Sonnet): I chose "corporate" and am proceeding with the setup, but the birthday input field has disappeared so I can't enter it, and I'm stuck.
 - Link: https://apps.shopify.com/reviews/2153666
@@ -75,12 +75,6 @@
 - Review: cada vez que sales a por un documento tienes q repetir todo
 - Translation (Sonnet): every time you go out to get a document you have to repeat everything
 - Link: https://apps.shopify.com/reviews/2154909
-
-### 2352792 — extra A3
-- Owner: Yes A1;S1
-- Model: Yes A1;A3;S1
-- Review: it difficult to change a store name and connect shopify and to identify yourself so many times took me 4 times
-- Link: https://apps.shopify.com/reviews/2352792
 
 ### 2362561 — missing S7, extra G1
 - Owner: Yes S4;S7

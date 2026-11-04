@@ -22,7 +22,7 @@
 - Review: do not use it is the worst and they just cant help you fix anything busted
 - Link: https://apps.shopify.com/reviews/2150599
 
-## Different categories (both Yes): 9
+## Different categories (both Yes): 8
 
 ### 1920571 — missing A2, extra G1
 - Owner: Yes A1;A2
@@ -63,12 +63,6 @@
 - Review: Experiência muito ruim. Enquanto isso a plataforma divulga vídeos com inteligência artificial bizarros e as contas estão lá ativas. Uma conta que você acaba de criar para tentar empreender é derrubada com acusação de violação.
 - Translation (Sonnet): Very bad experience. Meanwhile, the platform promotes bizarre videos made with artificial intelligence and those accounts are still active. An account that you have just created to try to start a business gets taken down with an accusation of violation.
 - Link: https://apps.shopify.com/reviews/2275649
-
-### 2292667 — missing A3
-- Owner: Yes A3;S4;S7
-- Model: Yes S4;S7
-- Review: product feed updated, but tiktok still not able to tag ptoducts, no errors in the app or tiktok shop, no support
-- Link: https://apps.shopify.com/reviews/2292667
 
 ### 2316315 — missing S8, extra S6
 - Owner: Yes S8

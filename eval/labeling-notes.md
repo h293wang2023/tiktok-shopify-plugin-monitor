@@ -96,3 +96,7 @@ follow.
   the model gets full credit for either one of the pair (`src/score.py`, `EITHER_OR_PAIRS`).
   Owner's reason: the review text can't tell which system it is, so requiring both
   measures a routing convention, not the model's reading.
+- Decided Nov 4 (scoring, not labeling): A3 is not scored. It can be read into many
+  complaints the merchant never states directly, so it is not reliably taggable. Keep
+  tagging A3 where it fits (the dashboard still uses it); `src/score.py` ignores it
+  (`NOT_SCORED`) except for its own per-category diagnostic line.

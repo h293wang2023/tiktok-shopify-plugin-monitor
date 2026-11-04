@@ -15,6 +15,13 @@ both categories of a pair and the model gave exactly one, the one it gave counts
 full answer (the other is dropped from the key for that review, for every metric). Any
 review whose key holds both is treated this way.
 
+A3 not scored (owner, Nov 4, 2026): setup complexity and interface (A3) can be read into
+many complaints the merchant never states directly, so neither the owner nor a model can
+tag it reliably. A3 is removed from both the key and the model's answer for every
+category metric except its own per-category line, which stays as a diagnostic. A review
+whose only category is A3 still counts for problem detection but not for category match.
+errors.md lists categories without A3.
+
 Writes:
   metrics.json      - problem detection, area and category scores
   errors.md         - every disagreement, grouped, with the review text, for error analysis
@@ -44,6 +51,8 @@ CATEGORY_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "M1", "M2", "M
                   "A1", "A2", "A3", "G1", "G3"]
 # Category pairs where either one counts as the full answer (see module docstring).
 EITHER_OR_PAIRS = [frozenset({"S4", "M1"}), frozenset({"S1", "A1"})]
+# Categories left out of scoring (see module docstring); per-category lines are kept.
+NOT_SCORED = {"A3"}
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> list:
@@ -138,6 +147,9 @@ def main():
         return out
 
     per_category = counts(CATEGORY_ORDER, lambda c: c)
+    for r in gold:
+        gold[r]["cats"] -= NOT_SCORED
+        preds[r]["cats"] = preds[r]["cats"] - NOT_SCORED
     per_area = counts(list(dict.fromkeys(AREAS.values())), lambda c: AREAS[c[0]])
     all_tp = sum(len(gold[r]["cats"] & preds[r]["cats"]) for r in gold)
     all_fn = sum(len(gold[r]["cats"] - preds[r]["cats"]) for r in gold)
@@ -148,17 +160,20 @@ def main():
     def areas(cats):
         return {AREAS[c[0]] for c in cats}
 
-    reached = [r for r in both_yes if areas(gold[r]["cats"]) <= areas(preds[r]["cats"])]
-    missed_teams = [r for r in both_yes if r not in reached]
+    # Reviews whose key has no scored category (e.g. only A3) have no team to reach.
+    matchable = [r for r in both_yes if gold[r]["cats"]]
+    reached = [r for r in matchable if areas(gold[r]["cats"]) <= areas(preds[r]["cats"])]
+    missed_teams = [r for r in matchable if r not in reached]
 
     metrics = {
         "experiment": args.experiment, **cfg, "reviews": len(gold),
         "either_or_pairs_applied": sorted(either_or),
         "layer1_problem_detection": layer1,
         "layer2_all_category_labels": pr(all_tp, all_fn, all_fp),
-        "category_match_rate": {"reached": len(reached), "of": len(both_yes),
-                            "rate": rate(len(reached), len(both_yes)),
-                            "rate_95ci": wilson(len(reached), len(both_yes)),
+        "categories_not_scored": sorted(NOT_SCORED),
+        "category_match_rate": {"reached": len(reached), "of": len(matchable),
+                            "rate": rate(len(reached), len(matchable)),
+                            "rate_95ci": wilson(len(reached), len(matchable)),
                             "not_reached": sorted(missed_teams)},
         "layer2_exact_category_match_when_both_yes": {"match": exact, "of": len(both_yes),
                                                       "rate": rate(exact, len(both_yes))},
