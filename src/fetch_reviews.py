@@ -7,6 +7,8 @@ Two passes:
 Usage:
   python src/fetch_reviews.py                 # both passes, full range
   python src/fetch_reviews.py --max-pages 2   # trial run: at most 2 pages per pass
+  python src/fetch_reviews.py --lowstar-since 2024-11-04  # low-star pass further back
+                                              # (for test set v2, from reviews never used)
 """
 
 import argparse
@@ -168,10 +170,14 @@ def run_pass(conn, session, name: str, extra_params: dict, cutoff: date, max_pag
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--max-pages", type=int, help="limit pages per pass (for trial runs)")
+    parser.add_argument("--lowstar-since", type=date.fromisoformat,
+                        help="fetch 1-3 star reviews back to this date instead of the "
+                             "start of the 12-month window")
     args = parser.parse_args()
 
     mvp_start = complete_periods(MVP_PERIODS)[0]
     cluster_start = complete_periods(CLUSTER_PERIODS)[0]
+    lowstar_start = min(cluster_start, args.lowstar_since or cluster_start)
 
     DB_PATH.parent.mkdir(exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
@@ -182,7 +188,7 @@ def main():
     run_pass(conn, session, "newest", {}, mvp_start, args.max_pages)
     time.sleep(DELAY_SECONDS)
     low_star = {"ratings[]": ["1", "2", "3"]}
-    run_pass(conn, session, "lowstar", low_star, cluster_start, args.max_pages)
+    run_pass(conn, session, "lowstar", low_star, lowstar_start, args.max_pages)
 
     total = conn.execute("SELECT COUNT(*) FROM reviews").fetchone()[0]
     print(f"\nDatabase now holds {total} reviews: {DB_PATH}")
