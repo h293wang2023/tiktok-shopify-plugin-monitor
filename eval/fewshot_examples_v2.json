@@ -1,0 +1,47 @@
+{
+  "version": "fewshot-v2",
+  "date": "2026-11-03",
+  "source": "Subset of fewshot-v1 chosen by the owner (examples 1, 4, 5, 6): fewer examples, odd ones removed.",
+  "examples": [
+    {
+      "review_id": 1922323,
+      "text": "Can't figure out how to verify mi business informations.I sent them 3 official certificate in order to validate my account, but nothing seems to work. I AM UNABLE (like many others people) TO VERIFY MY BUSINESS ACCOUNT.After 6 days and something like 10 attempts, I gave up..  ONE STAR, fucking TIKTOK",
+      "has_problem": true,
+      "categories": [
+        "S1",
+        "A1"
+      ],
+      "why": "Business verification keeps failing and the review gives no sign of shop or ads (rule 9): tag both S1 and A1."
+    },
+    {
+      "review_id": 2386098,
+      "text": "I have to give it one star. This process is the poster child for AI shortcomings.  I provided all the documentation the setup asked for, then went through multiple rounds were AI processed my information.  It ended up denying my shop.  Eventually I was able to get to customer service but that was pointless.  They couldn't do anything.  They couldn't review the AI decision.  They could not override the decision.  Worst setup process and I have moved on to other channels.  Not worth the time or hassle.",
+      "has_problem": true,
+      "categories": [
+        "S1",
+        "S7"
+      ],
+      "why": "\"Denying my shop\" is a TikTok Shop signal (rule 9): S1 only, not A1. Customer service could not review the shop decision (rule 6): S7."
+    },
+    {
+      "review_id": 2238615,
+      "text": "Awful app with 0 support, TikTok Seller support knows nothing about how to help with issues regarding this app.\nI have some orders not syncing which means they get missed.",
+      "has_problem": true,
+      "categories": [
+        "S5",
+        "S7"
+      ],
+      "why": "Orders not syncing: S5. \"TikTok Seller support\" could not help (rule 6): S7."
+    },
+    {
+      "review_id": 2116517,
+      "text": "This app is awful and highly unpredictable! Some products sync, others dont, and for no apparent reason. Then one day, products that fail sync will randomly pass and be published to our live store. Support is awful and most of the time, agents have insufficient knowledge to even remotely help.",
+      "has_problem": true,
+      "categories": [
+        "S4",
+        "S7"
+      ],
+      "why": "Products sync unpredictably: S4. Support could not help with the sync problem (rule 6): S7. A support complaint that comes up next to the main shop problem still gets its own category."
+    }
+  ]
+}
