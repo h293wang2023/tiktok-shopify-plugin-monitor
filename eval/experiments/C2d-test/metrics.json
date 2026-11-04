@@ -44,7 +44,7 @@
     "labeled": 36,
     "predicted": 38
   },
-  "team_reach_rate": {
+  "category_match_rate": {
     "reached": 14,
     "of": 16,
     "rate": 0.875,

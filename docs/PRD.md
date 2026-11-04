@@ -32,10 +32,31 @@ This project measures model quality rather than business outcomes. Targets are s
 | Layer | Metric | Target | How it's measured |
 | --- | --- | --- | --- |
 | 1. Problem detection | Recall (primary); precision (floor) on "does this review report a problem?" | ≥ \[TBD\] / ≥ \[TBD\] | Hand-labeled eval set, sampled to include ≥ 40–50 reviews that report a problem |
-| 2. Team reach rate | Among reviews both the human and the model call a problem: share where every area the human tagged (TikTok Shop, Marketing, General & app setup) got at least one of the model's categories, i.e. every team that should see the review does | ≥ \[TBD\] | Same eval set; category-level scores kept as diagnostics |
+| 2. Category match rate | Among reviews both the human and the model call a problem: share where every area the human tagged (TikTok Shop, Marketing, General & app setup) got at least one of the model's categories, i.e. every team that should see the review does | ≥ \[TBD\] | Same eval set; category-level scores kept as diagnostics |
 | 3a. Pattern detection | Correctly flags a **spike** (≥ 2 reviews with the same problem in the current period) and a **recurring issue** (a current problem also seen ≥ 2 times in the previous 6 periods) | ≥ \[TBD\]% | 15–20 hand-labeled category-periods, including periods with spikes and recurring issues |
 | 3b. Summary quality | Pass rate on each of 5 checks (see §6) | ≥ \[TBD\]% each | Same sample; 3 checks by code, 2 by hand |
 | Guardrail | Ongoing API cost | ≤ $2/month | API billing |
+
+### Metric definitions (layers 1–2)
+
+Each review in the evaluation set has a human label (does it report a problem; which
+categories) and a model label. Categories belong to three areas: TikTok Shop (S1–S8),
+Marketing (M1–M3), General & app setup (A1–A3, G1, G3).
+
+| Metric | Question it answers | Calculation |
+| --- | --- | --- |
+| **Problem recall** (primary) | Of the reviews that report a problem, how many did the model find? | Reviews both call a problem ÷ reviews the human calls a problem |
+| **Problem precision** (floor) | Of the reviews the model calls a problem, how many really are? | Reviews both call a problem ÷ reviews the model calls a problem |
+| **Category match rate** | When both agree a review reports a problem, did the model put it in every area the human did, so every team that should see it does? | Among reviews both call a problem: a review counts as a match if, for every area the human tagged, the model tagged at least one category in that area. Rate = matching reviews ÷ reviews both call a problem |
+
+**Category match rate, worked example.** The human tags S4 + S7 + A3 (areas: TikTok Shop,
+General & app setup). If the model tags S4 + S7, the review does not match: General & app
+setup got nothing. If the model tags S1 + A2, it matches: both areas got a category, even
+though the exact categories differ. Extra categories in other areas do not count against a
+match. Reviews the model misses entirely are counted by problem recall, not here.
+
+**Diagnostics, not targets:** exact category match rate and per-category recall and
+precision are still reported by `src/score.py` to find error patterns.
 
 **Why recall comes first:** a missed problem is never seen by the PM, while a false alarm can be dismissed in seconds by opening the source review.
 
@@ -160,7 +181,7 @@ Every model and prompt change is scored against hand-labeled data, one change at
 - Labeled by human, not by a model, using a prepared sheet. Dev and test are shuffled together with no split column, and star ratings are hidden, as they are from the classifier.
 - Labels are set before seeing any model output, to avoid leaning toward the model's answers.
 - Labels change only when they break a written rule, never because a model's answer sounds convincing. Every change is logged with its reason (`eval/label_changes.csv`); the experiments read the resulting answer key (`eval/labels_v1.csv`).
-- Final classifier result (Nov 3, 2026, test set, run once): problem recall 89% (95% CI 67–97%), problem precision 94% (73–99%), team reach rate 88% (14 / 16). Status (Nov 3, 2026): labeled. 66 of 200 reviews report a problem: 48 in dev, 18 in test. The test set was re-labeled from a blank sheet under category list v3 (Nov 3); against the first labels, has-problem agreement was 98% (kappa 0.93) and category overlap 64% (`eval/test_relabel_comparison.md`). With 18 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
+- Final classifier result (Nov 3, 2026, test set, run once): problem recall 89% (95% CI 67–97%), problem precision 94% (73–99%), category match rate 88% (14 / 16). Status (Nov 3, 2026): labeled. 66 of 200 reviews report a problem: 48 in dev, 18 in test. The test set was re-labeled from a blank sheet under category list v3 (Nov 3); against the first labels, has-problem agreement was 98% (kappa 0.93) and category overlap 64% (`eval/test_relabel_comparison.md`). With 18 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
 
 **Summary set (Layer 3)**
 

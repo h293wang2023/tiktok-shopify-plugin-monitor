@@ -3,7 +3,7 @@
 Reads the run settings from eval/experiments/<name>/config.txt, the model's results from
 the classifications table and the answer key from eval/labels_v1.csv.
 
-Headline metrics (PRD §4): problem recall, problem precision, and team reach rate: among
+Headline metrics (PRD §4): problem recall, problem precision, and category match rate: among
 reviews both the owner and the model call a problem, the share where every area the owner
 tagged got at least one of the model's categories (every team that should see the review
 does). Category-level recall and precision are still written to metrics.json.
@@ -138,7 +138,7 @@ def main():
         "experiment": args.experiment, **cfg, "reviews": len(gold),
         "layer1_problem_detection": layer1,
         "layer2_all_category_labels": pr(all_tp, all_fn, all_fp),
-        "team_reach_rate": {"reached": len(reached), "of": len(both_yes),
+        "category_match_rate": {"reached": len(reached), "of": len(both_yes),
                             "rate": rate(len(reached), len(both_yes)),
                             "rate_95ci": wilson(len(reached), len(both_yes)),
                             "not_reached": sorted(missed_teams)},
@@ -203,8 +203,8 @@ def main():
           f"precision {pct(l1['precision'])} (95% CI {pct(l1['precision_95ci'][0])}-{pct(l1['precision_95ci'][1])}); "
           f"TP {tp} FN {fn} FP {fp} TN {tn}")
     a = metrics["layer2_all_category_labels"]
-    t = metrics["team_reach_rate"]
-    print(f"  Team reach rate: {pct(t['rate'])} ({t['reached']}/{t['of']}, 95% CI "
+    t = metrics["category_match_rate"]
+    print(f"  Category match rate: {pct(t['rate'])} ({t['reached']}/{t['of']}, 95% CI "
           f"{pct(t['rate_95ci'][0])}-{pct(t['rate_95ci'][1])}); not reached: {t['not_reached']}")
     print(f"  All category labels: recall {pct(a['recall'])}, precision {pct(a['precision'])}; "
           f"exact match when both Yes: {exact}/{len(both_yes)}")

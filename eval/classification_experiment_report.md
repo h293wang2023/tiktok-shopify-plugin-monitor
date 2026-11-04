@@ -143,7 +143,7 @@ examples) was chosen as the final classifier and run once on the 80 test reviews
 | Problem precision | 100% | 94% (95% CI 73–99%) |
 | Category recall / precision | 85% / 91% | 75% / 71% |
 
-Team reach rate (share of problem reviews where every team that should see the review gets it): dev 91%, test 88% (14 / 16; misses 2275649 and 2292667). Problem detection carries over to unseen reviews. Category scores fall by 10–20 points,
+Category match rate (share of problem reviews where every team that should see the review gets it): dev 91%, test 88% (14 / 16; misses 2275649 and 2292667). Problem detection carries over to unseen reviews. Category scores fall by 10–20 points,
 which reflects tuning and label drift on dev; on the test set they sit close to the owner's
 own agreement between two labelings (64% overlap). Policy: the test set was read but not
 used to change the prompt; later improvements need a new test set from fresh reviews.
