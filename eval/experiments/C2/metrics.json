@@ -43,6 +43,22 @@
     "labeled": 81,
     "predicted": 78
   },
+  "category_match_rate": {
+    "reached": 39,
+    "of": 44,
+    "rate": 0.886,
+    "rate_95ci": [
+      0.76,
+      0.95
+    ],
+    "not_reached": [
+      1948915,
+      1977651,
+      1999701,
+      2044895,
+      2154909
+    ]
+  },
   "layer2_exact_category_match_when_both_yes": {
     "match": 34,
     "of": 44,
