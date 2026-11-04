@@ -1,0 +1,7 @@
+model: claude-haiku-5-5
+prompt_version: classify-v4
+prompt_hash: b9063f8c3dba
+effort: default (not set)
+set: test
+prompt source: eval/experiments/C2d/prompt.txt
+examples: none

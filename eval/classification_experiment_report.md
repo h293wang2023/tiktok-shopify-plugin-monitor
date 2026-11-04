@@ -131,7 +131,24 @@ Treat per-category numbers as indicative only.
 - Implication: layer-1 scores are trustworthy; layer-2 targets should not assume
   near-perfect agreement is possible.
 
-## 7. Next steps
+## 7. Final result on the test set
+
+After C3 and C3a (fixed few-shot examples) did not beat it, C2d (prompt `classify-v4`, no
+examples) was chosen as the final classifier and run once on the 80 test reviews
+(`eval/experiments/C2d-test/`):
+
+| Metric | Dev | Test |
+| --- | ---: | ---: |
+| Problem recall | 92% | 89% (95% CI 67–97%) |
+| Problem precision | 100% | 94% (95% CI 73–99%) |
+| Category recall / precision | 85% / 91% | 75% / 71% |
+
+Problem detection carries over to unseen reviews. Category scores fall by 10–20 points,
+which reflects tuning and label drift on dev; on the test set they sit close to the owner's
+own agreement between two labelings (64% overlap). Policy: the test set was read but not
+used to change the prompt; later improvements need a new test set from fresh reviews.
+
+## 8. Next steps (superseded list below kept for history)
 
 1. Decide whether to run C3 (fixed few-shot examples) or freeze C2b.
 2. Run the chosen prompt once on the test set (80 reviews, 18 problem reviews) and report
