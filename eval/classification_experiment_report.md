@@ -1,158 +1,159 @@
-# Classification experiments: report (C1 → C2b)
+# Classification experiments: report
 
-Date: Nov 3, 2026. Scope: the review classifier (PRD §5.5, layers 1–2), dev set only.
-The test set has not been run; it is kept for the final score.
+Last updated: Nov 3, 2026. Scope: the review classifier (PRD §5.5, layers 1–2).
+
+## Summary
+
+- **Final classifier: C2d** (`claude-haiku-5-5`, prompt `classify-v4` generated from
+  `docs/categories_v3.md`, no examples, default effort).
+- **Test set, run once:** problem recall 89% (95% CI 67–97%), problem precision 94%
+  (73–99%), category match rate 88% (14 / 16).
+- **Against targets** (PRD §4): precision (≥ 80%) and category match rate (≥ 85%) met;
+  recall (≥ 90%) one point below. The owner accepts this for now: the test set has only 18
+  problem reviews, too few to tell 89% from 90%. A larger test set is planned.
+- **What moved the needle:** fixing the category list and rules (verification signals,
+  conflicting rules), not prompt tricks. Few-shot examples (C3, C3a) did not help.
+- **Method lessons:** an early round changed too many things at once; measuring run-to-run
+  noise showed several "errors" were chance; dev scores were flattered by tuning and label
+  drift, so only the blind test set counts.
 
 ## 1. Setup
 
 | Item | Value |
 | --- | --- |
-| Task | For each review: does it report a problem (layer 1), and which of 16 categories it belongs to (layer 2, multi-label) |
+| Task | Does the review report a problem (layer 1); which of 16 categories in 3 areas it belongs to (layer 2, multi-label) |
 | Model | `claude-haiku-5-5`, default effort, structured output (category IDs constrained to the list) |
 | Input | Review ID and text only (no star rating, store name or country) |
-| Dev set | 120 reviews (70 rated 1–3★ from 12 months, 50 rated 4–5★ from the MVP window); 48 report a problem |
-| Answer key | Owner's hand labels (`eval/labels_v1.csv`), final version; all runs below are scored against it |
-| Category list | v3 (`docs/categories_v3.md`): 3 areas, 16 categories, 12 placement rules |
-| Cost | About $0.05 per run of 120 reviews (~3,200 input tokens per review) |
+| Dev set | 120 reviews (70 rated 1–3★ from 12 months, 50 rated 4–5★ from the MVP window); 48 report a problem. Used for all comparisons |
+| Test set | 80 reviews (30 rated 1–3★, 50 rated 4–5★); 18 report a problem. Held out from categories and tuning, re-labeled blind under category list v3, run once |
+| Answer key | Owner's hand labels (`eval/labels_v1.csv`); every later change logged with a reason (`eval/label_changes.csv`, 34 changes) |
+| Cost | About $0.05 per 120-review run (~3,200 input tokens per review); all experiments together cost under $1 |
 
-Metrics: **recall** = share of the owner's labels the model also gave (the primary metric:
-a missed problem never reaches the PM); **precision** = share of the model's labels the
-owner also gave. Layer 1 is per review; layer 2 counts every category label.
+## 2. Metrics and targets
 
-## 2. What each run changed
-
-| Run | Prompt | What changed |
+| Metric | Calculation | Target |
 | --- | --- | --- |
-| **C1** | `classify-v1` | Baseline: prompt generated from category list v1 (19 categories, 4 areas), rules not numbered, no examples |
-| **C2a** | `classify-v2` | Owner's prompt review, several changes at once: data-privacy exception, verification signals corrected (only Business Center / Ads Manager count as ads signals), support routing (S7 / M3 / G1), category list v3, rules numbered |
-| **C2a-r2, C2a-r3** | `classify-v2` | Nothing: the same C2a prompt re-run to measure run-to-run noise |
-| **C2b** | `classify-v3` | One change: rule 11, A3 and M2 aligned with rule 1 (general "too complex" complaints filtered unless they come with a specific problem; "no results yet" is not an ad complaint) |
-| C2c | — | Not run. Widening rule 1 for 3 recurring misses was rejected: a more complex rule risks new errors |
+| **Problem recall** (primary) | Reviews both call a problem ÷ reviews the owner calls a problem | ≥ 90% |
+| **Problem precision** (floor) | Reviews both call a problem ÷ reviews the model calls a problem | ≥ 80% |
+| **Category match rate** | Among reviews both call a problem: share where every area the owner tagged got at least one model category (every team that should see the review does) | ≥ 85% |
 
-## 3. Results (dev, current answer key)
+Recall comes first: a missed problem never reaches the PM, while a false alarm takes
+seconds to dismiss. Category-level recall and precision and exact category match are kept
+as diagnostics. Until Nov 3 the headline category metrics were category recall and
+precision; the owner replaced them with category match rate because they gave no clear
+action.
 
-| Run | Problem recall | Problem precision | Category recall | Category precision | Exact category match |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| C1 | 92% (80–97%) | 96% (86–99%) | 76% | 84% | 31 / 44 |
-| C2a | 92% (80–97%) | 90% (78–96%) | 84% | 87% | 34 / 44 |
-| C2a-r2 | 90% (78–96%) | 96% (85–99%) | 80% | 90% | 33 / 43 |
-| C2a-r3 | 94% (83–98%) | 94% (83–98%) | 80% | 89% | 34 / 45 |
-| **C2b** | **92% (80–97%)** | **98% (88–100%)** | **84%** | **91%** | **35 / 44** |
+## 3. What each run changed
 
-Ranges in brackets are 95% confidence intervals. For reference, C1 scored against the
-original answer key (before any label revisions) was 93% / 89% on problems and 75% / 65%
-on categories.
+| Run | Prompt | Change from the run before |
+| --- | --- | --- |
+| **C1** | `classify-v1` | Baseline: prompt from category list v1 (19 categories, 4 areas), rules not numbered, no examples |
+| **C2a** | `classify-v2` | Owner's prompt review, several changes at once: data-privacy exception, corrected verification signals, support routing, category list v3, numbered rules |
+| C2a-r2, C2a-r3 | `classify-v2` | Nothing: same prompt re-run to measure noise |
+| **C2b** | `classify-v3` | One change: rule 11, A3 and M2 aligned with rule 1 (general "too complex" filtered unless with a specific problem; "no results yet" not an ad complaint) |
+| C2c | — | Not run: widening rule 1 for 3 recurring misses was rejected (more complexity, risk of new errors) |
+| **C2d** | `classify-v4` | Rule 8 (unclear "catalog" → S4 + M1) and old rule 9 removed (denials follow the verification rule) |
+| **C3** | `classify-v4` + `fewshot-v1` | 8 fixed examples (real reviews outside dev and test) |
+| **C3a** | `classify-v4` + `fewshot-v2` | 4 examples chosen by the owner |
+| **C2d test** | `classify-v4` | Final classifier, run once on the test set |
 
-**Noise band** (same prompt, three runs): problem recall 90–94%, precision 90–96%,
-category recall 80–84%, category precision 87–90%.
+## 4. Results on dev (current answer key)
 
-### By area (C1 → C2b, recall / precision)
+| Run | Problem recall | Problem precision | Category match rate | Category R / P (diagnostic) | Exact match |
+| --- | ---: | ---: | ---: | --- | ---: |
+| C1 | 92% | 96% | 84% (37 / 44) | 77% / 84% | 31 / 44 |
+| C2a | 92% | 90% | 89% (39 / 44) | 84% / 87% | 34 / 44 |
+| C2a-r2 | 90% | 96% | 91% (39 / 43) | 80% / 90% | 33 / 43 |
+| C2a-r3 | 94% | 94% | 87% (39 / 45) | 80% / 89% | 34 / 45 |
+| C2b | 92% | 98% | 91% (40 / 44) | 84% / 91% | 35 / 44 |
+| **C2d** | **92%** | **100%** | **91% (40 / 44)** | **85% / 91%** | **35 / 44** |
+| C3 | 94% | 98% | 84% (38 / 45) | 79% / 83% | 31 / 45 |
+| C3a | 94% | 100% | 91% (41 / 45) | 80% / 89% | 31 / 45 |
 
-| Area | Labels | C1 | C2b |
-| --- | ---: | --- | --- |
-| TikTok Shop | 29 | 79% / 89% | 83% / 96% |
-| General & app setup | 27 | 78% / 88% | 85% / 89% |
-| Marketing | 4 | 100% / 100% | 100% / 100% |
+**Noise band** (C2a prompt, three runs): recall 90–94%, precision 90–96%, category match rate
+87–91%, category recall 80–84%, category precision 87–90%. With 48 problem reviews, one
+review moves recall by about 2 points.
 
-### By category (C1 → C2b, recall / precision; labels in brackets)
+For reference, C1 scored against the original answer key (before any label revisions) was
+93% recall, 89% precision, 75% / 65% category recall / precision.
 
-| Category | C1 | C2b | Note |
-| --- | --- | --- | --- |
-| S1 Seller verification (13) | 62% / 80% | 77% / 100% | Largest gain; corrected verification signals |
-| S4 Product sync (7) | 86% / 75% | 86% / 86% | |
-| S7 Shop support (7) | 71% / 83% | 71% / 100% | |
-| A1 Account connection (14) | 79% / 85% | 71% / 91% | Recall slightly down |
-| A2 App errors (4) | 50% / 67% | 75% / 75% | |
-| A3 Setup complexity (3) | 67% / 33% | 100% / 50% | Still over-applied (6 predicted) |
-| G1 Support, area unclear (8) | 88% / 100% | 100% / 89% | |
-| G3 Other general (4) | 25% / 100% | 75% / 100% | |
-| S2, S3, S5, S6, S8, M1, M2 (2–5 each) | unchanged | unchanged | Too few labels to read |
+### By area, C2d on dev (category labels within each area)
 
-### C2b errors by area (category labels within each area)
+| Area | Labels | Recall | Precision |
+| --- | ---: | ---: | ---: |
+| TikTok Shop | 44 | 84% | 100% |
+| General & app setup | 33 | 85% | 80% |
+| Marketing | 4 | 100% | 100% |
 
-| Area | Labels | Recall | Precision | Main issue |
-| --- | ---: | ---: | ---: | --- |
-| TikTok Shop | 44 | 84% | 97% | Missed labels |
-| General & app setup | 33 | 82% | 82% | Missed and extra labels |
-| Marketing | 4 | 100% | 100% | Too few to read |
+## 5. What the experiments show
 
-- **TikTok Shop misses:** S1 on verification with no system signal (1999701, 2154909; rule 9
-  says tag S1 + A1, the model tagged neither) and on "seller storefront" read as account
-  linking (1977651); S7 dropped or sent to G1 when a review's main problem is in the shop and
-  support comes up in passing (2051727, 2362561).
-- **General & app setup misses:** 3 of 6 are the accepted misses (2192202, 2288779,
-  2295675); 2 are the A1 half of the same no-signal verification reviews; 1 is new (2153666,
-  setup blocked by a missing field: A3 tagged, A1 missed).
-- **General & app setup extras:** A3 on "complex identification process" (1999701), two
-  accepted differences (2373926, 2352792), and single A1, A2, G1 extras (the G1 is 2362561,
-  which should be S7).
-- **Actionable patterns:** (1) the model does not apply "tag both when the system is unclear"
-  (rule 9); (2) shop problem + support complaint loses S7; (3) "complex" still pulls toward
-  A3. The rules for (1) and (2) already exist, so examples (C3) are the natural next lever.
-  Several reviews cause errors in two areas at once, so fixing one helps both.
+1. **Problem detection was stable from the start.** Recall stayed at 90–94% in every run,
+   inside the noise band; no prompt change measurably moved it.
+2. **C1 → C2a is not interpretable on its own.** Categories, rules, labels and prompt changed
+   together. From C2a on, the category list and answer key were frozen and one change was
+   made per round.
+3. **Noise is large relative to the gains.** The same prompt moved 2–4 points between runs,
+   and 3 of the 5 false alarms analyzed in C2a flipped between identical runs.
+4. **Controlled changes had small, real effects.** C2b fixed the most stable false alarm and
+   reduced A3 over-use; C2d kept the scores while adding the latest rules.
+5. **Few-shot examples did not help.** C3 (8 examples) lowered category precision below the
+   noise band; C3a (4 examples) recovered precision but lost category recall (80% vs 85%).
+   Examples fixed one S7 miss but the model copied example labels onto look-alike reviews
+   (for example "approved, then taken down" took the "shop denied → S1 + S7" example's
+   labels and lost S2), and with fewer verification examples A1 recall fell.
+6. **Dev scores are flattered.** The prompt was tuned on dev, and in the C2b error review the
+   owner changed 15 dev labels, 13 toward the model (each tied to a rule the first label had
+   missed). Only the test set gives a fair number.
 
-Most categories have fewer than 10 dev labels; one review moves a score by 10–50 points.
-Treat per-category numbers as indicative only.
-
-## 4. What we can and can't conclude
-
-1. **Problem detection (layer 1) has not changed.** Recall is 92% in C1 and C2b, inside the
-   noise band. Precision rose from 96% to 98%: one review, also within noise.
-2. **Category scores went up (76% / 84% → 84% / 91%), but the gain is overstated.**
-   - C1 → C2a changed the categories, the rules and the prompt together, so no single
-     change can be credited.
-   - In the C2b error review, the owner changed 15 dev labels after reading C2b's
-     disagreements, 13 of them toward the model's answer (each tied to a written rule the
-     first label had missed). Labels that moved toward C2b's own outputs flatter C2b on dev.
-   - C2b's category scores sit at or just above the top of the noise band.
-3. **The one controlled change (C2b vs C2a) had a small, real effect:** A3 over-use fell
-   and 2186082 (flagged in all three C2a runs) was fixed; everything else stayed within noise.
-4. **The fair measure is the test set**, re-labeled blind under v3 and never used for
-   tuning. It will be run once on the final prompt.
-
-## 5. Error analysis: what the runs taught
+## 6. Error analysis: what the runs taught
 
 | Finding | Effect | Decision |
 | --- | --- | --- |
 | Rule 11 and A3 told the model to tag general "too complex" complaints, while rule 1 said to filter them | 4 false alarms in C2a | Rules aligned (C2b) |
-| Old rule 9 (denials → Shop) conflicted with rule 10 (verification, no signal → both) | Would give one review two answers | Rule 9 removed; denials follow the verification rule |
-| A category definition used two reviews the owner had labeled "no problem" as examples | Model followed the definition (2 false alarms in C1) | Owner kept the examples and aligned the labels |
-| A4 (app support) had no labels and attracted 2 wrong predictions | Noise, longer prompt | Merged into G1 (category list v2) |
-| Several C2a "errors" flipped between runs of the same prompt | A single run overstated some patterns | Measure noise; trust errors that repeat |
-| 3 reviews missed in all 4 runs: a short reinstall problem, a feature request, a resolved confusion | Recall ceiling of ~92% under current rule 1 | Accepted (C2c not run) |
-| 2373926 ("tedious stuff already on my website") read as S4 duplicate data entry | 1 disagreement | Accepted as a reasonable reading |
-
-## 6. Answer key reliability
-
-- 34 logged label changes (30 dev, 4 test), each with a reason (`eval/label_changes.csv`).
-- The test set was re-labeled from a blank v3 sheet. Against the first labels: has-problem
-  agreement 98% (Cohen's kappa 0.93); category overlap 64% (mixes rule changes between
-  the two labelings and judgment drift on fuzzy boundaries).
-- Implication: layer-1 scores are trustworthy; layer-2 targets should not assume
-  near-perfect agreement is possible.
+| Old rule 9 (denials → Shop) conflicted with rule 10 (verification, no signal → both) | One review could get two answers | Rule 9 removed; one principle: unclear system → tag both (C2d) |
+| A category definition used two reviews the owner labeled "no problem" as examples | Model followed the definition | Owner kept the examples and aligned the labels |
+| A4 (app support) had no labels and attracted wrong predictions | Noise, longer prompt | Merged into G1 (category list v2); areas merged in v3 |
+| "Business account" was first treated as an ads signal | Wrong rule | Research showed a TikTok Shop can be registered with a TT4B account; only Business Center / Ads Manager count as ads signals |
+| Several C2a errors flipped between identical runs | A single run overstated patterns | Measure noise; trust errors that repeat |
+| 3 reviews missed in all runs: a short reinstall problem, a feature request, a resolved confusion | Recall ceiling under the current rule 1 | Accepted (C2c not run) |
+| Few-shot examples copied onto similar reviews | Lower category recall | Examples dropped; C2d chosen |
 
 ## 7. Final result on the test set
 
-After C3 and C3a (fixed few-shot examples) did not beat it, C2d (prompt `classify-v4`, no
-examples) was chosen as the final classifier and run once on the 80 test reviews
-(`eval/experiments/C2d-test/`):
+| Metric | Target | Dev (C2d) | **Test (C2d)** | Met? |
+| --- | --- | ---: | ---: | --- |
+| Problem recall | ≥ 90% | 92% | **89% (16 / 18), CI 67–97%** | 1 point below; not distinguishable with 18 reviews |
+| Problem precision | ≥ 80% | 100% | **94% (16 / 17), CI 73–99%** | Yes |
+| Category match rate | ≥ 85% | 91% | **88% (14 / 16), CI 64–96%** | Yes |
+| Category R / P (diagnostic) | — | 85% / 91% | 75% / 71% | — |
 
-| Metric | Dev | Test |
-| --- | ---: | ---: |
-| Problem recall | 92% | 89% (95% CI 67–97%) |
-| Problem precision | 100% | 94% (95% CI 73–99%) |
-| Category recall / precision | 85% / 91% | 75% / 71% |
+- **Problem detection carries over** to unseen reviews.
+- **Category scores fall 10–20 points from dev,** reflecting tuning and label drift on dev.
+  The test category match rate (88%) is close to the owner's own agreement between two
+  labelings of the test set (94% on the same measure; average category overlap 0.68 for the
+  owner vs 0.64 for the model).
+- **Owner's review of the 12 test errors** (post-hoc, score unchanged): 4 real errors (2
+  missed problems, 2 missing categories), 8 acceptable differences (e.g. A1 vs A2 on
+  connection and loading problems, S6 vs S8 on "financial discipline").
+- **Policy:** the test set was read but not used to change the prompt. A candidate rule from
+  it ("loading forever / reloading pages → A2", ~1% of reviews) is in the backlog.
 
-Category match rate (share of problem reviews where every team that should see the review gets it): dev 91%, test 88% (14 / 16; misses 2275649 and 2292667). Problem detection carries over to unseen reviews. Category scores fall by 10–20 points,
-which reflects tuning and label drift on dev; on the test set they sit close to the owner's
-own agreement between two labelings (64% overlap). Policy: the test set was read but not
-used to change the prompt; later improvements need a new test set from fresh reviews.
+## 8. Answer key reliability
 
-## 8. Next steps (superseded list below kept for history)
+- Test set re-labeled blind under v3. Against the first labels: has-problem agreement 98%
+  (Cohen's kappa 0.93); category overlap 64%. Layer-1 labels are reliable; categories carry
+  real ambiguity.
+- 34 logged label changes (30 dev, 4 test), each with a reason.
 
-1. Decide whether to run C3 (fixed few-shot examples) or freeze C2b.
-2. Run the chosen prompt once on the test set (80 reviews, 18 problem reviews) and report
-   scores with ranges.
-3. Set target scores (PRD Q2) using the test result and the self-consistency numbers.
-4. Before the dashboard uses Haiku's translations, compare them with the Sonnet reference
-   (Haiku mistranslated "importa" in every run).
+## 9. Limitations and next steps
+
+1. **Test set too small for a 90% target.** 18 problem reviews give a ±15-point range. About
+   100 problem reviews (±6 points) are needed; that requires fetching new reviews (after
+   Oct 15) and older low-star reviews (more than 12 months old), none used for categories
+   or tuning, labeled blind.
+2. **Test distribution differs from production:** low-star reviews are over-sampled, so
+   production precision will likely be lower than on the test set.
+3. **Translations:** Haiku mistranslated Italian "importa" in all runs; check its
+   translations against the Sonnet reference before the dashboard shows them.
+4. **Backlog:** "loading / reloading → A2" rule; a general "tag both when unclear" rule if
+   real cases appear (account suspension, content rejection, fees, tracking).

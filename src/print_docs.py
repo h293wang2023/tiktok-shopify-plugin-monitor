@@ -1,10 +1,10 @@
-"""Make printable PDFs of the PRD and an experiment's classifier prompt.
+"""Make printable PDFs of the PRD, the experiment report and an experiment's classifier prompt.
 
 Markdown is turned into styled HTML, then printed to A4 PDF with headless Google Chrome.
 Output goes to docs/print/ (not tracked in git; re-run after the sources change).
 
 Usage:
-  python src/print_docs.py                  # PRD + C1 prompt
+  python src/print_docs.py                  # PRD + experiment report + C1 prompt
   python src/print_docs.py --experiment C2  # PRD + C2 prompt
   python src/print_docs.py --draft          # also the current draft prompt
 """
@@ -93,6 +93,9 @@ def main():
 
     prd = (ROOT / "docs" / "PRD.md").read_text()
     to_pdf(prd, "PRD", "PRD.pdf", f"<div class='meta'>Printed {today} from docs/PRD.md</div>")
+    report = (ROOT / "eval" / "classification_experiment_report.md").read_text()
+    to_pdf(report, "Experiment report", "experiment-report.pdf",
+           f"<div class='meta'>Printed {today} from eval/classification_experiment_report.md</div>")
 
     exp_dir = ROOT / "eval" / "experiments" / args.experiment
     cfg = dict(line.split(": ", 1) for line in (exp_dir / "config.txt").read_text().splitlines()
