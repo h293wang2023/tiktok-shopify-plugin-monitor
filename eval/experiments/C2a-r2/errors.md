@@ -49,7 +49,7 @@
 - Review: Horrible, confusing, makes you do a bunch of tedious stuff that's already on my website. Not doing it.
 - Link: https://apps.shopify.com/reviews/2373926
 
-## Different categories (both Yes): 9
+## Different categories (both Yes): 8
 
 ### 1948915 — missing M1
 - Owner: Yes A2;M1
@@ -102,9 +102,3 @@
 - Review: corporateを選んでセットアップを進めているけど誕生日入力欄が消えて入力できず、手詰まり。
 - Translation (Sonnet): I chose "corporate" and am proceeding with the setup, but the birthday input field has disappeared so I can't enter it, and I'm stuck.
 - Link: https://apps.shopify.com/reviews/2153666
-
-### 2362561 — missing S7, extra G1
-- Owner: Yes S4;S7
-- Model: Yes G1;S4
-- Review: Absolutely terrible support from TikTok. No way to unmap an item if mapped incorrectly. Horrible.
-- Link: https://apps.shopify.com/reviews/2362561

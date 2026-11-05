@@ -10,6 +10,7 @@
   "either_or_pairs_applied": [
     2044895
   ],
+  "support_group_applied": [],
   "layer1_problem_detection": {
     "recall": 0.938,
     "recall_95ci": [

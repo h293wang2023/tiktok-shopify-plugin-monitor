@@ -26,7 +26,7 @@
 | Problem recall | ≥ 90% | 89% (16 / 18), CI 67–97% | **93% (82 / 88), CI 86–97%** |
 | Problem precision | ≥ 80% | 94% (16 / 17), CI 73–99% | **99% (82 / 83), CI 94–100%** |
 | Category match rate | ≥ 85% | 94% (15 / 16), CI 72–99% | **90% (73 / 81), CI 82–95%** |
-| Category R / P (diagnostic) | — | 76% / 70% | 76% / 84% |
+| Category R / P (diagnostic) | — | 76% / 70% | 78% / 86% (76% / 84% before the support group) |
 | Exact category match | — | 8 / 16 | 52 / 82 |
 
 Test v1 and v2 pooled: problem recall 92% (98 / 106), CI 86–96%.
@@ -49,9 +49,14 @@ strata together: recall 7 / 7, category match 6 / 7 (too few to read).
   connected", 1853022 "We need TikTok Shop in Canada", 1657799 German "weird invoices",
   1790871 setup issue never resolved). One is a plain miss: 1681777 ("errors all the time,
   things never sync correctly").
-- **Support routing is the main category weakness:** S7 recall 64% (16 / 25). When the shop
+- **Support routing was the main category weakness:** S7 recall 64% (16 / 25). When the shop
   context is implicit the model files support under G1 (G1 precision 56%) or drops it. Same
   pattern as on dev (S7 50% in C2a).
+- **Support group (owner, Nov 4, decided after this run was scored):** S7 and G1 count as one
+  support category. 3 reviews counted as support matches (1645328, 1694693, 1835692); category
+  match rate unchanged at 90% (these reviews still miss other categories). S7 now 73% recall
+  (16 / 22). The 5 remaining misses have no support category at all: 3 dropped support
+  entirely (1605463, 1870845, 1905564), 2 filed it under M3 (1621644, 1854316).
 - **The example the owner discussed while labeling** (1694693, "target audience buys
   garbage… support is a joke"): the model read "target audience / investment" as an ads
   complaint (M2) and support as G1; the owner chose S2 + S7 from the shop context.

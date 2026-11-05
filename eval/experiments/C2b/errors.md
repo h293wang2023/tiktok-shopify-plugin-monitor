@@ -35,7 +35,7 @@
 - Review: Horrible, confusing, makes you do a bunch of tedious stuff that's already on my website. Not doing it.
 - Link: https://apps.shopify.com/reviews/2373926
 
-## Different categories (both Yes): 7
+## Different categories (both Yes): 6
 
 ### 1977651 — missing S1, extra A1
 - Owner: Yes S1
@@ -75,9 +75,3 @@
 - Review: cada vez que sales a por un documento tienes q repetir todo
 - Translation (Sonnet): every time you go out to get a document you have to repeat everything
 - Link: https://apps.shopify.com/reviews/2154909
-
-### 2362561 — missing S7, extra G1
-- Owner: Yes S4;S7
-- Model: Yes G1;S4
-- Review: Absolutely terrible support from TikTok. No way to unmap an item if mapped incorrectly. Horrible.
-- Link: https://apps.shopify.com/reviews/2362561

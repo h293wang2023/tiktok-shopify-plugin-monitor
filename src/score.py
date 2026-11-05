@@ -18,6 +18,11 @@ both categories of a pair and the model gave exactly one, the one it gave counts
 full answer (the other is dropped from the key for that review, for every metric). Any
 review whose key holds both is treated this way.
 
+Support is one group (owner, Nov 4, 2026, decided after test set v2 was scored): S7 (shop
+support) and G1 (support, area unclear) both route to the support team, so when the key
+has one and the model gives either, the model's support category counts as the answer.
+M3 is not in the group because it also covers non-support marketing problems.
+
 A3 not scored (owner, Nov 4, 2026): setup complexity and interface (A3) can be read into
 many complaints the merchant never states directly, so neither the owner nor a model can
 tag it reliably. A3 is removed from both the key and the model's answer for every
@@ -57,6 +62,8 @@ CATEGORY_ORDER = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "M1", "M2", "M
 EITHER_OR_PAIRS = [frozenset({"S4", "M1"}), frozenset({"S1", "A1"})]
 # Categories left out of scoring (see module docstring); per-category lines are kept.
 NOT_SCORED = {"A3"}
+# Support categories that count as one (see module docstring).
+SUPPORT_GROUP = frozenset({"S7", "G1"})
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> list:
@@ -133,6 +140,12 @@ def main():
             if pair <= gold[r]["cats"] and len(given) == 1:
                 gold[r]["cats"] = gold[r]["cats"] - (pair - given)
                 either_or.append(r)
+    support_swaps = []
+    for r in gold:
+        g_sup, p_sup = gold[r]["cats"] & SUPPORT_GROUP, preds[r]["cats"] & SUPPORT_GROUP
+        if g_sup and p_sup and g_sup != p_sup:
+            gold[r]["cats"] = (gold[r]["cats"] - SUPPORT_GROUP) | p_sup
+            support_swaps.append(r)
 
     # Layer 1: does the review report a problem?
     tp = sum(gold[r]["has_problem"] and preds[r]["has_problem"] for r in gold)
@@ -190,6 +203,7 @@ def main():
     metrics = {
         "experiment": args.experiment, **cfg, "reviews": len(gold),
         "either_or_pairs_applied": sorted(either_or),
+        "support_group_applied": sorted(support_swaps),
         "layer1_problem_detection": layer1,
         "layer2_all_category_labels": pr(all_tp, all_fn, all_fp),
         "categories_not_scored": sorted(NOT_SCORED),

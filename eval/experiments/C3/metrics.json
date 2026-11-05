@@ -12,6 +12,7 @@
     2044895,
     2224204
   ],
+  "support_group_applied": [],
   "layer1_problem_detection": {
     "recall": 0.938,
     "recall_95ci": [

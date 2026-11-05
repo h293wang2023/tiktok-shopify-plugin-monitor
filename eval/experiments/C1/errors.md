@@ -82,8 +82,8 @@
 - Translation (Sonnet): every time you go out to get a document you have to repeat everything
 - Link: https://apps.shopify.com/reviews/2154909
 
-### 2290866 — missing A2;G1, extra S4;S7
-- Owner: Yes A2;G1
+### 2290866 — missing A2, extra S4
+- Owner: Yes A2;S7
 - Model: Yes S4;S7
 - Review: I Keep getting errors while syncing, when reached out to TikTok support they kick me to Shopify. Garbage.
 - Link: https://apps.shopify.com/reviews/2290866

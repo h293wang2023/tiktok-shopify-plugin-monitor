@@ -9,6 +9,7 @@
   "examples": "none",
   "reviews": 80,
   "either_or_pairs_applied": [],
+  "support_group_applied": [],
   "layer1_problem_detection": {
     "recall": 0.889,
     "recall_95ci": [

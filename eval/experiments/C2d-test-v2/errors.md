@@ -46,7 +46,7 @@
 - Review: little confusing with multiple types of accounts, like regular, business, or ad accounts. Should be a smoother setup with less steps.
 - Link: https://apps.shopify.com/reviews/1604238
 
-## Different categories (both Yes): 30
+## Different categories (both Yes): 29
 
 ### 1528659 — missing M1, extra S4
 - Owner: Yes A1;M1;M3
@@ -78,12 +78,6 @@
 - Review: This has been the most horrendous app. I thought meta's app was bad but this one wins. This app has ONE JOB! ONE. JOB. To connect shopify to tik tok. It has failed to do that in every single way possible so far. This app will NOT do the following:1. Sync my warehouse info to tik tok shipping (I added 3x and opened support cases still nothing)2. Connect my shopify to a tik tok business account (It kept telling me to create a business account it did this multiple times)3. After I connected a business account and funded it, but it doesn't connect to shopify app so I cannot run any of the campaigns for ads I made in the shopify app4. Now when I try to make a support ticket using my business center acccount ID, it tells me the ID doesn't exist. Horrible experience. Please fix this app.
 - Link: https://apps.shopify.com/reviews/1621644
 
-### 1645328 — missing S7, extra G1
-- Owner: Yes A2;S4;S7
-- Model: Yes A2;G1;S4
-- Review: Nothing but problems with continual app errors since I've installed. I've opened several tickets, none have helped so far. I just submitted another because my products have disappeared from the app with multiple new errors displayed. I'd love to sell on TikTok but at this rate I'm doubtful that will happen with this app.
-- Link: https://apps.shopify.com/reviews/1645328
-
 ### 1673430 — missing A1
 - Owner: Yes A1
 - Model: Yes 
@@ -102,8 +96,8 @@
 - Review: Errors on every page, even makes Shopify's admin webpage crash. No way to edit and sync any listings. (Update) Talked with a TikTok help rep and they confirmed it's an internal issue. They explained that they would send the problem to another team and get back to me, giving me a ticket number. Then received an email from a random gmail account asking me what the problem is. Explained it again with screenshots. Then this person asked me to pay them to have the problem fixed. So not only did my problem go ignored, my email was also shared to scammers.
 - Link: https://apps.shopify.com/reviews/1683775
 
-### 1694693 — missing S2;S7, extra G1;M2
-- Owner: Yes A2;S2;S7
+### 1694693 — missing S2, extra M2
+- Owner: Yes A2;G1;S2
 - Model: Yes A2;G1;M2
 - Review: Utter GARBAGE you would think these guys know what they are doing.the apps lags horriblytheir compliance / legal parameters have no concept of what the real world looks likeThe target audience buys Garbage. the demographics on this app are not worth the investmentand finally their support is a joke.not worth your effort. the return rates are horrendous
 - Link: https://apps.shopify.com/reviews/1694693
@@ -162,8 +156,8 @@
 - Review: I am a reseller following all their guidelines and still none of my products pass their "review"
 - Link: https://apps.shopify.com/reviews/1824801
 
-### 1835692 — missing S2;S6;S7, extra G1
-- Owner: Yes S2;S6;S7
+### 1835692 — missing S2;S6
+- Owner: Yes G1;S2;S6
 - Model: Yes G1
 - Review: leur service client est incompétent il bloque notre compte et notre argent sans raisons ! fuyez!
 - Link: https://apps.shopify.com/reviews/1835692

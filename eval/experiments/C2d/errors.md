@@ -30,7 +30,7 @@
 
 ## Extra problems (owner No, model Yes): 0
 
-## Different categories (both Yes): 6
+## Different categories (both Yes): 5
 
 ### 1977651 — missing S1, extra A1
 - Owner: Yes S1
@@ -57,12 +57,6 @@
 - Review: Leider erhalte ich ohne HRA Nummer kein Verifizierung. In DE ist das aber kein MUSS! Dann sind noch andere Fehlermeldungen. Eine Katastrophe! Noch nie habe ich eine Bewertung geschrieben, aber das macht mich so richtig sauer.
 - Translation (Sonnet): Unfortunately, I don't get verification without an HRA number. In Germany, though, that is not a MUST! Then there are other error messages as well. A catastrophe! I have never written a review before, but this really makes me angry.
 - Link: https://apps.shopify.com/reviews/2248767
-
-### 2362561 — missing S7, extra G1
-- Owner: Yes S4;S7
-- Model: Yes G1;S4
-- Review: Absolutely terrible support from TikTok. No way to unmap an item if mapped incorrectly. Horrible.
-- Link: https://apps.shopify.com/reviews/2362561
 
 ### 2393695 — missing S5, extra G3
 - Owner: Yes S5

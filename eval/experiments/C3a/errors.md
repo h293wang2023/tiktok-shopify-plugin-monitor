@@ -23,7 +23,7 @@
 
 ## Extra problems (owner No, model Yes): 0
 
-## Different categories (both Yes): 12
+## Different categories (both Yes): 11
 
 ### 1957738 — extra S7
 - Owner: Yes S5;S6
@@ -82,12 +82,6 @@
 - Review: cada vez que sales a por un documento tienes q repetir todo
 - Translation (Sonnet): every time you go out to get a document you have to repeat everything
 - Link: https://apps.shopify.com/reviews/2154909
-
-### 2216256 — missing G1, extra S7
-- Owner: Yes A1;G1;S1
-- Model: Yes A1;S1;S7
-- Review: It seems literally impossible to be "verified" no matter what hoops they have you jump through. The hours my team and I have spent trying to figure it out is ridiculous. Customer support is a joke and there is really no actual person in existence to speak to, it's an absolute joke!
-- Link: https://apps.shopify.com/reviews/2216256
 
 ### 2248767 — extra A2
 - Owner: Yes S1 (Unsure) — note: verification, BC or Seller Center unclear

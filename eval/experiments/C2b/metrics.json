@@ -10,6 +10,9 @@
   "either_or_pairs_applied": [
     2044895
   ],
+  "support_group_applied": [
+    2362561
+  ],
   "layer1_problem_detection": {
     "recall": 0.917,
     "recall_95ci": [
@@ -30,19 +33,19 @@
     "accuracy": 0.958
   },
   "layer2_all_category_labels": {
-    "recall": 0.844,
+    "recall": 0.857,
     "recall_95ci": [
-      0.747,
-      0.909
+      0.762,
+      0.918
     ],
-    "precision": 0.942,
+    "precision": 0.957,
     "precision_95ci": [
-      0.86,
-      0.977
+      0.88,
+      0.985
     ],
-    "tp": 65,
-    "fn": 12,
-    "fp": 4,
+    "tp": 66,
+    "fn": 11,
+    "fp": 3,
     "labeled": 77,
     "predicted": 69
   },
@@ -65,9 +68,9 @@
     ]
   },
   "layer2_exact_category_match_when_both_yes": {
-    "match": 37,
+    "match": 38,
     "of": 44,
-    "rate": 0.841
+    "rate": 0.864
   },
   "per_area": {
     "TikTok Shop": {
@@ -105,20 +108,20 @@
       "predicted": 4
     },
     "General & app setup": {
-      "recall": 0.8,
+      "recall": 0.808,
       "recall_95ci": [
-        0.609,
-        0.911
+        0.621,
+        0.915
       ],
-      "precision": 0.909,
+      "precision": 0.955,
       "precision_95ci": [
-        0.722,
-        0.975
+        0.782,
+        0.992
       ],
-      "tp": 20,
+      "tp": 21,
       "fn": 5,
-      "fp": 2,
-      "labeled": 25,
+      "fp": 1,
+      "labeled": 26,
       "predicted": 22
     }
   },
@@ -226,10 +229,10 @@
       "predicted": 3
     },
     "S7": {
-      "recall": 0.714,
+      "recall": 0.833,
       "recall_95ci": [
-        0.359,
-        0.918
+        0.436,
+        0.97
       ],
       "precision": 1.0,
       "precision_95ci": [
@@ -237,9 +240,9 @@
         1.0
       ],
       "tp": 5,
-      "fn": 2,
+      "fn": 1,
       "fp": 0,
-      "labeled": 7,
+      "labeled": 6,
       "predicted": 5
     },
     "S8": {
@@ -364,18 +367,18 @@
     "G1": {
       "recall": 1.0,
       "recall_95ci": [
-        0.676,
+        0.701,
         1.0
       ],
-      "precision": 0.889,
+      "precision": 1.0,
       "precision_95ci": [
-        0.565,
-        0.98
+        0.701,
+        1.0
       ],
-      "tp": 8,
+      "tp": 9,
       "fn": 0,
-      "fp": 1,
-      "labeled": 8,
+      "fp": 0,
+      "labeled": 9,
       "predicted": 9
     },
     "G3": {

@@ -50,6 +50,13 @@ key has both and the model gave one of them, that one counts as the full answer.
 for the classifier and for labeling are unchanged (still tag both). Test-set scores did not
 change.
 
+**Support group (owner, Nov 4, decided after test set v2 was scored):** S7 (shop support)
+and G1 (support, area unclear) both reach the support team, so either counts when the key
+has one. M3 is left out because it also covers non-support problems. No category match rate
+changed in any run (the affected reviews still miss other categories); diagnostic category
+recall and precision rose by up to 2 points. Other C1–C3 rows in section 4 show category
+R / P before this change.
+
 **A3 not scored (owner, Nov 4):** A3 (setup complexity and interface) can be read into
 many complaints that never state it, so neither the owner nor a model tags it reliably. It
 is removed from the key and the model's answer for every category metric; its own
@@ -79,7 +86,7 @@ problem detection only. The classifier and labeling rules still use A3. On the t
 | C2a-r2 | 90% | 96% | 88% (37 / 42) | 80% / 95% | 34 / 43 |
 | C2a-r3 | 94% | 94% | 86% (38 / 44) | 82% / 96% | 36 / 45 |
 | C2b | 92% | 98% | 91% (39 / 43) | 84% / 94% | 37 / 44 |
-| **C2d** | **92%** | **100%** | **93% (40 / 43)** | **87% / 94%** | **38 / 44** |
+| **C2d** | **92%** | **100%** | **93% (40 / 43)** | **88% / 96%** | **39 / 44** |
 | C3 | 94% | 98% | 89% (39 / 44) | 82% / 86% | 33 / 45 |
 | C3a | 94% | 100% | 89% (39 / 44) | 82% / 92% | 33 / 45 |
 
@@ -146,7 +153,7 @@ For reference, C1 scored against the original answer key (before any label revis
 | Problem recall | ≥ 90% | 92% | **89% (16 / 18), CI 67–97%** | 1 point below; not distinguishable with 18 reviews |
 | Problem precision | ≥ 80% | 100% | **94% (16 / 17), CI 73–99%** | Yes |
 | Category match rate | ≥ 85% | 93% | **94% (15 / 16), CI 72–99%** | Yes |
-| Category R / P (diagnostic) | — | 87% / 94% | 76% / 70% | — |
+| Category R / P (diagnostic) | — | 88% / 96% | 76% / 70% | — |
 
 - **Problem detection carries over** to unseen reviews.
 - **Category scores fall 10–20 points from dev,** reflecting tuning and label drift on dev.
@@ -169,7 +176,7 @@ by the owner (`eval/labeler_calibration.md`). Details: `eval/experiments/C2d-tes
 | Problem recall | ≥ 90% | 89% (16 / 18), CI 67–97% | **93% (82 / 88), CI 86–97%** | Yes (point estimate) |
 | Problem precision | ≥ 80% | 94% (16 / 17) | **99% (82 / 83), CI 94–100%** | Yes |
 | Category match rate | ≥ 85% | 94% (15 / 16) | **90% (73 / 81), CI 82–95%** | Yes |
-| Category R / P (diagnostic) | — | 76% / 70% | 76% / 84% | — |
+| Category R / P (diagnostic) | — | 76% / 70% | 78% / 86% | — |
 
 - Pooled test v1 + v2 recall: 92% (98 / 106), CI 86–96%.
 - Missed problems are the known rule-1 boundary (short, general, feature requests); S7
