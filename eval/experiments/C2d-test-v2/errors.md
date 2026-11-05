@@ -46,7 +46,7 @@
 - Review: little confusing with multiple types of accounts, like regular, business, or ad accounts. Should be a smoother setup with less steps.
 - Link: https://apps.shopify.com/reviews/1604238
 
-## Different categories (both Yes): 29
+## Different categories (both Yes): 28
 
 ### 1528659 — missing M1, extra S4
 - Owner: Yes A1;M1;M3
@@ -72,8 +72,8 @@
 - Review: While it's easy to install, the product syncing doesn't work at all. Shopify and TikTok are pointing fingers are each other, meanwhile no one can fix the issue. Very frustrating.
 - Link: https://apps.shopify.com/reviews/1605463
 
-### 1621644 — missing S7, extra M2
-- Owner: Yes A1;M3;S5;S7 — note: Opus gave more than 3: M3
+### 1621644 — extra M2
+- Owner: Yes A1;M3;S5 — note: Opus gave more than 3: M3
 - Model: Yes A1;M2;M3;S5
 - Review: This has been the most horrendous app. I thought meta's app was bad but this one wins. This app has ONE JOB! ONE. JOB. To connect shopify to tik tok. It has failed to do that in every single way possible so far. This app will NOT do the following:1. Sync my warehouse info to tik tok shipping (I added 3x and opened support cases still nothing)2. Connect my shopify to a tik tok business account (It kept telling me to create a business account it did this multiple times)3. After I connected a business account and funded it, but it doesn't connect to shopify app so I cannot run any of the campaigns for ads I made in the shopify app4. Now when I try to make a support ticket using my business center acccount ID, it tells me the ID doesn't exist. Horrible experience. Please fix this app.
 - Link: https://apps.shopify.com/reviews/1621644
@@ -102,8 +102,8 @@
 - Review: Utter GARBAGE you would think these guys know what they are doing.the apps lags horriblytheir compliance / legal parameters have no concept of what the real world looks likeThe target audience buys Garbage. the demographics on this app are not worth the investmentand finally their support is a joke.not worth your effort. the return rates are horrendous
 - Link: https://apps.shopify.com/reviews/1694693
 
-### 1706125 — missing M2;M3, extra G1
-- Owner: Yes A1;M2;M3
+### 1706125 — missing M2
+- Owner: Yes A1;G1;M2
 - Model: Yes A1;G1
 - Review: Stay away from Tiktok for business, connecting to nowhere, you can't find the comparing you created and the they system dose not allow you to open tickets no phone support
 - Link: https://apps.shopify.com/reviews/1706125
@@ -161,12 +161,6 @@
 - Model: Yes G1
 - Review: leur service client est incompétent il bloque notre compte et notre argent sans raisons ! fuyez!
 - Link: https://apps.shopify.com/reviews/1835692
-
-### 1854316 — missing S7, extra M3
-- Owner: Yes A1;S7
-- Model: Yes A1;M3
-- Review: I like engaging with my community but when they ask for my free guides - TT doesn't allow live links so I lose a lot of people bc they either have to type out the url address (yeah right) or go to my link in bio which they don't want to do either. Also, I have been trying to connect my Shopify store with TT shop for over 3 months now and they have not been able to figure it out... I'm still hopeful but my audience is not so thrilled with how long this is taking.
-- Link: https://apps.shopify.com/reviews/1854316
 
 ### 1855078 — missing A2, extra S8
 - Owner: Yes A2;S4

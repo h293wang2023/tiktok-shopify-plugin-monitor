@@ -50,11 +50,12 @@ key has both and the model gave one of them, that one counts as the full answer.
 for the classifier and for labeling are unchanged (still tag both). Test-set scores did not
 change.
 
-**Support group (owner, Nov 4, decided after test set v2 was scored):** S7 (shop support)
-and G1 (support, area unclear) both reach the support team, so either counts when the key
-has one. M3 is left out because it also covers non-support problems. No category match rate
-changed in any run (the affected reviews still miss other categories); diagnostic category
-recall and precision rose by up to 2 points. Other C1–C3 rows in section 4 show category
+**Support group (owner, Nov 4, decided after test set v2 was scored):** S7 (shop support),
+M3 (marketing support and other) and G1 (support, area unclear) all reach the support team,
+so any of them counts when the key has one. Known cost: M3 also covers non-support marketing
+problems, so an M3 can match a support label by chance. Only test v2's category match rate
+changed (90% → 91%, 1854316); diagnostic category recall and precision rose by up to 4
+points. The headline test v2 figure stays the one under rules fixed before the run (90%). Other C1–C3 rows in section 4 show category
 R / P before this change.
 
 **A3 not scored (owner, Nov 4):** A3 (setup complexity and interface) can be read into
@@ -175,8 +176,8 @@ by the owner (`eval/labeler_calibration.md`). Details: `eval/experiments/C2d-tes
 | --- | --- | ---: | ---: | --- |
 | Problem recall | ≥ 90% | 89% (16 / 18), CI 67–97% | **93% (82 / 88), CI 86–97%** | Yes (point estimate) |
 | Problem precision | ≥ 80% | 94% (16 / 17) | **99% (82 / 83), CI 94–100%** | Yes |
-| Category match rate | ≥ 85% | 94% (15 / 16) | **90% (73 / 81), CI 82–95%** | Yes |
-| Category R / P (diagnostic) | — | 76% / 70% | 78% / 86% | — |
+| Category match rate | ≥ 85% | 94% (15 / 16) | **90% (73 / 81), CI 82–95%**; 91% (74 / 81) with the support group | Yes |
+| Category R / P (diagnostic) | — | 76% / 70% | 80% / 87% (76% / 84% before the support group) | — |
 
 - Pooled test v1 + v2 recall: 92% (98 / 106), CI 86–96%.
 - Missed problems are the known rule-1 boundary (short, general, feature requests); S7

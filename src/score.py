@@ -19,9 +19,10 @@ full answer (the other is dropped from the key for that review, for every metric
 review whose key holds both is treated this way.
 
 Support is one group (owner, Nov 4, 2026, decided after test set v2 was scored): S7 (shop
-support) and G1 (support, area unclear) both route to the support team, so when the key
-has one and the model gives either, the model's support category counts as the answer.
-M3 is not in the group because it also covers non-support marketing problems.
+support), M3 (marketing support and other) and G1 (support, area unclear) all route to the
+support team, so when the key has one and the model gives any, the model's support category
+counts as the answer. Known cost: M3 also covers non-support marketing problems, so an M3
+given for one of those can match a support label by chance.
 
 A3 not scored (owner, Nov 4, 2026): setup complexity and interface (A3) can be read into
 many complaints the merchant never states directly, so neither the owner nor a model can
@@ -63,7 +64,7 @@ EITHER_OR_PAIRS = [frozenset({"S4", "M1"}), frozenset({"S1", "A1"})]
 # Categories left out of scoring (see module docstring); per-category lines are kept.
 NOT_SCORED = {"A3"}
 # Support categories that count as one (see module docstring).
-SUPPORT_GROUP = frozenset({"S7", "G1"})
+SUPPORT_GROUP = frozenset({"S7", "M3", "G1"})
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> list:

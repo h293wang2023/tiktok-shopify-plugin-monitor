@@ -102,4 +102,5 @@ follow.
   (`NOT_SCORED`) except for its own per-category diagnostic line.
 - Decided Nov 4 (scoring, not labeling): support counts once. S7 and G1 are one group in
   `src/score.py` (`SUPPORT_GROUP`): if the key has one and the model gives either, it counts.
-  Keep labeling support by area (rule 6). M3 is not in the group.
+  Keep labeling support by area (rule 6). M3 added to the group the same day (owner), so
+  S7, M3 and G1 all count as one.
