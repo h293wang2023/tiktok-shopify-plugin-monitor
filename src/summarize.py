@@ -37,37 +37,39 @@ CATEGORIES_PATH = ROOT / "docs" / "categories_v3.md"
 MONTHS_PATH = ROOT / "eval" / "summary_months.csv"
 MODEL = "claude-sonnet-5-5"
 PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}
-PROMPT_VERSION = "summarize-v1"
+PROMPT_VERSION = "summarize-v2"
 AREA_ORDER = ["TikTok Shop", "Marketing", "General & app setup"]
 
 PROMPT = """You write the monthly summary of merchant feedback on the TikTok app for Shopify. \
-Readers are TikTok product managers. They read it to learn what went wrong for merchants this \
-month, so they can decide what to fix or look into.
+Readers are TikTok product managers. They scan it to see what went wrong for merchants this \
+month and decide what to look into. If they want detail, they open the reviews, which the page \
+lists right under each point. So the summary must not retell the reviews: it says what they \
+add up to.
 
-The reviews below were already sorted into categories. A category's reviews may describe \
-different problems; your job is to combine them into one point per category.
+The reviews below were already sorted into categories. Write one point per category.
 
 Rules:
 1. Write exactly one point for each category given, and only for those.
-2. Each point is one or two sentences, at most 30 words. Name the feature or step and what \
-went wrong. Prefer the most specific details merchants give (a country, a document, a setting, \
-an error), since those tell a PM where to look.
-3. Cover every review of the category. When reviews describe different problems, name each \
-one briefly. Mild remarks count too (for example "approval took a few days, but it works"): \
-fold them in ("approval takes days").
+2. Each point is one sentence of at most 15 words. State the problem the category's reviews \
+have in common, the way a PM would sum it up for a colleague. Do not go review by review.
+3. When the reviews describe different problems, name the main problem and fold the rest \
+into a short phrase ("and other linking errors"). Keep a specific detail (a country, a \
+document, an error) only when it shows where to look and fits in the sentence.
 4. When at least 3 reviews of a category describe the same specific problem, lead the \
 point with that problem and say that several merchants report it (for example "Several \
 merchants report the same error when …"), so a PM notices it. Count only reviews that \
 describe the same thing, not reviews that merely share the category. Below 3, do not \
 emphasize anything.
-5. A review can sit in more than one category. In each point, use only the part of the \
-review that fits that category.
+5. A review can sit in more than one category. Each point looks at it from its own \
+category's angle (for example, for one review: the policy point says a shop was deactivated \
+after a violation; the support point says appeals went nowhere). Never repeat the same \
+statement in two points.
 6. Report only what merchants wrote. Do not guess causes, suggest fixes, or add judgments. \
 Keep a neutral tone: no strong words from the reviews ("terrible", "garbage") and no blame \
 of any team.
 7. Do not write review counts, review IDs or category names in the text; the page shows them \
 next to each point.
-8. Plain English a PM reads at a glance. Present tense ("Verification takes days").
+8. Plain English, present tense ("Verification takes days").
 
 Return JSON: a list of points, each with the category ID and the text."""
 
