@@ -59,3 +59,13 @@ Hybrid scheme (owner, Nov 3):
 - Reason: Opus passes on has-problem, so the owner's time goes where shared model errors
   hide (low-star reviews called no-problem) and to categories, where Opus is not better
   than Haiku.
+
+## Outcome of the owner's review (Nov 4)
+
+- 159 reviewed, 9 changed (6%): 1 has-problem flip (1724172, Opus Yes → owner No), 8
+  category edits (mostly adding a missing category: A1, S1, S4, M3, A2; removing S8 twice).
+- Of the 70 reviews Opus called no-problem (50 rated 1–3★, 20 rated 4–5★), the owner
+  flipped none. No evidence of problems both models miss, though anchoring can't be ruled out.
+- Final key: `eval/labels_test_v2.csv`, 88 problem reviews; `label_source` per review
+  (150 owner_confirmed, 9 owner_changed, 42 opus_not_reviewed).
+

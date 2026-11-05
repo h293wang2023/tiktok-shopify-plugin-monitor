@@ -1,0 +1,202 @@
+review_id,split,has_problem,categories,unsure,notes,stratum,label_source
+1528659,test_v2,Yes,A1;M1;M3,,,"1-3 star, older than 12 months",owner_confirmed
+1529972,test_v2,Yes,S1,,,"1-3 star, older than 12 months",owner_confirmed
+1531077,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1537154,test_v2,Yes,S4;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1540539,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1544786,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1545199,test_v2,Yes,S2;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1547022,test_v2,Yes,S4;S5;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1549068,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1551448,test_v2,Yes,S4,,,"1-3 star, older than 12 months",owner_changed
+1559599,test_v2,Yes,S4,,,"1-3 star, older than 12 months",owner_confirmed
+1560076,test_v2,Yes,A1,,,"1-3 star, older than 12 months",owner_confirmed
+1571636,test_v2,Yes,S5;A2,,,"1-3 star, older than 12 months",owner_confirmed
+1572322,test_v2,Yes,S1,,,"1-3 star, older than 12 months",owner_confirmed
+1574865,test_v2,No,,,,"1-3 star, last 12 months",owner_confirmed
+1575533,test_v2,Yes,M1,,,"1-3 star, older than 12 months",owner_confirmed
+1581220,test_v2,Yes,S4,,,"1-3 star, older than 12 months",owner_confirmed
+1591228,test_v2,Yes,S4;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1592429,test_v2,Yes,S2,,,"1-3 star, older than 12 months",owner_confirmed
+1604002,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1604238,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1604348,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1605463,test_v2,Yes,S4;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1612126,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1620004,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1621492,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1621644,test_v2,Yes,S5;S7;A1;M3,,Opus gave more than 3: M3,"1-3 star, older than 12 months",owner_confirmed
+1624817,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1636773,test_v2,Yes,M2;M3,,,"1-3 star, older than 12 months",owner_confirmed
+1638143,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1640076,test_v2,Yes,S7,,,"1-3 star, older than 12 months",owner_confirmed
+1643619,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1644513,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1644598,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1645328,test_v2,Yes,A2;S4;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1648305,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1654520,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1657799,test_v2,Yes,G3,,,"1-3 star, older than 12 months",owner_confirmed
+1661285,test_v2,Yes,S8,,,"1-3 star, older than 12 months",owner_confirmed
+1663635,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1673430,test_v2,Yes,A3;A1,,,"1-3 star, older than 12 months",owner_changed
+1677859,test_v2,Yes,S4;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1677978,test_v2,Yes,A1;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1679399,test_v2,Yes,A1;A2,,,"1-3 star, older than 12 months",owner_confirmed
+1680188,test_v2,Yes,A1,,,"1-3 star, older than 12 months",owner_confirmed
+1681084,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1681777,test_v2,Yes,A2,,,"1-3 star, older than 12 months",owner_confirmed
+1681896,test_v2,Yes,S5,,,"1-3 star, older than 12 months",owner_confirmed
+1683268,test_v2,Yes,S5;S6;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1683775,test_v2,Yes,A2;S4;S7;G3,,Opus gave more than 3: G3,"1-3 star, older than 12 months",owner_confirmed
+1694693,test_v2,Yes,A2;S2;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1696421,test_v2,Yes,S1;A1;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1699514,test_v2,Yes,S1;S4;A1;A3,,Opus gave more than 3: A3,"1-3 star, older than 12 months",owner_confirmed
+1701199,test_v2,Yes,S4;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1703245,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1704297,test_v2,Yes,S5,,,"1-3 star, older than 12 months",owner_confirmed
+1704578,test_v2,Yes,S4;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1704931,test_v2,Yes,S4,,,"1-3 star, older than 12 months",owner_confirmed
+1706125,test_v2,Yes,A1;M2;M3,,,"1-3 star, older than 12 months",owner_confirmed
+1706615,test_v2,Yes,S5;S7;S8,,,"1-3 star, older than 12 months",owner_confirmed
+1707529,test_v2,Yes,S4;S7;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1709505,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1709693,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1712325,test_v2,Yes,S4;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1717304,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1720055,test_v2,Yes,G1;A1,,,"1-3 star, older than 12 months",owner_confirmed
+1720218,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1724172,test_v2,No,,,,"1-3 star, older than 12 months",owner_changed
+1724649,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1733136,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1739545,test_v2,Yes,S5;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1741252,test_v2,Yes,S7;S1,,,"1-3 star, older than 12 months",owner_changed
+1747024,test_v2,Yes,S1;S2;S6;S7;S8,,Opus gave more than 3: S7; S8,"1-3 star, older than 12 months",owner_confirmed
+1750763,test_v2,Yes,S2,,,"1-3 star, older than 12 months",owner_confirmed
+1752899,test_v2,Yes,S4;S7;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1753377,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1761916,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1762231,test_v2,Yes,A1;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1762509,test_v2,Yes,S4;A2;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1768213,test_v2,Yes,S5,,,"1-3 star, older than 12 months",owner_confirmed
+1769989,test_v2,Yes,G1;G3,,,"1-3 star, older than 12 months",owner_confirmed
+1775250,test_v2,Yes,S4;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1780889,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1783483,test_v2,Yes,S5;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1790652,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1790871,test_v2,Yes,G1,,,"1-3 star, older than 12 months",owner_confirmed
+1792278,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1794228,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1799046,test_v2,Yes,A3,,,"1-3 star, older than 12 months",owner_confirmed
+1799298,test_v2,Yes,A1,,,"1-3 star, older than 12 months",owner_confirmed
+1801126,test_v2,Yes,S4;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1809288,test_v2,Yes,M3,,,"1-3 star, older than 12 months",owner_confirmed
+1811097,test_v2,Yes,S4;M1;A2;G1,,Opus gave more than 3: G1,"1-3 star, older than 12 months",owner_confirmed
+1811717,test_v2,Yes,A1,,,"1-3 star, older than 12 months",owner_confirmed
+1813611,test_v2,Yes,A1;M3;S1,,,"1-3 star, older than 12 months",owner_changed
+1813802,test_v2,Yes,A1;S4,,,"1-3 star, older than 12 months",owner_confirmed
+1819841,test_v2,Yes,S1;S4;A2;A3,,Opus gave more than 3: A3,"1-3 star, older than 12 months",owner_confirmed
+1823488,test_v2,Yes,M1,,,"1-3 star, older than 12 months",owner_confirmed
+1824801,test_v2,Yes,S2,,,"1-3 star, older than 12 months",owner_confirmed
+1827514,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1827568,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1827792,test_v2,Yes,M1,,,"1-3 star, older than 12 months",owner_confirmed
+1834727,test_v2,Yes,A1;A2;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1835216,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1835692,test_v2,Yes,S2;S6;S7,,,"1-3 star, last 12 months",owner_confirmed
+1837278,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1842770,test_v2,Yes,S6,,,"1-3 star, older than 12 months",owner_confirmed
+1846467,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1848351,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1853022,test_v2,Yes,S8,,,"1-3 star, older than 12 months",owner_confirmed
+1854316,test_v2,Yes,A1;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1855078,test_v2,Yes,S4;A2;A3,,,"1-3 star, older than 12 months",owner_changed
+1856995,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1858912,test_v2,Yes,G1;S1;A1,,,"1-3 star, older than 12 months",owner_confirmed
+1860082,test_v2,Yes,A2,,,"1-3 star, last 12 months",owner_confirmed
+1860470,test_v2,Yes,G3,,,"1-3 star, older than 12 months",owner_changed
+1865675,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1866085,test_v2,Yes,S2;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1867702,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1870845,test_v2,Yes,S6;S5;S7,,,"1-3 star, older than 12 months",owner_confirmed
+1871066,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1873447,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1884758,test_v2,Yes,S6,,,"1-3 star, older than 12 months",owner_confirmed
+1889601,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1894126,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1904630,test_v2,Yes,S1;S2,,,"1-3 star, older than 12 months",owner_confirmed
+1905564,test_v2,Yes,S7,,,"1-3 star, older than 12 months",owner_confirmed
+1909187,test_v2,No,,,,"1-3 star, older than 12 months",owner_confirmed
+1909390,test_v2,Yes,S2;S8;A3,,,"1-3 star, older than 12 months",owner_confirmed
+1911347,test_v2,Yes,S4;S8,,,"1-3 star, older than 12 months",owner_confirmed
+1912176,test_v2,Yes,A1,,,"1-3 star, older than 12 months",owner_confirmed
+1995210,test_v2,No,,,,"1-3 star, last 12 months",owner_confirmed
+2234424,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2234818,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2286036,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2289805,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2290774,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2292910,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2295235,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2299165,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2302750,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2304113,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2304580,test_v2,No,,,,"1-3 star, last 12 months",owner_confirmed
+2306160,test_v2,Yes,S4,,,"1-3 star, last 12 months",owner_confirmed
+2306839,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2307457,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2309822,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2309990,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2310324,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2310733,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2311634,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2312099,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2313350,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2314538,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2317599,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2318879,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2319300,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2323082,test_v2,Yes,A1,,,"4-5 star, last 12 months",owner_confirmed
+2326991,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2328696,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2332196,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2339356,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2341268,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2354434,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2371229,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2375144,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2376877,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2387899,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2388655,test_v2,No,,,,"4-5 star, last 12 months",owner_confirmed
+2389199,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2392029,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2392652,test_v2,Yes,S7;S8,,,"1-3 star, last 12 months",owner_confirmed
+2393119,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2394651,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2395560,test_v2,No,,,,"4-5 star, last 12 months",opus_not_reviewed
+2397269,test_v2,No,,,,"1-3 star, last 12 months",owner_confirmed
+2397508,test_v2,No,,,,"4-5 star, after Oct 15, 2026",owner_confirmed
+2398421,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2398669,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2399388,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2399743,test_v2,No,,,,"4-5 star, after Oct 15, 2026",owner_confirmed
+2400157,test_v2,No,,,,"4-5 star, after Oct 15, 2026",owner_confirmed
+2400575,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2404898,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2405223,test_v2,No,,,,"4-5 star, after Oct 15, 2026",owner_confirmed
+2405399,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2405694,test_v2,Yes,A3;S4,,,"1-3 star, after Oct 15, 2026",owner_changed
+2406076,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2406848,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2407559,test_v2,No,,,,"4-5 star, after Oct 15, 2026",owner_confirmed
+2407824,test_v2,No,,,,"4-5 star, after Oct 15, 2026",owner_confirmed
+2408335,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2408854,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2409514,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2412372,test_v2,No,,,,"4-5 star, after Oct 15, 2026",owner_confirmed
+2412781,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2413537,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2414903,test_v2,Yes,G1;A1;A3,,,"1-3 star, after Oct 15, 2026",owner_changed
+2415717,test_v2,No,,,,"4-5 star, after Oct 15, 2026",owner_confirmed
+2415719,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed
+2417534,test_v2,No,,,,"4-5 star, after Oct 15, 2026",opus_not_reviewed

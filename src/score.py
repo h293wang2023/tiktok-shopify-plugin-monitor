@@ -1,7 +1,10 @@
 """Score a classification experiment against the owner's answer key.
 
 Reads the run settings from eval/experiments/<name>/config.txt, the model's results from
-the classifications table and the answer key from eval/labels_v1.csv.
+the classifications table and the answer key from eval/labels_v1.csv (sets dev, test) or
+eval/labels_test_v2.csv (set test_v2, Opus drafts reviewed by the owner). For test_v2,
+metrics.json also breaks problem detection and category match down by stratum and shows
+precision without the reviews whose label Opus drafted and nobody reviewed.
 
 Headline metrics (PRD §4): problem recall, problem precision, and category match rate: among
 reviews both the owner and the model call a problem, the share where every area the owner
@@ -41,6 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
 LABELS_PATH = ROOT / "eval" / "labels_v1.csv"
+LABELS_BY_SET = {"test_v2": ROOT / "eval" / "labels_test_v2.csv"}
 REFERENCE_TRANSLATION = ("claude-sonnet-5-5", "translate-v2")
 # Area of each category, by ID prefix (v3: A and G share one area).
 AREAS = {"S": "TikTok Shop", "M": "Marketing", "A": "General & app setup", "G": "General & app setup"}
@@ -90,7 +94,7 @@ def main():
     out_dir = ROOT / "eval" / "experiments" / args.experiment
     cfg = read_config(out_dir / "config.txt")
 
-    with LABELS_PATH.open() as f:
+    with LABELS_BY_SET.get(cfg["set"], LABELS_PATH).open() as f:
         labels = {int(r["review_id"]): r for r in csv.DictReader(f) if r["split"] == cfg["set"]}
 
     conn = sqlite3.connect(DB_PATH)
@@ -165,6 +169,24 @@ def main():
     reached = [r for r in matchable if areas(gold[r]["cats"]) <= areas(preds[r]["cats"])]
     missed_teams = [r for r in matchable if r not in reached]
 
+    breakdowns = {}
+    if all("stratum" in labels[r] for r in gold):
+        def slice_scores(ids):
+            ids = set(ids)
+            tp_ = sum(gold[r]["has_problem"] and preds[r]["has_problem"] for r in ids)
+            fn_ = sum(gold[r]["has_problem"] and not preds[r]["has_problem"] for r in ids)
+            fp_ = sum(not gold[r]["has_problem"] and preds[r]["has_problem"] for r in ids)
+            m = [r for r in matchable if r in ids]
+            k = sum(r in reached for r in m)
+            return {"reviews": len(ids), **pr(tp_, fn_, fp_),
+                    "category_match": {"reached": k, "of": len(m), "rate": rate(k, len(m)),
+                                       "rate_95ci": wilson(k, len(m))}}
+        strata = sorted({labels[r]["stratum"] for r in gold})
+        breakdowns["by_stratum"] = {s: slice_scores(r for r in gold if labels[r]["stratum"] == s)
+                                    for s in strata}
+        breakdowns["reviewed_labels_only"] = slice_scores(
+            r for r in gold if labels[r].get("label_source") != "opus_not_reviewed")
+
     metrics = {
         "experiment": args.experiment, **cfg, "reviews": len(gold),
         "either_or_pairs_applied": sorted(either_or),
@@ -178,6 +200,7 @@ def main():
         "layer2_exact_category_match_when_both_yes": {"match": exact, "of": len(both_yes),
                                                       "rate": rate(exact, len(both_yes))},
         "per_area": per_area,
+        **breakdowns,
         "per_category": per_category,
     }
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))

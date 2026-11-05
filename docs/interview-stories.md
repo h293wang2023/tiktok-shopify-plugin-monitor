@@ -538,7 +538,8 @@ When a model seems inconsistent, look for contradictions in the prompt before ca
 | 6. Designed the review around that | Since checking only model disagreements would miss shared errors, the owner reviews where shared errors hide: every low-star review Opus called no-problem, a random sample of high-star ones, and all categories | 159 of 201 reviewed (70 has-problem checks, 89 category checks); 42 keep Opus's label, marked as not reviewed. Draft cost $3.37 |
 | 7. Reviewing exposed two unfair scoring rules | "Unclear system → tag both" (verification S1 + A1, catalog S4 + M1) is a routing rule, but scoring required both; A3 (interface / complexity) can be read into many complaints that never state it | Owner: either category of a pair counts; A3 not scored. Labels and classifier unchanged |
 | 8. Rescored every run, both directions | Applied to all past runs; documented before and after | C2d dev category match 91% → 96% → 93%; test 88% → 94%; category precision up in every run; best classifier unchanged |
-| 9. Result on test set v2 | C2d runs once after the owner's review | **Not measured yet** |
+| 9. Owner's review | Reviewed pre-filled drafts | 9 of 159 labels changed (6%); none of the 70 Opus no-problem reviews flipped to Yes; 88 problem reviews in the key |
+| 10. Result on test set v2 | C2d run once ($0.085) | Recall 93% (82/88, CI 86–97%), precision 99%, category match 90% (73/81): all targets met on the point estimate. Caveats: mostly older reviews; key's has-problem labels nearly all Opus's |
 
 ### Where it sits in the project
 
@@ -571,16 +572,16 @@ sure the score measures what a model can actually read from a review.
 6. **所有实验按新口径重算，并记录前后对比：** 分数有升有降。dev 的类别匹配率 91% → 96% → 93%，测试集 88% → 94%；每一轮的类别精确率都上升了；最佳分类器仍然是同一个。
 
 **结果（Result）**
-- **省下的时间：** 审核 159 条、大部分是预填好的，比从零标 201 条省时间。具体省了多少**还没测量**。
+- **省下的时间：** 审核 159 条、大部分是预填好的，比从零标 201 条省时间；我改了其中 9 条（6%）。具体省了多少时间**没有测量**。
 - **花费：** 模型费用 $3.19（校准）+ $3.37（起草）。
 - **口径：** 评分规则在新测试集出结果之前就定好了。
-- **新测试集上的召回率：** **还没测量**。
+- **新测试集上的结果：** 召回率 93%（82/88，95% 置信区间 86%–97%），精确率 99%，类别匹配率 90%，三个目标按点估计都达到了。置信区间的宽度从 30 个百分点缩小到 11 个。需要注意两点：大部分评论是 12 个月以前的；标准答案里"有没有问题"几乎都是 Opus 的判断，两个模型共同的错误在这里显示不出来。
 
 **收获**
 用 LLM 当标注员，"它和人一致"不够，还要看它的错误和被评估的模型是否相关。相关的话，审核就要放在共同错误会藏的地方。评分口径本身也是产品决定：它应该衡量模型从文本里能读出来的东西，而不是我们的路由惯例。改口径时要对所有实验统一重算，升和降都要记录。
 
 **两分钟口述版（中文）**
-> "我的分类器在测试集上召回率 89%，但测试集只有 18 条问题评论，置信区间从 67% 到 97%，没法判断有没有达到 90% 的目标。要建一个更大的测试集，我考虑用更强的模型帮忙标注，但先定了规矩：必须在我标过的数据上通过校准，而且我要审核。校准结果是，Opus 判断'有没有问题'比我自己前后两次标注还一致，但类别并不比被测的 Haiku 好。更关键的是，Opus 判错的两条，Haiku 也错在同一处，说明它们的错误是相关的。所以我没有只看'两个模型意见不同'的评论，而是去审共同错误最可能藏的地方：所有被判为没问题的差评。审核过程中我还发现评分本身不公平：有些类别要求模型读出评论里根本没写的东西。我改了口径，对所有实验统一重算，分数有升有降，结论不变。最终在新测试集上的结果还在等我审完。"
+> "我的分类器在测试集上召回率 89%，但测试集只有 18 条问题评论，置信区间从 67% 到 97%，没法判断有没有达到 90% 的目标。要建一个更大的测试集，我考虑用更强的模型帮忙标注，但先定了规矩：必须在我标过的数据上通过校准，而且我要审核。校准结果是，Opus 判断'有没有问题'比我自己前后两次标注还一致，但类别并不比被测的 Haiku 好。更关键的是，Opus 判错的两条，Haiku 也错在同一处，说明它们的错误是相关的。所以我没有只看'两个模型意见不同'的评论，而是去审共同错误最可能藏的地方：所有被判为没问题的差评。审核过程中我还发现评分本身不公平：有些类别要求模型读出评论里根本没写的东西。我改了口径，对所有实验统一重算，分数有升有降，结论不变。最后在 88 条问题评论的新测试集上，召回率 93%，置信区间 86% 到 97%，三个目标都达到了。不过我也会说明：这里的标准答案主要来自 Opus，它和 Haiku 共同的错误显示不出来。"
 
 ### English version
 
@@ -602,16 +603,16 @@ Use a stronger model to help label without weakening trust in the answer key, an
 6. **Rescored every run, before and after on record:** scores moved both ways. Dev category match went 91% → 96% → 93%, and test went 88% → 94%. Category precision rose in every run, and the best classifier stayed the same.
 
 **Result**
-- **Time saved:** reviewing 159 mostly pre-filled labels instead of labeling 201 from scratch. **How much time this saves is not measured yet.**
+- **Time saved:** reviewing 159 mostly pre-filled labels instead of labeling 201 from scratch; the owner changed 9 (6%). **How much time this saved was not measured.**
 - **Cost:** $3.19 in model costs for calibration plus $3.37 for drafting.
 - **Scoring:** the rules were fixed before the new test set was scored.
-- **Recall on the new test set:** **not measured yet.**
+- **Recall on the new test set:** 93% (82 / 88, 95% CI 86–97%), precision 99%, category match rate 90%, all targets met on the point estimate. The interval narrowed from 30 points to 11. Caveats: most reviews are older than 12 months, and since the key's has-problem labels are almost all Opus's, errors Opus and Haiku share wouldn't show.
 
 **What I learned**
 For an LLM labeler, agreement with humans isn't enough. Check whether its errors correlate with the model you're evaluating, and if they do, put human review where the shared errors hide. The scoring definition is a product decision too: it should measure what a model can read from the text, not your routing conventions. When you change it, rescore everything and report movement in both directions.
 
 **2-minute spoken version**
-> "My classifier hit 89% recall on the test set, but with only 18 problem reviews the confidence interval was 67 to 97%, so I couldn't tell whether it met a 90% target. To build a larger set, I considered having a stronger model draft labels, but set conditions first: it had to pass calibration against my own labels, and I'd review its work. Opus agreed with me on whether a review reports a problem more than I agreed with myself across two labeling passes, but it was no better than Haiku on categories. More importantly, the two reviews Opus got wrong were the same ones Haiku got wrong, so their errors were correlated. Instead of only checking where the models disagreed, I reviewed where shared errors would hide, starting with every negative review both called fine. While reviewing, I also realized parts of my scoring asked the model to read things the review never says, so I changed those rules, rescored every past run, and reported scores that went up and down. The new test result is pending my review."
+> "My classifier hit 89% recall on the test set, but with only 18 problem reviews the confidence interval was 67 to 97%, so I couldn't tell whether it met a 90% target. To build a larger set, I considered having a stronger model draft labels, but set conditions first: it had to pass calibration against my own labels, and I'd review its work. Opus agreed with me on whether a review reports a problem more than I agreed with myself across two labeling passes, but it was no better than Haiku on categories. More importantly, the two reviews Opus got wrong were the same ones Haiku got wrong, so their errors were correlated. Instead of only checking where the models disagreed, I reviewed where shared errors would hide, starting with every negative review both called fine. While reviewing, I also realized parts of my scoring asked the model to read things the review never says, so I changed those rules, rescored every past run, and reported scores that went up and down. On the new set, with 88 problem reviews, recall came in at 93%, with an interval of 86 to 97%, and all three targets were met. I'm upfront that the key is mostly Opus's judgment, so errors it shares with Haiku wouldn't show."
 
 ### Likely follow-up questions
 

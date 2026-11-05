@@ -159,6 +159,25 @@ For reference, C1 scored against the original answer key (before any label revis
 - **Policy:** the test set was read but not used to change the prompt. A candidate rule from
   it ("loading forever / reloading pages → A2", ~1% of reviews) is in the backlog.
 
+### Test set v2 (Nov 4, 2026)
+
+C2d run once on 201 new reviews (88 with a problem), labels drafted by Opus 5.5 and reviewed
+by the owner (`eval/labeler_calibration.md`). Details: `eval/experiments/C2d-test-v2/`.
+
+| Metric | Target | Test v1 | **Test v2** | Met? |
+| --- | --- | ---: | ---: | --- |
+| Problem recall | ≥ 90% | 89% (16 / 18), CI 67–97% | **93% (82 / 88), CI 86–97%** | Yes (point estimate) |
+| Problem precision | ≥ 80% | 94% (16 / 17) | **99% (82 / 83), CI 94–100%** | Yes |
+| Category match rate | ≥ 85% | 94% (15 / 16) | **90% (73 / 81), CI 82–95%** | Yes |
+| Category R / P (diagnostic) | — | 76% / 70% | 76% / 84% | — |
+
+- Pooled test v1 + v2 recall: 92% (98 / 106), CI 86–96%.
+- Missed problems are the known rule-1 boundary (short, general, feature requests); S7
+  recall 64% (support filed as G1) is the main category weakness.
+- Caveats: 92% of v2 problem reviews are older than 12 months; has-problem labels are
+  almost all Opus's (owner flipped 1 of 159 reviewed), and Opus and Haiku errors correlate,
+  so shared misses would not show.
+
 ## 8. Answer key reliability
 
 - Test set re-labeled blind under v3. Against the first labels: has-problem agreement 98%
@@ -168,7 +187,7 @@ For reference, C1 scored against the original answer key (before any label revis
 
 ## 9. Limitations and next steps
 
-1. **Test set too small for a 90% target.** 18 problem reviews give a ±15-point range. About
+1. **(Addressed Nov 4 by test set v2: 88 problem reviews, recall 93%, CI 86–97%.)** **Test set too small for a 90% target.** 18 problem reviews give a ±15-point range. About
    100 problem reviews (±6 points) are needed; that requires fetching new reviews (after
    Oct 15) and older low-star reviews (more than 12 months old), none used for categories
    or tuning, labeled blind.
