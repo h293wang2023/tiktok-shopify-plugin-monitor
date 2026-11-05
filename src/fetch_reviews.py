@@ -10,6 +10,8 @@ Usage:
   python src/fetch_reviews.py --max-pages 2   # trial run: at most 2 pages per pass
   python src/fetch_reviews.py --lowstar-since 2024-11-04  # low-star pass further back
                                               # (for test set v2, from reviews never used)
+  python src/fetch_reviews.py --since 2025-11-01 --newest-only
+                                              # all reviews back to a date (12-month backfill)
 """
 
 import argparse
@@ -174,9 +176,12 @@ def main():
     parser.add_argument("--lowstar-since", type=date.fromisoformat,
                         help="fetch 1-3 star reviews back to this date instead of the "
                              "start of the 12-month window")
+    parser.add_argument("--since", type=date.fromisoformat,
+                        help="fetch all reviews back to this date instead of the default window")
+    parser.add_argument("--newest-only", action="store_true", help="skip the low-star pass")
     args = parser.parse_args()
 
-    newest_start = complete_periods(MVP_PERIODS + RECURRENCE_PERIODS)[0]
+    newest_start = args.since or complete_periods(MVP_PERIODS + RECURRENCE_PERIODS)[0]
     cluster_start = complete_periods(CLUSTER_PERIODS)[0]
     lowstar_start = min(cluster_start, args.lowstar_since or cluster_start)
 
@@ -187,9 +192,10 @@ def main():
     session.headers["User-Agent"] = USER_AGENT
 
     run_pass(conn, session, "newest", {}, newest_start, args.max_pages)
-    time.sleep(DELAY_SECONDS)
-    low_star = {"ratings[]": ["1", "2", "3"]}
-    run_pass(conn, session, "lowstar", low_star, lowstar_start, args.max_pages)
+    if not args.newest_only:
+        time.sleep(DELAY_SECONDS)
+        low_star = {"ratings[]": ["1", "2", "3"]}
+        run_pass(conn, session, "lowstar", low_star, lowstar_start, args.max_pages)
 
     total = conn.execute("SELECT COUNT(*) FROM reviews").fetchone()[0]
     print(f"\nDatabase now holds {total} reviews: {DB_PATH}")
