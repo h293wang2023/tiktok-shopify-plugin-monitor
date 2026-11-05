@@ -6,11 +6,15 @@ Last updated: Nov 4, 2026. Scope: the review classifier (PRD §5.5, layers 1–2
 
 - **Final classifier: C2d** (`claude-haiku-5-5`, prompt `classify-v4` generated from
   `docs/categories_v3.md`, no examples, default effort).
-- **Test set, run once:** problem recall 89% (95% CI 67–97%), problem precision 94%
-  (73–99%), category match rate 94% (15 / 16; scoring as of Nov 4, see section 2).
-- **Against targets** (PRD §4): precision (≥ 80%) and category match rate (≥ 85%) met;
-  recall (≥ 90%) one point below. The owner accepts this for now: the test set has only 18
-  problem reviews, too few to tell 89% from 90%. A larger test set is planned.
+- **Final result, test set v2 (201 new reviews, 88 report a problem), run once:**
+  problem recall **93%** (82 / 88, 95% CI 86–97%), problem precision **99%** (82 / 83, CI
+  94–100%), category match rate **90%** (73 / 81, CI 82–95%; 91% with the support group added
+  after the run). Details in section 7b.
+- **Against targets** (PRD §4): all three met on the point estimate (recall ≥ 90%,
+  precision ≥ 80%, category match rate ≥ 85%). The recall interval still reaches 86%.
+- **First test set** (80 reviews, 18 problems): recall 89% (CI 67–97%), precision 94%,
+  category match rate 94%. Too small to judge the 90% target, which is why test set v2 was
+  built.
 - **What moved the needle:** fixing the category list and rules (verification signals,
   conflicting rules), not prompt tricks. Few-shot examples (C3, C3a) did not help.
 - **Method lessons:** an early round changed too many things at once; measuring run-to-run
@@ -26,6 +30,7 @@ Last updated: Nov 4, 2026. Scope: the review classifier (PRD §5.5, layers 1–2
 | Input | Review ID and text only (no star rating, store name or country) |
 | Dev set | 120 reviews (70 rated 1–3★ from 12 months, 50 rated 4–5★ from the MVP window); 48 report a problem. Used for all comparisons |
 | Test set | 80 reviews (30 rated 1–3★, 50 rated 4–5★); 18 report a problem. Held out from categories and tuning, re-labeled blind under category list v3, run once |
+| Test set v2 | 201 reviews never used before (138 rated 1–3★, 128 of them older than 12 months; 63 rated 4–5★); 88 report a problem. Labels drafted by Opus 5.5, reviewed by the owner (159 reviewed, 9 changed); run once |
 | Answer key | Owner's hand labels (`eval/labels_v1.csv`); every later change logged with a reason (`eval/label_changes.csv`, 34 changes) |
 | Cost | About $0.05 per 120-review run (~3,200 input tokens per review); all experiments together cost under $1 |
 
@@ -147,7 +152,7 @@ For reference, C1 scored against the original answer key (before any label revis
 | 3 reviews missed in all runs: a short reinstall problem, a feature request, a resolved confusion | Recall ceiling under the current rule 1 | Accepted (C2c not run) |
 | Few-shot examples copied onto similar reviews | Lower category recall | Examples dropped; C2d chosen |
 
-## 7. Final result on the test set
+## 7. Result on the first test set (Nov 3, 2026)
 
 | Metric | Target | Dev (C2d) | **Test (C2d)** | Met? |
 | --- | --- | ---: | ---: | --- |
@@ -167,24 +172,75 @@ For reference, C1 scored against the original answer key (before any label revis
 - **Policy:** the test set was read but not used to change the prompt. A candidate rule from
   it ("loading forever / reloading pages → A2", ~1% of reviews) is in the backlog.
 
-### Test set v2 (Nov 4, 2026)
+## 7b. Final result on test set v2 (Nov 4, 2026)
 
-C2d run once on 201 new reviews (88 with a problem), labels drafted by Opus 5.5 and reviewed
-by the owner (`eval/labeler_calibration.md`). Details: `eval/experiments/C2d-test-v2/`.
+C2d (prompt `classify-v4`) run once, after the answer key was final, on 201 reviews never
+used for categories, tuning, dev or the first test set. Labels drafted by Opus 5.5 and reviewed
+by the owner (`eval/labeler_calibration.md`). Cost $0.085. Details:
+`eval/experiments/C2d-test-v2/`.
 
-| Metric | Target | Test v1 | **Test v2** | Met? |
+**Scoring rules.** Fixed before the run: either-or pairs for rules 8 and 9, A3 not scored.
+Added after the run (owner): S7, M3 and G1 count as one support category. The headline uses
+the pre-run rules; the support-group figures are shown beside them.
+
+### Headline metrics
+
+| Metric | Target | **Test v2** | Test v1 | Met? |
 | --- | --- | ---: | ---: | --- |
-| Problem recall | ≥ 90% | 89% (16 / 18), CI 67–97% | **93% (82 / 88), CI 86–97%** | Yes (point estimate) |
-| Problem precision | ≥ 80% | 94% (16 / 17) | **99% (82 / 83), CI 94–100%** | Yes |
-| Category match rate | ≥ 85% | 94% (15 / 16) | **90% (73 / 81), CI 82–95%**; 91% (74 / 81) with the support group | Yes |
-| Category R / P (diagnostic) | — | 76% / 70% | 80% / 87% (76% / 84% before the support group) | — |
+| **Problem recall** (primary) | ≥ 90% | **93.2% (82 / 88), CI 85.9–96.8%** | 89% (16 / 18), CI 67–97% | Yes (point estimate) |
+| **Problem precision** | ≥ 80% | **98.8% (82 / 83), CI 93.5–99.8%** | 94% (16 / 17), CI 73–99% | Yes |
+| **Category match rate** | ≥ 85% | **90.1% (73 / 81), CI 81.7–94.9%**; with support group 91.4% (74 / 81), CI 83.2–95.8% | 94% (15 / 16) | Yes |
 
-- Pooled test v1 + v2 recall: 92% (98 / 106), CI 86–96%.
-- Missed problems are the known rule-1 boundary (short, general, feature requests); S7
-  recall 64% (support filed as G1) is the main category weakness.
-- Caveats: 92% of v2 problem reviews are older than 12 months; has-problem labels are
-  almost all Opus's (owner flipped 1 of 159 reviewed), and Opus and Haiku errors correlate,
-  so shared misses would not show.
+Pooled test v1 + v2 recall: 92% (98 / 106), CI 86–96%.
+
+### Other metrics (diagnostic)
+
+| Metric | Pre-run rules | With support group |
+| --- | ---: | ---: |
+| Problem detection counts | TP 82, FN 6, FP 1, TN 112 | same |
+| Problem detection accuracy | 96.5% (194 / 201) | same |
+| Problem F1 | 95.9% | same |
+| Category labels recall | 76% (116 / 152), CI 69–82% | 80% (121 / 151), CI 73–86% |
+| Category labels precision | 84% (116 / 139), CI 76–89% | 87% (121 / 139), CI 81–92% |
+| Exact category match (both Yes) | 52 / 82 (63%) | 54 / 82 (66%) |
+
+By area, category labels (owner count; recall / precision):
+
+| Area | Pre-run rules | With support group |
+| --- | --- | --- |
+| TikTok Shop | 61; 90% / 98% | 60; 92% / 98% |
+| General & app setup | 36; 83% / 88% | 37; 84% / 91% |
+| Marketing | 10; 80% / 80% | 11; 82% / 90% |
+
+By category (pre-run rules; owner / model / both): S1 9 / 12 / 8, S2 10 / 7 / 7, S4 27 / 27 / 24,
+S5 11 / 12 / 11, S6 6 / 5 / 5, **S7 25 / 16 / 16**, S8 7 / 6 / 3, M1 5 / 4 / 4, M2 2 / 3 / 1,
+M3 6 / 5 / 4, A1 22 / 17 / 17, A2 12 / 13 / 10, G1 6 / 9 / 5, G3 4 / 3 / 1 (A3, not scored:
+20 / 16 / 14; S3 none). With the support group, S7 recall is 80% (16 / 20).
+
+By stratum (reviews; problem TP / FN / FP; category match):
+
+| Stratum | Reviews | Problems found / missed / false alarms | Category match |
+| --- | ---: | --- | ---: |
+| 1–3★, older than 12 months | 128 | 75 / 6 / 1 | 67 / 74 |
+| 1–3★, last 12 months | 8 | 4 / 0 / 0 | 3 / 4 |
+| 1–3★, after Oct 15, 2026 | 2 | 2 / 0 / 0 | 2 / 2 |
+| 4–5★, last 12 months | 39 | 1 / 0 / 0 | 1 / 1 |
+| 4–5★, after Oct 15, 2026 | 24 | 0 / 0 / 0 | — |
+
+Precision on the 159 owner-reviewed labels only: 98.8% (the one false alarm is reviewed).
+
+### Reading
+
+- **All three targets met** on the point estimate; the recall interval (86–97%) still reaches
+  below 90%, so meeting it is likely, not certain.
+- **Missed problems** (6) repeat the rule-1 boundary the owner accepted in C2c: short or general
+  complaints and feature requests; one plain miss (1681777, "errors all the time").
+- **Main category weakness:** support routing. S7 recall 64% under pre-run rules; the model
+  files implicit shop support under G1 or M3, or drops it (3 reviews).
+- **Caveats:** 92% of problem reviews are older than 12 months, so the MVP window's recent
+  mix is underrepresented; has-problem labels are almost all Opus's (owner flipped 1 of 159),
+  and Opus and Haiku errors correlate, so shared misses would not show; the owner reviewed
+  pre-filled labels (anchoring possible).
 
 ## 8. Answer key reliability
 

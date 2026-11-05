@@ -60,6 +60,42 @@ precision are still reported by `src/score.py` to find error patterns.
 
 **Why recall comes first:** a missed problem is never seen by the PM, while a false alarm can be dismissed in seconds by opening the source review.
 
+### Final classification result (Nov 4, 2026)
+
+Final classifier **C2d**: `claude-haiku-5-5`, prompt `classify-v4` (generated from
+`docs/categories_v3.md`), no examples, default effort. Run once on **test set v2**: 201
+reviews never used for categories, tuning or the dev set, 88 of which report a problem.
+Labels drafted by Opus 5.5 and reviewed by the owner (159 reviewed, 9 changed). Scoring rules
+fixed before the run: for rules 8 and 9 (tag both when the system is unclear) either category
+counts; A3 is not scored.
+
+| Metric | Target | **Result** | 95% CI | Met? |
+| --- | --- | ---: | --- | --- |
+| **Problem recall** (primary) | ≥ 90% | **93.2%** (82 / 88) | 85.9–96.8% | Yes (point estimate) |
+| **Problem precision** | ≥ 80% | **98.8%** (82 / 83) | 93.5–99.8% | Yes |
+| **Category match rate** | ≥ 85% | **90.1%** (73 / 81) | 81.7–94.9% | Yes |
+
+Related metrics (diagnostic):
+
+| Metric | Result |
+| --- | --- |
+| Problem detection counts | 82 found, 6 missed, 1 false alarm, 112 correctly no problem |
+| Problem detection accuracy / F1 | 96.5% / 95.9% |
+| Category labels recall / precision | 76% / 84% |
+| Exact category match (both call a problem) | 52 / 82 (63%) |
+| By area, recall / precision | TikTok Shop 90% / 98%, General & app setup 83% / 88%, Marketing 80% / 80% |
+| Category match rate if support categories (S7, M3, G1) count as one | 91.4% (74 / 81); rule added by the owner after the run, so not the headline |
+| First test set (80 reviews, 18 problems, Nov 3) | Recall 89% (CI 67–97%), precision 94%, category match rate 94% |
+| Test v1 + v2 pooled recall | 92% (98 / 106), CI 86–96% |
+| Cost of the run | $0.085 for 201 reviews |
+
+Limits: 92% of the test set's problem reviews are older than 12 months, so the MVP window's
+recent mix is underrepresented; the has-problem labels are almost all Opus's, and Opus and
+Haiku errors correlate, so problems both models miss would not show. Main known weaknesses:
+short or general complaints and feature requests are sometimes filtered out (rule 1
+boundary), and shop support is often filed as support with an unclear area. Full report:
+`eval/classification_experiment_report.md`.
+
 ## 5. Requirements
 
 ### Must have
@@ -178,10 +214,11 @@ Every model and prompt change is scored against hand-labeled data, one change at
 - Split into a **dev set** (\~120) and a **test set** (\~80).
   - Dev set: used to study errors and improve prompts.
   - Test set: kept aside and used only to report final scores, so prompts are not tuned to the same questions they are graded on.
-- Labeled by human, not by a model, using a prepared sheet. Dev and test are shuffled together with no split column, and star ratings are hidden, as they are from the classifier.
+- Dev set and first test set: labeled by human, not by a model, using a prepared sheet. Dev and test are shuffled together with no split column, and star ratings are hidden, as they are from the classifier.
 - Labels are set before seeing any model output, to avoid leaning toward the model's answers.
 - Labels change only when they break a written rule, never because a model's answer sounds convincing. Every change is logged with its reason (`eval/label_changes.csv`); the experiments read the resulting answer key (`eval/labels_v1.csv`).
-- Final classifier result (Nov 3, 2026, test set, run once): problem recall 89% (95% CI 67–97%), problem precision 94% (73–99%), category match rate 88% (14 / 16). Status (Nov 3, 2026): labeled. 66 of 200 reviews report a problem: 48 in dev, 18 in test. The test set was re-labeled from a blank sheet under category list v3 (Nov 3); against the first labels, has-problem agreement was 98% (kappa 0.93) and category overlap 64% (`eval/test_relabel_comparison.md`). With 18 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
+- **Test set v2** (Nov 4, 2026): 201 reviews never used before (138 rated 1–3★, mostly older than 12 months; 63 rated 4–5★), 88 report a problem. Labels drafted by Opus 5.5 after it passed calibration against the owner's labels, then reviewed by the owner (`eval/labeler_calibration.md`). Later test sets: Opus 5.5 labels without owner review (owner decision Nov 4). Final result in §4.
+- First test set result (Nov 3, 2026, run once): problem recall 89% (95% CI 67–97%), problem precision 94% (73–99%), category match rate 88% (14 / 16) under the scoring then; 94% under the Nov 4 scoring rules. Status (Nov 3, 2026): labeled. 66 of 200 reviews report a problem: 48 in dev, 18 in test. The test set was re-labeled from a blank sheet under category list v3 (Nov 3); against the first labels, has-problem agreement was 98% (kappa 0.93) and category overlap 64% (`eval/test_relabel_comparison.md`). With 18 problem reviews, the test set's recall estimate is wide (roughly ±20 points), so final scores are reported as ranges.
 
 **Summary set (Layer 3)**
 
@@ -231,6 +268,7 @@ Picking examples for each review by similarity (dynamic few-shot) is a Nice to h
 | Version | What changed | Problem recall | Problem precision | Area and category scores | Notes |
 | --- | --- | --- | --- | --- | --- |
 | C1 | Baseline | 93% (82–98%) | 89% (77–95%) | Category labels R 75% / P 65% | Dev set, Nov 3, 2026. Full record: `eval/improvement_record.md` |
+| **C2d (final)** | Prompt review, aligned rules, no examples | **93% (86–97%)** | **99% (94–100%)** | Category match rate 90% (82–95%); labels R 76% / P 84% | **Test set v2**, run once, Nov 4, 2026 |
 
 ### When to re-run
 
