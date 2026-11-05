@@ -73,7 +73,7 @@ def main():
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--ids", help="comma-separated review IDs instead of the dev and test sets")
     parser.add_argument("--window-run", help="production run name (data/runs/<name>): translate its "
-                        "non-English problem reviews in the MVP window")
+                        "non-English problem reviews in the MVP window, or in the run's own date window")
     args = parser.parse_args()
     model = args.model
 
@@ -87,6 +87,9 @@ def main():
         cfg_path = ROOT / "data" / "runs" / args.window_run / "config.txt"
         cfg = dict(l.split(": ", 1) for l in cfg_path.read_text().splitlines() if ": " in l)
         starts = complete_periods(MVP_PERIODS)
+        first, last = starts[0].isoformat(), period_end(starts[-1]).isoformat()
+        if "window" in cfg:  # runs with an explicit date window, e.g. "2025-11-01 to 2026-10-31 (...)"
+            first, last = cfg["window"].split(" (")[0].split(" to ")
         ids = {r[0] for r in sqlite3.connect(DB_PATH).execute(
             """SELECT c.review_id FROM classifications c JOIN reviews r
                  ON r.review_id = c.review_id AND r.content_hash = c.content_hash
@@ -94,7 +97,7 @@ def main():
                  AND c.has_problem = 1 AND c.is_english = 0
                  AND r.review_date BETWEEN ? AND ?""",
             (cfg["model"], cfg["prompt_version"], cfg["prompt_hash"],
-             starts[0].isoformat(), period_end(starts[-1]).isoformat()))}
+             first, last))}
     else:
         for path in SET_PATHS:
             with path.open() as f:
