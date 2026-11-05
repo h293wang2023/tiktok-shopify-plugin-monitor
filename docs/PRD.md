@@ -145,7 +145,7 @@ boundary), and some support complaints are dropped (3 reviews). Full report:
 **6. Write one summary per month (AI)**
 
 - One summary per monthly report, grouped by the three areas (TikTok Shop, Marketing, General & app setup). Replaces per-category summaries (owner, Nov 5, 2026).
-- Each point is one problem: the feature and what went wrong, citing the reviews behind it. Reviews describing the same problem are merged into one point.
+- Within each area, one point per category that has reviews this month (owner, Nov 5, 2026). The point combines that category's complaints into one statement: the features and what went wrong, citing the reviews behind it. A review in two categories is cited in both points.
 - It reports what merchants said. It does not guess at causes.
 - It covers only the selected month's reviews. No spike or recurring calls for now (Backlog).
 - **What the AI sees:** the month's problem reviews (English text, review ID, and the areas and categories from classification).
