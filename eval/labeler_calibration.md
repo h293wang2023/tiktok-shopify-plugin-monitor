@@ -92,3 +92,19 @@ Reading:
 - This comparison was done after C2d was run on test v2 (the owner's labels were final before
   that run, so neither result affects the other); it should have come first.
 
+## Decision for later test sets (owner, Nov 4)
+
+Option B: Opus 5.5 labels future test sets on its own, with no owner review. Options
+considered: A (Opus for has-problem, owner reviews categories), B (Opus for everything),
+C (a 20-review blind check of anchoring first).
+
+Conditions and known risks, recorded with the decision:
+- Valid only with the calibrated setup: prompt `classify-v4`, `docs/categories_v3.md`, effort
+  high. A new category version or labeler prompt needs a new calibration.
+- Categories: blind agreement with the owner was 87% on dev (bar 90%, owner self-consistency
+  94%); the 95% on test v2 was anchored. Category scores on Opus-labeled test sets may be
+  off by several points in either direction.
+- Correlated errors: problems Opus and Haiku both miss won't show, so classifier recall
+  measured against Opus labels may be overstated.
+- Every result scored against Opus-only labels says so in its report.
+
