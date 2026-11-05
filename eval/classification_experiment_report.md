@@ -8,8 +8,8 @@ Last updated: Nov 4, 2026. Scope: the review classifier (PRD §5.5, layers 1–2
   `docs/categories_v3.md`, no examples, default effort).
 - **Final result, test set v2 (201 new reviews, 88 report a problem), run once:**
   problem recall **93%** (82 / 88, 95% CI 86–97%), problem precision **99%** (82 / 83, CI
-  94–100%), category match rate **90%** (73 / 81, CI 82–95%; 91% with the support group added
-  after the run). Details in section 7b.
+  94–100%), category match rate **91.4%** (74 / 81, CI 83–96%; support group added after the run and
+  adopted by the owner; 90.1% under the pre-run rules). Details in section 7b.
 - **Against targets** (PRD §4): all three met on the point estimate (recall ≥ 90%,
   precision ≥ 80%, category match rate ≥ 85%). The recall interval still reaches 86%.
 - **First test set** (80 reviews, 18 problems): recall 89% (CI 67–97%), precision 94%,
@@ -60,7 +60,8 @@ M3 (marketing support and other) and G1 (support, area unclear) all reach the su
 so any of them counts when the key has one. Known cost: M3 also covers non-support marketing
 problems, so an M3 can match a support label by chance. Only test v2's category match rate
 changed (90% → 91%, 1854316); diagnostic category recall and precision rose by up to 4
-points. The headline test v2 figure stays the one under rules fixed before the run (90%). Other C1–C3 rows in section 4 show category
+points. The owner adopted the support group for the official test v2 figure (91.4%); the
+pre-run figure (90.1%) is reported beside it. Other C1–C3 rows in section 4 show category
 R / P before this change.
 
 **A3 not scored (owner, Nov 4):** A3 (setup complexity and interface) can be read into
@@ -180,8 +181,8 @@ by the owner (`eval/labeler_calibration.md`). Cost $0.085. Details:
 `eval/experiments/C2d-test-v2/`.
 
 **Scoring rules.** Fixed before the run: either-or pairs for rules 8 and 9, A3 not scored.
-Added after the run (owner): S7, M3 and G1 count as one support category. The headline uses
-the pre-run rules; the support-group figures are shown beside them.
+Added after the run (owner): S7, M3 and G1 count as one support category. The owner adopted
+this rule for the official figures (Nov 4); the pre-run figures are shown beside them.
 
 ### Headline metrics
 
@@ -189,7 +190,7 @@ the pre-run rules; the support-group figures are shown beside them.
 | --- | --- | ---: | ---: | --- |
 | **Problem recall** (primary) | ≥ 90% | **93.2% (82 / 88), CI 85.9–96.8%** | 89% (16 / 18), CI 67–97% | Yes (point estimate) |
 | **Problem precision** | ≥ 80% | **98.8% (82 / 83), CI 93.5–99.8%** | 94% (16 / 17), CI 73–99% | Yes |
-| **Category match rate** | ≥ 85% | **90.1% (73 / 81), CI 81.7–94.9%**; with support group 91.4% (74 / 81), CI 83.2–95.8% | 94% (15 / 16) | Yes |
+| **Category match rate** | ≥ 85% | **91.4% (74 / 81), CI 83.2–95.8%**; pre-run rules 90.1% (73 / 81), CI 81.7–94.9% | 94% (15 / 16) | Yes |
 
 Pooled test v1 + v2 recall: 92% (98 / 106), CI 86–96%.
 
@@ -235,8 +236,9 @@ Precision on the 159 owner-reviewed labels only: 98.8% (the one false alarm is r
   below 90%, so meeting it is likely, not certain.
 - **Missed problems** (6) repeat the rule-1 boundary the owner accepted in C2c: short or general
   complaints and feature requests; one plain miss (1681777, "errors all the time").
-- **Main category weakness:** support routing. S7 recall 64% under pre-run rules; the model
-  files implicit shop support under G1 or M3, or drops it (3 reviews).
+- **Main category weakness:** support routing. Under the pre-run rules S7 recall was 64%: the
+  model files implicit shop support under G1 or M3, which the support group now accepts, or
+  drops it (3 reviews).
 - **Caveats:** 92% of problem reviews are older than 12 months, so the MVP window's recent
   mix is underrepresented; has-problem labels are almost all Opus's (owner flipped 1 of 159),
   and Opus and Haiku errors correlate, so shared misses would not show; the owner reviewed

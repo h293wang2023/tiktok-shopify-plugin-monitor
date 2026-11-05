@@ -540,7 +540,7 @@ When a model seems inconsistent, look for contradictions in the prompt before ca
 | 8. Rescored every run, both directions | Applied to all past runs; documented before and after | C2d dev category match 91% → 96% → 93%; test 88% → 94%; category precision up in every run; best classifier unchanged |
 | 9. Owner's review | Reviewed pre-filled drafts | 9 of 159 labels changed (6%); none of the 70 Opus no-problem reviews flipped to Yes; 88 problem reviews in the key |
 | 10. Result on test set v2 | C2d run once ($0.085) | Recall 93% (82/88, CI 86–97%), precision 99%, category match 90% (73/81): all targets met on the point estimate. Caveats: mostly older reviews; key's has-problem labels nearly all Opus's |
-| 11. One more scoring change, after the run | Support counted once: shop, marketing and unclear-area support (S7, M3, G1) all reach the support team | Category match 90% → 91%; headline kept at 90%, the score under rules fixed before the run |
+| 11. One more scoring change, after the run | Support counted once: shop, marketing and unclear-area support (S7, M3, G1) all reach the support team | Category match 90.1% → 91.4%; owner adopted 91.4% as the official figure and reports the pre-run 90.1% beside it |
 | 12. Back to the review's real purpose | The owner pointed out the review was meant to test whether Opus can replace the owner as judge, a step the run had skipped. Compared Opus drafts with the reviewed labels | Has-problem kappa 0.99 (158/159), category match 95% (83/87); not blind (anchored), read next to the blind calibration (87% / 94%) |
 | 13. Decision: Opus labels alone from now on | Owner chose full replacement over "Opus for has-problem, owner for categories" and over a blind anchoring check first | Conditions: only with the calibrated prompt and category list; risks recorded (category agreement, correlated errors); every Opus-only result says so |
 
@@ -580,7 +580,7 @@ sure the score measures what a model can actually read from a review.
 - **省下的时间：** 审核 159 条、大部分是预填好的，比从零标 201 条省时间；我改了其中 9 条（6%）。具体省了多少时间**没有测量**。
 - **花费：** 模型费用 $3.19（校准）+ $3.37（起草）。
 - **口径：** 评分规则在新测试集出结果之前就定好了。
-- **事后又加的一条规则：** 客服算一组（S7、M3、G1）。类别匹配率从 90% 变成 91%，但正式成绩仍然报 90%，也就是考前规则下的分数。
+- **事后又加的一条规则：** 客服算一组（S7、M3、G1）。类别匹配率从 90.1% 变成 91.4%。我采用 91.4% 作为正式成绩，因为客服只要被送到客服团队就达到了目的；同时把考前规则下的 90.1% 写在旁边。
 - **标注员：** 以后的测试集由 Opus 独立标注，我不再审核。
 - **新测试集上的结果：** 召回率 93%（82/88，95% 置信区间 86%–97%），精确率 99%，类别匹配率 90%，三个目标按点估计都达到了。置信区间的宽度从 30 个百分点缩小到 11 个。需要注意两点：大部分评论是 12 个月以前的；标准答案里"有没有问题"几乎都是 Opus 的判断，两个模型共同的错误在这里显示不出来。
 
@@ -615,7 +615,7 @@ Use a stronger model to help label without weakening trust in the answer key, an
 - **Time saved:** reviewing 159 mostly pre-filled labels instead of labeling 201 from scratch; the owner changed 9 (6%). **How much time this saved was not measured.**
 - **Cost:** $3.19 in model costs for calibration plus $3.37 for drafting.
 - **Scoring:** the rules were fixed before the new test set was scored.
-- **One later rule:** counting support once (S7, M3, G1) moved category match from 90% to 91%. The headline stays 90%, the score under the rules fixed before the run.
+- **One later rule:** counting support once (S7, M3, G1) moved category match from 90.1% to 91.4%. I adopted 91.4% as the official figure, since support only needs to reach the support team, and report the pre-run 90.1% beside it.
 - **Labeling:** future test sets are labeled by Opus alone.
 - **Recall on the new test set:** 93% (82 / 88, 95% CI 86–97%), precision 99%, category match rate 90%, all targets met on the point estimate. The interval narrowed from 30 points to 11. Caveats: most reviews are older than 12 months, and since the key's has-problem labels are almost all Opus's, errors Opus and Haiku share wouldn't show.
 
@@ -629,7 +629,7 @@ For an LLM labeler, agreement with humans isn't enough. Check whether its errors
 
 | Question | Answer (EN) | 回答要点（中文） |
 | --- | --- | --- |
-| Isn't changing the scoring after seeing results moving the goalposts? | The first two changes follow from what the text can tell, not from which model wins; they were applied to every past run, moved scores both up and down, didn't change the chosen classifier, and were fixed before test set v2 was scored. One later change (counting support once) came after the run, so I report the pre-run score, 90%, as the headline and the 91% beside it. | 前两处改动的理由是"文本能不能判断"，不是"哪个模型赢"；对所有实验统一重算，分数有升有降，选中的分类器不变，而且在测试集 v2 评分前就定好了。客服算一组是跑分之后才加的，所以正式成绩报考前规则下的 90%，91% 放在旁边。 |
+| Isn't changing the scoring after seeing results moving the goalposts? | The first two changes follow from what the text can tell, not from which model wins; they were applied to every past run, moved scores both up and down, didn't change the chosen classifier, and were fixed before test set v2 was scored. One later change (counting support once) came after the run. I adopted it because any support category reaches the same team, and I always show the pre-run score (90.1%) next to the official 91.4%; both clear the 85% target, so the conclusion doesn't depend on it. | 前两处改动的理由是"文本能不能判断"，不是"哪个模型赢"；对所有实验统一重算，分数有升有降，选中的分类器不变，而且在测试集 v2 评分前就定好了。客服算一组是跑分之后才加的。我采用它，是因为任何一个客服类别都会送到同一个团队；同时我总是把考前规则下的 90.1% 和正式的 91.4% 并列写出，两个都超过 85% 的目标，结论不受影响。 |
 | You let Opus label alone even though its categories were below your bar. Why? | Has-problem, the primary metric, is solid: Opus agrees with me more than I agree with myself, blind and reviewed. Categories are the weaker layer; I accepted that risk for speed, wrote down the conditions (same prompt and category list, recalibrate on change) and label every Opus-only result as such. | 主指标"有没有问题"很稳：盲测和审核都显示 Opus 比我自己还一致。类别是弱的一层，我为了效率接受了这个风险，写明了条件（同一提示词和类别表，变了就重新校准），并在每个只用 Opus 标签的结果上注明。 |
 | Doesn't reviewing pre-filled labels anchor you? | Yes, that's a known risk. The sheet says to read the review and decide before looking at the draft, and the low-star checks use star rating, a signal independent of either model, to choose what to review. | 会，这是已知风险。审核表要求先读评论、自己判断，再看预填答案；挑选审核哪些评论时用的是星级，这个信号和两个模型都无关。 |
 | Why are 42 reviews not reviewed? | They are high-star reviews Opus called no-problem, where both models rarely err; a random sample of 20 from that group is reviewed to check that. Their labels are marked so results can be reported with and without them. | 这些是 Opus 判为没问题的高星评论，两个模型在这类评论上很少出错；从这一组里随机抽了 20 条审核，用来验证这一点。它们都做了标记，结果可以分别报告包含和不包含这部分时的数字。 |

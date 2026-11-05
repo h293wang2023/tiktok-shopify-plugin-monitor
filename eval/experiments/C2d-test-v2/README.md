@@ -25,7 +25,7 @@
 | --- | --- | ---: | ---: |
 | Problem recall | ≥ 90% | 89% (16 / 18), CI 67–97% | **93% (82 / 88), CI 86–97%** |
 | Problem precision | ≥ 80% | 94% (16 / 17), CI 73–99% | **99% (82 / 83), CI 94–100%** |
-| Category match rate | ≥ 85% | 94% (15 / 16), CI 72–99% | **90% (73 / 81), CI 82–95%** |
+| Category match rate | ≥ 85% | 94% (15 / 16), CI 72–99% | **91.4% (74 / 81), CI 83–96%** (pre-run rules 90.1%, 73 / 81) |
 | Category R / P (diagnostic) | — | 76% / 70% | 80% / 87% (76% / 84% before the support group) |
 | Exact category match | — | 8 / 16 | 52 / 82 |
 
@@ -55,7 +55,7 @@ strata together: recall 7 / 7, category match 6 / 7 (too few to read).
 - **Support group (owner, Nov 4, decided after this run was scored):** S7, M3 and G1 count as
   one support category. 6 reviews counted as support matches (1621644, 1645328, 1694693,
   1706125, 1835692, 1854316). Category match rate 91% (74 / 81, CI 83–96%; 1854316 now
-  reached); the headline stays 90%, the score under rules fixed before the run. S7 now 80%
+  reached). The owner adopted this as the official figure (Nov 4); 90.1% is the pre-run score. S7 now 80%
   recall (16 / 20); the 3 remaining misses dropped support entirely (1605463, 1870845,
   1905564).
 - **The example the owner discussed while labeling** (1694693, "target audience buys

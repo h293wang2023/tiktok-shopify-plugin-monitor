@@ -65,15 +65,16 @@ precision are still reported by `src/score.py` to find error patterns.
 Final classifier **C2d**: `claude-haiku-5-5`, prompt `classify-v4` (generated from
 `docs/categories_v3.md`), no examples, default effort. Run once on **test set v2**: 201
 reviews never used for categories, tuning or the dev set, 88 of which report a problem.
-Labels drafted by Opus 5.5 and reviewed by the owner (159 reviewed, 9 changed). Scoring rules
-fixed before the run: for rules 8 and 9 (tag both when the system is unclear) either category
-counts; A3 is not scored.
+Labels drafted by Opus 5.5 and reviewed by the owner (159 reviewed, 9 changed). Scoring rules:
+for rules 8 and 9 (tag both when the system is unclear) either category counts; A3 is not
+scored (both fixed before the run); support categories S7, M3 and G1 count as one (added by
+the owner after the run and adopted as the official rule, Nov 4).
 
 | Metric | Target | **Result** | 95% CI | Met? |
 | --- | --- | ---: | --- | --- |
 | **Problem recall** (primary) | ≥ 90% | **93.2%** (82 / 88) | 85.9–96.8% | Yes (point estimate) |
 | **Problem precision** | ≥ 80% | **98.8%** (82 / 83) | 93.5–99.8% | Yes |
-| **Category match rate** | ≥ 85% | **90.1%** (73 / 81) | 81.7–94.9% | Yes |
+| **Category match rate** | ≥ 85% | **91.4%** (74 / 81) | 83.2–95.8% | Yes |
 
 Related metrics (diagnostic):
 
@@ -81,10 +82,10 @@ Related metrics (diagnostic):
 | --- | --- |
 | Problem detection counts | 82 found, 6 missed, 1 false alarm, 112 correctly no problem |
 | Problem detection accuracy / F1 | 96.5% / 95.9% |
-| Category labels recall / precision | 76% / 84% |
-| Exact category match (both call a problem) | 52 / 82 (63%) |
-| By area, recall / precision | TikTok Shop 90% / 98%, General & app setup 83% / 88%, Marketing 80% / 80% |
-| Category match rate if support categories (S7, M3, G1) count as one | 91.4% (74 / 81); rule added by the owner after the run, so not the headline |
+| Category labels recall / precision | 80% / 87% |
+| Exact category match (both call a problem) | 54 / 82 (66%) |
+| By area, recall / precision | TikTok Shop 92% / 98%, General & app setup 84% / 91%, Marketing 82% / 90% |
+| Category match rate under the rules fixed before the run (without the support group) | 90.1% (73 / 81), CI 81.7–94.9% |
 | First test set (80 reviews, 18 problems, Nov 3) | Recall 89% (CI 67–97%), precision 94%, category match rate 94% |
 | Test v1 + v2 pooled recall | 92% (98 / 106), CI 86–96% |
 | Cost of the run | $0.085 for 201 reviews |
@@ -93,7 +94,7 @@ Limits: 92% of the test set's problem reviews are older than 12 months, so the M
 recent mix is underrepresented; the has-problem labels are almost all Opus's, and Opus and
 Haiku errors correlate, so problems both models miss would not show. Main known weaknesses:
 short or general complaints and feature requests are sometimes filtered out (rule 1
-boundary), and shop support is often filed as support with an unclear area. Full report:
+boundary), and some support complaints are dropped (3 reviews). Full report:
 `eval/classification_experiment_report.md`.
 
 ## 5. Requirements
