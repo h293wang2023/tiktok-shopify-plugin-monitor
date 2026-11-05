@@ -5,6 +5,10 @@ sits in the project, a Chinese version, an English version (full STAR and a 2-mi
 version), and likely follow-up questions. All numbers are real project data; results that
 have not been measured yet are marked as such.
 
+The appendix at the end, "How the classifier was built: the full record", lists every prompt
+version, run, scoring change and answer-key change behind cases 3–6, so the numbers in the
+cases can be traced later.
+
 | # | Case | Project stage | Skills it shows | Added |
 | --- | --- | --- | --- | --- |
 | 1 | When clustering didn't find the categories, product judgment did | Category list (PRD §5.4) | Embeddings, clustering, prompt iteration, taxonomy design, product judgment | Nov 2, 2026 |
@@ -636,3 +640,208 @@ For an LLM labeler, agreement with humans isn't enough. Check whether its errors
 | Why does a tie-breaking rule like "tag both" exist at all? | Routing: if a verification complaint could belong to either the Shop or the Ads team, both should see it. That's a dashboard decision, separate from whether the model read the review correctly. | 为了路由：一条认证抱怨可能属于 Shop 或广告团队，就让两边都看到。这是仪表盘的决定，和模型有没有读懂评论是两回事。 |
 | How did you know the review agreement wasn't just anchoring? | I didn't, and said so: the 95% from reviewing pre-filled labels is read as an upper bound, and the decision rests on the blind calibration. A 20-review blind re-label would measure the anchoring; I chose not to spend that time. | 我不知道，也如实说明了：审核预填答案得到的 95% 只当作上限；决定依据的是盲测校准。抽 20 条盲标可以量出锚定效应，我选择了不花这个时间。 |
 | Did the AI assistant ever skip something important? | Yes: after my review it went straight to scoring the classifier and skipped the labeler comparison, which was the review's main purpose. I caught it, and we ran the comparison before deciding. Since then, one-time steps stop for confirmation. | 有：我审完后它直接去给分类器打分，跳过了标注员对比，而那才是审核的主要目的。我发现后要求补做，再做决定。之后只能做一次的关键步骤都要先停下来确认。 |
+
+---
+
+## Appendix: How the classifier was built: the full record（分类器迭代全记录）
+
+写于 2026 年 11 月 4 日。目的：半年后重读时，不靠记忆也能看懂分类器是怎么一步步做出来的，每个数字从哪来。上面的案例 3–6 都是从这个过程里挑出来的片段；这里是完整版本。所有数字来自项目文件，文件位置在每段末尾注明。
+
+### A. 先读这个：名词表
+
+| 名词 | 意思 |
+| --- | --- |
+| 分类器（classifier） | 读一条 Shopify 评论，回答两件事：① 有没有报告问题（第 1 层）；② 属于哪些类别（第 2 层，可以多选）。用的是 `claude-haiku-5-5` |
+| 类别表（taxonomy） | 16 个问题类别，分在 3 个区域：TikTok Shop（S1–S8）、Marketing（M1–M3）、General & app setup（A1–A3、G1、G3）。最终版是 v3，文件 `docs/categories_v3.md`，里面还有 12 条归类规则 |
+| Prompt | 发给模型的指令。它由类别表自动生成，所以改类别表就等于改 prompt。版本号 `classify-v1` 到 `classify-v4` |
+| 示例（few-shot） | 在 prompt 里附上几条"评论 + 正确答案"给模型参考。试过两套，都没有帮助 |
+| 标准答案（answer key） | 每条评论"正确"的标注，用来给模型打分。dev 集和第一个测试集由我手工标注；测试集 v2 由 Opus 起草、我审核 |
+| dev 集 | 120 条评论（48 条有问题）。用来看错误、改 prompt、比较方案，可以反复用 |
+| 测试集 | 留着不看、只在最后跑一次的评论，用来报告真实水平。第一个测试集 80 条（18 条有问题）；测试集 v2 201 条（88 条有问题） |
+| 问题召回率（recall，主指标） | 真正有问题的评论里，模型找出了多少。漏掉的问题永远到不了 PM 手里，所以最重要 |
+| 问题精确率（precision） | 模型说有问题的评论里，真的有问题的占多少 |
+| 类别匹配率（category match rate） | 我和模型都说有问题的评论里，我标的每个区域，模型都至少给了一个该区域的类别（等于"该看到这条评论的团队都看到了"）的比例 |
+| 类别召回率 / 精确率 | 逐个类别标签算的召回和精确，只作诊断，不是目标 |
+| 95% 置信区间（CI） | 样本有限时，真实值大概率落在的范围。样本越少，范围越宽 |
+| kappa | 两个标注者一致程度的指标，扣除了碰巧一致的部分。1 是完全一致 |
+| 噪声（noise） | 同一个 prompt 跑两次，结果也会有几个点的波动。小于噪声的差别不能当真 |
+| 重算（rescore） | 评分规则或标准答案变了之后，把所有旧实验按新规则重新打分，这样数字才能互相比较。重算不重新调用模型，不花钱 |
+| 评分口径（scoring rules） | 怎样算"对"。例如"两边都标的情况，标对一个就算对" |
+
+### B. 总览：数一数
+
+| 项目 | 数量 | 说明 |
+| --- | ---: | --- |
+| Prompt 版本 | **4** | classify-v1、v2、v3、v4（最终） |
+| 示例集 | **2** | 8 条示例（C3）、我挑的 4 条示例（C3a），都没有被采用 |
+| 分类器跑分 | **10** | dev 集 8 次（其中 2 次是 prompt 完全不变、只为测噪声的重跑），测试集 2 次（每个测试集只跑一次） |
+| Opus 标注员跑分 | **3** | 2 次校准（dev、第一个测试集），1 次为测试集 v2 起草答案 |
+| 评分口径调整 | **5** | 1 次换主指标，4 次改计分规则；其中 2 次在测试集 v2 跑分之后 |
+| 标准答案改动 | **34 条有记录的修改 + 1 次测试集盲标重做** | 每条修改都写了理由，`eval/label_changes.csv` |
+| 费用 | 分类器约 $0.57，Opus 约 $6.56 | 分类器 10 次合计；Opus 校准 $3.19 + 起草 $3.37 |
+
+### C. 时间线
+
+**10 月 15 日：先把第一个测试集藏起来**
+- 抓取评论后，在做任何类别之前，先随机留出 80 条作为测试集（`eval/test_set_ids.csv`）。这些评论不参与建类别、不参与调 prompt。
+- 为什么：如果测试题被用来"备课"，最后的成绩就不可信。
+
+**11 月 2 日：定类别表 v1，手工标注 200 条**
+- 用 Haiku 把差评拆成"一条一个问题"的片段，聚类，再由 Sonnet 起名字，我审核后冻结类别表 v1（19 个类别，4 个区域）。详见案例 1。
+- 抽 dev 集 120 条（70 条 1–3★，50 条 4–5★），和测试集 80 条混在一起，隐藏星级，由我手工标注（`eval/label_sheet_v1.xlsx`）。
+- 标注中碰到分不清的边界，就写成规则（例如认证问题看不出系统时两边都标）。详见案例 3。
+- 标完后第一轮修改标签（8 条），例如"可操作性"规则：笼统的抱怨不算问题，但客服抱怨例外。
+
+**11 月 3 日上午：C1 基线**
+- `classify-v1`，Haiku，无示例。dev 当时的分数：召回 93%，精确 89%，类别标签召回 / 精确 75% / 65%。
+- 文件：`eval/experiments/C1/`。
+
+**11 月 3 日中午：审 prompt，类别表 v1 → v2 → v3，跑 C2a**
+- 我逐条审了 prompt，改了一批：隐私问题例外、认证信号的写法、客服按区域分（S7 / M3 / G1）、规则编号。
+- 同时合并类别：v2 把 A4 并进 G1，v3 把"App & account setup"和"General"两个区域合成一个，A5、G2 并进 G3。19 个类别 → 16 个，4 个区域 → 3 个。
+- 跑 C2a（`classify-v2`）：当时召回 94%，精确 90%，类别 74% / 64%，看起来和 C1 差不多。
+- **教训：** 这一轮同时改了类别、标签和 prompt，分数变了也说不清是哪个原因。从这以后：类别表和答案冻结，每轮只改一处。详见案例 4。
+
+**11 月 3 日下午：测噪声，跑 C2b**
+- 同一个 `classify-v2` 再跑两次（C2a-r2、C2a-r3）：召回在 90–94% 之间晃，精确在 90–96% 之间晃。结论：2–3 个点以内的差别是噪声。
+- 发现 prompt 里规则 1（笼统抱怨要筛掉）和规则 11、A3 定义（"太复杂"要打 A3 标签）互相矛盾。对齐后跑 C2b（`classify-v3`）：召回 92%，精确 98%，A3 多标减少。详见案例 5。
+- 把 2230099 改为"有问题，M2"，重算 C1 和 C2a。
+
+**11 月 3 日下午：我审 C2b 的类别错误，改 16 条 dev 标签**
+- 每条都按写好的规则给理由；规则 8 改为"catalog 看不出是哪边就标 S4 + M1"。
+- 副作用：dev 标签向模型靠拢了，dev 分数会偏好看。所以真正的检验只能靠盲标的测试集。
+- 同时把第一个测试集用类别表 v3 从空白表重新盲标一遍：和第一次标注相比，"有没有问题"一致 98%（kappa 0.93），类别重合 64%。这个 0.93 后来成了"我自己和自己的一致程度"的基准。
+- C2c（为 3 条反复漏掉的评论放宽规则 1）考虑后没有跑：规则越复杂，越容易在别处出新错。
+
+**11 月 3 日 15:47–16:05：C2d、C3、C3a，选定 C2d**
+- C2d（`classify-v4`）：加入规则 8，删掉和认证规则冲突的旧规则 9。dev 召回 92%，精确 100%，类别 85% / 91%（当时口径）。
+- C3（v4 + 8 条示例）、C3a（v4 + 我挑的 4 条示例）：示例修好了几条客服漏标，但模型会把示例的标签套到长得像的评论上，类别召回反而更低（79% / 80% vs C2d 85%）。
+- **选定 C2d 为最终分类器**：不加示例，类别召回（我最看重的类别指标）最高。
+
+**11 月 3 日 16:09：第一个测试集，只跑一次**
+- 跑之前先写好规矩：测试集只看不改，不能拿它的错误回头改 prompt（`eval/experiments/C2d-test/README.md`）。
+- 结果：召回 89%（16/18，置信区间 67–97%），精确 94%。我看了 12 条错误：4 条真错，8 条是两种标法都说得通。
+- 跑完后把类别主指标从"类别召回率 / 精确率"换成"类别匹配率"（评分口径第 1 次调整），并定下目标：召回 ≥ 90%，精确 ≥ 80%，类别匹配率 ≥ 85%。
+- 问题：召回 89% 离 90% 只差 1 点，但只有 18 条问题评论，区间宽达 30 个点，判断不了。所以要建更大的测试集。
+
+**11 月 3 日晚：建测试集 v2，校准 Opus**
+- 往前抓更早的差评（到 2024 年 11 月），把所有从没用过的有文字评论都放进测试集 v2：201 条（138 条 1–3★，其中 128 条超过 12 个月；63 条 4–5★）。
+- 改规则：允许更强的模型起草标签，条件是先通过校准、再由我审核；被评估的分类器永远不能给自己出答案。
+- 校准：Opus 5.5 用和分类器相同的 prompt，在我标过的 200 条上跑。"有没有问题" kappa 0.98 / 0.97，高于我自己的 0.93，通过；类别匹配率 87% / 89%，低于 90% 的及格线。
+- 发现 Opus 判错的 2 条和 Haiku 判错的完全一样：两个模型的错误是相关的。
+- 选混合方案：Opus 起草全部 201 条（$3.37）；我审 159 条（所有被判为没问题的差评、随机 20 条好评、所有被判为有问题的评论的类别）；其余 42 条好评沿用 Opus。详见案例 6。
+
+**11 月 4 日上午：审表时调整两处评分口径（测试集 v2 跑分之前）**
+- 第 2 次：规则 8、9 两边都标的情况（S1 + A1、S4 + M1），模型标对一个就算对。理由：看不出是哪个系统，这是评论本身决定不了的；"两边都标"是为了路由，不是模型该被扣分的地方。
+- 第 3 次：A3 不计分。理由：界面复杂度可以从很多抱怨里"解读"出来，用户并没有直接说，我和模型都标不稳定。
+- 两处都只改评分，不改 prompt 和标注规则；所有实验重算。
+
+**11 月 4 日下午：审完，测试集 v2 只跑一次**
+- 我审的 159 条里改了 9 条（6%）；Opus 判为没问题的 70 条一条都没改成有问题。最终 88 条问题评论。
+- C2d 跑一次（$0.085）：召回 93.2%（82/88，区间 85.9–96.8%），精确 98.8%，类别匹配率 90.1%（考前口径）。
+- 跑完之后又调整了两次口径：第 4 次，客服算一组（S7 + G1）；第 5 次，M3 也加进客服组。理由：不管标成哪个客服类别，都会送到客服团队。类别匹配率变成 91.4%；我采用 91.4% 作为正式成绩，同时并列写出考前口径的 90.1%。
+
+**11 月 4 日晚：回到审核的本来目的，决定标注员**
+- Claude 跑完分类器后跳过了"Opus 能不能代替我当评判"这一步，我发现后要求补做。
+- 在我审过的 159 条上：kappa 0.99，类别匹配率 95%。但这是在预填答案上修改，不是盲测，会被锚定效应拉高，要和盲测校准放在一起看。
+- 决定（方案 B）：以后的测试集由 Opus 独立标注，我不再审核。条件：只在校准过的 prompt 和类别表下有效，类别表一变就重新校准；用 Opus 标签算出的结果都要注明。
+
+### D. 4 个 prompt 版本和 2 套示例
+
+| 版本 | 实验 | 和上一版比改了什么 | 为什么改 | 结论 |
+| --- | --- | --- | --- | --- |
+| classify-v1 | C1 | 基线：由类别表 v1 生成，规则没编号，无示例 | 先知道起点 | — |
+| classify-v2 | C2a | 一次改多处：隐私例外、认证信号、客服路由、类别表 v3、规则编号 | 我逐条审 prompt 的结果 | 和 C1 差不多，但改得太多，说不清原因 |
+| classify-v3 | C2b | 只改一处：规则 11、A3、M2 和规则 1 对齐 | 规则互相矛盾，导致"既漏报又多报" | 修好最稳定的一类错误，精确率上升 |
+| **classify-v4** | **C2d** | 加规则 8（catalog 看不出就两边都标），删掉旧规则 9 | 写入新定的规则，删掉冲突 | **最终版** |
+| v4 + 8 条示例 | C3 | 加固定示例 | 看示例能不能修客服漏标 | 更差：模型照抄示例标签 |
+| v4 + 4 条示例 | C3a | 换成我挑的 4 条示例 | 同上，少而精 | 没有超过 C2d |
+
+Prompt 文件：`eval/experiments/<实验名>/prompt.txt`；示例：`eval/fewshot_examples_v1.json`、`v2.json`。
+
+### E. 全部 13 次跑分，按最终口径重算后的分数
+
+下面的数字都按最终评分口径和最终标准答案重算过，所以可以直接互相比较。当时的原始分数见时间线和 `eval/improvement_record.md`。
+
+| 实验 | 数据集 | 模型 / prompt | 问题召回 | 问题精确 | 类别匹配率 | 类别标签 R / P |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| C1 | dev | Haiku / v1 | 92% (44/48) | 96% | 91% (39/43) | 81% / 90% |
+| C2a | dev | Haiku / v2 | 92% (44/48) | 90% | 88% (38/43) | 86% / 96% |
+| C2a-r2 | dev | Haiku / v2（重跑测噪声） | 90% (43/48) | 96% | 88% (37/42) | 82% / 97% |
+| C2a-r3 | dev | Haiku / v2（重跑测噪声） | 94% (45/48) | 94% | 86% (38/44) | 82% / 96% |
+| C2b | dev | Haiku / v3 | 92% (44/48) | 98% | 91% (39/43) | 86% / 96% |
+| **C2d** | dev | Haiku / v4 | 92% (44/48) | 100% | 93% (40/43) | 88% / 96% |
+| C3 | dev | Haiku / v4 + 8 示例 | 94% (45/48) | 98% | 89% (39/44) | 82% / 86% |
+| C3a | dev | Haiku / v4 + 4 示例 | 94% (45/48) | 100% | 89% (39/44) | 83% / 94% |
+| **C2d-test** | 测试集 v1 | Haiku / v4 | 89% (16/18) | 94% | 94% (15/16) | 76% / 70% |
+| **C2d-test-v2** | 测试集 v2 | Haiku / v4 | **93% (82/88)** | **99%** | **91% (74/81)** | 80% / 87% |
+| L1-dev | dev | Opus / v4（校准） | 98% (47/48) | 100% | 87% (40/46) | 86% / 93% |
+| L1-test | 测试集 v1 | Opus / v4（校准） | 100% (18/18) | 95% | 94% (17/18) | 82% / 76% |
+| L1-test-v2 | 测试集 v2 | Opus / v4（起草答案） | 100% (88/88) | 99% | 95% (83/87) | 96% / 97% |
+
+读这张表要注意：
+- dev 上各版本的召回都在 90–94% 之间，落在噪声范围里，**没有哪次 prompt 修改明显提高了召回**。进步主要在类别和精确率上。
+- dev 分数偏好看：prompt 是在 dev 上调的，dev 标签也向模型靠拢过。可信的是测试集那两行。
+- L1-test-v2 的分数接近满分是必然的：标准答案就是 Opus 起草、我只改了 9 条，它衡量的是"我推翻了 Opus 几次"，不是 Opus 的真实水平。
+
+### F. 5 次评分口径调整
+
+| # | 时间 | 改了什么 | 为什么 | 跑分前还是跑分后 | 影响 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 11 月 3 日 | 类别主指标：类别召回率 / 精确率 → 类别匹配率 | 逐标签的召回 / 精确看不出该做什么；我真正关心的是"该看到的团队有没有看到" | 第一个测试集跑分之后 | 新增一个主指标，旧指标保留作诊断 |
+| 2 | 11 月 4 日 | 规则 8、9 两边都标（S1 + A1、S4 + M1）：标对一个就算对 | 看不出系统是评论本身的限制；"两边都标"是路由规则 | 测试集 v2 跑分之前 | C2d dev 类别匹配率 91% → 96% |
+| 3 | 11 月 4 日 | A3 不计分（A3 自己的诊断行保留） | A3 常被"解读"出来，用户没直接说，人和模型都标不稳 | 测试集 v2 跑分之前 | C2d dev 96% → 93%（去掉了 A3 碰巧带来的"命中"）；第一个测试集 88% → 94% |
+| 4 | 11 月 4 日 | 客服算一组：S7 + G1 | 客服只要送到客服团队就达到了目的 | 测试集 v2 跑分之后 | 类别匹配率都不变，诊断指标略升 |
+| 5 | 11 月 4 日 | M3 加进客服组：S7 + M3 + G1 | 同上。代价：M3 也包含非客服的营销问题，可能碰巧算对 | 测试集 v2 跑分之后 | 测试集 v2 类别匹配率 90.1% → 91.4%，我采用 91.4% 为正式成绩 |
+
+共同原则：只改评分，不改 prompt 和标注规则；每次都重算所有实验；前后数字都留记录。代码在 `src/score.py`（`EITHER_OR_PAIRS`、`NOT_SCORED`、`SUPPORT_GROUP`）。
+
+### G. 标准答案是怎么变的
+
+| 时间 | 改了什么 | 条数 | 记录 |
+| --- | --- | ---: | --- |
+| 11 月 2 日 | 标完后按新定的规则修改（客服补标、界面规则、可操作性规则） | 8 | `eval/label_changes.csv` |
+| 11 月 3 日 | 类别表 v2 / v3 合并带来的改标、2230099 改为 M2、我审 C2b 类别错误后的修改等 | 26 | 同上 |
+| 11 月 3 日 | 第一个测试集从空白表用 v3 重新盲标，取代第一次的标注 | 80 条重标 | `eval/test_relabel_comparison.md` |
+| 11 月 3–4 日 | 测试集 v2：Opus 起草 201 条，我审 159 条、改 9 条 | 201 | `eval/labels_test_v2.csv`（每条有 `label_source`） |
+
+原则：标签只因为违反了写好的规则才改，从不因为"模型的答案听起来有道理"而改；每次修改都写理由。
+
+### H. 最终结果（写进 PRD §4）
+
+最终分类器 C2d，在测试集 v2（201 条新评论，88 条有问题）上跑一次：
+
+| 指标 | 目标 | 结果 | 95% 置信区间 |
+| --- | --- | ---: | --- |
+| 问题召回率 | ≥ 90% | **93.2%**（82/88） | 85.9–96.8% |
+| 问题精确率 | ≥ 80% | **98.8%**（82/83） | 93.5–99.8% |
+| 类别匹配率 | ≥ 85% | **91.4%**（74/81）；考前口径 90.1% | 83.2–95.8% |
+
+局限：测试集 v2 的问题评论 92% 是一年以前的；"有没有问题"这一层的答案几乎都是 Opus 的，两个模型共同的错误显示不出来。已知弱点：短而笼统的抱怨和功能请求有时被筛掉（规则 1 的边界）；少数客服抱怨被漏标。
+
+### I. 这一路学到的（对应的案例）
+
+1. **一次只改一处**，否则分数变了也说不清原因（案例 4）。
+2. **先测噪声**，再相信小差别（案例 4）。
+3. **模型表现得前后矛盾时，先查 prompt 里的规则冲突**（案例 5）。
+4. **示例不一定有用**：模型会照抄示例标签（C3、C3a）。
+5. **dev 分数会被调参和标签漂移抬高**，只有盲标的测试集算数（案例 4）。
+6. **测试集太小就判断不了目标**：18 条问题评论的区间宽 30 个点，88 条时缩到 11 个点（案例 6）。
+7. **用 LLM 当标注员要校准，还要检查它和被测模型的错误是否相关**（案例 6）。
+8. **评分口径也是产品决定**：衡量模型从文本里能读出来的东西，不衡量路由惯例；改口径要全部重算，看过结果才改的要说明（案例 6）。
+9. **一个步骤有两个目的时，别因为拿到一个产出就忘了另一个**（案例 6）。
+
+### English summary
+
+The classifier (Haiku, reading only the review text) went through 4 prompt versions
+(`classify-v1` to `v4`) and 2 few-shot example sets that were not adopted. It was run 10
+times: 8 on the dev set (2 of them unchanged re-runs to measure noise) and once on each of two
+held-out test sets. Opus 5.5 ran 3 times as a labeler: twice for calibration against the
+owner's labels, once to draft test set v2's answer key. The scoring rules changed 5 times:
+category match rate replaced category recall/precision as the headline; either-or credit for
+"tag both" pairs; A3 not scored; and support counted once (S7 + G1, then M3), the last two
+after test set v2 was scored. The answer key had 34 logged label changes plus a blind
+re-label of the first test set. Final result on test set v2 (88 problem reviews): recall
+93.2% (CI 85.9–96.8%), precision 98.8%, category match rate 91.4% (90.1% under the pre-run
+rules). Prompt changes never measurably moved recall (90–94% on dev, within noise); fixing
+the categories and conflicting rules did most of the work.
