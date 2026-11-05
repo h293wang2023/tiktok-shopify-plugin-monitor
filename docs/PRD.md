@@ -147,7 +147,7 @@ boundary), and some support complaints are dropped (3 reviews). Full report:
 - One summary per monthly report, grouped by the three areas (TikTok Shop, Marketing, General & app setup). Replaces per-category summaries (owner, Nov 5, 2026).
 - Within each area, one point per category that has reviews this month (owner, Nov 5, 2026). The point combines that category's complaints into one statement: the features and what went wrong, citing the reviews behind it. A review in two categories is cited in both points.
 - It reports what merchants said. It does not guess at causes.
-- It covers only the selected month's reviews. No spike or recurring calls for now (Backlog).
+- It covers only the selected month's reviews. When at least 3 reviews of a category describe the same specific problem, the point leads with it and says several merchants report it, in the text only, no separate label (owner, Nov 5, 2026). Comparing with earlier months stays in the Backlog.
 - **What the AI sees:** the month's problem reviews (English text, review ID, and the areas and categories from classification).
 - **What the AI returns:** JSON points, each with its area, text, and the review IDs it cites. An area with no problem reviews says so, without asking the AI.
 - Each point is about 30 words or fewer, naming the most specific cases. Mild remarks count too (e.g. a 5★ review saying approval took a few days), so every review of the category is cited (owner, Nov 5, 2026, after reading the busiest and quietest months).
@@ -188,7 +188,7 @@ boundary), and some support complaints are dropped (3 reviews). Full report:
 
 ### Backlog (removed from MVP, Nov 5, 2026)
 
-1. **"Needs attention" label:** flag spikes (≥ 2 reviews with the same problem in a month) and recurring problems (also seen in earlier months), with the logic and evaluation that requires.
+1. **"Needs attention" label:** a visible label for spikes and recurring problems (also seen in earlier months), with the logic and evaluation that requires. (Within one month, the summary text already emphasizes a problem reported by ≥ 3 reviews.)
 2. **Earlier reviews per category:** show a category's reviews from the previous 3 months next to the current month's.
 
 ### Roadmap (after MVP)

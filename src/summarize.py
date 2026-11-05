@@ -55,14 +55,19 @@ an error), since those tell a PM where to look.
 3. Cover every review of the category. When reviews describe different problems, name each \
 one briefly. Mild remarks count too (for example "approval took a few days, but it works"): \
 fold them in ("approval takes days").
-4. A review can sit in more than one category. In each point, use only the part of the \
+4. When at least 3 reviews of a category describe the same specific problem, lead the \
+point with that problem and say that several merchants report it (for example "Several \
+merchants report the same error when …"), so a PM notices it. Count only reviews that \
+describe the same thing, not reviews that merely share the category. Below 3, do not \
+emphasize anything.
+5. A review can sit in more than one category. In each point, use only the part of the \
 review that fits that category.
-5. Report only what merchants wrote. Do not guess causes, suggest fixes, or add judgments. \
+6. Report only what merchants wrote. Do not guess causes, suggest fixes, or add judgments. \
 Keep a neutral tone: no strong words from the reviews ("terrible", "garbage") and no blame \
 of any team.
-6. Do not write review counts, review IDs or category names in the text; the page shows them \
+7. Do not write review counts, review IDs or category names in the text; the page shows them \
 next to each point.
-7. Plain English a PM reads at a glance. Present tense ("Verification takes days").
+8. Plain English a PM reads at a glance. Present tense ("Verification takes days").
 
 Return JSON: a list of points, each with the category ID and the text."""
 
