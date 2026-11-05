@@ -69,3 +69,26 @@ Hybrid scheme (owner, Nov 3):
 - Final key: `eval/labels_test_v2.csv`, 88 problem reviews; `label_source` per review
   (150 owner_confirmed, 9 owner_changed, 42 opus_not_reviewed).
 
+## Opus as judge on test set v2: Opus drafts vs the owner's reviewed labels (Nov 4)
+
+Run `L1-test-v2` scored against `eval/labels_test_v2.csv` (current scoring rules), on the 159
+reviews the owner reviewed (the 42 unreviewed ones would agree with Opus by construction).
+
+| Measure | Blind calibration (dev / test v1) | **Reviewed, test v2** | Owner vs self |
+| --- | ---: | ---: | ---: |
+| Has-problem kappa | 0.98 / 0.97 | **0.99** (158 / 159 agree) | 0.93 |
+| Problem recall / precision | 98% / 100%, 100% / 95% | **100% / 99%** (88 / 88; 1 false alarm) | — |
+| Category match rate | 87% / 94% | **95% (83 / 87)** | 94% |
+| Exact category match, no scoring rules | — | 80 / 88 | — |
+
+Reading:
+- The reviewed numbers are not a blind comparison. The owner edited Opus's pre-filled
+  answers, so they measure how often the owner overrode Opus, and anchoring pushes them up.
+  The blind calibration is still the fair test of whether Opus can replace the owner.
+- Both point the same way for has-problem: Opus agrees with the owner more than the owner
+  agrees with themself, and none of the 70 Opus no-problem reviews was flipped.
+- For categories, blind agreement (87% on dev) was below the owner's self-consistency (94%);
+  the reviewed figure (95%) matches it, but anchoring can explain the gap.
+- This comparison was done after C2d was run on test v2 (the owner's labels were final before
+  that run, so neither result affects the other); it should have come first.
+
