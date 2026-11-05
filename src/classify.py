@@ -21,6 +21,10 @@ Usage:
   # to data/runs/<name>/ instead of eval/experiments/.
   python src/classify.py --set window --experiment window-2026-11-04 \
       --prompt-file eval/experiments/C2d/prompt.txt --prompt-version classify-v4
+  # Monthly reports (Nov 5, 2026): the window is set by dates instead of periods.
+  python src/classify.py --set window --experiment window-2026-11-05 \
+      --prompt-file eval/experiments/C2d/prompt.txt --prompt-version classify-v4 \
+      --from 2025-11-01 --to 2026-10-31
 """
 
 import argparse
@@ -157,6 +161,8 @@ def main():
                         help="default: the classifier model; a stronger model is used as a labeler")
     parser.add_argument("--effort", choices=["low", "medium", "high", "xhigh", "max"],
                         help="default: the model's own default")
+    parser.add_argument("--from", dest="date_from", help="window start date (with --set window)")
+    parser.add_argument("--to", dest="date_to", help="window end date (with --set window)")
     args = parser.parse_args()
     model = args.model
     if args.set == "test_v2" and model == MODEL and not TEST_V2_LABELS.exists():
@@ -191,6 +197,7 @@ def main():
     if args.set == "window":
         starts = complete_periods(MVP_PERIODS + RECURRENCE_PERIODS)
         first, last = starts[0].isoformat(), period_end(starts[-1]).isoformat()
+        first, last = args.date_from or first, args.date_to or last
         ids = [r[0] for r in conn.execute(
             "SELECT review_id FROM reviews WHERE TRIM(body) != '' AND review_date BETWEEN ? AND ?",
             (first, last))]
