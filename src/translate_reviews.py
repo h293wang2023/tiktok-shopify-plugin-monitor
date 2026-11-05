@@ -8,6 +8,9 @@ Usage:
   python src/translate_reviews.py --model claude-sonnet-5-5  # another model
   # Reference translations for specific reviews (e.g. to check the classifier's translations):
   python src/translate_reviews.py --model claude-sonnet-5-5 --ids 2273299,2248767
+  # Dashboard translations (owner, Nov 4): Sonnet for every non-English problem review in the
+  # MVP window, as found by a production classification run:
+  python src/translate_reviews.py --model claude-sonnet-5-5 --window-run window-2026-11-04
 """
 
 import argparse
@@ -69,12 +72,29 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--ids", help="comma-separated review IDs instead of the dev and test sets")
+    parser.add_argument("--window-run", help="production run name (data/runs/<name>): translate its "
+                        "non-English problem reviews in the MVP window")
     args = parser.parse_args()
     model = args.model
 
     ids = set()
     if args.ids:
         ids = {int(x) for x in args.ids.split(",") if x.strip()}
+    elif args.window_run:
+        import sys
+        sys.path.insert(0, str(Path(__file__).parent))
+        from periods import MVP_PERIODS, complete_periods, period_end
+        cfg_path = ROOT / "data" / "runs" / args.window_run / "config.txt"
+        cfg = dict(l.split(": ", 1) for l in cfg_path.read_text().splitlines() if ": " in l)
+        starts = complete_periods(MVP_PERIODS)
+        ids = {r[0] for r in sqlite3.connect(DB_PATH).execute(
+            """SELECT c.review_id FROM classifications c JOIN reviews r
+                 ON r.review_id = c.review_id AND r.content_hash = c.content_hash
+               WHERE c.model = ? AND c.prompt_version = ? AND c.prompt_hash = ?
+                 AND c.has_problem = 1 AND c.is_english = 0
+                 AND r.review_date BETWEEN ? AND ?""",
+            (cfg["model"], cfg["prompt_version"], cfg["prompt_hash"],
+             starts[0].isoformat(), period_end(starts[-1]).isoformat()))}
     else:
         for path in SET_PATHS:
             with path.open() as f:

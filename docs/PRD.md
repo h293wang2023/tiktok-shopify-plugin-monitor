@@ -141,7 +141,7 @@ boundary), and some support complaints are dropped (3 reviews). Full report:
   - It does not see the star rating, so a 5★ review that reports a real problem is not overlooked.
   - It does not see the store name or country.
 - **What the AI returns:** yes / no, plus categories chosen only from the fixed list. Anything outside the list (a category name the AI made up) is caught, retried once, and otherwise filed under the "Other" category of the closest area and logged.
-- Each review is classified once and the result is saved. In the same call, a non-English review is also translated into English for display, so translation needs no extra call.
+- Each review is classified once and the result is saved. In the same call, a non-English review is also translated into English. For display, non-English problem reviews are translated again by Sonnet (owner decision Nov 4, 2026: Haiku reversed the meaning of a technical word, Italian "importa", twice); the Haiku translation is the fallback. This adds about $0.002 per non-English problem review (~1 per two weeks).
 
 **6. Write a summary per category, per period (AI)**
 
@@ -293,6 +293,7 @@ The first year costs an estimated $15–20 in API fees, well within the $50 buil
 ### Cost per unit
 
 - **One review classified:** about 3,200 tokens in (instructions, placement rules, category definitions, the review) and 150 out ≈ **$0.0004**. Measured in C1 (Nov 3, 2026); the first estimate was 1,700 tokens.
+- **One display translation (Sonnet):** about 380 tokens in and 90 out ≈ **$0.002**, only for non-English problem reviews (9 in the MVP window).
 - **One summary written** \[ASSUMPTION, not yet measured\]: about 6,000 tokens in (instructions, this period's reviews, 3 months of history) and 300 out ≈ **$0.015**.
 
 ### Totals
