@@ -7,14 +7,16 @@ Reads classification results for one run (data/runs/<name>/config.txt) and write
 docs/monthly-problems.md:
   - per month: reviews, reviews with text, negative reviews (1-2 stars), problem reviews,
     problem reviews per area, and per category
-  - every problem review of the busiest and the quietest month, with its categories and an
-    English text (Sonnet reference translation if there is one, else the classifier's)
+  - every problem review of the busiest and the quietest month, grouped by area, with its
+    categories and an English text (Sonnet reference translation if there is one, else the
+    classifier's); a review in two areas is listed under both
 
 Usage:
   python src/month_report.py --run window-2026-11-05 --from 2025-11 --to 2026-10
 """
 
 import argparse
+import re
 import sqlite3
 import sys
 from collections import Counter, defaultdict
@@ -27,6 +29,17 @@ ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
 OUT_PATH = ROOT / "docs" / "monthly-problems.md"
 AREA_ORDER = ["TikTok Shop", "Marketing", "General & app setup"]
+CATEGORIES_PATH = ROOT / "docs" / "categories_v3.md"
+
+
+def category_names() -> dict:
+    """Read category IDs and names from the frozen category list."""
+    rows = re.findall(r"^\| ([SMAG]\d) \| ([^|]+?) \|", CATEGORIES_PATH.read_text(), re.M)
+    return dict(rows)
+
+
+def cell(text: str) -> str:
+    return " ".join(text.split()).replace("|", "/")
 
 
 def month_name(m: str) -> str:
@@ -122,20 +135,29 @@ def main():
         lines.append(f"| {cat} | " + " | ".join(str(n) if n else "·" for n in counts)
                      + f" | {sum(counts)} |")
 
+    names = category_names()
     for title, m in [("Busiest month", busiest), ("Quietest month", quietest)]:
         rows = sorted(problems[m], key=lambda r: r[2])
-        lines += ["", f"## {title}: {month_name(m + '-01')}, {len(rows)} problem reviews", ""]
-        for rid, rating, rdate, body in rows:
-            hp, cats, is_en, lang, tr = results[rid]
-            areas = sorted({AREAS[x[0]] for x in cats}, key=AREA_ORDER.index)
-            lines.append(f"### {rid} ({rdate}, {rating}★) — {', '.join(areas)}: {';'.join(cats)}")
-            if is_en:
-                lines.append(f"- {' '.join(body.split())}")
-            else:
-                text = ref.get(rid) or tr or ""
-                source = "Sonnet" if rid in ref else "Haiku"
-                lines += [f"- ({lang}, translated by {source}) {' '.join(text.split())}",
-                          f"- Original: {' '.join(body.split())}"]
+        lines += ["", f"## {title}: {month_name(m + '-01')}, {len(rows)} problem reviews", "",
+                  "A review that reports problems in two areas is listed under both.", ""]
+        for area in AREA_ORDER:
+            in_area = [r for r in rows if area in {AREAS[x[0]] for x in results[r[0]][1]}]
+            lines += [f"### {area}: {len(in_area)} review{'' if len(in_area) == 1 else 's'}", ""]
+            if not in_area:
+                lines += ["No problem reviews.", ""]
+                continue
+            lines += ["| Review | Date | Stars | Categories in this area | Review text (English) |",
+                      "| --- | --- | :---: | --- | --- |"]
+            for rid, rating, rdate, body in in_area:
+                hp, cats, is_en, lang, tr = results[rid]
+                here = [f"{x} {names.get(x, '')}" for x in cats if AREAS[x[0]] == area]
+                other = sorted({AREAS[x[0]] for x in cats} - {area}, key=AREA_ORDER.index)
+                if other:
+                    here.append("(also in " + ", ".join(other) + ")")
+                text = body if is_en else (ref.get(rid) or tr or "")
+                if not is_en:
+                    text = f"[{lang}] {text}"
+                lines.append(f"| {rid} | {rdate[5:]} | {rating}★ | {cell('; '.join(here))} | {cell(text)} |")
             lines.append("")
 
     OUT_PATH.write_text("\n".join(lines) + "\n")
