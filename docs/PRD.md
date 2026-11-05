@@ -150,7 +150,7 @@ boundary), and some support complaints are dropped (3 reviews). Full report:
 - It covers only the selected month's reviews. No spike or recurring calls for now (Backlog).
 - **What the AI sees:** the month's problem reviews (English text, review ID, and the areas and categories from classification).
 - **What the AI returns:** JSON points, each with its area, text, and the review IDs it cites. An area with no problem reviews says so, without asking the AI.
-- Length and the rules for merging points: \[TBD\], set after reading the busiest and quietest months of the past year together with the owner (owner, Nov 5, 2026), not before.
+- Each point is about 30 words or fewer, naming the most specific cases. Mild remarks count too (e.g. a 5★ review saying approval took a few days), so every review of the category is cited (owner, Nov 5, 2026, after reading the busiest and quietest months).
 
 **7. Reviews with no problem**
 
