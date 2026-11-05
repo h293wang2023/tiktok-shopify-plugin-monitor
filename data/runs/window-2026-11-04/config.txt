@@ -1,0 +1,8 @@
+model: claude-haiku-5-5
+prompt_version: classify-v4
+prompt_hash: b9063f8c3dba
+effort: default (not set)
+set: window
+prompt source: eval/experiments/C2d/prompt.txt
+examples: none
+window: 2026-03-30 to 2026-10-25 (959 reviews with text)

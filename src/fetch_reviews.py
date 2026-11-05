@@ -1,7 +1,8 @@
 """Fetch public Shopify App Store reviews of the TikTok app into SQLite.
 
 Two passes:
-  newest  - all reviews, newest first, back to the start of the MVP window
+  newest  - all reviews, newest first, back to the start of the MVP window plus the 6
+            earlier periods used to judge recurring problems
   lowstar - 1-3 star reviews only, back to the start of the 12-month clustering window
 
 Usage:
@@ -24,7 +25,7 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).parent))
-from periods import CLUSTER_PERIODS, MVP_PERIODS, complete_periods  # noqa: E402
+from periods import CLUSTER_PERIODS, MVP_PERIODS, RECURRENCE_PERIODS, complete_periods  # noqa: E402
 
 BASE_URL = "https://apps.shopify.com/tiktok/reviews"
 DB_PATH = Path(__file__).parent.parent / "data" / "reviews.db"
@@ -175,7 +176,7 @@ def main():
                              "start of the 12-month window")
     args = parser.parse_args()
 
-    mvp_start = complete_periods(MVP_PERIODS)[0]
+    newest_start = complete_periods(MVP_PERIODS + RECURRENCE_PERIODS)[0]
     cluster_start = complete_periods(CLUSTER_PERIODS)[0]
     lowstar_start = min(cluster_start, args.lowstar_since or cluster_start)
 
@@ -185,7 +186,7 @@ def main():
     session = requests.Session()
     session.headers["User-Agent"] = USER_AGENT
 
-    run_pass(conn, session, "newest", {}, mvp_start, args.max_pages)
+    run_pass(conn, session, "newest", {}, newest_start, args.max_pages)
     time.sleep(DELAY_SECONDS)
     low_star = {"ratings[]": ["1", "2", "3"]}
     run_pass(conn, session, "lowstar", low_star, lowstar_start, args.max_pages)

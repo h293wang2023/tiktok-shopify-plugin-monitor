@@ -6,6 +6,8 @@ category it fits, so the owner's labels are not influenced by model judgments.
 Usage:
   python src/translate_reviews.py                            # dev and test set reviews
   python src/translate_reviews.py --model claude-sonnet-5-5  # another model
+  # Reference translations for specific reviews (e.g. to check the classifier's translations):
+  python src/translate_reviews.py --model claude-sonnet-5-5 --ids 2273299,2248767
 """
 
 import argparse
@@ -66,13 +68,17 @@ CREATE TABLE IF NOT EXISTS translations (
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--model", default=MODEL)
+    parser.add_argument("--ids", help="comma-separated review IDs instead of the dev and test sets")
     args = parser.parse_args()
     model = args.model
 
     ids = set()
-    for path in SET_PATHS:
-        with path.open() as f:
-            ids |= {int(r["review_id"]) for r in csv.DictReader(f)}
+    if args.ids:
+        ids = {int(x) for x in args.ids.split(",") if x.strip()}
+    else:
+        for path in SET_PATHS:
+            with path.open() as f:
+                ids |= {int(r["review_id"]) for r in csv.DictReader(f)}
 
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
     conn.executescript(SCHEMA)

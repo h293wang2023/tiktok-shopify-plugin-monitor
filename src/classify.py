@@ -16,6 +16,11 @@ Usage:
       --prompt-file eval/experiments/C2/prompt.txt --prompt-version classify-v2 --repeat 2
   # A stronger model as a labeler, with the same rules (calibration against owner labels):
   python src/classify.py --set dev --experiment L1-dev --model claude-opus-5-5 --effort high
+  # Production: every review with text in the MVP window plus the 6 earlier periods used to
+  # judge recurring problems, with the final classifier's saved prompt (C2d). Run settings go
+  # to data/runs/<name>/ instead of eval/experiments/.
+  python src/classify.py --set window --experiment window-2026-11-04 \
+      --prompt-file eval/experiments/C2d/prompt.txt --prompt-version classify-v4
 """
 
 import argparse
@@ -29,9 +34,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
+import sys
+
 import anthropic
 from dotenv import load_dotenv
 from pydantic import BaseModel
+
+sys.path.insert(0, str(Path(__file__).parent))
+from periods import MVP_PERIODS, RECURRENCE_PERIODS, complete_periods, period_end  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
@@ -137,7 +147,7 @@ CREATE TABLE IF NOT EXISTS classifications (
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--set", choices=list(SET_PATHS), required=True)
+    parser.add_argument("--set", choices=[*SET_PATHS, "window"], required=True)
     parser.add_argument("--experiment", required=True, help="e.g. C1; output goes to eval/experiments/<name>/")
     parser.add_argument("--prompt-file", help="use this saved prompt instead of building one now")
     parser.add_argument("--prompt-version", help="version label for --prompt-file")
@@ -167,7 +177,7 @@ def main():
     if args.repeat:
         version = f"{version}-r{args.repeat}"
     prompt_hash = hashlib.sha256(prompt.encode()).hexdigest()[:12]
-    out_dir = ROOT / "eval" / "experiments" / args.experiment
+    out_dir = ROOT / ("data/runs" if args.set == "window" else "eval/experiments") / args.experiment
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "prompt.txt").write_text(prompt)
     (out_dir / "config.txt").write_text(
@@ -177,9 +187,18 @@ def main():
         f"examples: {args.examples or 'none'}\n"
     )
 
-    with SET_PATHS[args.set].open() as f:
-        ids = [int(r["review_id"]) for r in csv.DictReader(f)]
     conn = sqlite3.connect(DB_PATH, check_same_thread=False)
+    if args.set == "window":
+        starts = complete_periods(MVP_PERIODS + RECURRENCE_PERIODS)
+        first, last = starts[0].isoformat(), period_end(starts[-1]).isoformat()
+        ids = [r[0] for r in conn.execute(
+            "SELECT review_id FROM reviews WHERE TRIM(body) != '' AND review_date BETWEEN ? AND ?",
+            (first, last))]
+        with (out_dir / "config.txt").open("a") as f:
+            f.write(f"window: {first} to {last} ({len(ids)} reviews with text)\n")
+    else:
+        with SET_PATHS[args.set].open() as f:
+            ids = [int(r["review_id"]) for r in csv.DictReader(f)]
     conn.executescript(SCHEMA)
     todo = conn.execute(
         f"""SELECT r.review_id, r.content_hash, r.body FROM reviews r

@@ -7,6 +7,7 @@ ANCHOR = date(2026, 1, 5)
 PERIOD_DAYS = 14
 
 MVP_PERIODS = 9  # ~18 weeks classified and summarized
+RECURRENCE_PERIODS = 6  # earlier periods classified too, only to judge "recurring"
 CLUSTER_PERIODS = 26  # ~12 months of 1-3 star reviews, used for clustering only
 
 
