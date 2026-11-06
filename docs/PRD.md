@@ -243,9 +243,11 @@ Set Nov 5, 2026 (owner), after tuning the prompt on the dev months (`summarize-v
 
 Each check gets its own pass rate. The checks are not averaged into one overall score, so it stays clear which one needs work. Sonnet and Haiku points are scored in one shuffled sheet with the model hidden. Run-to-run variation is measured by running Sonnet twice on the dev months and comparing the code checks.
 
+The hand checks are scored by an LLM judge (Opus 5.5, `judge-v1`; owner, Nov 5, 2026, because 120 points were too many to score by hand). The owner scored a 20-point sample to calibrate it: 84% agreement and 1 of the owner's 6 Fails caught, below the bar (≥ 85% per check, most owner Fails caught). The owner chose to use the judge's standard anyway. Record: `eval/summary_experiment_record.md`.
+
 ### Model choice
 
-The starting assumption is **Haiku for classification** (many simple calls) and **Sonnet for summaries** (few calls that need more reasoning). The experiments confirm or overturn this. If Haiku writes summaries that pass the checks as well as Sonnet's, Haiku could be used for both.
+The starting assumption was **Haiku for classification** (many simple calls) and **Sonnet for summaries** (few calls that need more reasoning). **Decision (owner, Nov 5, 2026): Haiku for both.** On the dev months, S1 (Sonnet) and S2 (Haiku) tied: 70% of points pass all four hand checks for each. Haiku made fewer accuracy errors (1 vs 4 of 60), kept every point within 20 words (Sonnet 92%), and the owner preferred it in 6 of 10 blind comparisons. Both are below target on Coverage (Sonnet 83%, Haiku 78%). Record: `eval/summary_experiment_record.md`.
 
 ### Experiments
 
@@ -257,7 +259,7 @@ Each version changes one thing from the one it builds on.
 | C2 | Classification | **Prompt improved** from dev-set errors | How much can prompt changes recover? |
 | C3 | Classification | C2 plus a fixed set of labeled examples, the same for every review **(static few-shot)** | Do examples help? |
 | S1 | Summary | Sonnet | Baseline summary quality |
-| S2 | Summary | Haiku, same prompt as S1 | Is Sonnet worth it for summaries? |
+| S2 | Summary | Haiku, same prompt as S1 | Is Sonnet worth it for summaries? **No: tied on quality; Haiku chosen** (Nov 5, 2026) |
 
 Picking examples for each review by similarity (dynamic few-shot) is a Nice to have (§5), tested only if fixed examples leave clear gaps.
 
@@ -291,22 +293,22 @@ The first year costs an estimated $15–20 in API fees, well within the $50 buil
 | Grouping reviews into themes | Small multilingual text-similarity model run on the laptop | $0 | Claude models don't produce these similarity scores. A small local model is free, runs on 8GB of memory, and handles non-English reviews. |
 | Naming the groups | Claude | Negligible | One-time, a few calls. Claude drafts names and definitions; the final list is set by hand. |
 | Classification (Layers 1–2) | Claude Haiku 5.5 | $0.10 / $0.50 | Many short, simple calls. Haiku is built for high-volume classification and keeps ongoing cost under $2 a month. |
-| Summaries (Layer 3) | Claude Sonnet 5.5 | $2 / $10 | Few calls (one per month), each merging a month's problem reviews into points, so quality matters more than price. This is the default; S1/S2 in §6 decide, and Haiku is used if it passes the checks equally well. |
+| Summaries (Layer 3) | Claude Haiku 5.5 | $0.10 / $0.50 | One call per month. Sonnet was the default; S1/S2 in §6 found Haiku as good on the summary checks (owner decision, Nov 5, 2026). |
 
 ### Cost per unit
 
 - **One review classified:** about 3,200 tokens in (instructions, placement rules, category definitions, the review) and 150 out ≈ **$0.0004**. Measured in C1 (Nov 3, 2026); the first estimate was 1,700 tokens.
 - **One display translation (Sonnet):** about 380 tokens in and 90 out ≈ **$0.002**, only for non-English problem reviews (9 in the MVP window).
-- **One summary written** \[ASSUMPTION, not yet measured\]: about 4,000 tokens in (instructions and one month's problem reviews) and 500 out ≈ **$0.013** with Sonnet.
+- **One summary written:** about 4,300 tokens in (instructions and one month's problem reviews) and 3,100 out (including thinking) ≈ **$0.002** with Haiku (Sonnet: 1,400 out ≈ $0.023). Measured on the 6 dev months (Nov 5, 2026).
 
 ### Totals
 
 | Item | Volume | Cost |
 | --- | --- | --- |
 | MVP classification | \~1,500 reviews | \~$0.60 |
-| MVP summaries | 12 months, one summary each | \~$0.20 |
+| MVP summaries | 12 months, one summary each (Haiku) | \~$0.03 |
 | Experiments (classification) | \~10 runs × 200 reviews | \~$0.80 |
-| Experiments (summaries) | \~5 runs × 20 summaries, Sonnet and Haiku | \~$1.50 |
+| Experiments (summaries) | Prompt iteration, S1 / S1-r2 / S2, Opus judge | \~$3 (measured so far) |
 | 12-month backfill | \~3,000 more reviews fetched (Nov 2025 – Mar 2026), \~900 with text classified | \~$0.40 |
 | Ongoing | \~250 new reviews and one summary a month | \~$0.15 / month |
 | Hosting | Static page on GitHub Pages | $0 |

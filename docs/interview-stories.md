@@ -17,6 +17,7 @@ cases can be traced later.
 | 4 | Measure before you trust a score: confounding, noise and self-consistency | Classification experiments (PRD §6) | Experiment design, noise measurement, label bias, honest reporting | Nov 3, 2026 |
 | 5 | When the model is inconsistent, check your rules first | Classification prompt (PRD §5.5) | Prompt review, rule conflicts, taxonomy pruning, restraint | Nov 3, 2026 |
 | 6 | A stronger model as labeler, and scoring only what the text can tell | Test set v2 (PRD §6) | LLM-as-labeler calibration, correlated errors, review design, metric definition | Nov 4, 2026 |
+| 7 | Choosing the summary model when the judge and the scores both said "tie" | Summary model choice (PRD §6) | LLM-as-judge calibration, generated-text evaluation, deciding by error cost, honest limits | Nov 5, 2026 |
 
 ---
 
@@ -640,6 +641,102 @@ For an LLM labeler, agreement with humans isn't enough. Check whether its errors
 | Why does a tie-breaking rule like "tag both" exist at all? | Routing: if a verification complaint could belong to either the Shop or the Ads team, both should see it. That's a dashboard decision, separate from whether the model read the review correctly. | 为了路由：一条认证抱怨可能属于 Shop 或广告团队，就让两边都看到。这是仪表盘的决定，和模型有没有读懂评论是两回事。 |
 | How did you know the review agreement wasn't just anchoring? | I didn't, and said so: the 95% from reviewing pre-filled labels is read as an upper bound, and the decision rests on the blind calibration. A 20-review blind re-label would measure the anchoring; I chose not to spend that time. | 我不知道，也如实说明了：审核预填答案得到的 95% 只当作上限；决定依据的是盲测校准。抽 20 条盲标可以量出锚定效应，我选择了不花这个时间。 |
 | Did the AI assistant ever skip something important? | Yes: after my review it went straight to scoring the classifier and skipped the labeler comparison, which was the review's main purpose. I caught it, and we ran the comparison before deciding. Since then, one-time steps stop for confirmation. | 有：我审完后它直接去给分类器打分，跳过了标注员对比，而那才是审核的主要目的。我发现后要求补做，再做决定。之后只能做一次的关键步骤都要先停下来确认。 |
+
+---
+
+## Case 7: Choosing the summary model when the judge and the scores both said "tie"
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. Prompt frozen | The monthly summary prompt went through 6 versions with owner review; v6 frozen | One point per category, one sentence of ~15 words, at most 20 |
+| 2. Two models, same prompt | Sonnet (the planned default) and Haiku wrote the 6 dev months; Sonnet ran twice to measure run-to-run variation | 60 points per run. Only 4 of 60 Sonnet points identical across two runs (7%), mean length difference 2.1 words |
+| 3. Code checks | One point per category; at most 20 words | Both 100% on categories. Length: Sonnet 92%, Haiku 100% |
+| 4. Hand scoring too big | Blind A/B sheet with 4 Pass/Fail checks (Accurate, Coverage, Readable, Emphasis) | 120 points, about an hour: the owner said it was too many |
+| 5. LLM judge instead | Opus scores every point, one at a time, blind to the model; the owner scores 20 points to calibrate it. Bar set before the run: ≥ 85% agreement per check and most owner Fails caught | Judge cost $2.06 |
+| 6. Judge failed calibration | Agreement 84%, but it caught only 1 of the owner's 6 Fails and failed 8 points the owner passed: stricter on accuracy and coverage, lenient on readability | Below the bar |
+| 7. Owner's call | Use the judge's standard anyway, not the owner's | Recorded as a decision with its caveat |
+| 8. Result: a tie | Unblinded the judge's scores | All four checks passed: Sonnet 70%, Haiku 70%. Accurate 93% vs 98%; Coverage 83% vs 78% (both below 90%) |
+| 9. A second, independent signal | The owner marked which version they preferred on the 10 calibration blocks, blind | Haiku 6, Sonnet 4 |
+| 10. Decision: Haiku | Picked by the kind of error, not the average | Haiku: 1 accuracy error vs Sonnet's 4; always within 20 words; ~$0.002 vs $0.023 per summary |
+
+### Where it sits in the project
+
+```
+Categories → Labels → Classifier → Test set v2 → [Summaries: prompt → model choice] → Dashboard
+                                                                     ▲ this case
+```
+
+The summary is the first thing a PM reads on the dashboard. This case decides which model
+writes it, and how to evaluate generated text when hand scoring doesn't scale.
+
+### 中文版
+
+**背景（Situation）**
+仪表盘每个月有一段 AI 摘要：每个问题类别一句话，约 15 个词，告诉产品经理这个月商家遇到了什么问题。原计划用更强的 Sonnet 写摘要，同时用便宜得多的 Haiku 做对照实验，看 Haiku 够不够用。
+
+**任务（Task）**
+在两个模型之间做出可靠的选择。评估生成的文字没有标准答案，而 120 条要点全部手工打分，我做不过来。
+
+**行动（Action）**
+1. **先用代码查能查的：**每个类别是否正好一条、长度是否不超过 20 个词。长度这一项 Haiku 100% 达标，Sonnet 92%。
+2. **先测噪声：**同一个提示词让 Sonnet 跑两次，60 条里只有 4 条文字完全相同，但长度和强调的判断基本不变。说明这个模型每次换个说法，判断本身是稳定的。
+3. **用 Opus 当评委，并事先定好校准标准：**Opus 一次只看一条要点，不知道是哪个模型写的。我先手工打 20 条，用来检验它。及格线在跑之前定好：每项一致率 ≥ 85%，而且我判的 Fail，它要抓到大部分。
+4. **评委没通过：**一致率 84%，看起来接近及格线，但我判的 6 个 Fail 它只抓到 1 个，又多判了 8 个我认为没问题的。它查准确和覆盖比我细，查好不好懂比我松。我选择仍然采用它的标准，并把“没通过校准”写进记录。
+5. **结果打平，就再找一个独立信号：**两个模型 4 项全过的比例都是 70%。我在那 10 个校准块上盲选更喜欢哪个版本，结果 Haiku 6 次、Sonnet 4 次。
+6. **按错误类型做决定：**Haiku 说错的只有 1 条，Sonnet 4 条；Sonnet 漏得少一点（覆盖 83% 对 78%）。对 PM 来说，说错比漏掉更糟：漏掉的问题在要点下面的评论列表里还能看到，说错的信息可能让人去查一个不存在的问题。
+
+**结果（Result）**
+- **选了 Haiku：**质量打平，说错得更少，长度全部达标，我自己的盲选也偏向它。每篇摘要约 $0.002，Sonnet 约 $0.023，一年分别约 $0.02 和 $0.27。费用不是决定因素。
+- **评估花费：**Opus 评委 $2.06，我手工打分约 20 条，加 10 次偏好选择。
+- **两个模型都没达标的地方：**覆盖率低于 90% 的目标。一句 20 个词的话，装不下问题很杂的类别里的每一种问题，这是长度规则带来的取舍，留待下一步决定。
+- **局限，如实说明：**评委没通过校准；样本小（每个模型 60 条，偏好只有 10 块）；Opus 和 Sonnet 同属一个家族，可能更偏爱 Sonnet 的写法。如果真有这种偏向，打平的结果反而高估了 Sonnet。选择可以低成本撤回：重写一年的摘要不到 $0.30。
+
+**收获**
+校准 LLM 评委时，总一致率会骗人：大部分要点都是 Pass，一个几乎什么都判 Pass 的评委也能有 84% 的一致率。真正要看的是它能不能抓到人抓到的错。另外，分数打平时，不要硬找一个赢家，而要看两边犯的是哪种错，哪种错对用户代价更大。最后，我的偏好暴露了一个之前没写下来的标准：有时我宁可要一句好读但漏了点细节的话。
+
+**两分钟口述版（中文）**
+> "仪表盘每月有一段 AI 摘要，每个问题类别一句话。我原计划用 Sonnet 写，同时测试便宜得多的 Haiku 够不够用。代码能查的先查：长度上 Haiku 全部达标，Sonnet 92%。人工检查有四项，准确、覆盖、好懂、强调，两个模型一共 120 条要点，我打不过来，所以让 Opus 当评委，我手工打 20 条来校准它，及格线事先定好。结果它的一致率是 84%，看起来不错，但我挑出的 6 个错它只抓到 1 个。这是我学到的一点：大部分要点本来就是对的，所以一致率高不代表评委能找出问题。我还是选择采用它的标准，并把这个局限写进记录。最终两个模型 70% 的要点四项全过，打平。我又在 10 组对比里盲选，6 比 4 偏向 Haiku。最后我按错误类型来决定：Haiku 说错 1 条，Sonnet 说错 4 条。对 PM 来说，说错比漏掉更糟，因为漏掉的问题在下面的评论列表里还能看到。所以选了 Haiku，它的成本也只有 Sonnet 的十分之一左右。两个模型的覆盖率都没到 90%，那是一句 20 个词的长度限制带来的取舍，是下一步要做的决定。"
+
+### English version
+
+**Situation**
+The dashboard has a monthly AI summary: one sentence of about 15 words per problem category, telling product managers what went wrong for merchants that month. The plan was Sonnet for summaries, with the much cheaper Haiku tested against it to see if it was good enough.
+
+**Task**
+Choose between the two models reliably. Generated text has no answer key, and scoring 120 points by hand was more than I could do.
+
+**Action**
+1. **Code checks first:** exactly one point per category, and at most 20 words. Haiku kept every point within length; Sonnet 92%.
+2. **Noise first:** Sonnet ran twice on the same prompt. Only 4 of 60 points came out word-for-word identical, but length and emphasis barely moved: the model rephrases every run, but its judgments are stable.
+3. **Opus as judge, with the bar set in advance:** Opus scored one point at a time without knowing which model wrote it. I scored 20 points myself to check it, against a bar fixed before the run: at least 85% agreement per check, and it must catch most of my Fails.
+4. **The judge failed:** 84% agreement looks close, but it caught only 1 of my 6 Fails and failed 8 points I had passed. It was stricter than me on accuracy and coverage, and more lenient on readability. I chose to use its standard anyway and recorded that it had not passed calibration.
+5. **A tie, so a second independent signal:** both models passed all four checks on 70% of points. I then picked my preferred version, blind, on the 10 calibration blocks: Haiku 6, Sonnet 4.
+6. **Decided by the kind of error:** Haiku made 1 accuracy error to Sonnet's 4; Sonnet missed slightly less (coverage 83% vs 78%). For a PM a wrong point is worse than a missing one: a missing problem still shows in the review list under the point, while a wrong one can send someone to investigate a problem that doesn't exist.
+
+**Result**
+- **Haiku chosen:** tied on quality, fewer wrong statements, always within length, and my blind preference leaned its way. About $0.002 per summary vs $0.023 for Sonnet, roughly $0.02 vs $0.27 a year, so cost was not the deciding factor.
+- **Evaluation cost:** $2.06 for the Opus judge, about 20 points scored by hand, plus 10 preference picks.
+- **Where both fell short:** coverage is below the 90% target. One 20-word sentence can't name every kind of problem in a busy category; that trade-off from the length rule is the next decision.
+- **Limits, stated plainly:** the judge failed calibration; samples are small (60 points per model, 10 blocks for preference); Opus is in Sonnet's model family and may favor its style, which would make the tie flatter Sonnet if anything. The choice is cheap to reverse: rewriting a year of summaries costs under $0.30.
+
+**What I learned**
+When calibrating an LLM judge, overall agreement is misleading: most points pass, so a judge that passes almost everything still scores 84%. What matters is whether it catches the errors a person catches. When scores tie, don't force a winner from the average; look at which kind of error each side makes and what it costs the user. And my own preference surfaced a standard I hadn't written down: sometimes I'd rather have a readable sentence that drops a detail.
+
+**2-minute spoken version**
+> "The dashboard has a monthly AI summary, one sentence per problem category. I planned to use Sonnet and tested whether the much cheaper Haiku was good enough. Code checked what it could: Haiku kept every point within 20 words, Sonnet 92%. The human checks were accuracy, coverage, readability and emphasis, and with 120 points across both models that was more than I could score, so I used Opus as a judge and scored 20 points myself to calibrate it, against a bar set in advance. It agreed with me 84% of the time, which sounds fine, but it caught only 1 of the 6 errors I found. That was the lesson: most points are fine, so high agreement doesn't mean a judge finds problems. I still chose to use its standard and recorded the limitation. Both models passed all four checks on 70% of points, a tie. In 10 blind comparisons I preferred Haiku 6 to 4. Then I decided by the kind of error: Haiku stated something wrong once, Sonnet four times, and for a PM a wrong point is worse than a missing one, because a missing problem still shows in the review list underneath. So we went with Haiku, at about a tenth of the cost. Both models fall short on coverage, which comes from the 20-word limit, and that's the next decision."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| Why use a judge that failed your own calibration bar? | Time: the alternative was an hour of hand scoring. The decision didn't rest on the judge alone: the judge's scores tied, my blind preference leaned to Haiku, and the code checks favored Haiku on length. And the choice is cheap to reverse. I record the judge's failure next to every number it produced. | 为了省时间，否则要手工打一小时。而且决定不只靠评委：评委的结果是打平，我的盲选偏向 Haiku，代码检查的长度也是 Haiku 更好。这个选择撤回的成本也很低。评委没通过校准这件事，和它给出的每个数字写在一起。 |
+| How would you fix the judge? | Tighten readability (it passed every point I failed), say plainly that a plural subject alone isn't an emphasis claim, then validate on a fresh sample, not the 20 points I tuned it on. | 收紧“好懂”的标准（我判 Fail 的它全判了 Pass）；写清楚复数主语本身不算强调；然后在新抽的样本上验证，而不是在拿来调提示词的那 20 条上验证。 |
+| Isn't Opus biased toward Sonnet? | Possibly, same family. If so, the tie overstates Sonnet, which supports choosing Haiku. A judge from another model family would remove it, but this project uses only Claude models. | 有可能，同一个家族。如果有偏向，打平的结果反而高估了 Sonnet，更支持选 Haiku。换一个其他家族的评委可以消除这个问题，但本项目只用 Claude 模型。 |
+| Why does accuracy matter more than coverage? | Because of the page design: every point has its reviews listed right under it, so a missed problem is still one glance away. A wrong statement is read as fact. | 因为页面设计：每条要点下面都列着对应的评论，漏掉的问题看一眼就能找到；说错的话会被当成事实。 |
+| 60 points per model is small. Is the tie real? | It's a tie within noise: differences are 3–4 points of 60 per check, and a re-run of the same prompt changes almost every sentence. I wouldn't claim either model is better; I claim Haiku is not worse where it matters. | 这是噪声范围内的打平：每项只差 60 条里的 3–4 条，同一个提示词重跑，几乎每句话都会变。我不会说哪个模型更好，只说在关键的地方 Haiku 不比 Sonnet 差。 |
+| Did you measure Haiku's thinking cost? | Yes: Haiku writes about 3,100 output tokens per summary (it thinks first) vs Sonnet's 1,400, and is still about 10× cheaper. Its first run was cut off at a 4,000-token limit; raising it fixed that. | 测了：Haiku 每篇摘要约输出 3,100 个 token（它会先思考），Sonnet 约 1,400，Haiku 仍然便宜约 10 倍。第一次跑时被 4,000 的输出上限截断，调高上限后解决了。 |
 
 ---
 
