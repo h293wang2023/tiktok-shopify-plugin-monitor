@@ -1,0 +1,5 @@
+model: claude-sonnet-5-5
+prompt_version: summarize-v4
+prompt_hash: ff0e0416b260
+classification run: window-2026-11-05
+months: 2025-11,2026-01,2026-03,2026-06,2026-08,2026-09
