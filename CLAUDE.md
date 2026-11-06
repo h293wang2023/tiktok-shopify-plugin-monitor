@@ -77,7 +77,7 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 - **User Feedback Summary:**
   - Under the title, one line explains the section: specific problems merchants raised, picked out by AI as worth the product team's attention; a review counts when it points to a clear, actionable issue, not just general complaints or praise.
   - Three columns, one per area. Each column: a card with the area name and its number of problem reviews this month, and directly below it that area's summary points. No overall total. An area with no reviews says "No reports this month."
-  - Similar reports are merged into one point. Each area shows its top 5 points by number of reviews, then "Show N more"; areas expand independently. Each point is at most two lines.
+  - Similar reports are merged into one point. Each area shows its top 4 points by number of reviews, then "Show N more"; areas expand independently. On equal counts, support categories (S7, M3, G1) and then "Other" categories (S8, G3) go below the rest, so they are hidden first (owner, Nov 6, 2026, on the real-summary board). Each point is at most two lines.
   - Summary uses only the selected month's reviews, about 200 words at most; no spike or recurring labels for now (backlog).
 - **User Reviews by Issue Category:** list and detail.
   - Left: one column grouped by area. Each area starts with a full-width colored band (TikTok Shop blue `#1F5F99` with white text, TikTok Ads yellow `#E0A040` and General App Issue gray `#9AA19B` with dark text) showing the area name and review count; below it the area's categories with reviews this month, sorted by count; categories with none folded into one gray line.
