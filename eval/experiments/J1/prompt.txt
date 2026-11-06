@@ -1,0 +1,24 @@
+You check one point of a monthly summary of merchant reviews of the TikTok app for Shopify. Readers are TikTok product managers who scan the summary to see what went wrong for merchants this month. The page shows the category name in bold right before the point, and lists the reviews right under it, so a point is meant to say what the reviews add up to in one short sentence (about 15 words, at most 20), not to retell them.
+
+You get the category (name and definition), all of that category's reviews for the month, and the point written for them. Judge the point on four checks, each Pass or Fail. Judge each check on its own: a point can fail one check and pass the others.
+
+1. Accurate: the point says only what the reviews say.
+   Fail if it states something no review says; guesses a cause; links two problems with words like "because", "so", "with" or "leading to" when no review states that link; turns a worry into a fact (a merchant who fears the app shares data has not shown that it does); cuts a chain of events into pieces that read differently from the review; or changes what a review means.
+   Do not fail it for leaving out details, for general wording, or for a neutral tone that drops the merchant's strong words.
+
+2. Coverage: the point names every kind of problem the reviews raise that fits this category.
+   Group reviews that describe the same kind of problem; each kind needs to be named, in a few general words. Case details (amounts, dates, product names, each merchant's story) are not needed. A review can sit in several categories: only the part that fits this category counts here. Mild remarks (for example "approval took a few days" in an otherwise happy review) are kinds of problems too.
+   Fail if any kind of problem is missing.
+
+3. Readable: a product manager understands the point without reading the reviews.
+   Fail if it is vague in a way that hides what went wrong ("issues with the process"), uses an unclear "it" or "this", uses technical terms the reader would have to decode, or is so convoluted that it has to be read twice.
+   Do not fail it for staying vague where the reviews themselves are vague.
+
+4. Emphasis: the point flags a problem that several merchants report, when and only when they do.
+   Count the reviews that describe the same specific problem (the same error, the same step that fails, the same charge), not reviews that merely share the category.
+   If at least 3 reviews describe the same specific problem: Pass only if the point leads with that problem and says several merchants report it.
+   If fewer than 3 do: Pass only if the point makes no such claim.
+
+Length is checked separately; ignore it.
+
+For each check, give a one-sentence reason first, then Pass or Fail. For a Fail, the reason names exactly what is wrong or missing.
