@@ -10,15 +10,15 @@ Run `window-2026-11-05`: claude-haiku-5-5, prompt classify-v4 (b9063f8c3dba). Mo
 | Dec 2025 | 524 | 153 | 11 | 10 | 6 | 0 | 9 |
 | Jan 2026 | 519 | 140 | 15 | 10 | 7 | 1 | 5 |
 | Feb 2026 | 564 | 180 | 8 | 13 | 6 | 1 | 9 |
-| Mar 2026 | 550 | 148 | 8 | 8 | 4 | 1 | 3 |
+| Mar 2026 (fewest) | 550 | 148 | 8 | 7 | 4 | 1 | 2 |
 | Apr 2026 | 543 | 171 | 24 | 15 | 5 | 0 | 13 |
 | May 2026 | 584 | 186 | 13 | 16 | 8 | 3 | 9 |
 | Jun 2026 (most) | 536 | 167 | 19 | 20 | 11 | 3 | 11 |
 | Jul 2026 | 549 | 172 | 15 | 13 | 7 | 1 | 6 |
 | Aug 2026 | 416 | 138 | 4 | 12 | 8 | 0 | 5 |
-| Sep 2026 (fewest) | 315 | 103 | 7 | 7 | 3 | 0 | 7 |
+| Sep 2026 | 315 | 103 | 7 | 7 | 3 | 0 | 7 |
 | Oct 2026 | 224 | 66 | 5 | 7 | 6 | 0 | 2 |
-| **Total** | **5995** | **1798** | **137** | **142** | **75** | **12** | **87** |
+| **Total** | **5995** | **1798** | **137** | **141** | **75** | **12** | **86** |
 
 ## Problem reviews per category
 
@@ -36,7 +36,7 @@ Run `window-2026-11-05`: claude-haiku-5-5, prompt classify-v4 (b9063f8c3dba). Mo
 | M2 | 1 | · | · | 1 | · | · | 3 | 3 | · | · | · | · | 8 |
 | M3 | · | · | · | · | · | · | · | · | 1 | · | · | · | 1 |
 | A1 | 3 | 6 | 1 | 4 | 1 | 5 | 2 | 7 | 1 | 2 | 3 | · | 35 |
-| A2 | 2 | · | 2 | 1 | 1 | 3 | 2 | 3 | 3 | · | · | · | 17 |
+| A2 | 2 | · | 2 | 1 | · | 3 | 2 | 3 | 3 | · | · | · | 16 |
 | A3 | 3 | 1 | 1 | 3 | 1 | 3 | 5 | 2 | · | · | 2 | 1 | 22 |
 | G1 | 2 | 4 | 1 | 3 | 1 | 6 | 1 | · | 3 | 1 | 2 | · | 24 |
 | G3 | · | 1 | 1 | 1 | · | · | · | 1 | 2 | 2 | 1 | 1 | 10 |
@@ -49,14 +49,14 @@ A review that reports problems in two areas is listed under both.
 
 | Review | Date | Stars | Categories in this area | Review text (English) |
 | --- | --- | :---: | --- | --- |
-| 2226578 | 06-01 | 4★ | S5 Orders, shipping and fulfilment | [Spanish] It's a very friendly and easy-to-understand interface. The only thing to improve is the shipping zones, since the system has a lot of limitations on the map. |
+| 2226578 | 06-01 | 4★ | S5 Orders, shipping and fulfilment | [Spanish] It's a very friendly and very easy-to-understand interface. The only bad thing that needs improvement is the shipping zones, since the system has a lot of limitations on the map. |
 | 2221057 | 06-07 | 5★ | S1 Seller verification and approval; (also in General & app setup) | It took several days for approval but it looks good.. |
 | 2236033 | 06-08 | 5★ | S1 Seller verification and approval; (also in General & app setup) | Easy setup, but you need to be patient waiting for approvals and information verification. |
 | 2236817 | 06-09 | 5★ | S3 New-seller limits and category access | Good app to sync your Shopify store products with TikTok Shop but only allows for a limited number of products to be synced to start with. |
 | 2238615 | 06-10 | 1★ | S5 Orders, shipping and fulfilment; S7 Shop support | Awful app with 0 support, TikTok Seller support knows nothing about how to help with issues regarding this app. I have some orders not syncing which means they get missed. |
 | 2243676 | 06-13 | 1★ | S4 Product sync and mapping; (also in General & app setup) | No syncing, using wrong language in wrong markets, unclear setup, contradicting guides and workflow, and what the apps says is actually not similar that what is said on the tiktok seller centre itself. It's a complete nightmare to setup, to try to fix anything. I've been busy with it for a week, with random errors and syncing problems showing up. Information in the shopify app does not seem to communicate with tiktok seller centre at all. A billion dollar company serving this kind of crap is just an insult. |
 | 2248767 | 06-17 | 1★ | S1 Seller verification and approval; (also in General & app setup) | [German] Unfortunately, I don't get verification without an HRA number. In Germany, though, that is not a MUST! Then there are other error messages as well. A catastrophe! I have never written a review before, but this really makes me angry. |
-| 2248802 | 06-17 | 3★ | S2 Policy enforcement and suspensions | [Portuguese] It's still very difficult for me, since I'm a beginner. I have many doubts and didn't know many things about the video policy, what could and could not be done! I have a website and my main interest was selling through my site and not through TikTok, but if I want to make sales or talk about my products I can't, on Instagram I can use my catalog and talk about my products. |
+| 2248802 | 06-17 | 3★ | S2 Policy enforcement and suspensions | [Portuguese] It's still very difficult for me as a beginner. I have a lot of questions and I didn't know many things about the video policy, what could and couldn't be done! I have a website and my main interest was to sell through the website and not on TikTok, but if I want to make sales or talk about my products I can't. On Instagram I can use my catalog and talk about my products. |
 | 2250471 | 06-18 | 2★ | S4 Product sync and mapping | [French] Impossible to sync the images after making changes in Shopify. TikTok keeps the old product visuals and everything has to be changed manually... it's tedious |
 | 2254315 | 06-20 | 1★ | S1 Seller verification and approval | I'm submitting UNITED STATES FEDERAL documentation of my proof of residence and TikTok is claiming they cannot verify it. My whole shop is hanging up because TikTok does not accept US Federal documentation that I live where I live. |
 | 2257828 | 06-23 | 1★ | S2 Policy enforcement and suspensions; S5 Orders, shipping and fulfilment; S7 Shop support; S8 Other TikTok Shop issue | Tiktok cancelled all the orders and refunded the money to the buyers even though it was fulfilled via Shopify. I got a violation and they deactivated my account. After several tries of submitting appeal with clear evidence and talking to their agent, they decided to create a ticket for me. But then, after few days, everything was erased; all past orders, appeals, evidence, everything. Like it is a new store. It is very sketchy that they can just do that and also not return the money. I absorbed all the loses and it is frustrating for a small business. |
@@ -86,31 +86,29 @@ A review that reports problems in two areas is listed under both.
 | 2264906 | 06-29 | 1★ | A1 Account connection and login | I cant seem to disconnect this app from this shopify store |
 
 
-## Quietest month: Sep 2026, 7 problem reviews
+## Quietest month: Mar 2026, 7 problem reviews
 
 A review that reports problems in two areas is listed under both.
 
-### TikTok Shop: 3 reviews
+### TikTok Shop: 4 reviews
 
 | Review | Date | Stars | Categories in this area | Review text (English) |
 | --- | --- | :---: | --- | --- |
-| 2348037 | 09-04 | 1★ | S4 Product sync and mapping; S7 Shop support; S3 New-seller limits and category access; (also in General & app setup) | I started using TikTok Shop immediately when it launched in the Netherlands and have been trying to make it work ever since. One of my biggest frustrations is the amount of manual work required to get products properly listed. TikTok asks for all kinds of additional product metadata, even when that information is already available in other product fields. There is often no easy way to map or reuse existing data, so you end up entering the same information manually for product after product. For a seller with a larger catalogue, this quickly becomes extremely time-consuming. Then there is the email communication. Every single day I receive numerous emails from TikTok, often in the most exotic languages imaginable and with little or no relevance to me. Between the excessive manual work, the lack of real support, unresolved category issues and chaotic communication, TikTok Shop still feels like an unfinished product rather than a mature platform for professional sellers. |
-| 2362561 | 09-16 | 1★ | S4 Product sync and mapping; (also in General & app setup) | Absolutely terrible support from TikTok. No way to unmap an item if mapped incorrectly. Horrible. |
-| 2377290 | 09-29 | 5★ | S1 Seller verification and approval; (also in General & app setup) | You will have to upload verification documents of address and tax status |
+| 2088738 | 03-02 | 5★ | S4 Product sync and mapping | Mapping is too complicated. |
+| 2107878 | 03-05 | 1★ | S1 Seller verification and approval | [German] If you want to wreck your nerves, you should try opening a shop on TikTok. Constant verifying, IDs not being accepted, approvals granted and then deleted again a day later. It can't get any worse. |
+| 2116517 | 03-11 | 1★ | S4 Product sync and mapping; S7 Shop support | This app is awful and highly unpredictable! Some products sync, others dont, and for no apparent reason. Then one day, products that fail sync will randomly pass and be published to our live store. Support is awful and most of the time, agents have insufficient knowledge to even remotely help. |
+| 2135691 | 03-25 | 1★ | S7 Shop support | Honestly, TikTok Shop has been one of the worst experiences I’ve ever dealt with. Trying to get support is incredibly frustrating—they’re not helpful at all. Out of all the platforms and apps I’ve used, this one easily ranks as the worst. Everything just goes in circles, and when something doesn’t work, there’s no clear way to actually get it fixed. If everything runs smoothly for you, consider yourself lucky. But if you ever need support, be prepared—you might not get anything resolved. Really disappointing experience overall. |
 
-### Marketing: 0 reviews
-
-No problem reviews.
-
-### General & app setup: 7 reviews
+### Marketing: 1 review
 
 | Review | Date | Stars | Categories in this area | Review text (English) |
 | --- | --- | :---: | --- | --- |
-| 2348037 | 09-04 | 1★ | G3 Other general issue; (also in TikTok Shop) | I started using TikTok Shop immediately when it launched in the Netherlands and have been trying to make it work ever since. One of my biggest frustrations is the amount of manual work required to get products properly listed. TikTok asks for all kinds of additional product metadata, even when that information is already available in other product fields. There is often no easy way to map or reuse existing data, so you end up entering the same information manually for product after product. For a seller with a larger catalogue, this quickly becomes extremely time-consuming. Then there is the email communication. Every single day I receive numerous emails from TikTok, often in the most exotic languages imaginable and with little or no relevance to me. Between the excessive manual work, the lack of real support, unresolved category issues and chaotic communication, TikTok Shop still feels like an unfinished product rather than a mature platform for professional sellers. |
-| 2349503 | 09-05 | 4★ | A3 Setup complexity and interface | Some drawers are appearing behind certain modals not allowing me to activate some settings. |
-| 2352980 | 09-08 | 1★ | G1 Support, area unclear | I am very disappointed with the support I received. My issue is still unresolved, and I was not given a proper solution. I expected the problem to be investigated and fixed, not simply passed back to me. |
-| 2355792 | 09-10 | 1★ | A1 Account connection and login | dont have a google login option.... |
-| 2362561 | 09-16 | 1★ | G1 Support, area unclear; (also in TikTok Shop) | Absolutely terrible support from TikTok. No way to unmap an item if mapped incorrectly. Horrible. |
-| 2352792 | 09-23 | 5★ | A1 Account connection and login; A3 Setup complexity and interface | it difficult to change a store name and connect shopify and to identify yourself so many times took me 4 times |
-| 2377290 | 09-29 | 5★ | A1 Account connection and login; (also in TikTok Shop) | You will have to upload verification documents of address and tax status |
+| 2140164 | 03-28 | 5★ | M1 Pixel and catalog issues | I clicked Create Pixel. Now knowing that I think I already had a Pixel. Do I have 2? Do I need to delete one of them? How? |
+
+### General & app setup: 2 reviews
+
+| Review | Date | Stars | Categories in this area | Review text (English) |
+| --- | --- | :---: | --- | --- |
+| 2123094 | 03-16 | 1★ | G1 Support, area unclear; A3 Setup complexity and interface | TERRIBLE customer support. No one there knows what they are doing. One of them literally copied and pasted a response from ChatGPT to try and help me. They are clueless and this app is way more complex than it needs to be to properly setup. |
+| 2130484 | 03-21 | 1★ | A1 Account connection and login | Keep cannot connecting TikTok account, keep saying no server connection |
 

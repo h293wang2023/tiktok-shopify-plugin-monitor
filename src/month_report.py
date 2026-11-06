@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from score import AREAS, CATEGORY_ORDER, REFERENCE_TRANSLATION  # noqa: E402
+import overrides  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
@@ -68,6 +69,9 @@ def main():
                         ON r.review_id = c.review_id AND r.content_hash = c.content_hash
                       WHERE c.model = ? AND c.prompt_version = ? AND c.prompt_hash = ?""",
                    (cfg["model"], cfg["prompt_version"], cfg["prompt_hash"]))}
+    for rid, (hp, cats) in overrides.load().items():  # owner corrections on top of the model
+        if rid in results:
+            results[rid] = (hp, cats, *results[rid][2:])
     ref = dict(conn.execute(
         "SELECT review_id, translation FROM translations WHERE model = ? AND prompt_version = ?",
         REFERENCE_TRANSLATION).fetchall())

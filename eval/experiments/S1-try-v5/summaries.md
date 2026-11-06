@@ -41,18 +41,17 @@
 ## 2026-03
 
 ### TikTok Shop
-- **Product sync and mapping** (2 reviews, 25 words): Some products sync and others don't, for no clear reason. Failed products later publish to the live store on their own. Mapping is too complicated.
-- **Shop support** (2 reviews, 15 words): Support agents don't know enough to help, and problems go in circles without a fix.
-- **Seller verification and approval** (1 reviews, 17 words): Merchants opening a shop face repeated verification, IDs not accepted, and approvals that disappear a day later.
+- **Product sync and mapping** (2 reviews, 29 words): Product mapping is too complicated. Some products sync and others don't, with no clear reason, and products that failed sync later publish to the live store on their own.
+- **Shop support** (2 reviews, 18 words): Support doesn't help. Agents lack the knowledge to fix problems, and merchants go in circles without a resolution.
+- **Seller verification and approval** (1 reviews, 18 words): Merchants opening a shop get ID rejections and repeated verification. Approvals are granted, then removed a day later.
 
 ### Marketing
-- **Pixel and catalog issues** (1 reviews, 19 words): A merchant who may already have a pixel creates a second one and can't tell whether to delete one.
+- **Pixel and catalog issues** (1 reviews, 19 words): A merchant who clicked Create Pixel isn't sure whether they now have two pixels or how to delete one.
 
 ### General & app setup
-- **Account connection and login** (1 reviews, 15 words): The TikTok account won't connect and the app keeps saying there is no server connection.
-- **App errors and installation** (1 reviews, 16 words): Setup keeps data from a previous browser tab when other tabs are open on another page.
-- **Setup complexity and interface** (1 reviews, 13 words): The app is more complex to set up than it needs to be.
-- **Support, area unclear** (1 reviews, 14 words): Support doesn't know what it is doing and sends a response copied from ChatGPT.
+- **Account connection and login** (1 reviews, 14 words): The TikTok account won't connect, and the app says there is no server connection.
+- **Setup complexity and interface** (1 reviews, 9 words): Setup is more complex than it needs to be.
+- **Support, area unclear** (1 reviews, 15 words): Support agents don't know what they're doing, and one sent a response copied from ChatGPT.
 
 ## 2026-06
 

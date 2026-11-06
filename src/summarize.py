@@ -30,6 +30,7 @@ from pydantic import BaseModel
 
 sys.path.insert(0, str(Path(__file__).parent))
 from score import AREAS, CATEGORY_ORDER, REFERENCE_TRANSLATION  # noqa: E402
+import overrides  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
@@ -125,17 +126,21 @@ def month_reviews(conn, cfg: dict, month: str) -> dict:
         "SELECT review_id, translation FROM translations WHERE model = ? AND prompt_version = ?",
         REFERENCE_TRANSLATION).fetchall())
     rows = conn.execute(
-        """SELECT r.review_id, r.body, c.categories, c.is_english, c.translation
+        """SELECT r.review_id, r.body, c.has_problem, c.categories, c.is_english, c.translation
            FROM reviews r JOIN classifications c
              ON r.review_id = c.review_id AND r.content_hash = c.content_hash
            WHERE c.model = ? AND c.prompt_version = ? AND c.prompt_hash = ?
-             AND c.has_problem = 1 AND substr(r.review_date, 1, 7) = ?
+             AND substr(r.review_date, 1, 7) = ?
            ORDER BY r.review_date, r.review_id""",
         (cfg["model"], cfg["prompt_version"], cfg["prompt_hash"], month)).fetchall()
+    fixes = overrides.load()
     by_cat = {}
-    for rid, body, cats, is_en, tr in rows:
+    for rid, body, hp, cats, is_en, tr in rows:
+        hp, cats = fixes.get(rid, (bool(hp), [c for c in cats.split(";") if c]))
+        if not hp:
+            continue
         text = body if is_en else (ref.get(rid) or tr or body)
-        for cid in [c for c in cats.split(";") if c]:
+        for cid in cats:
             by_cat.setdefault(cid, []).append((rid, " ".join(text.split())))
     return by_cat
 
