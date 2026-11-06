@@ -12,6 +12,8 @@ and a hash of the input, so a re-run never pays twice for the same summary.
 Usage:
   python src/summarize.py --run window-2026-11-05 --months 2026-06,2026-09 --experiment S1-try
   python src/summarize.py --run window-2026-11-05 --split dev --experiment S1 --model claude-sonnet-5-5
+  # Same prompt again, to measure run-to-run variation (the repeat number forces fresh calls):
+  python src/summarize.py --run window-2026-11-05 --split dev --experiment S1-r2 --repeat 2
 """
 
 import argparse
@@ -168,7 +170,9 @@ def main():
     parser.add_argument("--split", choices=["dev", "test"], help="months from eval/summary_months.csv")
     parser.add_argument("--experiment", required=True, help="output goes to eval/experiments/<name>/")
     parser.add_argument("--model", default=MODEL, choices=list(PRICES))
+    parser.add_argument("--repeat", type=int, help="repeat number, to re-run the same prompt")
     args = parser.parse_args()
+    version = PROMPT_VERSION + (f"-r{args.repeat}" if args.repeat else "")
     if bool(args.months) == bool(args.split):
         parser.error("give --months or --split")
     if args.months:
@@ -184,7 +188,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "prompt.txt").write_text(PROMPT)
     (out_dir / "config.txt").write_text(
-        f"model: {args.model}\nprompt_version: {PROMPT_VERSION}\nprompt_hash: {prompt_hash}\n"
+        f"model: {args.model}\nprompt_version: {version}\nprompt_hash: {prompt_hash}\n"
         f"classification run: {args.run}\nmonths: {','.join(months)}\n")
 
     conn = sqlite3.connect(DB_PATH)
@@ -194,7 +198,7 @@ def main():
     client = anthropic.Anthropic()
     price_in, price_out = PRICES[args.model]
     cost = 0.0
-    report = [f"# {args.experiment}: {args.model}, {PROMPT_VERSION} ({prompt_hash})", ""]
+    report = [f"# {args.experiment}: {args.model}, {version} ({prompt_hash})", ""]
 
     for month in months:
         by_cat = month_reviews(conn, cfg, month)
@@ -203,14 +207,18 @@ def main():
         row = conn.execute(
             """SELECT output FROM summaries WHERE month = ? AND model = ? AND prompt_version = ?
                AND prompt_hash = ? AND input_hash = ?""",
-            (month, args.model, PROMPT_VERSION, prompt_hash, input_hash)).fetchone()
+            (month, args.model, version, prompt_hash, input_hash)).fetchone()
         if row:
             points = json.loads(row[0])
             print(f"{month}: saved result reused")
         else:
-            response = client.messages.parse(
-                model=args.model, max_tokens=4000, system=PROMPT,
-                messages=[{"role": "user", "content": message}], output_format=Summary)
+            try:
+                response = client.messages.parse(
+                    model=args.model, max_tokens=16000, system=PROMPT,
+                    messages=[{"role": "user", "content": message}], output_format=Summary)
+            except (anthropic.APIError, ValueError) as e:  # pydantic errors subclass ValueError
+                print(f"{month}: failed: {str(e)[:200]}")
+                continue
             if response.parsed_output is None:
                 print(f"{month}: no parsed output ({response.stop_reason})")
                 continue
@@ -221,7 +229,7 @@ def main():
             u = response.usage
             cost += u.input_tokens * price_in / 1e6 + u.output_tokens * price_out / 1e6
             conn.execute("INSERT INTO summaries VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                         (month, args.run, args.model, PROMPT_VERSION, prompt_hash, input_hash,
+                         (month, args.run, args.model, version, prompt_hash, input_hash,
                           json.dumps(points), u.input_tokens, u.output_tokens,
                           datetime.now(timezone.utc).isoformat(timespec="seconds")))
             conn.commit()

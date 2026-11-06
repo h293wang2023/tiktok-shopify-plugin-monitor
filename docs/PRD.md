@@ -33,7 +33,7 @@ This project measures model quality rather than business outcomes. Targets are s
 | --- | --- | --- | --- |
 | 1. Problem detection | Recall (primary); precision (floor) on "does this review report a problem?" | ≥ 90% / ≥ 80% | Hand-labeled eval set, sampled to include ≥ 40–50 reviews that report a problem |
 | 2. Category match rate | Among reviews both the human and the model call a problem: share where every area the human tagged (TikTok Shop, Marketing, General & app setup) got at least one of the model's categories, i.e. every team that should see the review does | ≥ 85% | Same eval set; category-level scores kept as diagnostics |
-| 3. Summary quality | Pass rate on each summary check (see §6) | ≥ \[TBD\]% each | Monthly summaries; checks set after reading the busiest and quietest months (§6) |
+| 3. Summary quality | Pass rate on each summary check (see §6), per point | Code checks 100%; hand checks ≥ 90% each | Monthly summaries of 6 test months, scored once by the owner; 6 dev months used for tuning and the Sonnet vs Haiku comparison |
 | Guardrail | Ongoing API cost | ≤ $2/month | API billing |
 
 ### Metric definitions (layers 1–2)
@@ -230,17 +230,18 @@ Every model and prompt change is scored against hand-labeled data, one change at
 
 ### Summary checks (Layer 3)
 
-Starting list, to be revised after reading the busiest and quietest months. The spike and recurring checks were dropped with that feature (Backlog).
+Set Nov 5, 2026 (owner), after tuning the prompt on the dev months (`summarize-v6`). Scored per point. The spike and recurring checks were dropped with that feature (Backlog). The old checks on review IDs ("real IDs", "nothing left out", "counts match") are no longer needed: code, not the model, decides which reviews each point cites, so they pass by design.
 
 | Check | Pass when | Checked by |
 | --- | --- | --- |
-| Real review IDs | Every cited review exists, reports a problem, and belongs to this month and the point's area | Code |
-| Nothing left out | Every problem review in this month is cited at least once | Code |
-| Counts match | "N users" equals the number of reviews cited for that point | Code |
-| Grounded | Each cited review actually describes the stated problem; no guessed causes | Hand |
-| Specific | Each problem names the feature and what went wrong | Hand |
+| One point per category | Each category with reviews that month has exactly one point, and no other categories appear | Code |
+| Length | The point is at most 20 words (recorded, not enforced on the dashboard for now) | Code |
+| Accurate | Says only what the reviews say: worries stay worries, no invented or chopped-up cause and effect, no guessed causes | Hand |
+| Coverage | Names every kind of problem in the category, not just one | Hand |
+| Readable | Makes sense without reading the reviews | Hand |
+| Emphasis | Emphasized when ≥ 3 reviews describe the same specific problem, and not otherwise | Hand |
 
-Each check gets its own pass rate, for example "Nothing left out: 18 of 20 summaries passed (90%)." The checks are not averaged into one overall score, so it stays clear which one needs work.
+Each check gets its own pass rate. The checks are not averaged into one overall score, so it stays clear which one needs work. Sonnet and Haiku points are scored in one shuffled sheet with the model hidden. Run-to-run variation is measured by running Sonnet twice on the dev months and comparing the code checks.
 
 ### Model choice
 
@@ -326,7 +327,7 @@ Questions are settled during the prototype; assumptions are checked against real
 | # | Question or assumption | What it blocks |
 | --- | --- | --- |
 | Q1 | Resolved: an edited review counts in the month of its edit date, since the edit reflects the merchant's latest experience. | Monthly counts and trends |
-| Q2 | Partly resolved (Nov 3, 2026): problem recall ≥ 90%, precision ≥ 80%, category match rate ≥ 85%. Summary targets (layer 3) set after the S1 baseline (provisional: code checks 100%, hand checks ≥ 90%). The first test set (18 problem reviews) is too small to judge a 90% target; a larger test set is needed. | Success criteria (§4) |
+| Q2 | Partly resolved (Nov 3, 2026): problem recall ≥ 90%, precision ≥ 80%, category match rate ≥ 85%. Summary targets (layer 3, Nov 5, 2026): code checks 100%, each hand check ≥ 90% of points. The first test set (18 problem reviews) is too small to judge a 90% target; a larger test set is needed. | Success criteria (§4) |
 | Q3 | Resolved (Nov 2, 2026): the plugin / non-plugin split is dropped. Every problem is categorized under an area (now TikTok Shop, Marketing, General & app setup). | Classification, dashboard |
 | Q4 | How do areas appear on the dashboard? Proposed in mockup v2 (Nov 5, 2026): area display names TikTok Shop, TikTok Ads, General App Issue; summary and issue list grouped by area; problems by area in trends. Resolved once the owner approves the mockup. | Dashboard layout (§5.8) |
 | A1 | \[ASSUMPTION\] Each store can leave only one review, so the number of reviews cited equals the number of users. | "N users" counts in summaries |
