@@ -7,8 +7,11 @@ should not open it until scoring is done.
 
 Hand checks (PRD §6), each Pass / Fail: Accurate, Coverage, Readable, Emphasis.
 
+With one experiment (e.g. the test months, one model), every point is version "A".
+
 Usage:
   python src/build_summary_sheet.py --experiments S1,S2 --name dev
+  python src/build_summary_sheet.py --experiments S2-test --name test
 """
 
 import argparse
@@ -51,15 +54,15 @@ GUIDE = [
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--experiments", required=True, help="exactly two, e.g. S1,S2")
+    parser.add_argument("--experiments", required=True, help="one or two, e.g. S1,S2")
     parser.add_argument("--name", required=True, help="sheet name suffix, e.g. dev")
     args = parser.parse_args()
     names = args.experiments.split(",")
-    assert len(names) == 2, "give two experiments"
+    assert len(names) in (1, 2), "give one or two experiments"
 
     cfgs = [read_config(n) for n in names]
     months = cfgs[0]["months"].split(",")
-    assert months == cfgs[1]["months"].split(","), "experiments cover different months"
+    assert all(months == c["months"].split(",") for c in cfgs), "experiments cover different months"
     run_path = ROOT / "data" / "runs" / cfgs[0]["classification run"] / "config.txt"
     run_cfg = dict(l.split(": ", 1) for l in run_path.read_text().splitlines() if ": " in l)
     info = summarize.category_info()
@@ -85,7 +88,7 @@ def main():
             results.append({p["category"]: p["text"] for p in points})
         for cid in [c for c in CATEGORY_ORDER if c in by_cat]:
             reviews = "\n\n".join(f"#{rid}: {text}" for rid, text in by_cat[cid])
-            order = [0, 1]
+            order = list(range(len(cfgs)))
             rng.shuffle(order)
             for label, i in zip("AB", order):
                 row_id += 1

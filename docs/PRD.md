@@ -275,6 +275,7 @@ Picking examples for each review by similarity (dynamic few-shot) is a Nice to h
 | --- | --- | --- | --- | --- | --- |
 | C1 | Baseline | 93% (82–98%) | 89% (77–95%) | Category labels R 75% / P 65% | Dev set, Nov 3, 2026. Full record: `eval/improvement_record.md` |
 | **C2d (final)** | Prompt review, aligned rules, no examples | **93% (86–97%)** | **99% (94–100%)** | Category match rate 90% (82–95%); labels R 76% / P 84% | **Test set v2**, run once, Nov 4, 2026 |
+| **Summaries (final)** | Haiku, `summarize-v6` | — | — | Code checks 100%; Accurate 97%, Coverage 78% (target 80%), Readable 100%, Emphasis 93% | **6 test months**, run once, judged by Opus, Nov 6, 2026. Record: `eval/summary_experiment_record.md` |
 
 ### When to re-run
 

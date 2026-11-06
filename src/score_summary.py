@@ -48,6 +48,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--experiments", required=True, help="comma-separated experiment names")
     parser.add_argument("--compare", help="two experiments to compare, e.g. S1,S1-r2")
+    parser.add_argument("--out", default=str(OUT_PATH), help="report path")
     args = parser.parse_args()
     names = args.experiments.split(",")
 
@@ -113,7 +114,7 @@ def main():
         for k in flips:
             lines += [f"  - {k[0]} {k[1]}:", f"    - {a}: {texts[(a, *k)]}", f"    - {b}: {texts[(b, *k)]}"]
 
-    OUT_PATH.write_text("\n".join(lines) + "\n")
+    Path(args.out).write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

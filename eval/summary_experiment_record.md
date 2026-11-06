@@ -100,4 +100,26 @@ under $0.30.
    and every point has its reviews listed right under it. Haiku's dev score (78%) is 1 point
    of 60 below the new target; 75% was rejected as fitted to the result.
 
-Next: run the 6 test months once with Haiku; score them with the judge.
+## Test months: final result (Nov 6, 2026, run once)
+
+Haiku, `summarize-v6`, on the 6 test months (2025-12, 2026-02, 2026-04, 2026-05, 2026-07,
+2026-10; 74 problem reviews, 59 points). Run `S2-test` ($0.014), judged by `J1-test` (Opus,
+`judge-v1`, $1.10). Not used to change anything.
+
+| Check | Result | Target |
+| --- | ---: | ---: |
+| One point per category (code) | 100% (59 / 59) | 100% |
+| ≤ 20 words (code) | 100% (59 / 59); mean 15.0 words | 100% |
+| Accurate | 97% (57) | ≥ 90% |
+| Coverage | **78% (46) ✗** | ≥ 80% |
+| Readable | 100% (59) | ≥ 90% |
+| Emphasis (Nov 6 rule; judge's original 85%) | 93% (55) | ≥ 90% |
+| All four hand checks | 73% (43) | — |
+
+Every target is met except Coverage, 2 points of 59 short, the same as on the dev months (78%).
+Coverage misses are mostly a second kind of problem in a busy category or a long review
+(e.g. verification failures inside account-connection points). The 4 Emphasis Fails are 3
+claims that several merchants report something fewer than 3 reviews describe, and 1 missed
+emphasis (2025-12 A1, three reviews about verification documents not accepted).
+Details: `eval/summary_code_checks_test.md`, `eval/summary_hand_checks_test.md`,
+`eval/experiments/S2-test/summaries.md`.

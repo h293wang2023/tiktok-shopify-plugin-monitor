@@ -661,6 +661,7 @@ For an LLM labeler, agreement with humans isn't enough. Check whether its errors
 | 9. A second, independent signal | The owner marked which version they preferred on the 10 calibration blocks, blind | Haiku 6, Sonnet 4 |
 | 10. Decision: Haiku | Picked by the kind of error, not the average | Haiku: 1 accuracy error vs Sonnet's 4; always within 20 words; ~$0.002 vs $0.023 per summary |
 | 11. Two rules revisited after the results | Owner kept the plural "Merchants report" (a fix would make most points start "A merchant") and counted only explicit "several merchants" as emphasis; lowered the Coverage target from 90% to 80% rather than lengthen points; rejected 75% as fitted to Haiku's score | Emphasis 88% → 98% (Haiku), 95% → 100% (Sonnet); all four 77% vs 75%. Haiku Coverage 78%, still 1 point of 60 below target. Before and after both recorded |
+| 12. Test months, run once | Haiku on 6 held-out months, scored by the same judge | Code checks 100%; Accurate 97%, Readable 100%, Emphasis 93%; Coverage 78%, 2 points of 59 below the 80% target, same as dev |
 
 ### Where it sits in the project
 

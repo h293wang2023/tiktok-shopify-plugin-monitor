@@ -1,0 +1,5 @@
+model: claude-opus-5-5
+prompt_version: judge-v1
+prompt_hash: 8e6c10f16f72
+sheet: test
+rows: all
