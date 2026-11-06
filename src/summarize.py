@@ -38,7 +38,7 @@ CATEGORIES_PATH = ROOT / "docs" / "categories_v3.md"
 MONTHS_PATH = ROOT / "eval" / "summary_months.csv"
 MODEL = "claude-sonnet-5-5"
 PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.00, 10.00)}
-PROMPT_VERSION = "summarize-v5"
+PROMPT_VERSION = "summarize-v6"
 AREA_ORDER = ["TikTok Shop", "Marketing", "General & app setup"]
 
 PROMPT = """You write the monthly summary of merchant feedback on the TikTok app for Shopify. \
@@ -51,39 +51,39 @@ The reviews below were already sorted into categories. Write one point per categ
 
 Rules:
 1. Write exactly one point for each category given, and only for those.
-2. Each point is one or two short sentences, about 15 words, at most 20. The page shows the \
-category name in bold right before your text, so start directly with what went wrong. Never \
-restate the category ("Order issues include …", "Seller verification involves …").
-3. Write the way a PM talks to a colleague: active voice, with the merchant or the product as \
-the subject, so the reader sees who can't do what, or who wants what. Use simple sentences and \
-no filler ("reported", "described as", "a concern is raised").
-   - Not "Payout delays are reported by merchants." Write "Merchants wait weeks for payouts."
-   - Not "A login issue involving codes that do not arrive is mentioned." Write "Login codes \
-don't arrive."
-4. Cover all the kinds of problems in the category, not just one. Group reviews that describe \
-the same kind of problem and name each kind in a few words. Keep any country or region a \
-merchant names, since many problems (verification especially) depend on the region. Leave out \
-other case details.
-5. When reviews describe unrelated problems, list them side by side. Never join them with \
+2. Each point is one sentence of about 15 words, at most 20. The page shows the category name \
+in bold right before your text, so start directly with the problems. Never restate the \
+category ("Order issues include …", "Seller verification involves …").
+3. Cover all the kinds of problems in the category, not just one. Group reviews that describe \
+the same kind of problem and name each kind in a few general words. Leave out case details, \
+except a country or region when the problem depends on it (verification, a feature that \
+doesn't work in one place); do not add the country to problems like support or emails.
+4. When reviews describe unrelated problems, list them side by side. Never join them with \
 words that imply a link ("with", "because", "so", "leading to") unless a review states that \
 link.
-6. A category with a single review still gets a summary, not a retelling: say the problem \
-plainly, without the merchant's story.
+5. Keep the meaning of what merchants wrote. A worry stays a worry ("merchants worry the app \
+shares their data"), not a fact. When a review explains what happened and what it led to (who \
+did what, and the result), keep that chain whole or leave the problem out; never cut it into \
+pieces that read differently.
+6. A category with a single review still gets a summary, not a retelling: name the problem in \
+general words, without the merchant's story.
 7. When at least 3 reviews of a category describe the same specific problem, lead the point \
 with that problem and say that several merchants report it (for example "Several merchants \
-get the same error when …"), so a PM notices it. Count only reviews that describe the same \
+report the same error when …"), so a PM notices it. Count only reviews that describe the same \
 thing, not reviews that merely share the category. Below 3, do not emphasize anything.
 8. A review can sit in more than one category. In each point, use only the part of the review \
 that fits that category. If a review says nothing specific to this category, state its problem \
 plainly; never invent a link between the review and the category.
 9. Use the merchants' words or plain everyday words. Do not use technical terms the reviews \
-don't use. Where a review is vague, stay as vague as it is; do not fill in what it might mean.
+don't use. Where a review is vague, stay as vague as it is; do not fill in what it might mean. \
+If a review doesn't name the thing it is about, use a general noun ("a form"), not an unclear \
+"it".
 10. Report only what merchants wrote. Do not guess causes, suggest fixes, or add judgments. \
 Keep a neutral tone: no strong words from the reviews ("terrible", "garbage") and no blame of \
 any team.
 11. Do not write review counts, review IDs or category names in the text; the page shows them \
 next to each point.
-12. Present tense.
+12. Plain English, present tense.
 
 Return JSON: a list of points, each with the category ID and the text."""
 
