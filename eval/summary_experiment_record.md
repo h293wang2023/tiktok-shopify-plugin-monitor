@@ -53,6 +53,15 @@ Results (`src/score_judge.py` → `eval/summary_hand_checks_dev.md`; target ≥ 
 9 of the 10 Emphasis Fails are a plural "Merchants" for a single review (Sonnet 3, Haiku 6);
 one is a real false claim (Haiku, 2026-06 A1).
 
+**Rescored after the owner's Nov 6 decisions** (made after seeing these results; both versions
+kept): only an explicit claim ("several merchants report") counts as emphasis, a plural subject
+alone does not; Coverage target lowered from 90% to 80%.
+
+| Run | Model | Accurate | Coverage (target 80%) | Readable | Emphasis | All four |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| S1 | Sonnet 5.5 | 93% (56) | 83% (50) | 97% (58) | 100% (60) | 75% (45) |
+| S2 | Haiku 5.5 | 98% (59) | 78% (47) ✗ | 97% (58) | 98% (59) | 77% (46) |
+
 **Owner preference** (`eval/summary_score_sheet_calib.xlsx`, column Prefer; blind, unblinded
 afterwards): Haiku 6, Sonnet 4 of the 10 calibration blocks. Haiku won where its sentence was
 shorter and more direct; Sonnet won where Haiku's point was unclear or inappropriate
@@ -80,6 +89,15 @@ for preference); Opus may favor Sonnet's style (same family), which would make t
 anything, flatter Sonnet. The choice is cheap to reverse: re-running a year of summaries costs
 under $0.30.
 
-Open before the test months: Coverage is below 90% for both models (one sentence of ≤ 20
-words can't name every kind of problem in a busy category); the plural "Merchants" for a single
-review could be fixed with one prompt rule. Either change means a new prompt version.
+## Decisions after the model choice (owner, Nov 6, 2026)
+
+1. **No prompt change; `summarize-v6` stays frozen.** The plural "Merchants report" stays: a
+   rule to write "A merchant" for single reviews would make most points start the same way.
+   Scoring follows: only an explicit claim ("several merchants") counts as emphasis.
+2. **Coverage target 80%, not 90%** (option C of three; the others were allowing ~30 words
+   when a category has several kinds of problems, or requiring every kind within 20 words).
+   Reasons: the owner values readability over completeness (seen in the blind preferences),
+   and every point has its reviews listed right under it. Haiku's dev score (78%) is 1 point
+   of 60 below the new target; 75% was rejected as fitted to the result.
+
+Next: run the 6 test months once with Haiku; score them with the judge.

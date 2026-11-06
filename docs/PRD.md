@@ -33,7 +33,7 @@ This project measures model quality rather than business outcomes. Targets are s
 | --- | --- | --- | --- |
 | 1. Problem detection | Recall (primary); precision (floor) on "does this review report a problem?" | ≥ 90% / ≥ 80% | Hand-labeled eval set, sampled to include ≥ 40–50 reviews that report a problem |
 | 2. Category match rate | Among reviews both the human and the model call a problem: share where every area the human tagged (TikTok Shop, Marketing, General & app setup) got at least one of the model's categories, i.e. every team that should see the review does | ≥ 85% | Same eval set; category-level scores kept as diagnostics |
-| 3. Summary quality | Pass rate on each summary check (see §6), per point | Code checks 100%; hand checks ≥ 90% each | Monthly summaries of 6 test months, scored once by the owner; 6 dev months used for tuning and the Sonnet vs Haiku comparison |
+| 3. Summary quality | Pass rate on each summary check (see §6), per point | Code checks 100%; Accurate, Readable, Emphasis ≥ 90% each; Coverage ≥ 80% | Monthly summaries of 6 test months, scored once by the Opus judge (§6); 6 dev months used for tuning and the Sonnet vs Haiku comparison. Coverage target lowered from 90% (owner, Nov 6, 2026, after the dev results): a one-sentence point can't name every kind of problem in a busy category, the owner values readability over completeness, and every point has its reviews listed right under it, so a missed problem is one glance away. On the dev months Haiku scored 78%, just below. |
 | Guardrail | Ongoing API cost | ≤ $2/month | API billing |
 
 ### Metric definitions (layers 1–2)
@@ -239,7 +239,7 @@ Set Nov 5, 2026 (owner), after tuning the prompt on the dev months (`summarize-v
 | Accurate | Says only what the reviews say: worries stay worries, no invented or chopped-up cause and effect, no guessed causes | Hand |
 | Coverage | Names every kind of problem in the category, not just one | Hand |
 | Readable | Makes sense without reading the reviews | Hand |
-| Emphasis | Emphasized when ≥ 3 reviews describe the same specific problem, and not otherwise | Hand |
+| Emphasis | Emphasized when ≥ 3 reviews describe the same specific problem, and not otherwise. Only an explicit claim ("several merchants report …") counts as emphasis; a plural subject ("Merchants report …") alone does not (owner, Nov 6, 2026, after the dev results; judge's original score reported beside it) | Hand |
 
 Each check gets its own pass rate. The checks are not averaged into one overall score, so it stays clear which one needs work. Sonnet and Haiku points are scored in one shuffled sheet with the model hidden. Run-to-run variation is measured by running Sonnet twice on the dev months and comparing the code checks.
 
@@ -247,7 +247,7 @@ The hand checks are scored by an LLM judge (Opus 5.5, `judge-v1`; owner, Nov 5, 
 
 ### Model choice
 
-The starting assumption was **Haiku for classification** (many simple calls) and **Sonnet for summaries** (few calls that need more reasoning). **Decision (owner, Nov 5, 2026): Haiku for both.** On the dev months, S1 (Sonnet) and S2 (Haiku) tied: 70% of points pass all four hand checks for each. Haiku made fewer accuracy errors (1 vs 4 of 60), kept every point within 20 words (Sonnet 92%), and the owner preferred it in 6 of 10 blind comparisons. Both are below target on Coverage (Sonnet 83%, Haiku 78%). Record: `eval/summary_experiment_record.md`.
+The starting assumption was **Haiku for classification** (many simple calls) and **Sonnet for summaries** (few calls that need more reasoning). **Decision (owner, Nov 5, 2026): Haiku for both.** On the dev months, S1 (Sonnet) and S2 (Haiku) tied: 70% of points pass all four hand checks for each. Haiku made fewer accuracy errors (1 vs 4 of 60), kept every point within 20 words (Sonnet 92%), and the owner preferred it in 6 of 10 blind comparisons. Coverage: Sonnet 83%, Haiku 78% (target 80% since Nov 6; was 90%). After the Nov 6 emphasis rule, all four checks pass on 75% (Sonnet) and 77% (Haiku) of points. Record: `eval/summary_experiment_record.md`.
 
 ### Experiments
 
