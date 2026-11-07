@@ -29,6 +29,58 @@ Read all of these before writing anything.
    - `docs/PRD.md`, §5.8 (dashboard requirements), §3 (users), §4 (success metrics), and the Nice to have, Backlog and Roadmap lists in §5.
 4. **The design system:** the Creator Commerce README and tokens. If you have an Artifact tool, read `project/README.md` and `project/tokens.json` from https://claude.ai/artifact/3J8XjcWyeZKFVi75MKopro. If not, use the token values already copied into the `:root` block at the top of the prototype source.
 
+## How the prototype works
+
+The screenshots are still images, so here is what's on each page from top to bottom, what each control does, and which states the prototype data can show. Check the source to confirm details.
+
+### Frame (every page)
+
+A black sidebar on the left: logo, "App Review Monitor", "TikTok plugin · Shopify App Store"; menu: Overview, Trends, Ask AI (with a "Planned" tag), How it works; the red "View app listing" button right under the menu (opens the Shopify listing). The sidebar stays fixed while the page scrolls. The active menu item is highlighted. Below 760px the sidebar moves above the content and scrolls with it.
+
+### Overview page (`overview.jpg` → `summary.jpg` → `reviews.jpg`, top to bottom)
+
+1. **Header:** title "TikTok app on Shopify · monthly report", a one-line description, then the month stepper (‹ October 2026 ›) on its own row, right-aligned. The stepper changes every section on this page.
+2. **App Health Overview:** four tinted cards. App Store page check has an ⓘ tooltip.
+3. **User Feedback Summary:** area columns, each headed by a tint band with the area name and its number of problem reviews; under it, summary points ("**Category name** · point text", then a "N reviews →" link).
+4. **User Reviews by Issue Category:** left, a category list grouped by area; right, the selected category's reviews. Both panels have a fixed height (640px) and scroll on their own.
+
+### Interactions
+
+| Control | What it does |
+| --- | --- |
+| Month stepper ‹ › | Moves between the months loaded in the prototype: February, June and October 2026 (the real product steps through every month). All Overview sections update; summary expansions reset. Disabled at the first and last month. |
+| "Show N more" / "Show less" | Expands or collapses one area's summary points. Areas expand independently. |
+| "N reviews →" on a summary point | Scrolls the page down to User Reviews by Issue Category, selects that category in the left list (the list scrolls to it if needed), highlights the point in the summary, and shows the point's text in a "From the summary · <area>" box above the reviews. On first load, the top point is pre-selected this way. |
+| A category in the left list | Shows its reviews on the right, without the summary box. |
+| "Read more" / "Show less" on a review | Expands a review longer than about 170 characters, otherwise clamped to two lines. |
+| Review paging | Previous and next buttons appear when a category has more than 10 reviews. No category in the prototype data has that many. |
+| "View on Shopify" | Links to the review list on Shopify. |
+| ⓘ icons | Show a tooltip on hover or focus (App Store page check; the by-area chart). |
+| Trends: Last 6 months / Last 12 months | Switches the range of every chart. "Custom" is disabled in the prototype. |
+| Narrow window | The summary drops from three columns to two, with General App Issue under the shorter column (measured, so it follows Show more and Show less); one column on a phone. At the 1280px window of the screenshots, it already shows two columns. |
+
+### Trends page (`trends-top.jpg` → `trends.jpg`)
+
+Header as on Overview: title, description, then the date range on the left and the range selector on the right of one row. Charts from top to bottom, each a card with a one-line explanation: average rating (line, full width); all reviews (full width); negative reviews and their share (side by side); problem reviews and their share (side by side); problem reviews by area (grouped bars, full width).
+
+### Ask AI page (`ask-ai.jpg`)
+
+A placeholder only: title, one card with a "Planned" tag, a sentence on what it will do, and three example questions. Nothing is interactive.
+
+### How it works page (`how-it-works.jpg` shows the lower part)
+
+Four numbered cards from top to bottom: collect reviews; build the issue categories; find problems in each review (with three measured results); summarize each month (with four measured results). Read the source for the full text.
+
+### States the prototype data can show
+
+| Month | Problem reviews | What you can see |
+| --- | ---: | --- |
+| October 2026 (default) | 7 | TikTok Ads empty ("No reports this month"); TikTok Shop with 5 points, so "Show 1 more"; translated reviews (Spanish, Italian); long reviews with "Read more" |
+| February 2026 | 13 | TikTok Ads with a single point; TikTok Shop with 8 points ("Show 4 more"); General App Issue with 5 points, including a support point that sorts last |
+| June 2026 | 20 (busiest month of the year) | Every area has reviews; a category with 7 reviews; 6 translated reviews |
+
+**Not in the prototype yet** (to be drawn after this review, so don't report them as missing): a month with no problem reviews at all, a failed summary, a category with more than 10 reviews, very long category names, and a phone-width board. You may suggest how they should look.
+
 ## Decisions already made
 
 The owner made these decisions after several rounds of review. Don't argue for reversing them in the main findings. If you strongly believe one is wrong, put it in the separate section "Challenges to decided items", with your reason and the cost of keeping it.
