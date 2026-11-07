@@ -158,20 +158,20 @@ boundary), and some support complaints are dropped (3 reviews). Full report:
 
 **8. Dashboard**
 
-> Being redesigned (Nov 5, 2026): mockup v2 on the design canvas changes this section to monthly reports, a User Feedback Summary section, and area names on the page. This section is updated once the owner approves the mockup.
+The design was settled on a clickable prototype ("App frame v3" on the design canvas, Nov 7, 2026), styled with the owner's Creator Commerce design system. It replaces the two-week dashboard described here before.
 
-- **Report selector** (top of page): picks which two-week report the page shows. It controls Data Overview and User Reviews by Issue Category.
-- **Data Overview:** App Store page check, overall rating, rating for the selected two weeks, negative reviews (1–2★), reviews reporting a problem in each area. \[TBD: the approved mockup shows "app technical problems" and "other complaints"; to be updated for areas, see Q4.\] Each internal concept has a plain-language label or a tooltip.
-- **User Reviews by Issue Category** (list and detail):
-  - Left: categories with reviews in the selected two weeks, grouped by area, "Needs attention" first, then by number of reviews. Categories with no reviews are folded into one line.
-  - Right: the selected category's summary as a bullet list (each point cites its review IDs), then its reviews.
-  - Both panels have a fixed height and scroll on their own; reviews show 10 per page.
-  - If no review reports a problem, the section shows one clear message and links to the most recent report that had problems.
-  - If a summary fails to generate, a notice says so and the reviews are shown directly.
-- **Trends over time** (own range selector: last 18 weeks, 6 months, 12 months, custom): reviews reporting a problem, by area (count and share), negative reviews (count and share), average rating. Values sit above each bar or dot; start and end dates sit below.
-- **Reviews:** every review is shown in English; translated reviews say "Translated from \<language>" with a link to the original. If translation fails, the original is shown with a note. Long reviews show two lines with "Read more". Each links to the original on Shopify.
-- Store names are partly hidden, such as "E\*\*\*\*\*a", but still findable on Shopify.
-- Summaries are available for calendar months only.
+- **Frame:** a fixed left sidebar with the product name (App Review Monitor) and four pages: Overview, Trends, Ask AI (planned, not in the MVP) and How it works. One main action, "View app listing", stays visible at any browser height.
+- **Area names on the page:** TikTok Shop, TikTok Ads, General App Issue (display names for the areas TikTok Shop, Marketing, General & app setup). Category names and IDs are unchanged.
+- **Overview page**, for one calendar month, chosen with a month stepper (‹ October 2026 ›) under the page title. Sections from top to bottom:
+  - **App Health Overview:** App Store page check (does the page open, do the Install links work; §5.2), overall rating, the month's average rating, and negative reviews (1–2★, count and share of the month's reviews).
+  - **User Feedback Summary:** the month's summary (§5.6) in three columns, one per area, each headed by the area name and its number of problem reviews. Each area shows its top 4 points by number of reviews, then "Show N more"; support and "Other" points always go last, so they are hidden first. An area with no problems says "No reports this month." On narrower screens the areas fall into two columns (General App Issue under the shorter one), and into one on a phone.
+  - **User Reviews by Issue Category:** list and detail. Left, the month's categories grouped by area, sorted by number of reviews, with categories that had no reports folded into one line. Right, the selected category's reviews, 10 per page. Both panels scroll on their own.
+  - **From a summary point to its reviews:** each point ends with "N reviews →" instead of a list of review IDs. Clicking it moves the page to the issue section, selects that category, and shows the point above its reviews, so a PM can check the point against what merchants actually wrote.
+- **Trends page**, with its own range (last 6 months, last 12 months, custom): average rating, all reviews, negative reviews (count and share), reviews reporting a problem (count and share), and problem reviews by area (grouped bars, not stacked, because one review can be in two areas). Each chart has one line explaining what it measures for a PM new to the data.
+- **How it works page:** how reviews become the monthly summary, and the measured test results of each AI step against its target (§4).
+- **Reviews:** every review is shown in English; translated reviews say "Translated from \<language>" and link to the original. If translation fails, the original is shown with a note. Long reviews show two lines with "Read more". Each links to the original on Shopify. Store names are partly hidden, such as "E\*\*\*\*\*a", but still findable on Shopify.
+- **Edge cases** (to be drawn in the prototype before development): a month with no problem reviews (one clear message and a link to the latest month that had problems), empty areas, very few or very many problem reviews, a category with more than 10 reviews, a failed summary (a notice, then the reviews directly), long names and long text, non-English reviews, phone width.
+- No internal terms on the page; internal concepts get a plain label or a tooltip.
 
 **9. Running it**
 
@@ -332,7 +332,7 @@ Questions are settled during the prototype; assumptions are checked against real
 | Q1 | Resolved: an edited review counts in the month of its edit date, since the edit reflects the merchant's latest experience. | Monthly counts and trends |
 | Q2 | Partly resolved (Nov 3, 2026): problem recall ≥ 90%, precision ≥ 80%, category match rate ≥ 85%. Summary targets (layer 3, Nov 5, 2026): code checks 100%, each hand check ≥ 90% of points. The first test set (18 problem reviews) is too small to judge a 90% target; a larger test set is needed. | Success criteria (§4) |
 | Q3 | Resolved (Nov 2, 2026): the plugin / non-plugin split is dropped. Every problem is categorized under an area (now TikTok Shop, Marketing, General & app setup). | Classification, dashboard |
-| Q4 | How do areas appear on the dashboard? Proposed in mockup v2 (Nov 5, 2026): area display names TikTok Shop, TikTok Ads, General App Issue; summary and issue list grouped by area; problems by area in trends. Resolved once the owner approves the mockup. | Dashboard layout (§5.8) |
+| Q4 | Resolved (Nov 7, 2026): areas appear as TikTok Shop, TikTok Ads, General App Issue; the summary and the issue list are grouped by area; Trends shows problems by area (§5.8). | Dashboard layout (§5.8) |
 | A1 | \[ASSUMPTION\] Each store can leave only one review, so the number of reviews cited equals the number of users. | "N users" counts in summaries |
 | A2 | Resolved: low-star reviews are scarce (47 rated 1–3★ with text in the MVP window, 160 over 12 months), so the evaluation set samples 1–3★ reviews from the past 12 months to reach 40–50 problem reviews. | Evaluation set (§6) |
 | A3 | Resolved: the MVP window alone was too thin, so 1–3★ reviews from 12 months were added for building the categories (526 reviews, 200 problem snippets). | Category list (§5) |
