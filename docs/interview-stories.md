@@ -18,6 +18,8 @@ cases can be traced later.
 | 5 | When the model is inconsistent, check your rules first | Classification prompt (PRD §5.5) | Prompt review, rule conflicts, taxonomy pruning, restraint | Nov 3, 2026 |
 | 6 | A stronger model as labeler, and scoring only what the text can tell | Test set v2 (PRD §6) | LLM-as-labeler calibration, correlated errors, review design, metric definition | Nov 4, 2026 |
 | 7 | Choosing the summary model when the judge and the scores both said "tie" | Summary model choice (PRD §6) | LLM-as-judge calibration, generated-text evaluation, deciding by error cost, honest limits | Nov 5, 2026 |
+| 8 | A prompt fix that made things worse, and keeping only the parts that worked | Summary prompt (PRD §5.6) | Prompt iteration, regression checks, reading full output, rolling back | Nov 7, 2026 |
+| 9 | From an "AI-looking" mockup to a design system, and keeping design decisions from getting lost | Dashboard design (PRD §5.8) | Design systems, accessibility (contrast), product judgment on UI, decision records | Nov 7, 2026 |
 
 ---
 
@@ -742,6 +744,214 @@ When calibrating an LLM judge, overall agreement is misleading: most points pass
 | 60 points per model is small. Is the tie real? | It's a tie within noise: differences are 3–4 points of 60 per check, and a re-run of the same prompt changes almost every sentence. I wouldn't claim either model is better; I claim Haiku is not worse where it matters. | 这是噪声范围内的打平：每项只差 60 条里的 3–4 条，同一个提示词重跑，几乎每句话都会变。我不会说哪个模型更好，只说在关键的地方 Haiku 不比 Sonnet 差。 |
 | You lowered the coverage target after seeing the scores. Isn't that moving the goalposts? | It was decided after the results, and I say so. The reason is the page design and my own readability preference, not the score: I rejected 75%, which would have made Haiku pass, and Haiku at 78% is recorded as just below 80%. The test months, scored once, are the official result. | 是看到结果后定的，我会直接说明。理由是页面设计和我对好读的偏好，不是分数本身：能让 Haiku 刚好达标的 75% 我没有选，Haiku 78% 也如实记为略低于 80%。正式成绩以只跑一次的测试月为准。 |
 | Did you measure Haiku's thinking cost? | Yes: Haiku writes about 3,100 output tokens per summary (it thinks first) vs Sonnet's 1,400, and is still about 10× cheaper. Its first run was cut off at a 4,000-token limit; raising it fixed that. | 测了：Haiku 每篇摘要约输出 3,100 个 token（它会先思考），Sonnet 约 1,400，Haiku 仍然便宜约 10 倍。第一次跑时被 4,000 的输出上限截断，调高上限后解决了。 |
+
+---
+
+## Case 8: A prompt fix that made things worse, and keeping only the parts that worked
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. v1–v4 | Monthly summary prompt iterated with owner review after each version: v1 retold reviews (too long) → v2 one sentence ≤ 15 words, but kept only one problem → v3 name the overall issue and its kinds → v4 single-review categories summarized, not retold | ~$0.25 of Sonnet runs on dev months; v4: 0 of 61 points over 20 words |
+| 2. Owner review of v4 | Six problems listed: points restated the category name ("X issues include…"), passive voice, countries generalized away, invented technical terms, an invented link between a review and a second category, unclear wording | 6 fixes requested |
+| 3. v5: all six fixes at once | Start with the problem; active voice with merchant or product as subject; keep countries; plain words; no invented links | Run on 6 dev months, $0.13 |
+| 4. v5 fixed the flagged cases… | The specific examples the owner flagged were fixed | All but one |
+| 5. …but broke the whole | The active-voice rule chopped points into fragments and changed meaning: a worry written as fact ("hands business and customer data to unknown parties"), cause and effect cut apart ("Customers get free shipping on orders the merchant then cancels"), an unclear "it" ("Puerto Rico residents can't fill it out") | 10 of 61 points over 20 words (v4: 0) |
+| 6. Owner's verdict: v5 worse overall | Instead of patching v5, go back to v4 and add only the v5 fixes that worked | — |
+| 7. v6 | v4 base + no restated category name, no invented technical terms, no invented links; plus new rules: one sentence, countries only when the problem depends on the region, worries stay worries, cause-effect chains stay whole, "a form" instead of an unclear "it" | $0.14; 5 of 60 points over 20 words; side-by-side v4 vs v6 file for review |
+| 8. Frozen | Owner accepted v6 as is; it became the prompt for the model comparison (case 7) and the test months | Test months: Accurate 97%, Readable 100% |
+
+### Where it sits in the project
+
+```
+Categories → Labels → Classifier → Test set v2 → [Summaries: prompt → model choice] → Dashboard
+                                                          ▲ this case (before case 7)
+```
+
+The summary is the first thing a PM reads on the dashboard. This case is about writing its prompt: how a list of reasonable fixes, applied together, made the output worse, and how the version that shipped was assembled from what actually worked.
+
+### 中文版
+
+**背景（Situation）**
+仪表盘每月有一段 AI 摘要，每个问题类别一句话。提示词已经迭代到 v4，每版我都审过。v4 还有 6 个具体问题，比如要点开头重复类别名（"X issues include…"）、用被动语态、把国家名概括掉、编出技术词，还把一条评论硬连到另一个类别上。
+
+**任务（Task）**
+把这 6 个问题修掉，同时不破坏 v4 已经做好的部分：v4 的 61 条要点全部在 20 个词以内，而且意思准确。
+
+**行动（Action）**
+1. **v5 一次加了 6 条规则**，其中一条是"用主动语态，主语是商家或产品"。在 6 个开发月份上跑了一遍，花 $0.13。
+2. **逐条核对我标出来的例子：**几乎都修好了。
+3. **再读全部输出，而不只是我标的例子，**发现整体变差了：
+   - 主动语态这条规则把一句话切成好几个碎片，意思也变了。
+   - 一条担心被写成了事实："The app … hands business and customer data to unknown parties"。原评论只是商家担心。
+   - 因果被切断了："Customers get free shipping on orders the merchant then cancels"，读起来像商家故意取消订单。
+   - 出现了指代不明的 "it"："Puerto Rico residents can't fill it out"。
+   - 超过 20 个词的要点从 0 条变成 10 条。
+4. **不在 v5 上继续打补丁，**而是退回 v4，只把 v5 里确实有效的 3 条修正加回去，再补上 v5 暴露出来的规则：一句话写完；只在问题和地区有关时才写国家；担心就写成担心；因果链要完整；不说清楚是什么时，写 "a form" 而不是 "it"。
+5. **v6 和 v4 做成并排对照表**给我审，花 $0.14。超过 20 个词的要点 5/60，比 v5 少一半，几处意思被改的地方都恢复了。
+
+**结果（Result）**
+- v6 当天冻结，后面的模型对比（案例 7）和测试月都用它。
+- 测试月结果：准确 97%，好读 100%。
+- 整个提示词迭代花费约 $0.5。
+
+**收获**
+- 一次加 6 条规则，好的坏的就分不清。
+- 只核对自己标出的例子，会漏掉新出现的问题：要读全部输出。
+- 一条规则（主动语态）本身没错，但放进"一句话、20 个词以内"的限制里，就会逼模型去拆句子、改意思。
+- 退回上一个好版本，只挑有效的改动加回去，比在坏版本上继续补更快，也更可靠。
+
+**两分钟口述版（中文）**
+> "仪表盘的月度摘要是每个问题类别一句话。提示词迭代到第 4 版时，我挑出 6 个具体问题，比如重复类别名、被动语态、编出技术词。第 5 版把 6 条修正一次全加上了。我先核对自己标的例子，几乎都修好了。但我又把全部输出读了一遍，发现整体反而变差：'用主动语态'这条规则把句子切成碎片，还改了意思。有一条只是商家担心数据泄露，被写成了'这个应用把数据交给陌生人'；还有一条把因果切断，读起来像商家故意取消订单。超过 20 个词的要点也从 0 条变成了 10 条。我没有继续在第 5 版上打补丁，而是退回第 4 版，只把确实有效的 3 条修正加回去，再补几条新规则，比如担心要写成担心、因果要完整。第 6 版和第 4 版做成并排对照，我审过后就冻结了。后来在测试月上，准确率 97%，好读 100%。我学到两点：一次只改一类东西，以及每次都要读全部输出，而不只是自己标过的例子。"
+
+### English version
+
+**Situation**
+The dashboard has a monthly AI summary, one sentence per problem category. The prompt was at v4, each version reviewed by me. v4 still had six specific problems: points restated the category name ("X issues include…"), used passive voice, generalized countries away, invented technical terms, and linked a review to a second category it didn't belong to.
+
+**Task**
+Fix the six problems without breaking what v4 did well: all 61 points within 20 words, and accurate.
+
+**Action**
+1. **v5 added all six rules at once**, including "use active voice with the merchant or product as subject". Run on the 6 dev months for $0.13.
+2. **Checked the examples I had flagged:** almost all were fixed.
+3. **Then read all of the output, not just my examples,** and it was worse overall:
+   - The active-voice rule chopped points into fragments and changed their meaning.
+   - A worry became a fact: "The app … hands business and customer data to unknown parties", where the merchant had only said they were worried.
+   - Cause and effect were cut apart: "Customers get free shipping on orders the merchant then cancels" reads as if the merchant cancels orders on purpose.
+   - An unclear "it" appeared: "Puerto Rico residents can't fill it out."
+   - Points over 20 words went from 0 to 10.
+4. **I didn't patch v5.** I went back to v4, added back only the three v5 fixes that worked, plus rules v5 had exposed: one sentence; countries only when the problem depends on the region; worries stay worries; cause-and-effect chains stay whole; "a form" instead of an unclear "it".
+5. **Reviewed v6 against v4 side by side** ($0.14): 5 of 60 points over 20 words, half of v5, and the changed meanings were restored.
+
+**Result**
+- v6 was frozen the same day and used for the model comparison (case 7) and the held-out test months: Accurate 97%, Readable 100%.
+- The whole prompt iteration cost about $0.5.
+
+**What I learned**
+- Six rule changes at once make it impossible to tell which helped and which hurt.
+- Checking only the examples you flagged misses new failures; read all the output.
+- A reasonable rule (active voice) can backfire under a tight constraint (one sentence, 20 words) by forcing the model to split sentences and shift meaning.
+- Going back to the last good version and adding only what worked was faster and safer than patching the broken one.
+
+**2-minute spoken version**
+> "The dashboard's monthly summary is one sentence per problem category. At version 4 of the prompt, I listed six specific problems, like restating the category name, passive voice and invented technical terms. Version 5 added all six fixes at once. When I checked my flagged examples, almost all were fixed. But I also read the whole output, and it was worse: the 'use active voice' rule chopped sentences into fragments and changed their meaning. A merchant's worry about data became 'the app hands data to unknown parties'; another point cut cause from effect so it sounded like merchants cancel orders on purpose. Points over 20 words went from zero to ten. Instead of patching version 5, I went back to version 4, kept only the three fixes that worked, and added rules version 5 had exposed, like 'a worry stays a worry' and 'keep cause and effect together'. I reviewed version 6 side by side with version 4 and froze it. On held-out test months it scored 97% accurate and 100% readable. Two lessons: change one kind of thing at a time, and always read the full output, not just the examples you flagged."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| Why not test each of the six fixes separately? | It would have been cleaner. I bundled them because each looked like a simple style fix. The lesson I took is the same as in classification (case 4): one change per round, especially when a rule can interact with a hard length limit. | 分开测更干净。当时打包，是因为每条看起来都只是小的文风修正。这和分类实验（案例 4）是同一个教训：每轮只改一处，尤其是规则可能和严格的长度限制互相影响的时候。 |
+| How did you notice the regression if your examples were fixed? | I read every point of the six dev months, not only the flagged ones, and compared word counts with v4 automatically. The meaning changes only show when you read the reviews next to the points. | 我读了 6 个开发月的每一条要点，不只看标出来的例子，并且自动对比了和 v4 的字数。意思被改这种问题，只有把要点和原评论放在一起读才看得出来。 |
+| Why is "a worry written as fact" serious? | It's a false claim about the product. A PM might escalate a data-sharing incident that never happened. For this dashboard a wrong point is worse than a missing one. | 这是对产品的错误陈述，PM 可能会去上报一个根本没发生的数据泄露。对这个仪表盘来说，说错比漏掉更糟。 |
+| Would a stronger model have avoided this? | v5 already ran on Sonnet. The problem was the instruction, not model strength: the rules conflicted under the length limit. | v5 用的已经是 Sonnet。问题在指令本身，不在模型强弱：这些规则在长度限制下互相冲突。 |
+| How do you prevent this in the future? | Change one kind of rule per version, compare against the last good version side by side, check length automatically, and read the full output before freezing. | 每版只改一类规则；和上一个好版本并排对比；长度自动检查；冻结前读完全部输出。 |
+
+---
+
+## Case 9: From an "AI-looking" mockup to a design system, and keeping design decisions from getting lost
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers / facts |
+| --- | --- | --- |
+| 1. Mockup v2 (Nov 5) | Monthly dashboard drawn on a design canvas with real data | Rounded cards everywhere, pale gray page, teal accent |
+| 2. "Looks AI-made" (Nov 6) | Owner wanted a real visual identity; there was no design system to pick from | 0 design systems on the account |
+| 3. Owner builds a design system | "Creator Commerce": colors, type, spacing, radii and components read from the computed styles of public TikTok Shop and TikTok for Business pages (no logos or trademarks) | Token file + 5 components |
+| 4. Apply it to a data tool | Brief: compact sizes (14px body, 36px buttons, 4–8px radius), red only for the main action and alerts, missing components built from the same tokens and listed | 10 new components listed for the owner |
+| 5. Area colors, decided on contrast | The system had no colors for three product areas. Options A (keep old), B (pale tints), C (darkened tints); pale tints are invisible as chart bars (1.1–1.2:1 on white). Owner chose D: pale tints for bands, the same hues ~15% desaturated for bars | Each bar color ≥ 3:1 on white |
+| 6. "Like blank paper" | The faithful restyle was too plain for the owner: borders, card layout and color returned; gray chart bars replaced (green for volume, slate blue for problems, violet for negative reviews, chosen so problem charts read "more serious" than volume) | 3 chart colors, none red |
+| 7. Website style (v2) | Black header and footer, tinted KPI cards, section titles with black icon tiles and cyan line icons | — |
+| 8. The lost decisions (v3) | A new app-frame version, made in a separate chat, dropped the agreed look and put summary and reviews side by side. Owner: "everything I said was for nothing" | Rebuilt as v3 structure + v2 look; every visual decision written into the project file as a checklist |
+| 9. Polishing by comments | Summary above reviews (never side by side); narrow screens: General App Issue goes under the shorter of the first two columns; chart captions explain the concept, not the chart; logo; sidebar fixed so "View app listing" is always on the first screen | ~40 canvas versions over two days |
+
+### Where it sits in the project
+
+```
+… → Summaries → [Dashboard: design → prototype → build] → Publish
+                       ▲ this case
+```
+
+The data pipeline was done and measured; this case is about turning it into a page a PM wants to open, and about managing design decisions across many rounds of feedback.
+
+### 中文版
+
+**背景（Situation）**
+数据流程已经做完并测过：评论分类、月度摘要。仪表盘原型（v2）能用，但一看就是 AI 生成的样子：到处是圆角卡片、浅灰背景、青色点缀。我想要有明确视觉风格的产品界面。
+
+**任务（Task）**
+给仪表盘定一套视觉语言，在几十轮修改里保持一致，并且要适合数据密集的内部工具。
+
+**行动（Action）**
+1. **先建设计系统，再改页面。**账号里没有现成的设计系统。我从 TikTok Shop 和 TikTok for Business 的公开页面里读取实际的颜色、字号、圆角和按钮尺寸，整理成 Creator Commerce：一套 token 加 5 个组件，不含任何 logo 或商标。
+2. **把营销站的风格改成工具的密度：**正文 14px、按钮 36px、圆角 4–8px；红色只给主操作和提醒。设计系统里没有的组件，用同一套 token 做出来列给我，由我决定要不要收进系统。最后一共列了 10 个。
+3. **颜色按对比度定，不按感觉定。**三个产品 area 需要颜色，但设计系统的浅色 tint 做柱状图时，和白底的对比只有 1.1–1.2:1，几乎看不见。我比较了几个方案，最后定为 D：色带用浅色 tint，柱子用同一色相、饱和度降低约 15% 的中间色，每个颜色和白底的对比都 ≥ 3:1。
+4. **照规范改出来的第一版太素（"像一张白纸"），我就逐条加回来：**边框和卡片、网站风格的黑色页头、浅色 KPI 卡、图表颜色。图表颜色也有含义：评论量用绿色，问题评论用更"严肃"的深石板蓝，差评用灰紫色，都不用红色。
+5. **处理"决定丢失"：**另一个对话里做出的 v3 换成了侧栏应用框架，却丢掉了之前定好的卡片颜色和网站风格，还把总结和评论改成左右排列。我当时的原话是"说的一堆东西全都白说了"。补救办法是：采用 v3 的结构加 v2 的视觉，把每一条视觉决定写进项目文档（CLAUDE.md），作为任何人改画板之前都要对照的清单。
+6. **在画布上用评论逐条打磨，规则当场记下：**
+   - 总结永远在评论上方，不左右并排。
+   - 屏幕窄时，General App Issue 放到前两栏里较短的那一栏下面。
+   - 图表说明解释"这个指标是什么"，而不是复述图上的数字。
+   - "View app listing"按钮在任何浏览器高度下都要出现在第一屏。
+
+**结果（Result）**
+- 一个设计已经定型的可点击原型：侧栏、Overview、Trends、How it works 四个页面，全部用真实数据。
+- 设计系统和颜色都有对比度依据。
+- 每条设计决定都记在项目文档里，不会再随着换一个对话就丢失。
+- 两天里大约发布了 40 个画布版本。
+
+**收获**
+- **设计系统让"好不好看"变成"有没有按 token 来"**，讨论更快。但完全照规范做可能太素，品味还是要人来定。
+- **颜色是数据的一部分：**先算对比度，再谈审美。
+- **决定要写下来，放在所有参与者都会读的地方。**否则换一个工具或一段对话，之前的反馈就白给了。这和评估里"规则写进类别文档"是同一个道理。
+
+**两分钟口述版（中文）**
+> "数据流程做完以后，我的仪表盘原型能用，但一看就是 AI 生成的：到处是圆角卡片和浅灰背景。我先建了一套设计系统，从 TikTok 卖家站和广告站的公开页面读出颜色、字号、圆角，整理成 token 和组件，再按数据工具的密度去用它：正文 14px、按钮 36px、红色只给主操作。三个产品 area 的颜色，我先算对比度：设计系统的浅色做柱子，和白底的对比只有 1.1 比 1，根本看不见。所以色带用浅色，柱子用同色相的中间色，都保证 3 比 1 以上。完全照规范做出来太素，我就逐条加回边框、卡片、黑色页头和有含义的图表颜色。最大的教训是后来：另一个对话做的新版本把这些决定全丢了。我把每一条视觉决定写进项目文档，作为改设计前必须对照的清单，再在画布上逐条评论打磨，两天大约 40 个版本。现在原型已经定型，下一步是补边界情况，然后开发。"
+
+### English version
+
+**Situation**
+The data pipeline was built and measured: review classification and monthly summaries. The dashboard mockup (v2) worked, but it looked AI-generated: rounded cards everywhere, a pale gray page, a teal accent. I wanted a product with a clear visual identity.
+
+**Task**
+Set a visual language for the dashboard, keep it consistent through dozens of revisions, and make it fit a data-dense internal tool.
+
+**Action**
+1. **Built a design system before restyling the page.** There was none to pick from. I read the actual colors, type sizes, radii and button sizes from the public TikTok Shop and TikTok for Business pages and turned them into "Creator Commerce": tokens plus 5 components, with no logos or trademarks.
+2. **Adapted a marketing style to tool density:** 14px body, 36px buttons, 4–8px radius, red only for the main action and alerts. Components the system lacked were built from the same tokens and listed for me to decide whether they go back into the system: 10 in total.
+3. **Chose colors by contrast, not by feel.** The three product areas needed colors, but the system's pale tints are nearly invisible as chart bars (1.1–1.2:1 on white). I compared options and chose D: pale tints for headings, the same hues desaturated about 15% for bars, each at least 3:1 on white.
+4. **The faithful restyle was too plain ("like blank paper"),** so I added back, one by one, borders and cards, a black website-style header, tinted KPI cards, and chart colors with meaning: green for volume, a more "serious" slate blue for problem reviews, violet for negative reviews, never red.
+5. **Dealt with lost decisions.** A v3 built in a separate chat switched to an app frame with a sidebar, but dropped the agreed card colors and website look and put the summary and reviews side by side. My words at the time: "everything I said was for nothing." The fix: v3's structure with v2's look, and every visual decision written into the project file (CLAUDE.md) as a checklist to read before anyone changes a board.
+6. **Polished through canvas comments, recording each rule on the spot:**
+   - The summary always sits above the reviews, never beside them.
+   - On narrow screens, General App Issue goes under the shorter of the first two columns.
+   - Chart captions explain the concept, not the numbers on the chart.
+   - "View app listing" is on the first screen at any browser height.
+
+**Result**
+- A clickable prototype with a settled design: sidebar plus Overview, Trends and How it works pages, all on real data.
+- A design system and colors backed by contrast checks.
+- Every design decision written down in the project file, so it no longer gets lost when the work moves to another chat.
+- About 40 canvas versions over two days.
+
+**What I learned**
+- **A design system turns "do I like it" into "does it follow the tokens",** which speeds up discussion. But applying it to the letter can be too plain; taste is still a human call.
+- **Color is part of the data:** check contrast first, then argue about looks.
+- **Write decisions down where everyone working on the design will read them.** Otherwise switching tools or conversations throws the earlier feedback away. It's the same lesson as writing labeling rules into the category document during evaluation.
+
+**2-minute spoken version**
+> "Once the data pipeline was done, my dashboard mockup worked but looked AI-generated: rounded cards and a pale gray page everywhere. I first built a design system, reading colors, type sizes and radii from TikTok's public seller and ads pages into tokens and components, then applied it at a data tool's density: 14-pixel body text, 36-pixel buttons, red only for the main action. For the three product areas I checked contrast first: the system's pale tints are about 1.1 to 1 against white as chart bars, basically invisible. So headings use the pale tints and bars use mid-tones of the same hues, all above 3 to 1. Applied to the letter it looked too plain, so I added back borders, cards, a black header and chart colors with meaning. The biggest lesson came later: a new version built in another chat dropped all of those decisions. I wrote every visual decision into the project file as a checklist to read before changing the design, then polished through canvas comments, about 40 versions in two days. The design is now settled; next are the edge cases, then development."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| Isn't copying TikTok's style a problem? | The system takes measured values (colors, sizes, radii) from public pages and leaves out every logo, wordmark and trademark; the logo on the dashboard is our own. For an internal tool used by TikTok PMs, a familiar look is a feature. | 只从公开页面取了数值（颜色、尺寸、圆角），没有用任何 logo、字标或商标；仪表盘上的 logo 是自己设计的。对给 TikTok PM 用的内部工具来说，风格熟悉反而是优点。 |
+| Why 3:1 for chart colors? | It's the common accessibility guideline for non-text graphics such as bars and icons (WCAG); text needs 4.5:1. | 这是无障碍规范（WCAG）对柱子、图标这类非文字图形的常用要求；文字要 4.5:1。 |
+| Why not just let the designer decide? | I was the product owner and there was no designer. I made product calls (structure, what each section must show) and used the design system and contrast checks so visual calls weren't pure taste. | 我是产品负责人，项目没有设计师。我做产品层面的决定（结构、每块必须显示什么），视觉层面用设计系统和对比度来约束，不完全靠个人喜好。 |
+| How did you handle feedback that contradicted earlier decisions? | Asked which one wins and wrote down the newer one, with the date and reason, replacing the old line. E.g. "no captions that repeat the chart" was refined into "captions explain the concept". | 先问清楚以哪个为准，再把新的决定连同日期和理由写下来，替换旧的那条。比如"不要复述图表的说明"后来细化成了"说明要解释概念"。 |
+| What would you do differently? | Write the decision checklist from the first mockup, not after decisions got lost, and give every tool or session that touches the design the same file. | 从第一个原型起就写决定清单，而不是等决定丢了才写；所有动设计的工具和对话都读同一个文件。 |
 
 ---
 
