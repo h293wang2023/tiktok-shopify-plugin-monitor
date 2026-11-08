@@ -14,6 +14,11 @@ You are a senior product designer and content designer. Review the current desig
 
 Read all of these before writing anything.
 
+0. **The live prototype, if you have browser tools (Claude in Chrome).** Open https://claude.ai/artifact/LG3vZJhGHEZcRh6WSU8y9L (the owner is signed in). It's a design canvas with many boards: use only the board titled "App frame v3 — Overview, Trends, Ask AI, How it works…". Click the play button above that board and choose "Play full screen", then click through it to check the interactions described below. The back arrow at the top left returns to the canvas.
+   - Look and click only: do not comment, edit, draw, move boards, share, duplicate or publish anything.
+   - Open your own tab and close it when you're done.
+   - If the browser isn't available or the page won't load, skip this and work from the materials below. Say in your report which way you reviewed.
+
 1. **The prototype source:** `/private/tmp/claude-501/-Users-hejinwang-Claude-Projects-tiktok-shopify-plugin-monitor/419b043d-a75b-4bae-a025-6093321b7ee3/scratchpad/live/project/App-v3.dc.html`. It's an HTML page with template bindings (`{{…}}`, `sc-for`, `sc-if`) and a script at the bottom holding the real data for three months (February, June, October 2026) and 12 months of trends. Read the markup for structure and copy, and the script for every computed text (labels, counts, chart descriptions).
 2. **Screenshots** of the live prototype in a 1280px browser window (the sidebar takes 240px), in `docs/images/`. Open them to see the actual rendering:
    - `overview.jpg`: Overview, top of the page.
