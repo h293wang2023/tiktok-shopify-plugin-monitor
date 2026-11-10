@@ -145,3 +145,4 @@ site/   generated dashboard
 - "Find on Shopify" removed from review rows (owner, Nov 10, 2026) after the owner found it landed on the wrong page: Shopify's newest-first list is ordered by first posting (we stored edit dates) and our database holds roughly 70–100 newer reviews that Shopify no longer lists, so review 2100480 was linked to page 376 but sits on page 365. Open question for the build: those unlisted reviews may inflate monthly counts by about 1–2%.
 - Design review 2.11 applied (Nov 10, 2026): rating chart labels its axis ends (4.60, 4.90) and the line is amber `#B07D1F` instead of green. Checked in Chrome.
 - Design review 2.15 applied (Nov 10, 2026): masked store names capped at 6 stars (52 long masks in the prototype shortened). Checked in Chrome.
+- Trends: the date-range text line ("Nov 2025 – Oct 2026 · each bar or dot is a month") removed; the range selector sits alone, right-aligned (owner canvas comment, Nov 10, 2026).
