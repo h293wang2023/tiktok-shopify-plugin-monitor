@@ -44,6 +44,8 @@ Not covered yet: Ask AI and How it works pages.
 
 ### States and wording of absence
 - **Empty means "nothing happened", never "nothing loaded"**: "No problems reported this month." ("No data" reads as a missing report.)
+- **An empty month says so and offers a way on**: "No problems reported in October 2026." plus a button naming the target ("See September 2026, the latest month with problems"); sections with nothing to show are hidden.
+- **A failed step says what is missing and what still works**, in neutral words, not red: "The summary for October 2026 isn't available right now. All 7 problem reviews are listed below by category."
 - **Counts name their unit**: "6 problem reviews", not "6".
 
 ### Dates
