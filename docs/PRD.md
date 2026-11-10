@@ -160,7 +160,7 @@ boundary), and some support complaints are dropped (3 reviews). Full report:
 
 The design was settled on a clickable prototype ("App frame v3" on the design canvas, Nov 7, 2026), styled with the owner's Creator Commerce design system. It replaces the two-week dashboard described here before.
 
-- **Frame:** a fixed left sidebar with the product name (App Review Monitor) and four pages: Overview, Trends, Ask AI (planned, not in the MVP) and How it works. One main action, "View app listing", stays visible at any browser height.
+- **Frame:** a fixed left sidebar with the product name (App Review Monitor) and four pages: Overview, Trends, Ask AI (planned, not in the MVP) and How it works. One main action, "View on Shopify", stays visible at any browser height.
 - **Area names on the page:** TikTok Shop, TikTok Ads, General App Issue (display names for the areas TikTok Shop, Marketing, General & app setup). Category names and IDs are unchanged.
 - **Overview page**, for one calendar month, chosen with a month stepper (‹ October 2026 ›) under the page title. Sections from top to bottom:
   - **App Health Overview:** App Store page check (does the page open, do the Install links work; §5.2), overall rating, the month's average rating, and negative reviews (1–2★, count and share of the month's reviews).
