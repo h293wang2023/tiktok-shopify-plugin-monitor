@@ -153,3 +153,4 @@ site/   generated dashboard
 - Empty-area wording: "No problems reported this month" everywhere (summary area, issue-list area heading, and the "…: <categories>" line), so it doesn't read as "this month's report is missing" (owner canvas comment, Nov 10, 2026; review 3.7 / 5.4).
 - Sidebar "View on Shopify" button made smaller: 36px high, 13px text (owner canvas comment, Nov 10, 2026); still the red pill.
 - Review C2 applied (Nov 10, 2026): KPI cards no longer reuse the area tints. Overall rating gray (`surface-subtle`), month rating pale amber `#FDF3E1`. The amber tint and the amber rating line `#B07D1F` are new data colors outside Creator Commerce, listed for the owner with the area colors. Checked in Chrome.
+- Area tooltip in the summary: the sentence "That's why the points add up to more than this number, and the areas to more than the month's total." removed; it now ends at "…under more than one point." (owner canvas comment, Nov 11, 2026).
