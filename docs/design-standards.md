@@ -35,7 +35,7 @@ Not covered yet: Ask AI and How it works pages.
   - share: "1- and 2-star reviews as a percentage of all reviews each month."
   - average: "Average star rating of reviews posted or edited each month."
 - **Keep only notes the reader needs to read the chart correctly** (e.g. "A review describing problems in more than one area is counted in each", so bars that add up to more than the total don't look like an error).
-- **Credit AI where AI made the call**: "as identified by AI", "picked out and summarized by AI".
+- **Credit AI where AI made the call**, with the same verb everywhere: "as identified by AI" (Trends), "identified and summarized by AI" (Overview summary; owner, Nov 11, 2026).
 
 ### Definitions and tooltips
 - **Definitions live in an ⓘ, not on the page**, and use the same words everywhere they appear (the problem-review definition is identical on Overview, Trends and How it works).

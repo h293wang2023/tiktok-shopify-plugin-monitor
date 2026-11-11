@@ -20,6 +20,7 @@ cases can be traced later.
 | 7 | Choosing the summary model when the judge and the scores both said "tie" | Summary model choice (PRD §6) | LLM-as-judge calibration, generated-text evaluation, deciding by error cost, honest limits | Nov 5, 2026 |
 | 8 | A prompt fix that made things worse, and keeping only the parts that worked | Summary prompt (PRD §5.6) | Prompt iteration, regression checks, reading full output, rolling back | Nov 7, 2026 |
 | 9 | From an "AI-looking" mockup to a design system, and keeping design decisions from getting lost | Dashboard design (PRD §5.8) | Design systems, accessibility (contrast), product judgment on UI, decision records | Nov 7, 2026 |
+| 10 | An AI design critique, and turning my taste into written standards | Dashboard design (PRD §5.8) | AI-assisted design critique, copy governance, product judgment, design standards | Nov 11, 2026 |
 
 ---
 
@@ -952,6 +953,101 @@ Set a visual language for the dashboard, keep it consistent through dozens of re
 | Why not just let the designer decide? | I was the product owner and there was no designer. I made product calls (structure, what each section must show) and used the design system and contrast checks so visual calls weren't pure taste. | 我是产品负责人，项目没有设计师。我做产品层面的决定（结构、每块必须显示什么），视觉层面用设计系统和对比度来约束，不完全靠个人喜好。 |
 | How did you handle feedback that contradicted earlier decisions? | Asked which one wins and wrote down the newer one, with the date and reason, replacing the old line. E.g. "no captions that repeat the chart" was refined into "captions explain the concept". | 先问清楚以哪个为准，再把新的决定连同日期和理由写下来，替换旧的那条。比如"不要复述图表的说明"后来细化成了"说明要解释概念"。 |
 | What would you do differently? | Write the decision checklist from the first mockup, not after decisions got lost, and give every tool or session that touches the design the same file. | 从第一个原型起就写决定清单，而不是等决定丢了才写；所有动设计的工具和对话都读同一个文件。 |
+
+---
+
+## Case 10: An AI design critique, and turning my taste into written standards
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers / facts |
+| --- | --- | --- |
+| 1. Brief for a reviewer (Nov 7) | With the design settled (case 9), I wrote a brief (`docs/design-review-brief.md`) and had a sub-agent review the prototype as a senior product and content designer. It played the live prototype, read the source, PRD and decision log, and changed nothing | Output: `docs/design-review-2026-11-07.md` and `docs/copy-and-tooltips-2026-11-07.md` |
+| 2. What it found | Findings ordered by severity, a top-5 list, and challenges to decisions already made. Its verdict: the weak spots were counting and wording, not visual taste | 43 numbered findings, 4 challenges. E.g. "6 reviews" next to an area could be read as all reviews; "a problem" was described three different ways across pages |
+| 3. I chose, it didn't (Nov 9–10) | Asked for the review in both languages, then picked item by item, making the product calls inside each fix | Applied top changes 1–4 and findings 1.2, 2.11, 2.15, 3.5, 3.7, 5.13 and challenge C2; left change 5 (How it works) and challenges C1, C3, C4 open. Each fix checked in the browser |
+| 4. One fix backfired | A per-review "Find on Shopify" link, added from finding 2.6, landed on the wrong page when I clicked it | Review 2100480: linked to page 376, actually on page 365. Link removed |
+| 5. "Not professional" | I rejected every Trends chart description. The first rewrite started before I had seen the text, so I stopped it and set a rule: copy comes as a table (current → proposed), and goes on the page only after I approve it | 7 descriptions rewritten in one shared pattern; cut internal facts such as "About 3 in 10 include text; only those can describe a problem" |
+| 6. Taste into rules (Nov 10) | Asked for my design and copy requirements to be written as a reusable standard, read before any UX, copy or critique work | `docs/design-standards.md`: 4 parts (how we work, copy, visual design, critique); every rule names the case it came from |
+| 7. First use (Nov 11) | Checking the docs against the standard found the page breaking its own rule: the summary line said "picked out by AI", the standard says "identified", and Trends already said "identified" | Changed to "identified and summarized by AI" on every board |
+
+### Where it sits in the project
+
+```
+… → Summaries → [Dashboard: design → review → standards → build] → Publish
+                                    ▲ this case
+```
+
+After the look was settled (case 9) and before building the real site: the step that checks the design with fresh eyes and turns the owner's judgment into rules the build and later pages (Ask AI, How it works) must follow.
+
+### 中文版
+
+**背景（Situation）**
+仪表盘的设计已经定型（案例 9）：可点击原型，四个页面，全部真实数据。但我自己看了几十轮，已经看不出问题了。项目里也没有设计师。
+
+**任务（Task）**
+在开发之前，用新的眼光检查一遍设计和文案，并且让我的判断标准不只停留在一次次的评论里。
+
+**行动（Action）**
+1. **请 AI 当独立评审，但只让它看、不让它改。**我写了一份评审说明，让一个子代理扮演资深产品设计师兼文案设计师：实际点击原型，读源代码、PRD 和决定记录，按严重程度列出问题，还可以质疑已经定好的决定。它不能改任何文件。
+2. **它找出的主要不是审美问题，而是"数"和"字"：**一共 43 条发现和 4 条质疑。比如区域旁边写"6 reviews"，读者会以为是全部评论，其实是有问题的评论；"什么算一个问题"在三个页面有三种说法。
+3. **由我来挑，不是照单全收。**我让它出中英双语版，逐条决定：前 5 项里做了 4 项，另外做了 6 条单项发现，4 条质疑里接受了 1 条（KPI 卡片不再借用区域的颜色）。每条修复里的产品判断（比如问题定义的措辞、窄屏用下拉框）都由我定。剩下的明确记为"未处理"。每改一处都在浏览器里验证。
+4. **有一条修复做坏了，我就撤掉。**根据评审第 2.6 条，每条评论加了"Find on Shopify"链接。我点了一下，发现评论 2100480 应该在第 365 页，链接却指向第 376 页。做不准的功能不如不做，于是删掉。
+5. **给文案定流程。**Trends 的每段图表说明我都觉得不专业。第一次重写还没让我看就开始改，我叫停并定了规矩：文案先以"现在 → 建议"的表格给我，我批准后才上页面；只解释图表衡量什么，不写内部信息（比如"大约 3 成评论有文字，只有这些能描述问题"）。7 段说明按同一个句式重写。
+6. **把品味写成标准。**我让 Claude 把我在 Overview 和 Trends 上提过的所有要求，整理成 `docs/design-standards.md`：工作方式、文案、视觉、设计评审四部分，每条规则都写明来自哪个具体案例。以后任何设计、文案或评审工作，开始前都要先读它。
+
+**结果（Result）**
+- 开发前修掉了计数和措辞上的混乱，以及几个真实的 bug（比如数值 0 也画了柱子、某个宽度下侧栏占满整屏）。
+- 一份可复用的设计与文案标准，覆盖之后的 Ask AI 和 How it works 页面。
+- 标准第二天就派上用场：检查文档时发现，总结说明写的是"picked out by AI"，而标准要求、Trends 页也用的是"identified"。已统一改成"identified and summarized by AI"。
+- 尚未测量：标准能让后续页面少几轮修改，要等 How it works 和 Ask AI 做完才知道。
+
+**收获**
+- **AI 评审擅长发现做的人已经看不见的东西，**尤其是数字和用词的一致性。但它的建议仍需要人判断：有一条修复反而做坏了。
+- **评审只出意见，决定权留在产品负责人。**接受什么、拒绝什么、哪些暂缓，都要写下来。
+- **品味只有写成规则，才能交给别人（或下一个 AI 对话）。**这和案例 9 "决定要写下来"一脉相承，更进一步：不只记决定，还记做决定的标准。
+
+**两分钟口述版（中文）**
+> "仪表盘设计定型以后，我自己已经看了几十轮，看不出问题了，项目里也没有设计师。所以我写了一份评审说明，让一个 AI 子代理扮演资深产品和文案设计师，实际点击原型，读代码和需求文档，只出意见、不改文件。它给了 43 条发现和 4 条对已定决定的质疑。有意思的是，主要问题不在审美，而在数字和用词：区域旁边写'6 reviews'，读者会以为是全部评论；'一个问题'在三个页面有三种说法。我逐条决定改哪些，前 5 项改了 4 项，质疑只接受 1 条，其余明确记为暂缓。有一条修复做坏了：给每条评论加的 Shopify 链接，我点了发现页码不对，就删掉了。文案上我也定了流程：先给我看对照表，批准后才上页面。最后我把这些要求整理成一份设计标准，每条规则都写明来源，以后做设计前必须先读。第二天它就抓出一处页面和标准不一致的用词。我的收获是：AI 评审能补上做的人的盲区，但决定权要留在自己手里；品味只有写成规则，才能交给别人或下一个 AI 对话。"
+
+### English version
+
+**Situation**
+The dashboard design was settled (case 9): a clickable prototype with four pages on real data. After dozens of rounds I could no longer see its problems, and the project had no designer.
+
+**Task**
+Before development, check the design and copy with fresh eyes, and make my judgment last longer than a stream of individual comments.
+
+**Action**
+1. **Used an AI as an independent reviewer that could look but not touch.** I wrote a review brief and had a sub-agent act as a senior product and content designer: it clicked through the prototype, read the source, PRD and decision log, ranked findings by severity, and was allowed to challenge decisions already made. It could not change any file.
+2. **Its main findings were about counting and wording, not taste:** 43 findings and 4 challenges. For example, "6 reviews" next to an area reads as all reviews when it means problem reviews, and "a problem" was described three different ways on three pages.
+3. **I chose; I didn't accept everything.** I asked for a bilingual version and decided item by item: 4 of the top 5 changes, 6 individual findings, and 1 of the 4 challenges (KPI cards stopped borrowing the area colors). The product calls inside each fix, such as the wording of the problem definition or a dropdown on narrow screens, were mine. Everything else is recorded as open. Each change was checked in the browser.
+4. **One fix backfired, so I removed it.** Following finding 2.6, each review got a "Find on Shopify" link. When I clicked one, review 2100480 sat on page 365, but the link pointed to page 376. A feature we can't make accurate is worse than none, so it went.
+5. **Set a process for copy.** I found every Trends chart description unprofessional. The first rewrite started before I had seen the text, so I stopped it and set the rule: copy comes to me as a table (current → proposed) and goes on the page only after I approve it. It says what a chart measures, with no internal facts such as "About 3 in 10 include text; only those can describe a problem." The 7 descriptions were rewritten in one shared pattern.
+6. **Turned taste into a standard.** I had Claude write up every requirement I'd given on Overview and Trends as `docs/design-standards.md`, in four parts: how we work, copy, visual design, and critique. Each rule names the case it came from. Any future design, copy or review work starts by reading it.
+
+**Result**
+- Counting and wording confusion fixed before development, plus several real bugs (a zero drawn as a bar, a sidebar filling the whole screen at one width).
+- A reusable design and copy standard that covers the pages still to come, Ask AI and How it works.
+- It paid off the next day: checking the docs found the summary line saying "picked out by AI" while the standard, and the Trends page, say "identified". Now "identified and summarized by AI" everywhere.
+- Not yet measured: whether the standard means fewer rounds on later pages. We'll know after How it works and Ask AI.
+
+**What I learned**
+- **An AI reviewer catches what the builder no longer sees,** especially consistency of numbers and words. But its suggestions still need judgment: one fix made things worse.
+- **The reviewer advises; the product owner decides,** and what was accepted, rejected or deferred gets written down.
+- **Taste only transfers once it's written as rules,** to another person or to the next AI session. This goes one step past case 9: not just recording decisions, but the standards behind them.
+
+**2-minute spoken version**
+> "Once the dashboard design was settled I'd looked at it for dozens of rounds and couldn't see its problems anymore, and there was no designer on the project. So I wrote a review brief and had an AI sub-agent act as a senior product and content designer: it clicked through the prototype, read the code and the spec, and gave opinions without changing anything. It came back with 43 findings and 4 challenges to decisions I'd already made. Interestingly, the main issues weren't visual taste but numbers and words: '6 reviews' next to an area reads as all reviews when it means problem reviews, and 'a problem' was described three ways on three pages. I decided item by item: four of the top five changes, only one of the challenges, and the rest recorded as deferred. One fix backfired: a per-review Shopify link pointed to the wrong page when I clicked it, so I removed it. I also set a process for copy: show me a before-and-after table, and nothing goes on the page until I approve it. Finally I had all of this written into a design standard, each rule tied to the case it came from, read before any design work. The next day it caught a word on the page that broke the standard. What I took away: an AI reviewer covers the builder's blind spots, but the decisions stay with me, and taste only transfers to someone else, or the next AI session, once it's written as rules."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| Why an AI reviewer instead of a person? | No designer was available, and the reviewer could read everything (source, spec, decision log) and click every state in minutes. Its role was opinions only; I made every decision, and one of its ideas was later reverted. | 没有设计师可找；AI 能在几分钟内读完源代码、需求和决定记录，点遍每个状态。它只提意见，所有决定由我做，其中一条后来还撤回了。 |
+| How did you decide what to accept? | By whether it fixed something a PM would misread or a real bug, and whether it reopened a decision without new evidence. Challenges needed new evidence; only one (KPI card colors reusing area colors) had it. | 看它是否修正 PM 会误读的地方或真实 bug，以及是否在没有新证据的情况下推翻旧决定。质疑必须有新证据，只有一条（KPI 卡片借用区域颜色）有。 |
+| Isn't a standards document overkill for a solo project? | Its main reader is the next AI session. Case 9 showed decisions get lost when work moves to a new chat; the standard keeps not just the decisions but why, so new pages start right. | 它最主要的读者是下一个 AI 对话。案例 9 已经说明换个对话决定就会丢；标准不只记决定，还记理由，让新页面一开始就对。 |
+| What makes copy "professional" here? | Say what a thing measures in one plain sentence, in a pattern shared by sibling charts; no internal terms or pipeline facts; counts carry their unit; empty means "nothing happened", not "nothing loaded". | 用一句平实的话说明它衡量什么，同类图表用同一个句式；不出现内部术语或流程细节；数字带单位；"空"表示"没有发生"，而不是"没加载出来"。 |
+| How would this work in a team? | The standard becomes the checklist for design reviews and the brief for any reviewer, human or AI; findings are ranked by severity with the rule they break, and the owner records accept, reject or defer. | 标准就是设计评审的检查清单，也是给任何评审（人或 AI）的说明；发现按严重程度排序并注明违反哪条规则，负责人记录接受、拒绝还是暂缓。 |
 
 ---
 
