@@ -71,6 +71,7 @@ Not covered yet: Ask AI and How it works pages.
 - Data colors are mid tones with ≥ 3:1 contrast on white; tints are for backgrounds only.
 
 ### Layout
+- **Notes about the mockup stay off the mockup.** Draft status, "placeholder" and similar notes go on the canvas as a sticky next to the board, not inside the page (owner canvas comment on the Ask AI draft, Nov 13, 2026).
 - **Stack sections top to bottom**; don't put unrelated sections side by side.
 - **Controls sit on their own row, right-aligned**, under the title and description.
 - **Keep paired charts together**: count and share of the same thing share a row; at most two charts per row at any width; overview charts span the full width.
