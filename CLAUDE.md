@@ -36,7 +36,7 @@ Read `docs/PRD.md` first. It is the source of truth for what to build and why. T
 - Classification (Layers 1–2) and splitting reviews into problem snippets: `claude-haiku-5-5`.
 - Monthly summaries (Layer 3): `claude-haiku-5-5` (owner, Nov 5, 2026: tied with Sonnet on the summary checks, fewer accuracy errors, always within 20 words; `eval/summary_experiment_record.md`).
 - Clustering embeddings: a small **multilingual** sentence-transformers model run locally (free; reviews include non-English text). Claude does not produce embeddings.
-- Do not use any other vendor's models.
+- Default to Claude models. Where another vendor's model would be clearly easier (e.g. a tool's built-in judge that defaults to OpenAI), tell the owner it's an option, with the trade-offs (extra account, key, cost), and let the owner choose (owner, Nov 13, 2026; replaces "Do not use any other vendor's models", which came from the first CLAUDE.md draft, not from the owner).
 
 **Data source**
 - Reviews: `https://apps.shopify.com/tiktok/reviews?sort_by=newest&page=N` (10 reviews per page, newest first). Listing: `https://apps.shopify.com/tiktok`.
