@@ -11,6 +11,8 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 - **One turn only:** click a question, see one answer. No follow-ups.
 - **Demo:** about 5 suggested questions, 5 pre-generated answers each, one shown at random per click. Evaluation still covers every slice, not only the demo questions.
 - **Sources:** reviews, plus help center articles the owner provides once (no regular refresh).
+- **Role of the help center (owner, Nov 13, 2026):** background product knowledge, so the model reads reviews with product context instead of literally. Answers cite and show reviews only; help center passages used are logged for internal review (Opik) but not shown to visitors.
+- **Retrieval:** reviews go into the prompt directly, picked by the conditions read from the question (no RAG); help center articles are retrieved (RAG).
 - **Conditions in the question** (month, area, country, stars) are read by the AI and evaluated as a step of their own.
 - **Counts** come from the database through tool use, never counted by the model.
 - **Out of range** (after October 2026): answer plainly that there is no data for that period.
@@ -30,6 +32,7 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 | 1.1 | **Scope slicing:** question types (follow-up on a category, find reviews by condition, cross-month, counts, help center how-to, refuse); which are in, which are refused | Claude drafts, owner decides | 1 h owner | — | ⬜ |
 | 1.2 | **Objectives and metrics per slice** (e.g. retrieval finds the right sources, no made-up content, correct refusals, cost and speed) | Claude drafts, owner decides | 1 h owner | 1.1 | ⬜ |
 | 1.3 | Owner provides the help center pages | Owner | depends | 1.1 (which pages matter) | ⬜ |
+| 1.3b | **Help center pilot:** 5 questions answered twice, reviews only vs reviews + help center; side by side for the owner. Drop the help center early if no difference | Claude, owner reads | 1 h + 20 min owner; < $0.50 | 1.3 | ⬜ |
 | 1.4 | **PRD:** Ask AI section with slices, metrics, decisions above, non-goals | Claude drafts, owner reviews | 30 min owner | 1.1, 1.2 | ⬜ |
 
 ## Phase 2: define "good"
@@ -50,7 +53,7 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 | 3.2 | **Baseline without retrieval:** put the relevant month's reviews straight into the prompt; score on the dev set in Opik | Claude, owner reads | 2 h + 30 min owner | 2.5, 3.1 | ⬜ |
 | 3.3 | **Condition reading:** the AI turns a question into filters (month, area, country, stars); scored on its own | Claude | 1–2 h | 2.5 | ⬜ |
 | 3.4 | **Tool use for counts** from the database | Claude | 1–2 h | 2.5 | ⬜ |
-| 3.5 | **RAG:** retrieval with the local multilingual embedding model; compare with the baseline | Claude, owner reads | 3–4 h + 1 h owner | 3.2, 3.3 | ⬜ |
+| 3.5 | **Help center RAG and A/B test:** retrieve help center passages with the local multilingual embedding model; A = reviews only, B = reviews + help center, same questions and prompt otherwise. Judge by slice: fewer literal misreadings, no help center claims passed off as what merchants said, cost and speed. Keep the help center only if B passes a bar the owner sets before the run | Claude, owner reads | 3–4 h + 1 h owner | 3.2, 3.3 | ⬜ |
 | 3.6 | **AI judge** for open answers, calibrated against the owner's scores (as for summaries) | Claude, owner scores a sample | 1 h + 1 h owner | 3.2 | ⬜ |
 | 3.7 | Further experiments in Opik, one change at a time (prompt, Haiku vs Sonnet, prompt caching); record cost and speed | Claude, owner decides | varies | 3.5, 3.6 | ⬜ |
 | 3.8 | Run once on the test set; record the result | Claude | 30 min | 3.7 | ⬜ |
