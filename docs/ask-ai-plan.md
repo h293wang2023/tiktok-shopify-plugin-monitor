@@ -29,7 +29,7 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 
 | # | Task | Who | Time | Depends on | Status |
 |---|---|---|---|---|---|
-| 1.1 | **Scope slicing:** question types (follow-up on a category, find reviews by condition, cross-month, counts, help center how-to, refuse); which are in, which are refused | Claude drafts, owner decides | 1 h owner | — | 🔄 draft in `docs/ask-ai-slices.md`, awaiting owner decisions D1–D6 |
+| 1.1 | **Scope slicing:** question types (follow-up on a category, find reviews by condition, cross-month, counts, help center how-to, refuse); which are in, which are refused | Claude drafts, owner decides | 1 h owner | — | ✅ Nov 16, 2026 (`docs/ask-ai-slices.md`) |
 | 1.2 | **Objectives and metrics per slice** (e.g. retrieval finds the right sources, no made-up content, correct refusals, cost and speed) | Claude drafts, owner decides | 1 h owner | 1.1 | ⬜ |
 | 1.3 | Owner provides the help center pages | Owner | depends | 1.1 (which pages matter) | ⬜ |
 | 1.3b | **Help center pilot:** 5 questions answered twice, reviews only vs reviews + help center; side by side for the owner. Drop the help center early if no difference | Claude, owner reads | 1 h + 20 min owner; < $0.50 | 1.3 | ⬜ |

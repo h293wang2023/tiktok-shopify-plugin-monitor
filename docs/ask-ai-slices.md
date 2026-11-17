@@ -1,6 +1,6 @@
 # Ask AI: scope slices (draft for owner decisions)
 
-Step 1.1 of `docs/ask-ai-plan.md`. Drafted by Claude, Nov 16, 2026. **Status: draft; nothing here is decided until the owner marks it.**
+Step 1.1 of `docs/ask-ai-plan.md`. Drafted by Claude, Nov 16, 2026; **decided by the owner the same day** (see "Owner decisions" below; they override the proposals in the table).
 
 A slice is one type of question, grouped by **what the user wants done** (intent). Each slice gets its own answering method, risks, metrics (step 1.2) and golden questions (step 2.3). Topic (categories), area and difficulty are not slices; they are tags on golden questions so every slice covers all three areas and both easy and hard cases.
 
@@ -32,7 +32,22 @@ Suggested questions only on the site; one turn; answers cite and show reviews on
 
 Q8–Q10 never appear as suggested questions, but the golden set tests them, so the pipeline is shown to handle them.
 
-## Decisions for the owner
+## Owner decisions (Nov 16, 2026)
+
+| # | Decision |
+|---|---|
+| D1 | Praise questions (Q5): **out**. |
+| D2 | "Why" questions (Q7): **soft answer.** Point to areas worth looking into (what merchants reported around the problem), but don't give a cause. Don't refuse too hard. |
+| D3 | Trend claims (Q3): **as proposed.** No "rose/fell" claim below 3 reviews in a month; counts always shown next to the claim. |
+| D4 | Counts (Q4): **as proposed.** Answer the number and point to Trends. |
+| D5 | Demo questions: **Q1 (merged with Q2), Q3, plus one selected "why" question (Q7).** For Q3, the demo picks months with enough reviews to compare. |
+| D6 | Question language: **English only.** |
+| — | **Q1 and Q2 merged** into one slice, "Ask about reviews" (the owner sees no difference for the user). Golden questions are tagged by condition type (problem type, merchant condition such as country or stars, or both) so condition reading is still tested for each. |
+| — | **Q6 how-to: out**, confirmed. |
+
+In scope: Q1 (incl. Q2), Q3, Q4, and Q7 as a soft answer. Tested as refusals: Q6, Q8, Q9, Q10. Out: Q5.
+
+## Proposals the owner decided on (kept for the record)
 
 - **D1. Praise questions (Q5):** in or out? *Recommendation: out for now.* The product is a problem monitor; 5-star reviews are mostly "great app" and give thin answers. Could come back later as its own slice.
 - **D2. "Why" questions (Q7):** refuse outright, or answer what merchants reported plus a plain note that the reviews don't show causes? *Recommendation: the softer answer;* it is more useful and still guesses nothing.
