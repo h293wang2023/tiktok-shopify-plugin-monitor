@@ -1,0 +1,6 @@
+qid,category,reviews,question,query,model,prompt_version,input_tokens,output_tokens
+Q1,S4 Product sync,25,What problems did merchants report with syncing products from Shopify to TikTok Shop?,product sync from Shopify to TikTok Shop troubleshooting product listing status errors,claude-haiku-5-5,rewrite-v1,196,30
+Q2,S4 Product sync,25,What do merchants say about mapping products and SKUs?,product mapping SKU matching TikTok Shop Shopify sync settings,claude-haiku-5-5,rewrite-v1,186,26
+Q3,S4 Product sync,25,Why can't some merchants sync all of their products to TikTok Shop?,product sync TikTok Shop Shopify requirements product not syncing eligibility listing status,claude-haiku-5-5,rewrite-v1,192,31
+Q4,S1 Seller verification,32,What problems did merchants report with seller verification?,seller verification requirements documents identity verification steps TikTok Shop Shopify,claude-haiku-5-5,rewrite-v1,183,28
+Q5,S1 Seller verification,32,Which documents caused trouble during TikTok Shop verification?,TikTok Shop seller verification required documents,claude-haiku-5-5,rewrite-v1,189,16
