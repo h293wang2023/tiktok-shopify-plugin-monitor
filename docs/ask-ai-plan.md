@@ -31,7 +31,7 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 |---|---|---|---|---|---|
 | 1.1 | **Scope slicing:** question types (follow-up on a category, find reviews by condition, cross-month, counts, help center how-to, refuse); which are in, which are refused | Claude drafts, owner decides | 1 h owner | — | ✅ Nov 16, 2026 (`docs/ask-ai-slices.md`) |
 | 1.2 | **Objectives and metrics per slice** (e.g. retrieval finds the right sources, no made-up content, correct refusals, cost and speed) | Claude drafts, owner decides | 1 h owner | 1.1 | ✅ Nov 18, 2026 (`docs/ask-ai-metrics.md`) |
-| 1.3 | Owner provides the help center pages | Owner | depends | 1.1 (which pages matter) | ⬜ |
+| 1.3 | Help center pages: Claude searched the sites the owner named and listed 51 candidates in `docs/help-center/help_center_candidates.xlsx`; owner marks which to include | Claude finds, owner picks | 30 min owner | 1.1 | 🔄 awaiting owner picks |
 | 1.3b | **Help center pilot:** 5 questions answered twice, reviews only vs reviews + help center; side by side for the owner. Drop the help center early if no difference | Claude, owner reads | 1 h + 20 min owner; < $0.50 | 1.3 | ⬜ |
 | 1.4 | **PRD:** Ask AI section with slices, metrics, decisions above, non-goals | Claude drafts, owner reviews | 30 min owner | 1.1, 1.2 | ⬜ |
 
