@@ -9,7 +9,7 @@ mixed and shuffled, method hidden); `score` then reports how many of each method
 top K the owner found relevant.
 
 Usage:
-  python src/rag_pilot.py rewrite   # Haiku rewrites the pilot questions (saved, paid once)
+  python src/rag_pilot.py rewrite [--round ads|shop]   # Haiku rewrites the pilot questions (saved, paid once)
   python src/rag_pilot.py sheet     # build the blind relevance sheet + hidden key
   python src/rag_pilot.py score     # after the owner marks the sheet
 """
@@ -29,11 +29,20 @@ import help_chunks as hc  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
-OUT = ROOT / "eval" / "experiments" / "RAG-pilot"
-QUESTIONS = OUT / "questions.csv"
-QUERIES = OUT / "queries.csv"
-KEY = OUT / "relevance_key.csv"  # which method retrieved which passage; don't open before marking
-SHEET = ROOT / "eval" / "rag_pilot_relevance.xlsx"
+# Rounds: "shop" (S4 + S1, Nov 19, 2026; set aside, owner not confident judging TikTok Shop
+# passages) and "ads" (Marketing + A1 account connection, the owner's domain).
+OUT = QUESTIONS = QUERIES = KEY = SHEET = None
+
+
+def set_round(name):
+    global OUT, QUESTIONS, QUERIES, KEY, SHEET
+    OUT = ROOT / "eval" / "experiments" / "RAG-pilot" / name
+    QUESTIONS = OUT / "questions.csv"
+    QUERIES = OUT / "queries.csv"
+    KEY = OUT / "relevance_key.csv"  # which method retrieved which passage; don't open before marking
+    SHEET = ROOT / "eval" / f"rag_pilot_relevance_{name}.xlsx"
+
+
 K = 5
 SEED = 20261119
 
@@ -121,9 +130,13 @@ def sheet():
         "The passages of both are mixed and shuffled here, and the method is hidden, so your marks are "
         "not influenced by which method found a passage. A passage found by both appears once.",
         "",
-        "For each passage, mark 'Relevant?':",
-        "  Yes    - this passage would help someone understand what merchants describe in this question "
-        "(the feature, step or rule behind their complaints)",
+        "You judge one thing only: does this passage fit this question? Each row of 'Passages' is one "
+        "question plus one passage. 'Help page' only shows where the passage comes from (click to see it "
+        "in context); the pages themselves were already chosen, so don't judge them.",
+        "",
+        "Ask yourself: if the AI read this passage while answering the question, would it understand "
+        "the merchants' reviews better? Mark 'Relevant?':",
+        "  Yes    - it explains the feature, step or rule behind what merchants describe",
         "  Partly - on the right topic but too general, or only one sentence of it helps",
         "  No     - wrong topic",
         "",
@@ -202,7 +215,9 @@ def score():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("step", choices=["rewrite", "sheet", "score"])
+    ap.add_argument("--round", default="ads", choices=["shop", "ads"])
     args = ap.parse_args()
+    set_round(args.round)
     {"rewrite": rewrite, "sheet": sheet, "score": score}[args.step]()
 
 

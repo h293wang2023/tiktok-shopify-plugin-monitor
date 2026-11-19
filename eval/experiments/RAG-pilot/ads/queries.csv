@@ -1,0 +1,6 @@
+qid,category,reviews,question,query,model,prompt_version,input_tokens,output_tokens
+Q1,M1 Pixel and catalog,4,What problems did merchants report with the TikTok Pixel and product catalogs?,TikTok Pixel setup product catalog sync troubleshooting events not firing,claude-haiku-5-5,rewrite-v1,194,28
+Q2,M2 Ad creation and performance,8,What do merchants say about ad budgets and costs when advertising on TikTok from Shopify?,"TikTok Ads budget settings, campaign budget, daily budget, lifetime budget, billing and charges, Shopify TikTok channel ad spend",claude-haiku-5-5,rewrite-v1,199,52
+Q3,M2 Ad creation and performance,8,What problems did merchants report when creating or running TikTok ad campaigns?,"TikTok Ads campaign creation setup steps, ad group settings, ad review rejection status, campaign budget and billing errors",claude-haiku-5-5,rewrite-v1,193,43
+Q4,A1 Account connection and login,35,What problems did merchants report when connecting their TikTok account to their Shopify store?,TikTok channel Shopify connect account authorization error sync setup steps requirements,claude-haiku-5-5,rewrite-v1,195,28
+Q5,A1 Account connection and login,35,What login problems did merchants report with their TikTok for Business accounts?,TikTok for Business account login sign-in error verification,claude-haiku-5-5,rewrite-v1,191,18
