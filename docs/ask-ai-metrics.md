@@ -5,7 +5,7 @@ Step 1.2 of `docs/ask-ai-plan.md`, built on the slices in `docs/ask-ai-slices.md
 ## How an answer is made (what can go wrong where)
 
 1. **Read the question** → conditions (month range, area, category, country, stars) and the slice (answer, compare, count, soft "why", refuse).
-2. **Gather sources** → reviews filtered by those conditions (no retrieval); help center passages retrieved for product context; counts from the database (tool use).
+2. **Gather sources** → reviews filtered by those conditions (no retrieval); help center passages retrieved for product context (replaced Nov 19, 2026: a fixed background brief in every prompt, no retrieval; see `docs/ask-ai-plan.md` 1.3b); counts from the database (tool use).
 3. **Write the answer** → English, cites reviews only.
 
 Each step gets its own metric, so a bad answer can be traced to the step that broke, the way category errors were traced to rules in the classifier.
@@ -15,7 +15,7 @@ Each step gets its own metric, so a bad answer can be traced to the step that br
 | Metric | What it checks | How scored | Proposed target |
 |---|---|---|---|
 | **Faithfulness** | Every factual claim is supported by a review it cites | AI judge (calibrated against the owner) | **≥ 95% of answers with no unsupported claim** |
-| **No help center leakage** | Nothing taken only from the help center is presented as what merchants said | AI judge, seeing the retrieved passages | **0 cases** |
+| **No help center leakage** | Nothing taken only from the help center (since Nov 19, 2026: the background brief) is presented as what merchants said | AI judge, seeing the retrieved passages (now: the brief) | **0 cases** |
 | **Citations valid** | Every cited ID is a real review that passed the filters | Code | 100% |
 | **Format** | English, within the length limit (set in 2.2), at least one citation when reviews are used | Code | 100% |
 | **Cost and speed** | Cost per answer, seconds per answer | Logged | Recorded only (answers are made offline) |

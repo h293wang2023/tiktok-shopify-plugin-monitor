@@ -19,3 +19,14 @@ Fix:
 
 The sheet `eval/rag_pilot_relevance_ads.xlsx` was rebuilt on the new passages (38 to mark; same questions and queries,
 no new API calls).
+
+## Stopped (owner, Nov 19, 2026)
+
+The owner read the rebuilt passages and judged that passage retrieval can't work for this use, so the sheet was never
+marked. Reason: the help center was meant as background knowledge that every answer needs, so the model reads reviews
+with product context. Retrieval only finds a passage when the question shares its words ("what did merchants complain
+about most?" retrieves nothing useful), and the raw pages are long, partly dated and written for merchants doing setup.
+Replacement: a short background brief written from the owner's product knowledge and the category rules, checked against
+the help pages, put into every prompt, and tested with vs without on about 10 questions (`docs/ask-ai-plan.md` 1.3b).
+Code (`src/help_chunks.py`, `src/rag_pilot.py`) and tables (`help_chunks`, `help_pages`) are kept as the record.
+Lesson: decide first whether the knowledge is needed by every question (put it in the prompt) or by a few (retrieve it).
