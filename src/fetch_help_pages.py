@@ -9,6 +9,11 @@ Why a browser: a plain download misses text the pages build with JavaScript
 (setup steps behind "Path 1 / Path 2" choices, FAQ answers), e.g. the Seller
 University FAQ came back with 9,954 characters by download vs 23,364 in a browser.
 
+Headings are kept as Markdown marks ("## Title", one # per level) and list items as "- ",
+so `src/help_chunks.py` can cut passages at section borders (first version, Nov 19, 2026,
+kept only plain lines and passages were cut mid-section; old table kept as `help_pages_v1`).
+Buttons, forms and similar controls are removed before the text is read.
+
 Pages whose article text equals a page already stored (a redirect) are kept as a row with
 `duplicate_of` set and no text, so the same article is not indexed twice.
 
@@ -87,14 +92,28 @@ def clean(text):
     return "\n".join(out)
 
 
+# Runs in the page before reading the text: marks headings and list items, removes controls.
+MARK_JS = """(sel) => {
+  const el = document.querySelector(sel) || document.body;
+  el.querySelectorAll('script,style,svg,iframe,form,button,input,select,nav').forEach(n => n.remove());
+  el.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h => {
+    const level = Number(h.tagName[1]);
+    h.prepend(document.createTextNode('#'.repeat(level) + ' '));
+  });
+  el.querySelectorAll('li').forEach(li => li.prepend(document.createTextNode('- ')));
+}"""
+
+
 def fetch(page, url):
     page.goto(url, wait_until="domcontentloaded", timeout=60000)
     page.wait_for_selector("h1", timeout=30000)
     page.wait_for_timeout(2000)  # let late scripts fill in the article
     sel = selector_for(page.url)
-    el = page.query_selector(sel) or page.query_selector("body")
     h1 = page.query_selector("h1")
-    return page.url, (h1.inner_text().strip() if h1 else ""), clean(el.inner_text())
+    title = h1.inner_text().strip() if h1 else ""
+    page.evaluate(MARK_JS, sel)
+    el = page.query_selector(sel) or page.query_selector("body")
+    return page.url, title, clean(el.inner_text())
 
 
 def report(con):

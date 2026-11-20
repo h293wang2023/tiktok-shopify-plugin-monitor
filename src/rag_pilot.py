@@ -140,6 +140,7 @@ def sheet():
         "  Partly - on the right topic but too general, or only one sentence of it helps",
         "  No     - wrong topic",
         "",
+        "Each passage starts with where it sits on its page: 'Page › Section › Subsection'.",
         "You don't need to read every passage to the end: judge whether its topic fits the question.",
         "Sheet 'Questions' shows the 5 pilot questions; mark whether each is OK as a pilot question.",
     ]
