@@ -23,7 +23,7 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 |---|---|---|---|---|---|
 | 0.1 | Create an Opik Cloud account; put the key in `.env` as `OPIK_API_KEY` | Owner | 15 min | — | ✅ Nov 25, 2026 |
 | 0.2 | Install `opik`, check Python 3.14 support; upload one past experiment (test set v2 + C2d, store names masked) as a pilot | Claude | ~1 h | 0.1 | ✅ Nov 25, 2026: opik 2.3.4 works on Python 3.14; `src/opik_pilot.py` uploaded dataset `classification-test-v2` (201 reviews, no store names) and experiment `C2d-test-v2` (saved results, no model called) to project `classification`; Opik totals match the official figures (recall 82/88, precision 99%, category match 74/81). Pilot shortcut: the saved C2d outputs sit in the dataset items as `_c2d_*` fields; Ask AI datasets will hold only questions and keys |
-| 0.3 | Owner looks at the pilot in Opik; decide whether to upload other past experiments | Owner | 20 min | 0.2 | ⬜ |
+| 0.3 | Owner looks at the pilot in Opik; decide whether to upload other past experiments | Owner | 20 min | 0.2 | 🔄 Owner chose to upload all past experiments (Nov 25, 2026); done except the clean re-upload of test v2 |
 
 ## Phase 1: define the problem
 
