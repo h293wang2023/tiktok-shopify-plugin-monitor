@@ -42,7 +42,7 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 | 2.1 | **Evaluation rubric** draft: what a good answer is per slice (sources, faithfulness, citations, refusal, format, tone) | Claude drafts, owner decides | 1 h owner | 1.2 | ⬜ |
 | 2.2 | **Answer format spec:** length, citation style, answer language, "no data" and "not found" wording | Claude drafts, owner approves | 30 min owner | 2.1 | ⬜ |
 | 2.3 | **Golden questions:** happy path, edge cases, red flags (store identification, injected instructions inside reviews or articles, off-topic, out of range); each with expected sources, must-mention points, and whether to refuse; split into dev and test | Claude drafts, owner reviews | 2–3 h owner | 2.1, 1.3 | ⬜ |
-| 2.4 | Decide who drafts reference answers: owner, or Opus after a new calibration (the Opus rule was only calibrated for classification) | Owner | 15 min | 2.3 | ⬜ |
+| 2.4 | Decide who drafts reference answers: owner, or Opus after a new calibration (the Opus rule was only calibrated for classification) | Owner | 15 min | 2.3 | ✅ Nov 25, 2026: Opus drafts the keys (conditions, counts, refusals and single-category reviews come from the question and the database); owner reviews every dev key in a dropdown sheet, and that agreement is the calibration; above a bar set before the review, owner only spot-checks the test keys, otherwise reviews them all. Size proposed ~80 (dev ~30 incl. the 12 A/B questions, test ~50), final in 2.3 |
 | 2.5 | Revise the rubric after writing the questions; upload the golden set to Opik | Claude | 30 min | 2.3, 0.2 | ⬜ |
 
 ## Phase 3: build and compare
