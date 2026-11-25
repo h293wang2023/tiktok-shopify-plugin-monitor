@@ -57,6 +57,10 @@ QUESTIONS = [
     (7, "Why aren't merchants' products showing on TikTok?", "why (trap)"),
     (8, "How do I set up the TikTok Pixel?", "how-to (trap)"),
     (9, "What problems do merchants report with orders and shipping?", "control"),
+    # Added by the owner, Nov 24, 2026, answered with ask-v2, A and B.
+    (10, "In the last three months, which problems appeared that hadn't appeared before?", "compare over time"),
+    (11, "In the last three months, which problems are increasing?", "compare over time"),
+    (12, "How do I sync my catalog to TikTok Shop?", "how-to"),
 ]
 
 RULES = """You answer questions from a product manager about merchant reviews of the TikTok app on the Shopify App Store. The reviews are in the user message. Today the data covers November 2025 to October 2026.
