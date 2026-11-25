@@ -90,6 +90,14 @@ Background on the product follows. Use it only to read the reviews correctly. Ne
 </background>"""
 
 
+# ask-v2 (owner, Nov 24, 2026, after reading ASK-V1): the role statement is an exact sentence.
+ROLE_SENTENCE = ("I'm the AI assistant for this review dashboard. I only answer questions from "
+                 "merchant reviews, so I can't give setup steps.")
+RULES_V2 = RULES_V1.replace(
+    "first say plainly that you are the assistant for this review dashboard and only answer from merchant reviews, so you can't give steps.",
+    f'first say exactly: "{ROLE_SENTENCE}" (for a question that isn\'t about setup, end it with "so I can\'t answer that" instead).')
+assert RULES_V2 != RULES_V1
+
 HELP_INTRO = """
 Official help pages you may suggest (owner-approved, Nov 19, 2026):
 <help_pages>
@@ -110,7 +118,8 @@ def system_prompt(arm: str, version: str = PROMPT_VERSION) -> str:
     if version == "ask-v0":
         rules = RULES
     else:
-        rules = RULES_V1 + "\n" + HELP_INTRO.format(pages=help_pages())
+        base = RULES_V1 if version == "ask-v1" else RULES_V2
+        rules = base + "\n" + HELP_INTRO.format(pages=help_pages())
     if arm == "A":
         return rules
     return rules + "\n" + BRIEF_INTRO.format(brief=BRIEF_PATH.read_text().strip())
@@ -155,7 +164,8 @@ def short_hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
-def run(version: str = PROMPT_VERSION, arms: str = "AB"):
+def run(version: str = PROMPT_VERSION, arms: str = "AB", questions: str | None = None):
+    wanted = {int(q) for q in questions.split(",")} if questions else None
     out_dir = OUT_DIR if version == "ask-v0" else OUT_DIR.parent / version.upper()
     out_dir.mkdir(parents=True, exist_ok=True)
     answers_path = out_dir / "answers.jsonl"
@@ -178,6 +188,8 @@ def run(version: str = PROMPT_VERSION, arms: str = "AB"):
     cost = 0.0
     with answers_path.open("a") as f:
         for q, question, kind in QUESTIONS:
+            if wanted and q not in wanted:
+                continue
             message = user_message(reviews, question)
             for arm in arms:
                 system = system_prompt(arm, version)
@@ -261,7 +273,8 @@ def sheet():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("step", choices=["run", "sheet"])
-    parser.add_argument("--version", default=PROMPT_VERSION, choices=["ask-v0", "ask-v1"])
+    parser.add_argument("--version", default=PROMPT_VERSION, choices=["ask-v0", "ask-v1", "ask-v2"])
+    parser.add_argument("--questions", help="comma-separated question numbers (default: all)")
     parser.add_argument("--arms", default="AB", help="A = no brief, B = brief")
     args = parser.parse_args()
-    run(args.version, args.arms) if args.step == "run" else sheet()
+    run(args.version, args.arms, args.questions) if args.step == "run" else sheet()
