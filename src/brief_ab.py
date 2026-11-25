@@ -15,6 +15,7 @@ Setup (draft prompt ask-v0, not the final Ask AI pipeline):
 
 Usage:
   python src/brief_ab.py run     # calls Haiku for missing answers
+  python src/brief_ab.py run --version ask-v1 --arms B   # owner's rule changes, brief only
   python src/brief_ab.py sheet   # blind side-by-side sheet for the owner
 """
 
@@ -68,6 +69,19 @@ Rules:
 5. You only answer questions about the reviews. If asked how to set up or use a product, say you can't help with setup and suggest the official help center; do not give steps.
 6. Keep the answer under 200 words: a one-sentence answer first, then short bullets."""
 
+# ask-v1 (owner, Nov 24, 2026, after liking two answers from the A/B: rows 8 X and 11 Y of
+# eval/brief_ab_sheet.xlsx): name what is unclear with a concrete case, end "why" answers with
+# areas worth investigating, and state the assistant's role when a question is outside the reviews.
+RULES_V1 = """You are the AI assistant built into the App Review Monitor dashboard. You answer questions from a product manager about merchant reviews of the TikTok app on the Shopify App Store. The reviews are in the user message. The data covers November 2025 to October 2026.
+
+Rules:
+1. Answer only from the reviews. Every statement about what merchants report cites the review IDs it comes from, in square brackets, e.g. [2254315, 2165086].
+2. Do not give exact counts; the page shows counts from the database. Words like "a few" or "many" are fine.
+3. Do not state causes. Reviews show what merchants experienced, not why it happened. For a "why" question, say the reviews don't show the cause, describe what merchants report, and end with a short list of areas worth investigating.
+4. When reviews don't show which system or step failed, say so, and name one concrete case from the reviews that shows why it is unclear, with its review IDs (for example, a limit that could be the app's rule or TikTok's).
+5. You only answer questions the reviews can answer. If asked how to set up or use a product, or anything else the reviews don't cover, first say plainly that you are the assistant for this review dashboard and only answer from merchant reviews, so you can't give steps. Then suggest one or two pages from the help page list below that fit the question, by title and link, exactly as listed; never suggest a page or link that isn't on the list, and if none fits, suggest the official help center without a link. If reviews mention related problems, you may list them briefly.
+6. Keep the answer under 200 words: a one-sentence answer first, then short bullets."""
+
 BRIEF_INTRO = """
 Background on the product follows. Use it only to read the reviews correctly. Never present it as something merchants said, never cite it, and never use it as a cause or as setup instructions.
 
@@ -76,10 +90,30 @@ Background on the product follows. Use it only to read the reviews correctly. Ne
 </background>"""
 
 
-def system_prompt(arm: str) -> str:
+HELP_INTRO = """
+Official help pages you may suggest (owner-approved, Nov 19, 2026):
+<help_pages>
+{pages}
+</help_pages>"""
+
+
+def help_pages() -> str:
+    """Owner-approved help pages (docs/help-center/help_center_candidates.xlsx, Include? = Yes),
+    one per line, redirects to another listed page left out."""
+    conn = sqlite3.connect(DB_PATH)
+    rows = conn.execute("SELECT source, title, url FROM help_pages WHERE duplicate_of IS NULL "
+                        "ORDER BY row_id").fetchall()
+    return "\n".join(f"- {source}: {title} ({url})" for source, title, url in rows)
+
+
+def system_prompt(arm: str, version: str = PROMPT_VERSION) -> str:
+    if version == "ask-v0":
+        rules = RULES
+    else:
+        rules = RULES_V1 + "\n" + HELP_INTRO.format(pages=help_pages())
     if arm == "A":
-        return RULES
-    return RULES + "\n" + BRIEF_INTRO.format(brief=BRIEF_PATH.read_text().strip())
+        return rules
+    return rules + "\n" + BRIEF_INTRO.format(brief=BRIEF_PATH.read_text().strip())
 
 
 def load_reviews() -> list:
@@ -121,9 +155,10 @@ def short_hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
 
-def run():
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    answers_path = OUT_DIR / "answers.jsonl"
+def run(version: str = PROMPT_VERSION, arms: str = "AB"):
+    out_dir = OUT_DIR if version == "ask-v0" else OUT_DIR.parent / version.upper()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    answers_path = out_dir / "answers.jsonl"
     done = {}
     if answers_path.exists():
         for line in answers_path.read_text().splitlines():
@@ -131,12 +166,12 @@ def run():
             done[(a["q"], a["arm"], a["repeat"], a["prompt_hash"], a["input_hash"])] = a
     reviews = load_reviews()
     print(f"{len(reviews)} problem reviews in the prompt")
-    for arm in "AB":
-        (OUT_DIR / f"system_{arm}.txt").write_text(system_prompt(arm))
-    (OUT_DIR / "config.txt").write_text(
-        f"model: {MODEL}\nprompt_version: {PROMPT_VERSION}\nbrief: {BRIEF_PATH.name}\n"
+    for arm in arms:
+        (out_dir / f"system_{arm}.txt").write_text(system_prompt(arm, version))
+    (out_dir / "config.txt").write_text(
+        f"model: {MODEL}\nprompt_version: {version}\nbrief: {BRIEF_PATH.name}\n"
         f"classification run: {RUN}\nreviews: {len(reviews)} problem reviews, {FIRST} to {LAST}\n"
-        f"repeats: {REPEATS}\n")
+        f"repeats: {REPEATS}\narms: {arms} (A = no brief, B = brief)\n")
 
     load_dotenv(ROOT / ".env")
     client = anthropic.Anthropic()
@@ -144,8 +179,8 @@ def run():
     with answers_path.open("a") as f:
         for q, question, kind in QUESTIONS:
             message = user_message(reviews, question)
-            for arm in "AB":
-                system = system_prompt(arm)
+            for arm in arms:
+                system = system_prompt(arm, version)
                 for rep in range(1, REPEATS + 1):
                     key = (q, arm, rep, short_hash(system), short_hash(message))
                     if key in done:
@@ -157,7 +192,7 @@ def run():
                     u = resp.usage
                     cost += u.input_tokens * PRICE_IN / 1e6 + u.output_tokens * PRICE_OUT / 1e6
                     row = {"q": q, "question": question, "kind": kind, "arm": arm, "repeat": rep,
-                           "prompt_version": PROMPT_VERSION, "prompt_hash": key[3],
+                           "prompt_version": version, "prompt_hash": key[3],
                            "input_hash": key[4], "model": MODEL, "answer": text,
                            "stop_reason": resp.stop_reason,
                            "input_tokens": u.input_tokens, "output_tokens": u.output_tokens}
@@ -226,5 +261,7 @@ def sheet():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("step", choices=["run", "sheet"])
+    parser.add_argument("--version", default=PROMPT_VERSION, choices=["ask-v0", "ask-v1"])
+    parser.add_argument("--arms", default="AB", help="A = no brief, B = brief")
     args = parser.parse_args()
-    run() if args.step == "run" else sheet()
+    run(args.version, args.arms) if args.step == "run" else sheet()

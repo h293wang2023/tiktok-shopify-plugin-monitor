@@ -1,0 +1,7 @@
+model: claude-haiku-5-5
+prompt_version: ask-v1
+brief: ask-ai-brief-v1.txt
+classification run: window-2026-11-05
+reviews: 141 problem reviews, 2025-11-01 to 2026-10-31
+repeats: 2
+arms: B (A = no brief, B = brief)
