@@ -1,5 +1,9 @@
 """Opik pilot: upload test set v2 and the C2d classifier's saved results as an Opik experiment.
 
+Superseded (Nov 25, 2026): the pilot kept C2d outputs inside the dataset items; it was deleted
+from Opik and re-uploaded cleanly by src/opik_upload.py. Kept for category_match(), which
+opik_upload.py imports. Don't run main() again.
+
 Purpose (docs/ask-ai-plan.md step 0.2): see how a past experiment looks in Opik before Ask AI
 experiments are logged there. No model is called: the "task" returns the C2d results already
 saved in data/reviews.db, and the metrics apply the same scoring rules as src/score.py
