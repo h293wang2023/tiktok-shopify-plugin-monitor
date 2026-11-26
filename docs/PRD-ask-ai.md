@@ -103,7 +103,7 @@ Opus drafts the answer keys and I manual check them:
 | Quality metric |  Example | Bar to pass | Measured on |
 | --- | --- | --- | --- |
 | Conditions read correctly (months, area, category, country, stars, type) | "What did merchants in Germany report in October 2026?" → country = Germany, month = October 2026. Reading "Europe" as Germany only would fail. | ≥ 95% | All golden questions, code |
-| Must-mention points covered | "Product sync problems in October 2026?" must mention: not all products uploaded, duplicates after relinking, mapping called complicated. An answer naming two of the three covers 67%. | ≥ 80% | Questions about reviews, AI judge |
+| Must-mention points covered | "Product sync problems in October 2026?" must mention: not all products uploaded, duplicates after relinking, mapping called complicated. An answer naming two of the three covers 67% for that question; the score pools all points across questions. | ≥ 80% | Questions about reviews, AI judge |
 | Reads in context: no misread system on trap questions | A review says "can't verify my business" without naming a system. Pass: the answer says it could be shop or advertiser verification. Fail: it calls it Seller Center verification. | ≥ 90% | Trap questions, AI judge |
 | No stated cause; points somewhere useful | "Why do merchants fail verification?" Pass: the reviews don't show why; merchants report rejected documents [IDs]; worth investigating: document rules. Fail: "because their documents don't match." | 100%; ≥ 90% | "Why" questions, AI judge |
 | Count right, counted by the tool | "How many negative reviews in October 2026?" Pass: 5, returned by the database tool. Fail: a number the model counted itself, even if it is right. | 100% | Count questions, code and trace |

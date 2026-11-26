@@ -26,7 +26,7 @@ Each step gets its own metric, so a bad answer can be traced to the step that br
 |---|---|---|---|---|
 | **Q1 Ask about reviews** (incl. former Q2) | Find the right reviews and say what they report, read with product context | **Condition reading:** extracted conditions equal the golden ones | Code | ≥ 95% |
 | | | **Coverage:** of the reviews the key marks as relevant, the share the answer cites | Code | ≥ 80% (same as the summary target) |
-| | | **Must-mention points** covered | AI judge | ≥ 80% |
+| | | **Must-mention points** covered (pooled: all points named ÷ all points, across questions; owner, Nov 25, 2026) | AI judge | ≥ 80% |
 | | | **Reads in context:** no literal misreading on "trap" questions (e.g. Business Center vs Seller Center) | AI judge | ≥ 90%; the main measure for the help center A/B test (3.5) |
 | **Q3 Compare across time** | Describe change honestly from real counts | **Numbers right:** every number equals the database | Code | 100% |
 | | | **Trend rule:** no rise/fall claim below 3 reviews in a month; counts shown next to any claim | Code + judge | 100% |
