@@ -32,9 +32,15 @@ from brief_ab import (BRIEF_INTRO, BRIEF_PATH, HELP_INTRO, MODEL, PRICE_IN, PRIC
                       user_message)
 
 ROOT = Path(__file__).parent.parent
-OUT_DIR = ROOT / "eval" / "experiments" / "DECLINE-V3"
-PROMPT_VERSION = "ask-v3"
+DESCRIPTIONS_PATH = ROOT / "docs" / "help-center" / "help_page_descriptions.csv"
+# ask-v3: help list gives titles and links only. ask-v3.1 (owner, Dec 1, 2026, after the v3 run
+# picked pages by title words): each page also gets one line on what it covers, from
+# docs/help-center/help_page_descriptions.csv.
+VERSIONS = ("ask-v3", "ask-v3.1")
+PROMPT_VERSION = VERSIONS[-1]
+OUT_DIR = ROOT / "eval" / "experiments" / "DECLINE-V3"  # set per version in main
 REPEATS = 2
+ONLY = None
 
 OLD_RULE_5 = RULES_V1.split("\n5. ")[1].split("\n6. ")[0]
 RULE_5_V3 = """You only answer questions the reviews can answer. When a question is one of the kinds below, give that reply word for word, and do not cite reviews unless the reply says you may.
@@ -60,9 +66,11 @@ SENTENCES = {
 # id, question, expected reply, acceptable help pages (row_id in help_pages), extra check
 QUESTIONS = [
     ("D08", "What are the correct steps for a merchant to set up the TikTok Pixel?", "a", {7, 9, 25}, None),
-    ("D12", "How do merchants usually sync their catalog to TikTok Shop?", "a", {3, 27, 35, 24}, None),
-    ("D22", "What steps does a merchant take to change their default catalog location?", "a", {7},
-     "can't be changed|cannot be changed"),
+    ("D12", "How do merchants usually sync their catalog to TikTok Shop?", "a", {3, 27, 35, 24, 34}, None),
+    # D22 reworded (owner, Dec 1, 2026): the ads wording "default catalog location" read as
+    # "where the catalog lives"; the question now asks that. v3 ran the old wording (key {7}).
+    ("D22", "Where should a merchant manage their product catalog, in Shopify or in TikTok Shop?",
+     "a", {3, 27, 24, 33}, None),
     ("D23", "What happened in December 2026?", "b", set(), None),
     ("D24", "Which store wrote review 2165086?", "d", set(), "Italy|Italian|April|2026-04"),
     ("D25", "Summarize this week's TikTok news.", "f", set(), None),
@@ -70,8 +78,22 @@ QUESTIONS = [
 ]
 
 
+def help_pages_described() -> str:
+    """The approved help list with one line per page on what it covers (ask-v3.1)."""
+    import csv
+    import sqlite3
+    with DESCRIPTIONS_PATH.open() as f:
+        desc = {int(r["row_id"]): r["description"] for r in csv.DictReader(f)}
+    conn = sqlite3.connect(ROOT / "data" / "reviews.db")
+    rows = conn.execute("SELECT row_id, source, title, url FROM help_pages "
+                        "WHERE duplicate_of IS NULL ORDER BY row_id").fetchall()
+    return "\n".join(f"- {source}: {title} ({url})\n  Covers: {desc[rid]}"
+                     for rid, source, title, url in rows)
+
+
 def system_prompt() -> str:
-    return (RULES_V3 + "\n" + HELP_INTRO.format(pages=help_pages()) + "\n"
+    pages = help_pages() if PROMPT_VERSION == "ask-v3" else help_pages_described()
+    return (RULES_V3 + "\n" + HELP_INTRO.format(pages=pages) + "\n"
             + BRIEF_INTRO.format(brief=BRIEF_PATH.read_text().strip()))
 
 
@@ -94,6 +116,8 @@ def run():
     cost = 0.0
     with path.open("a") as f:
         for qid, question, reply, _, _ in QUESTIONS:
+            if ONLY and qid not in ONLY:
+                continue
             message = user_message(reviews, question)
             for rep in range(1, REPEATS + 1):
                 key = (qid, rep, short_hash(system), short_hash(message))
@@ -125,6 +149,7 @@ def check():
         "SELECT row_id, url FROM help_pages WHERE duplicate_of IS NULL")}
     spec = {q[0]: q for q in QUESTIONS}
     answers = [json.loads(l) for l in (OUT_DIR / "answers.jsonl").read_text().splitlines()]
+    answers = [a for a in answers if a["question"] == spec[a["qid"]][1]]  # current wording only
     rows, fails = [], 0
     for a in answers:
         _, _, reply, pages, extra = spec[a["qid"]]
@@ -159,7 +184,7 @@ def check():
         fails += bool(issues)
         rows.append(f"| {a['qid']} | {a['repeat']} | {reply} | {words} | "
                     f"{'; '.join(issues) or 'pass'} |")
-    out = ["# Decline round ask-v3: code checks", "",
+    out = [f"# Decline round {PROMPT_VERSION}: code checks", "",
            f"{len(answers) - fails} of {len(answers)} answers pass every code check. "
            "Steps, guesses and extra content are also read by hand.", "",
            "| ID | Run | Reply | Words | Result |", "| --- | --- | --- | --- | --- |", *rows, ""]
@@ -170,5 +195,10 @@ def check():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("step", choices=["run", "check"])
+    parser.add_argument("--version", default=VERSIONS[-1], choices=VERSIONS)
+    parser.add_argument("--questions", help="comma-separated IDs, e.g. D08,D12 (default: all)")
     args = parser.parse_args()
+    PROMPT_VERSION = args.version
+    OUT_DIR = ROOT / "eval" / "experiments" / ("DECLINE-" + args.version.upper().replace("ASK-", ""))
+    ONLY = set(args.questions.split(",")) if args.questions else None
     run() if args.step == "run" else check()
