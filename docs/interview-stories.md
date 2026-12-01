@@ -22,6 +22,7 @@ cases can be traced later.
 | 9 | From an "AI-looking" mockup to a design system, and keeping design decisions from getting lost | Dashboard design (PRD §5.8) | Design systems, accessibility (contrast), product judgment on UI, decision records | Nov 7, 2026 |
 | 10 | An AI design critique, and turning my taste into written standards | Dashboard design (PRD §5.8) | AI-assisted design critique, copy governance, product judgment, design standards | Nov 11, 2026 |
 | 11 | The model can only choose from what you show it | Ask AI answer prompt (Ask AI PRD) | Prompt iteration, context design (descriptions like tool descriptions), error analysis, checking keys and questions | Dec 1, 2026 |
+| 12 | Dropping RAG: decide first whether every question needs the knowledge | Ask AI sources (Ask AI PRD) | RAG judgment, chunking, retrieval evaluation, context design, honest A/B reporting | Dec 1, 2026 |
 
 ---
 
@@ -1151,6 +1152,108 @@ Get the exact reply every time, and help pages that actually fit the question.
 | Is 12 of 12 enough to call it fixed? | It's a direction, not proof: three questions, four runs each. The real check is the held-out test questions, run once when the prompt is final. | 只能说明方向，不是证明：3 道题、各 4 次。真正的检验是测试集里的同类题，提示词定稿后只跑一次。 |
 | What would you do with hundreds of pages? | A list in the prompt stops working; I'd retrieve the few most relevant pages by their descriptions and give the model only those. The descriptions would still be what makes the choice possible. | 页面多了就不能全放进提示词；我会先按说明检索出最相关的几页，只把这几页给模型。说明仍然是能选对的关键。 |
 | Why insist on exact sentences? | Code can check them on every run, they read the same to every user, and a decline worded freely tends to drift into a partial answer. | 代码每次都能检查；每个用户看到的都一样；措辞放开的话，拒绝常常会慢慢变成半个回答。 |
+
+---
+
+
+## Case 12: Dropping RAG: decide first whether every question needs the knowledge
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. The plan | Ask AI reads reviews, and reviews are often unclear about which system failed ("verification" can be TikTok Shop or the ads Business Center). To give the model product context, the plan was the standard pattern: retrieve relevant help-center passages for each question (RAG) | — |
+| 2. Sources | I chose help pages from 51 candidates (Shopify Help Center, TikTok Ads Help Center, Seller University). Pages that build their text with JavaScript needed a headless browser to fetch | 27 chosen, 25 distinct pages, ~275,000 characters (~69,000 tokens) |
+| 3. First search was off | Pages cut into passages and embedded locally. Searching with the question as asked returned the wrong passages for verification (enforcement policy instead of verification steps) | 223 passages of ~180 words |
+| 4. Pilot: two searches compared | A = the question as asked, B = the question rewritten by Haiku into help-center words. I marked the top 5 passages of each blind | Shop round: A 44%, B 40% relevant |
+| 5. The result couldn't be trusted | I don't know TikTok Shop well enough to judge Shop passages; my marks on one question's 4 enforcement-policy passages alone decided A vs B | Shop round set aside |
+| 6. Ads round, then rebuilt passages | Ads is my own domain, so a second round there. The passages were too messy to judge: cut mid-sentence, an FAQ answer without its question, headings lost. Re-cut by section, each passage starting with its page and section path | 320 passages, median 139 words |
+| 7. Stepping back | Even clean passages didn't fit the need. The context was meant as background every answer needs, such as which system "verification" can mean. Retrieval only finds a passage when the question shares its words: "What did merchants complain about most?" retrieves nothing useful | RAG dropped the same day |
+| 8. A short background brief instead | Written from my product knowledge and the category rules, checked against the help pages, every line tagged with its source; I checked every line and corrected the Pixel row. It goes into every prompt | ~860 words, 5 sections |
+| 9. Tested with vs without | 9 questions, 2 runs per version, scored blind by me; bar set before the run | 13 of 18 pairs the same; with brief better 2, without better 3; no leakage. Bar not met; brief kept by the rule set beforehand |
+
+### Where it sits in the project
+
+```
+Dashboard (done) → Ask AI: [sources: help-center RAG → background brief] → answer rules → rubric → golden questions → …
+                              ▲ this case
+```
+
+Before writing Ask AI's answer rules, I had to decide how the model gets product knowledge it can't find in reviews. This case is the decision not to use retrieval for it.
+
+### 中文版
+
+**背景（Situation）**
+Ask AI 根据商家评论回答 PM 的问题。评论经常说不清楚是哪个系统出的问题。比如 "verification" 可能是 TikTok Shop 的商家认证，也可能是广告 Business Center 的认证。所以模型需要一些产品知识，才能读懂评论。原计划用最常见的做法：每个问题从帮助中心里检索相关段落给模型，也就是 RAG。
+
+**任务（Task）**
+找到一种给模型产品背景的方式，让它读评论时不望文生义，同时不把帮助中心的内容当成商家说的话。
+
+**行动（Action）**
+1. **选资料：**从 51 个候选页面里挑出 27 个，去重后 25 个，约 275,000 字符（约 69,000 tokens）。有些页面的文字是 JavaScript 生成的，要用无头浏览器才抓得下来。
+2. **切段、做向量检索：**切成 223 段，每段约 180 词。用问题原文去检索，"认证"类问题找回来的却是"违规处罚政策"，不是认证步骤。
+3. **小规模试点，比较两种检索：**A 用问题原文，B 先让 Haiku 把问题改写成帮助中心的说法。我盲评每种方法的前 5 段：A 44% 相关，B 40%。
+4. **这个结果不可信：**我对 TikTok Shop 不够熟，判断不了这些段落相关不相关。光是我对一道题里 4 段"违规政策"的判断，就能决定 A 和 B 谁赢。所以这轮作废，换成我熟悉的广告领域再做一轮。
+5. **广告这一轮又卡住了：**段落太乱，没法判断。有的从句子中间切开，有的 FAQ 只有答案没有问题，标题也丢了。于是按章节重新切，每段开头带上"页面 › 章节"，变成 320 段，中位数 139 词。
+6. **退一步想：**就算段落干净了，RAG 也不对路。我要的是**每个问题都需要的背景**，比如"verification 可能指两个系统"。可是检索只有在问题里出现相关词时才找得到。问"商家最常抱怨什么"，什么有用的段落也检索不出来。当天就放弃了 RAG。
+7. **改成一份简短的背景说明：**根据我的产品经验和分类规则写，再拿帮助页面核对，每一行都标了来源。我逐行审过，还改正了 Pixel 那一行。最终约 860 词、5 节，每次回答都带上。
+8. **测试有和没有这份说明的区别：**9 道题，每种跑 2 次，我盲评，达标线在跑之前就定好。
+
+**结果（Result）**
+- 18 对回答里 13 对打平，有说明的好 2 次、没说明的好 3 次，两边都没有把说明内容当成商家说的话。
+- 没达到事先定的标准，但按事先定的规则保留了说明：它是模型需要的知识，效果不明显时应该去找原因，而不是删掉。
+- 可能的原因是：这 141 条问题评论里，很少出现说明要解决的那类广告混淆。等跑黄金题集时会再测一次（尚未测）。
+- 整个 RAG 试点只花了几美分 API 费用，主要成本是我的时间。
+
+**收获**
+- 用 RAG 之前先问一句：这份知识是每个问题都需要，还是只有少数问题需要？每个问题都需要的，直接放进提示词；只有少数问题需要的，才去检索。
+- 评判检索结果的人必须懂这个领域，否则测出来的分数没有意义。
+- 先看段落本身读不读得懂，再去评检索效果。
+
+**两分钟口述版（中文）**
+> "我在给评论仪表盘做问答助手。评论经常说不清楚是哪个系统出了问题，比如 'verification' 可能是 TikTok Shop 的认证，也可能是广告账户的认证，所以模型需要产品背景。我一开始用了最标准的做法：把 25 个帮助页面切成段落，每个问题去检索相关的段落。试点时，用问题原文检索只有 44% 的段落相关，改写问题后是 40%。但我很快发现这个分数不可信：我对 TikTok Shop 不够熟，光是我对一道题的判断就能决定哪种方法赢。换到我熟悉的广告领域，又发现段落切得太乱，读都读不懂。重新按章节切好以后，我退了一步想：我要的其实是每个问题都需要的背景，比如这个词可能指两个系统。可是检索只有在问题里出现相关词时才找得到；问'商家最常抱怨什么'，它什么也检索不出来。所以我放弃了 RAG，改成一份大约 860 词的背景说明，每一行都标了来源，我逐行审过，每次回答都带上。之后做了有和没有说明的盲测，18 对里 13 对打平，没达到我定的标准。但我事先定过规则：这是模型需要的知识，效果不明显就去找原因，所以保留了。最大的收获是：用 RAG 之前，先问这份知识是不是每个问题都需要。"
+
+### English version
+
+**Situation**
+Ask AI answers a PM's questions from merchant reviews. Reviews are often unclear about which system failed: "verification" can mean TikTok Shop's seller verification or the ads Business Center's. So the model needs some product knowledge to read reviews correctly. The plan was the standard pattern: for each question, retrieve the relevant help-center passages (RAG).
+
+**Task**
+Give the model product context so it doesn't read reviews too literally, without it passing help-center content off as something merchants said.
+
+**Action**
+1. **Sources:** I chose 27 help pages from 51 candidates, 25 after duplicates: about 275,000 characters (~69,000 tokens). Some pages build their text with JavaScript and needed a headless browser to fetch.
+2. **Passages and embeddings:** 223 passages of about 180 words. Searching with the question as asked returned the enforcement policy for a verification question, not the verification steps.
+3. **A small pilot comparing two searches:** A used the question as asked; B had Haiku rewrite it into help-center words first. I marked the top 5 passages of each blind: A 44% relevant, B 40%.
+4. **The result couldn't be trusted:** I don't know TikTok Shop well enough to judge those passages, and my marks on one question's four enforcement-policy passages alone decided A vs B. I set that round aside and ran one on ads, my own domain.
+5. **The ads round stalled too:** the passages were too messy to judge: cut mid-sentence, FAQ answers without their questions, headings lost. I re-cut them by section, each starting with "Page › Section": 320 passages, median 139 words.
+6. **Stepping back:** even clean passages didn't fit the need. What I wanted was background **every** answer needs, such as "verification can mean two systems". Retrieval only finds a passage when the question shares its words; "What did merchants complain about most?" retrieves nothing useful. I dropped RAG the same day.
+7. **A short background brief instead:** written from my product knowledge and the category rules, checked against the help pages, every line tagged with its source. I checked every line and corrected the Pixel row. About 860 words in 5 sections, in every prompt.
+8. **Tested with vs without the brief:** 9 questions, 2 runs each, scored blind by me, with the bar set before the run.
+
+**Result**
+- 13 of 18 pairs were the same; with the brief better 2, without better 3; neither passed brief content off as merchant reports.
+- The bar wasn't met, but I kept the brief under the rule I'd set beforehand: it's knowledge the model needs, so a flat result means finding out why, not deleting it.
+- Likely reason: the 141 problem reviews rarely contain the ads-side confusions the brief resolves. It will be tested again on the golden question set (not yet measured).
+- The whole RAG pilot cost a few cents in API calls; the main cost was my time.
+
+**What I learned**
+- Before reaching for RAG, ask whether every question needs the knowledge or only a few. If every question needs it, put it in the prompt; retrieve only what a few questions need.
+- Whoever judges retrieval relevance needs domain knowledge of the source, or the score means nothing.
+- Check that the passages are readable before judging retrieval.
+
+**2-minute spoken version**
+> "I'm building a question-answering assistant on top of a review dashboard. Reviews are often unclear about which system failed; 'verification' can mean TikTok Shop or the ads account. So the model needs product background. I started with the standard approach: cut 25 help pages into passages and retrieve the relevant ones for each question. In the pilot, searching with the question as asked found 44% relevant passages, and rewriting the question first found 40%. But I soon saw I couldn't trust that: I don't know TikTok Shop well enough, and my judgment on a single question decided which method won. On ads, my own domain, the passages were too messy to even read. After re-cutting them by section, I stepped back: what I needed was background that every question needs, like 'this word can mean two systems'. Retrieval only finds what a question names; ask 'what did merchants complain about most?' and it returns nothing useful. So I dropped RAG and wrote an 860-word background brief instead, every line tagged with its source and checked by me, included in every prompt. In a blind test with and without it, 13 of 18 pairs were the same, below the bar I'd set. But my rule set beforehand was that this is knowledge the model needs, so I kept it and looked for the reason. The main lesson: before using RAG, ask whether every question needs the knowledge."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| Why not put all the help pages in the prompt? | About 69,000 tokens on every answer, much of it dated or written for merchants doing setup, and the model could copy setup steps, which Ask AI must not give. The brief holds only what's needed to read reviews. | 每次回答都要多带约 69,000 tokens，内容有些过期，而且是写给正在设置的商家看的；模型还可能照抄设置步骤，而 Ask AI 规定不给步骤。背景说明只放读评论需要的那部分。 |
+| Isn't dropping RAG after a small pilot hasty? | The decision didn't rest on the pilot score. It rested on what the knowledge is for: background every answer needs. Retrieval can't supply that, however good it is. | 放弃 RAG 不是因为试点分数，而是因为这份知识的用途：每个回答都需要的背景。检索做得再好也提供不了。 |
+| Why keep the brief if the A/B didn't show a gain? | I set the rule before the run: it's knowledge the model needs, so a flat result means finding out why. The likely reason is that the test reviews rarely contain the confusions it resolves; it will be re-tested on the golden set. Being honest that it hasn't shown a gain yet matters more than a clean story. | 跑之前就定了规则：这是模型需要的知识，效果不明显就去找原因。可能的原因是测试评论里很少有它要解决的混淆，之后会在黄金题集上再测。诚实说明"还没看到提升"，比讲一个漂亮的故事更重要。 |
+| When would you use RAG? | When only some questions need the knowledge and the source is too large for the prompt, for example hundreds of help pages for how-to questions. Even then I'd retrieve by page descriptions, not raw passages. | 只有部分问题需要、而且资料大到放不进提示词时用。比如几百个帮助页面回答操作类问题。即使那样，我也会按页面说明检索，而不是检索原始段落。 |
+| How do you keep the brief from leaking into answers? | The prompt says it's background only, never something merchants said, never a cause, never setup steps; the rubric has a check for it, and the A/B found no leakage in 36 answers. | 提示词写明它只是背景，不能说成商家说的，不能当成原因，也不能当设置步骤；评分标准里有专门一项检查；A/B 的 36 个回答里没有发现泄漏。 |
 
 ---
 
