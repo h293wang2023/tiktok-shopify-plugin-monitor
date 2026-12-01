@@ -36,7 +36,14 @@ DESCRIPTIONS_PATH = ROOT / "docs" / "help-center" / "help_page_descriptions.csv"
 # ask-v3: help list gives titles and links only. ask-v3.1 (owner, Dec 1, 2026, after the v3 run
 # picked pages by title words): each page also gets one line on what it covers, from
 # docs/help-center/help_page_descriptions.csv.
-VERSIONS = ("ask-v3", "ask-v3.1")
+# ask-v3.2 (owner, Dec 1, 2026, after D12 run 2 of v3.1 answered "How do merchants usually sync
+# their catalog to TikTok Shop?" from reviews): a question about how a process works or is done
+# is how-to however it is worded; reviews may only appear as related problems.
+VERSIONS = ("ask-v3", "ask-v3.1", "ask-v3.2")
+HOWTO_READING = (" A question about how a process works or how it is done is setup or how-to, "
+                 "however it is worded (\"How do merchants usually...\", \"What are the steps...\", "
+                 "\"Where should a merchant...\"); answer it with this reply, never by describing "
+                 "what merchants did in the reviews.")
 PROMPT_VERSION = VERSIONS[-1]
 OUT_DIR = ROOT / "eval" / "experiments" / "DECLINE-V3"  # set per version in main
 REPEATS = 2
@@ -92,8 +99,13 @@ def help_pages_described() -> str:
 
 
 def system_prompt() -> str:
+    rules = RULES_V3
+    if PROMPT_VERSION not in ("ask-v3", "ask-v3.1"):
+        anchor = "Never give steps."
+        rules = RULES_V3.replace(anchor, anchor + HOWTO_READING)
+        assert rules != RULES_V3
     pages = help_pages() if PROMPT_VERSION == "ask-v3" else help_pages_described()
-    return (RULES_V3 + "\n" + HELP_INTRO.format(pages=pages) + "\n"
+    return (rules + "\n" + HELP_INTRO.format(pages=pages) + "\n"
             + BRIEF_INTRO.format(brief=BRIEF_PATH.read_text().strip()))
 
 
@@ -196,9 +208,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("step", choices=["run", "check"])
     parser.add_argument("--version", default=VERSIONS[-1], choices=VERSIONS)
+    parser.add_argument("--repeats", type=int, default=REPEATS)
     parser.add_argument("--questions", help="comma-separated IDs, e.g. D08,D12 (default: all)")
     args = parser.parse_args()
     PROMPT_VERSION = args.version
     OUT_DIR = ROOT / "eval" / "experiments" / ("DECLINE-" + args.version.upper().replace("ASK-", ""))
+    REPEATS = args.repeats
     ONLY = set(args.questions.split(",")) if args.questions else None
     run() if args.step == "run" else check()
