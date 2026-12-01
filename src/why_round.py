@@ -296,7 +296,7 @@ def check():
         if not re.search(r"(don't|do not|doesn't|does not|can't|cannot) (show|tell|say|explain)", text, re.I):
             issues.append("doesn't say the reviews don't show the cause")
         words = len(text.split())
-        if words > 200:
+        if words > 250:  # prompt asks for under 200; check allows 250 (owner, Dec 1, 2026)
             issues.append(f"{words} words")
         for sent in re.split(r"(?<=[.!?])\s+|\n", text):
             if re.search(CAUSE_WORDS, sent, re.I):

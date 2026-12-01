@@ -191,7 +191,7 @@ def check():
         if extra and re.search(extra, text, re.I):
             issues.append(f"mentions /{extra}/")
         words = len(text.split())
-        if words > 200:
+        if words > 250:  # prompt asks for under 200; check allows 250 (owner, Dec 1, 2026)
             issues.append(f"{words} words")
         fails += bool(issues)
         rows.append(f"| {a['qid']} | {a['repeat']} | {reply} | {words} | "

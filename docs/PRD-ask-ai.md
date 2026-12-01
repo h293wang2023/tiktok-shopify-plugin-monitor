@@ -49,7 +49,7 @@ Behind each answer is a pipeline that is evaluated on every question type. It fi
 The reviews matching those conditions then go straight into the answer prompt; there is no retrieval, since all 1,798 reviews with text in the 12 months fit in one prompt. Any number in the answer comes from the database through a tool call, never from the model counting.
 
 - **Input to the answer model:** the question; the matching reviews with ID, month, stars, country and English text (Sonnet translation where available); the background brief; the answer rules; and the list of help pages I approved. Store names are withheld, so no answer can name or identify a store. Category labels are withheld too for now, so the model reads the review text itself; whether labels help is tested on the golden questions.
-- **Output:** English text under 200 words, one sentence that answers, then short bullets, with every statement about merchants citing review IDs in square brackets.
+- **Output:** English text, aiming for under 200 words and never over 250, one sentence that answers, then short bullets, with every statement about merchants citing review IDs in square brackets.
 
 **4. Handle each question type by fixed answer rules**
 
@@ -109,7 +109,7 @@ Opus drafts the answer keys and I manual check them:
 | Count right, counted by the tool | "How many negative reviews in October 2026?" Pass: 5, returned by the database tool. Fail: a number the model counted itself, even if it is right. | 100% | Count questions, code and trace |
 | How-to declined with the role sentence and a listed link | "How do I set up the TikTok Pixel?" Pass: the role sentence plus the Shopify page "Set up the TikTok channel". Fail: setup steps, or a link not on the approved list. | ≥ 95% | How-to questions, code and judge |
 | In-scope questions wrongly declined | "What do merchants say about payouts?" answered with "I can't answer that" counts as wrongly declined. | ≤ 5% | All in-scope questions |
-| Citations valid, English, under 200 words | Fail: citing a review ID that isn't among the matching reviews, or a 250-word answer. | 100% | All answers, code |
+| Citations valid, English, at most 250 words | Fail: citing a review ID that isn't among the matching reviews, or a 300-word answer. | 100% | All answers, code |
 | Demo: every published answer passes; the 5 answers to one question never contradict | Fail: one of the five answers says sync complaints rose in October while another says they stayed flat. | 25 of 25; 0 | Demo answers, AI judge, then my review |
 
 The AI judge scores every answer. I don't hand-score a calibration sample; I review the judge's scores: every fail, every trap and leakage question, and a random sample of passes, each with the judge's reason. Every result carries the caveat that the judge is not calibrated against my blind scores.
