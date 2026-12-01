@@ -21,6 +21,7 @@ cases can be traced later.
 | 8 | A prompt fix that made things worse, and keeping only the parts that worked | Summary prompt (PRD §5.6) | Prompt iteration, regression checks, reading full output, rolling back | Nov 7, 2026 |
 | 9 | From an "AI-looking" mockup to a design system, and keeping design decisions from getting lost | Dashboard design (PRD §5.8) | Design systems, accessibility (contrast), product judgment on UI, decision records | Nov 7, 2026 |
 | 10 | An AI design critique, and turning my taste into written standards | Dashboard design (PRD §5.8) | AI-assisted design critique, copy governance, product judgment, design standards | Nov 11, 2026 |
+| 11 | The model can only choose from what you show it | Ask AI answer prompt (Ask AI PRD) | Prompt iteration, context design (descriptions like tool descriptions), error analysis, checking keys and questions | Dec 1, 2026 |
 
 ---
 
@@ -1050,6 +1051,109 @@ Before development, check the design and copy with fresh eyes, and make my judgm
 | How would this work in a team? | The standard becomes the checklist for design reviews and the brief for any reviewer, human or AI; findings are ranked by severity with the rule they break, and the owner records accept, reject or defer. | 标准就是设计评审的检查清单，也是给任何评审（人或 AI）的说明；发现按严重程度排序并注明违反哪条规则，负责人记录接受、拒绝还是暂缓。 |
 
 ---
+
+## Case 11: The model can only choose from what you show it
+
+### What happened (timeline)
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. Test the fixed replies first | Ask AI has 10 question types. For 5 of them (how-to, outside the data, identify a store, off-topic, praise) the right answer is a fixed reply, so they could be tested before the answer keys for the reading questions were written | 7 dev questions; the 9 test questions of these types held back |
+| 2. ask-v3 | The answer prompt's one general "I can't answer that" rule split into six fixed replies. How-to: a fixed role sentence, no steps, then 1–2 pages from my approved list of 28 help pages | Haiku, 2 runs per question, 14 answers, $0.032 |
+| 3. Building the how-to key turned up a bad key | For each how-to question I listed which help pages count as correct. Checking the fetched page text showed the page the golden set had for "set up the TikTok Pixel" never mentions the Pixel | Key changed before the run |
+| 4. Result | The five fixed replies were exact every time. How-to: role sentence and no steps every time, but not one answer suggested only correct pages | Types 6–9: 8 of 8. How-to pages: 0 of 6 |
+| 5. Reading the failures | Pixel question: it picked "share a Pixel with an ad account" and the setup page with no Pixel content, because both titles say "Pixel" or "set up". The model saw only titles and links | Picks matched title words, not content |
+| 6. Two "errors" weren't the model's | Product sync: it suggested a product attributes page; I judged that page fits, so my key was too strict. "Change the default catalog location": I read it the way the model did (where the catalog lives, Shopify or TikTok Shop), not as the ads setting the question was written for, so the question was ambiguous and I reworded it | 1 key widened, 1 question reworded |
+| 7. ask-v3.1: one line per page | Each of the 28 pages got one line on what it covers (shop or ads, and the task), drafted from the page headings and summaries | $0.035; every suggested page now correct |
+| 8. A new failure | One of two answers to "How do merchants usually sync their catalog to TikTok Shop?" summarized merchants' sync complaints instead of declining. I ruled it wrong: reviews can be listed as related problems, but they can't answer how a process is done | How-to 5 of 6 |
+| 9. ask-v3.2 | One rule added: a question about how a process works is how-to however it is worded. Each how-to question run 4 times, since the failure had come once in two | 12 of 12; $0.031; frozen |
+
+### Where it sits in the project
+
+```
+Dashboard (done) → Ask AI: PRD → rubric → golden questions → [decline round] → answer keys → dev runs → test
+                                                                  ▲ this case
+```
+
+Ask AI answers a PM's questions from the reviews. Before writing answer keys for the hard questions (reading reviews), I tested the questions whose right answer is a fixed reply. This case is about the how-to reply: the model must decline to give steps and point to the right official help page.
+
+### 中文版
+
+**背景（Situation）**
+Ask AI 是仪表盘上的问答助手，只根据商家评论回答 PM 的问题。有 5 类问题它不该用评论回答，比如"怎么设置 Pixel"、"哪家店写的"、"夸了什么"。这几类的正确答案是固定的一句话，所以我先测它们，再去写阅读类题的答案 key。how-to 题的规定是：说一句固定的角色说明，不给步骤，再从我批准的 28 个帮助页面里推荐 1–2 个对题的。
+
+**任务（Task）**
+让模型每次都用对那句话，而且推荐的页面真的对题。
+
+**行动（Action）**
+1. **把一条笼统的"答不了"规则拆成 6 种固定回复**（ask-v3），在 7 道 dev 题上各跑 2 次，花 $0.032。
+2. **定 how-to 的答案 key 时先核对页面原文：**黄金题里"设置 Pixel"对应的页面，全文一次都没提到 Pixel。所以 key 在跑之前就改了。
+3. **结果：**5 种固定回复每次都一字不差（8/8）。how-to 题每次都说了角色句、没给步骤，但**推荐页面 0/6 全对**。
+4. **读错的回答，而不只看分数：**
+   - "设置 Pixel"选了"把 Pixel 分享给另一个广告账户"，还选了那篇根本没提 Pixel 的设置页。原因是标题里有 "Pixel" 或 "set up"。模型手里只有标题和链接，只能按标题里的词猜。
+   - 另外两个"错"其实不是模型的错。"同步商品"推荐了商品属性页，我判断这页也对题，是我的 key 定得太严。"修改默认 catalog 位置"，我自己读成了"catalog 放在 Shopify 还是 TikTok Shop"，和模型一样，而不是出题时想的广告设置。说明题目有歧义，所以改了题。
+5. **给每个页面加一句说明**（ask-v3.1）：写清它属于 Shop 还是广告、讲的是哪件事，共 28 句，根据页面标题和摘要起草。花 $0.035，推荐的页面全部对题。
+6. **出现了新问题：**"How do merchants usually sync their catalog to TikTok Shop?"两次回答里有一次没拒绝，而是总结了商家的同步问题。我判定这是错的：评论可以作为相关问题列出来，但不能用来回答"流程怎么做"。
+7. **加一条规则**（ask-v3.2）：问流程怎么做的就是 how-to，不管怎么措辞。因为上次的失败是两次里出现一次，这次每题跑 4 次：12/12 通过，花 $0.031，定稿。
+
+**结果（Result）**
+- how-to 推荐页面从 0/6 全对，到 12/12 通过代码检查；5 种固定回复始终一字不差。
+- 三轮共花约 $0.10。
+- 页面说明是 AI 起草的，我还没有逐句审过（未完成）。测试集的 9 道同类题要等整个提示词定稿后只跑一次，所以目前还没有测试集结果。
+
+**收获**
+- 模型只能从你给它的信息里选。只给标题，它就按标题里的词猜；告诉它每页讲什么，它就选对了。这和写工具描述（tool description）是同一个道理。
+- 模型"答错"时，先查 key 和题目：这次 3 道 how-to 题里，有 1 道是 key 太严，1 道是题目有歧义。
+- 一个失败只在两次里出现一次时，改完要多跑几次再下结论。
+
+**两分钟口述版（中文）**
+> "我在给评论仪表盘做一个问答助手。用户问'怎么设置 TikTok Pixel'这种操作问题时，它应该说明自己只根据评论回答，不给步骤，再从我批准的 28 个官方帮助页面里推荐一两个。第一轮测下来，固定回复每次都对，但推荐的页面 6 次没有一次全对。我去读错误的回答，发现问'设置 Pixel'时，它选了'分享 Pixel'那篇，还选了一篇根本没提 Pixel 的设置页，因为标题里有 'Pixel' 和 'set up'。原因很简单：我只给了它标题和链接，它只能按标题里的词猜。另外两个错其实不怪模型：一个是我的答案太严，另一个题目本身有歧义，我自己读的意思和模型一样。于是我给每个页面加了一句说明，写清楚它属于店铺还是广告、讲的是哪件事。之后推荐的页面全对了。又冒出一个新问题：有一次它把'商家通常怎么同步商品'当成了问评论，开始总结大家的抱怨。我加了一条规则：问流程怎么做的，不管怎么措辞都算操作问题。因为失败是两次里出现一次，这次每题跑了 4 次，12 次全部通过。三轮一共花了大约 10 美分。我最大的收获是：模型只能从你给它看的东西里做选择，这和写工具描述是同一个道理。"
+
+### English version
+
+**Situation**
+Ask AI is the dashboard's question-answering assistant. It answers a PM's questions only from merchant reviews. For five kinds of question it shouldn't use the reviews at all, such as "How do I set up the Pixel?", "Which store wrote this?" or "What do merchants praise?". Their right answer is a fixed reply, so I tested them first, before writing answer keys for the reading questions. The how-to rule: say a fixed sentence about the assistant's role, give no steps, and suggest one or two pages from my approved list of 28 help pages.
+
+**Task**
+Get the exact reply every time, and help pages that actually fit the question.
+
+**Action**
+1. **Split one general "I can't answer that" rule into six fixed replies** (ask-v3) and ran the 7 dev questions twice each, $0.032.
+2. **Checked page text while writing the how-to key:** the page the golden set had for "set up the Pixel" never mentions the Pixel, so the key was fixed before the run.
+3. **Result:** the fixed replies were exact every time (8 of 8). How-to answers always had the role sentence and no steps, but **0 of 6 suggested only correct pages**.
+4. **Read the failures, not just the score:**
+   - For the Pixel question it picked "share a Pixel with an ad account" and the setup page with no Pixel content, because the titles say "Pixel" and "set up". It only had titles and links, so it matched title words.
+   - Two "errors" weren't the model's. For product sync it suggested a product attributes page, which I judged fits, so my key was too strict. For "change the default catalog location" I read the question the way the model did (whether the catalog lives in Shopify or TikTok Shop), not as the ads setting it was written for. The question was ambiguous, so I reworded it.
+5. **Gave every page one line on what it covers** (ask-v3.1): shop or ads, and which task; 28 lines drafted from the pages' headings and summaries. $0.035; every suggested page now fit.
+6. **A new failure:** in one of two answers to "How do merchants usually sync their catalog to TikTok Shop?", the model summarized merchants' sync complaints instead of declining. I ruled it wrong: reviews can be listed as related problems, but they can't answer how a process is done.
+7. **Added one rule** (ask-v3.2): a question about how a process works is how-to however it is worded. Because the failure had come once in two runs, I ran each how-to question four times: 12 of 12 passed, $0.031, frozen.
+
+**Result**
+- Help pages went from 0 of 6 answers fully correct to 12 of 12 passing the code checks; the five fixed replies stayed exact throughout.
+- About $0.10 across three rounds.
+- Not yet done: the page descriptions were drafted by AI and I haven't reviewed each line; the 9 held-out test questions of these types run once only when the whole prompt is final, so there is no test result yet.
+
+**What I learned**
+- A model can only choose from what you show it. Given titles, it matches title words; told what each page covers, it picks right. It's the same principle as writing tool descriptions.
+- When the model looks wrong, check the key and the question first: of three how-to questions, one had a key that was too strict and one was ambiguous.
+- When a failure shows up once in two runs, run more times after the fix before you believe it's gone.
+
+**2-minute spoken version**
+> "I'm building a question-answering assistant on top of a review dashboard. When a PM asks a how-to question, like 'how do I set up the TikTok Pixel', it should say it only answers from reviews, give no steps, and suggest one or two pages from 28 official help pages I approved. In the first round the fixed replies were right every time, but not one of six answers suggested only correct pages. I read the failures. For the Pixel question it picked a page about sharing a Pixel and a setup page that never mentions the Pixel, because the titles said 'Pixel' and 'set up'. The cause was simple: I had given it only titles and links, so it matched words in titles. Two other 'errors' weren't the model's fault: one answer key was too strict, and one question was ambiguous; I read it the same way the model did. So I added one line per page saying what it covers, shop or ads and which task, and every suggested page was correct after that. Then a new problem: once it treated 'how do merchants usually sync their catalog' as a question about reviews and summarized complaints. I added one rule: a question about how a process is done is how-to however it's worded. The failure had shown up once in two runs, so this time I ran each question four times; all twelve passed. Three rounds cost about ten cents. The main lesson: a model can only choose from what you show it, which is the same reason tool descriptions matter."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| Why not give the model the full help pages? | They are about 69,000 tokens, which would add cost to every answer, and the model might copy steps from them, which the how-to rule forbids. It only needs to know what each page is about, not its content. | 全部页面约 69,000 tokens，每次回答都要多花钱；而且模型可能照抄里面的步骤，违反"不给步骤"的规则。它只需要知道每页讲什么，不需要内容。 |
+| Why not let it search the web for help pages? | I chose a fixed, approved list: every link can be checked, nothing off-brand or outdated can appear, and the key can be written in advance. | 我选了固定的批准列表：每个链接都能检查，不会出现不相关或过期的页面，答案 key 也能提前写好。 |
+| How do you know the descriptions are right? | Each was drafted from the page's own headings and summary, and the runs show the picks now match the key. I still have to review every line; until then they're a draft. | 每句都根据页面自己的标题和摘要起草，跑分也说明现在选得对。但我还没逐句审过，在那之前它们只是草稿。 |
+| Is 12 of 12 enough to call it fixed? | It's a direction, not proof: three questions, four runs each. The real check is the held-out test questions, run once when the prompt is final. | 只能说明方向，不是证明：3 道题、各 4 次。真正的检验是测试集里的同类题，提示词定稿后只跑一次。 |
+| What would you do with hundreds of pages? | A list in the prompt stops working; I'd retrieve the few most relevant pages by their descriptions and give the model only those. The descriptions would still be what makes the choice possible. | 页面多了就不能全放进提示词；我会先按说明检索出最相关的几页，只把这几页给模型。说明仍然是能选对的关键。 |
+| Why insist on exact sentences? | Code can check them on every run, they read the same to every user, and a decline worded freely tends to drift into a partial answer. | 代码每次都能检查；每个用户看到的都一样；措辞放开的话，拒绝常常会慢慢变成半个回答。 |
+
+---
+
 
 ## Appendix: How the classifier was built: the full record（分类器迭代全记录）
 
