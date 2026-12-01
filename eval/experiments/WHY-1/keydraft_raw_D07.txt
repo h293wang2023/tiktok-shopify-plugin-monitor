@@ -1,0 +1,41 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants report that product sync stalls, fails or is unpredictable: an endless loading spinner, only some products syncing or uploading, failed products later publishing on their own, and Shopify edits such as new images not carrying over.",
+      "review_ids": [1994843, 2047003, 2052077, 2116517, 2243676, 2273299, 2388925, 2250471]
+    },
+    {
+      "point": "Merchants report that new shops are held in a probation or trial period that lets only about 100 items sync. They cannot choose which items, and they say leaving probation requires sales they cannot make with that limit.",
+      "review_ids": [2028479, 2051727, 2066730]
+    },
+    {
+      "point": "Merchants report that TikTok's product requirements hold up listings: slow approval, restricted items needing extensive documentation, and extra product details that must be entered by hand, along with unresolved category issues.",
+      "review_ids": [2219415, 2330417, 2348037]
+    },
+    {
+      "point": "Merchants find product, SKU and warehouse mapping confusing and manual. Some must redo it daily or after creating duplicates, cannot unmap wrong matches, or are unsure their products loaded.",
+      "review_ids": [2047003, 2088738, 2148886, 2219415, 2327003, 2362561, 2389061, 2405694]
+    },
+    {
+      "point": "Some merchants are blocked before products can appear: one cannot connect the Shopify store because the TikTok account is still bound to WooCommerce, and another's TikTok Shop business verification was rejected after two submissions.",
+      "review_ids": [2145580, 2051727]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The merchant says the 'product feed' updated but products still can't be tagged, with no errors shown. This could be the TikTok Shop listings or the ads catalog.",
+      "review_ids": [2292667]
+    },
+    {
+      "note": "The merchant says information in the Shopify app does not match TikTok Seller Center, but the review doesn't show which side fails to sync.",
+      "review_ids": [2243676]
+    },
+    {
+      "note": "These merchants say they can't upload all products or find adding products difficult, without saying which step blocks them.",
+      "review_ids": [2306160, 2388925]
+    }
+  ],
+  "not_relevant": [2290585]
+}
+```
