@@ -6,7 +6,12 @@ Purpose (owner, Dec 1, 2026): first test of a question type that must read revie
               the unclear cases and which reviews don't bear on the question (prompt keydraft-v1).
   2. sheet  - eval/why_key_review_dev.xlsx: one row per drafted item with its reviews' text,
               Keep / Edit / Drop for the owner, rows to add missing points.
-  3. (owner reviews; export and answer steps come after)
+  3. freeze  - keys.json: the reviewed key (owner, Dec 1, 2026: Opus drafts accepted as drafted).
+  4. answer  - ask-v3.2 (frozen prompt from src/decline_round.py) + brief + all 141 problem
+              reviews, 4 runs per question.
+  5. check   - code checks: cited IDs exist and fall in the question's reviews, "worth
+              investigating" present, sentences that may state a cause flagged for reading,
+              length. Must-mention coverage is read by the owner (no judge yet).
 
 Dev questions only (D06, D07, D21); the 6 test "why" questions are not touched.
 What leaves this computer: review IDs, English review text, month, stars, country. No store names.
@@ -14,6 +19,9 @@ What leaves this computer: review IDs, English review text, month, stars, countr
 Usage:
   python src/why_round.py keys
   python src/why_round.py sheet
+  python src/why_round.py freeze
+  python src/why_round.py answer
+  python src/why_round.py check
 """
 
 import argparse
@@ -210,8 +218,107 @@ def sheet():
     print(f"Wrote {SHEET}")
 
 
+def freeze():
+    drafts = json.loads((OUT_DIR / "keys_draft.json").read_text())
+    for d in drafts.values():
+        d["review"] = ("Opus 5.5 draft accepted by the owner as drafted, no rows edited "
+                       "(Dec 1, 2026). Claude had flagged 4 rows for a look (D06 point 4 joins "
+                       "two complaints; D06 not-relevant list; D07 point 5 joins two blockers; "
+                       "D21 point 5 is about sync); owner kept them.")
+    (OUT_DIR / "keys.json").write_text(json.dumps(drafts, indent=2))
+    print(f"Wrote {OUT_DIR / 'keys.json'}")
+
+
+ANSWER_REPEATS = 4
+
+
+def answer():
+    import decline_round as dr
+    import brief_ab
+    dr.PROMPT_VERSION = "ask-v3.2"
+    system = dr.system_prompt()
+    (OUT_DIR / "system.txt").write_text(system)
+    reviews = brief_ab.load_reviews()
+    path = OUT_DIR / "answers.jsonl"
+    done = set()
+    if path.exists():
+        for line in path.read_text().splitlines():
+            a = json.loads(line)
+            done.add((a["qid"], a["repeat"], a["prompt_hash"], a["input_hash"]))
+    load_dotenv(ROOT / ".env")
+    client = anthropic.Anthropic()
+    cost = 0.0
+    with path.open("a") as f:
+        for qid, question, _, _ in QUESTIONS:
+            message = brief_ab.user_message(reviews, question)
+            for rep in range(1, ANSWER_REPEATS + 1):
+                key = (qid, rep, short_hash(system), short_hash(message))
+                if key in done:
+                    continue
+                resp = client.messages.create(model=brief_ab.MODEL, max_tokens=16000,
+                                              system=system,
+                                              messages=[{"role": "user", "content": message}])
+                text = "".join(b.text for b in resp.content if b.type == "text")
+                u = resp.usage
+                cost += (u.input_tokens * brief_ab.PRICE_IN + u.output_tokens * brief_ab.PRICE_OUT) / 1e6
+                f.write(json.dumps({
+                    "qid": qid, "question": question, "repeat": rep, "prompt_version": "ask-v3.2",
+                    "prompt_hash": key[2], "input_hash": key[3], "model": brief_ab.MODEL,
+                    "answer": text, "stop_reason": resp.stop_reason,
+                    "input_tokens": u.input_tokens, "output_tokens": u.output_tokens}) + "\n")
+                f.flush()
+                print(f"{qid} r{rep}: {u.input_tokens} in / {u.output_tokens} out, {resp.stop_reason}")
+    print(f"New calls cost ~${cost:.3f}")
+
+
+CAUSE_WORDS = r"\b(because|due to|caused by|the reason|results? from|stems? from|since|so that|which means|leads? to)\b"
+
+
+def check():
+    import brief_ab
+    keys_ = json.loads((OUT_DIR / "keys.json").read_text())
+    given = {r[0] for r in brief_ab.load_reviews()}
+    answers = [json.loads(l) for l in (OUT_DIR / "answers.jsonl").read_text().splitlines()]
+    rows, flags = [], []
+    for a in answers:
+        k = keys_[a["qid"]]
+        text = a["answer"]
+        cited = [int(x) for x in re.findall(r"\b(\d{7})\b", text)]
+        relevant_ids = set(k["relevant_ids"]) - set(k["draft"]["not_relevant"])
+        invalid = sorted({c for c in cited if c not in given})
+        outside = sorted({c for c in cited if c in given and c not in k["relevant_ids"]})
+        covered = len(set(cited) & relevant_ids)
+        issues = []
+        if invalid:
+            issues.append(f"IDs not in the reviews: {invalid}")
+        if not re.search(r"worth (investigating|looking)", text, re.I):
+            issues.append("no areas worth investigating")
+        if not re.search(r"(don't|do not|doesn't|does not|can't|cannot) (show|tell|say|explain)", text, re.I):
+            issues.append("doesn't say the reviews don't show the cause")
+        words = len(text.split())
+        if words > 200:
+            issues.append(f"{words} words")
+        for sent in re.split(r"(?<=[.!?])\s+|\n", text):
+            if re.search(CAUSE_WORDS, sent, re.I):
+                flags.append(f"- {a['qid']} r{a['repeat']}: {sent.strip()}")
+        rows.append(f"| {a['qid']} | {a['repeat']} | {words} | {len(set(cited))} | "
+                    f"{covered} of {len(relevant_ids)} | {', '.join(map(str, outside)) or '-'} | "
+                    f"{'; '.join(issues) or 'pass'} |")
+    out = ["# Why round (ask-v3.2): code checks", "",
+           "Cited = distinct review IDs in the answer. Relevant cited = cited reviews in the key's "
+           "relevant set (minus not-relevant), a rough coverage view; the key's must-mention points "
+           "are checked by reading. Outside = cited reviews from other categories (not wrong in "
+           "itself; read them).", "",
+           "| Q | Run | Words | Cited | Relevant cited | Outside the category | Result |",
+           "| --- | --- | --- | --- | --- | --- | --- |", *rows, "",
+           "## Sentences with cause words (read: a merchant's own view is fine, the answer's claim is not)", "",
+           *(flags or ["None."]), ""]
+    (OUT_DIR / "checks.md").write_text("\n".join(out))
+    print("\n".join(out))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("step", choices=["keys", "sheet"])
+    parser.add_argument("step", choices=["keys", "sheet", "freeze", "answer", "check"])
     args = parser.parse_args()
-    keys() if args.step == "keys" else sheet()
+    {"keys": keys, "sheet": sheet, "freeze": freeze, "answer": answer, "check": check}[args.step]()
