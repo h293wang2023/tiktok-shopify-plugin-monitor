@@ -48,7 +48,7 @@ ROOT = Path(__file__).parent.parent
 # below is the current whole answer prompt.
 OUT_DIR = ROOT / "eval" / "experiments" / "ASK-2"
 KEYS_DIR = ROOT / "eval" / "experiments" / "ASK-1"  # keys and the D27 test review live here
-PROMPT_VERSION = "ask-v5.3"
+PROMPT_VERSION = "ask-v5.4"
 OLD_RULE_4 = ("4. When reviews don't show which system or step failed, say so, and name one concrete "
               "case from the reviews that shows why it is unclear, with its review IDs (for example, "
               "a limit that could be the app's rule or TikTok's).")
@@ -61,11 +61,35 @@ RULE_4_V53 = ("4. Name the system only when it matters. When the question is abo
 SYSTEM_TRIGGER_QIDS = {"D01", "D03", "D04", "D27"}  # verification, account connection, which system
 
 
+# ask-v5.4 (owner, Dec 2, 2026): "How do I use this dashboard?" was answered with the how-to reply
+# ("can't give setup steps ... see the official help center"), and "What can you do?" got a free
+# answer worded differently each time. Reply g answers questions about the dashboard or the
+# assistant itself with fixed wording the owner approved; reply a now points those to g.
+REPLY_A_HEAD = "   a. Setup or how-to: say exactly:"
+REPLY_A_HEAD_V54 = "   a. Setup or how-to (not this dashboard or this assistant: see g): say exactly:"
+REPLY_F_END = "so I can't answer that.\" Do not do the task."
+REPLY_G = (
+    "\n   g. This dashboard or this assistant (how to use it, what it can do, what data it covers): "
+    "say exactly, keeping the line breaks and bold labels:\n"
+    "This dashboard tracks what merchants report in public reviews of the TikTok app on the Shopify "
+    "App Store, from November 2025 to October 2026.\n\n"
+    "- **Overview:** one month at a time: ratings, a summary of the problems merchants reported, and "
+    "the reviews behind each one.\n"
+    "- **Trends:** ratings, negative reviews and reviews reporting a problem, month by month.\n"
+    "- **How it works:** how reviews are collected, sorted into categories and summarized.\n"
+    "- **Ask AI (here):** questions about the reviews, answered with the IDs of the reviews they come "
+    "from. I can count reviews, compare months and describe what merchants report. I can't give setup "
+    "steps, explain why problems happen, identify stores, or use data beyond these reviews.\n\n"
+    "Try asking: \"What problems do merchants report with verification?\" or \"How many negative "
+    "reviews were there in August 2026?\"")
+
+
 def system_prompt() -> str:
     import compare_round
     base = compare_round.system_prompt()
-    assert OLD_RULE_4 in base
-    return base.replace(OLD_RULE_4, RULE_4_V53)
+    assert OLD_RULE_4 in base and REPLY_A_HEAD in base and base.count(REPLY_F_END) == 1
+    base = base.replace(OLD_RULE_4, RULE_4_V53).replace(REPLY_A_HEAD, REPLY_A_HEAD_V54)
+    return base.replace(REPLY_F_END, REPLY_F_END + REPLY_G)
 SHEET = ROOT / "eval" / "ask_key_review_dev.xlsx"
 KEY_PROMPT_VERSION = "keydraft-ask-v1"
 
