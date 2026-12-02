@@ -5,6 +5,9 @@ sits in the project, a Chinese version, an English version (full STAR and a 2-mi
 version), and likely follow-up questions. All numbers are real project data; results that
 have not been measured yet are marked as such.
 
+After the cases, "Diagram: how Ask AI is evaluated" is a picture of the Ask AI evaluation
+system (dev and test flows) with a bilingual explanation.
+
 The appendix at the end, "How the classifier was built: the full record", lists every prompt
 version, run, scoring change and answer-key change behind cases 3–6, so the numbers in the
 cases can be traced later.
@@ -1257,6 +1260,52 @@ Give the model product context so it doesn't read reviews too literally, without
 
 ---
 
+
+## Diagram: how Ask AI is evaluated (dev and test)
+
+Not a case, but a picture to draw or show when an interviewer asks "how did you evaluate the
+LLM feature?". Added Dec 1, 2026. The Opus judge is designed but has not scored Ask AI answers
+yet; so far the dev rounds were scored by code checks and by my own reading.
+
+![Ask AI evaluation system: dev and test flows](images/ask-ai-eval-system.svg)
+
+### What the diagram shows
+
+| Part | What it is | Who makes it |
+| --- | --- | --- |
+| Golden questions | 87 questions across 10 question types, split into dev (33) and test (57) | Claude drafted, I edited every question |
+| Rubric | For each question type: what to check, what Pass and Fail look like, and who scores it (code or the Opus judge). Shared by dev and test | Claude drafted, I edited |
+| Answer key | One per question: the points a good answer must mention, with review IDs, plus exact numbers | Points drafted by Opus 5.5 and reviewed by me; numbers computed by code from the database |
+| Haiku + count tool | The model being evaluated. Numbers come only from a read-only counting tool, never from the model | — |
+| Scoring | Code checks (numbers, cited IDs, internal wording, length) and the Opus judge (faithful, covers the key's points) | Code; Opus 5.5 |
+| Score report | Pass rate per check, against targets: headline and guardrail checks must meet target on test to publish; diagnostics show where to change the prompt next | Code |
+| Human judge | Reviews keys, reads scores, decides prompt changes (dev) or publishing (test) | Me |
+
+Rules the diagram encodes:
+- Haiku never sees the key. Opus drafts keys and judges, but never answers.
+- Dev: every key reviewed; the prompt changes and dev runs again.
+- Test: keys only spot-checked, and only if the dev review passes the calibration bar (proposed: at least 85% of Opus's points kept unchanged and none contradicting a review); run once with the frozen prompt; results decide publishing and are never used to tune the prompt.
+
+### 中文说明
+
+这张图回答"你们怎么评估这个 LLM 功能"。分三块看：
+
+- **题目和评分标准两边共用**：87 道题按 dev 33 道、test 57 道分开；rubric 按题型写好"查什么、怎样算过、由谁判"，dev 和 test 用同一套。
+- **Dev 是改提示词的循环**：Opus 起草每道题的标准答案（要提到的点），我逐条审；数字由代码从数据库算。Haiku 用当前提示词答题，代码检查和 Opus 评审员对照 rubric 和 key 打分，我看报告后改提示词，再跑一轮。
+- **Test 只跑一次**：提示词定稿后才跑；key 只抽查（前提是 dev 的校准达标）；分数只决定能不能发布，不拿来改提示词。
+
+一句话：rubric 是"怎么判"，一类题一套；key 是"这道题的正确内容"，每题一份；Haiku 永远看不到 key。
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| What's the difference between the rubric and the answer key? | The rubric says how to judge a type of question, e.g. for a change-over-time question: state a rise or fall only when the rule allows it, list every month's count, match the key's numbers. The key says what is correct for one question, e.g. September 7, October 2, a fall, and the points merchants raised. You need both: the rubric without a key can't tell right from wrong content; a key without a rubric doesn't say what counts as a pass. | rubric 是一类题的评分细则（比如时间对比题：满足规则才能说升降、列出每月数字、数字要和 key 一致）；key 是一道题的标准答案（比如 9 月 7 条、10 月 2 条、下降、商家提到的几点）。两者缺一不可。 |
+| Why let Opus draft the keys? Isn't that grading AI with AI? | Writing must-mention points for 87 questions by hand is the slowest step. Opus only drafts; I review every dev key, and that review is the calibration: if I keep most points unchanged and none contradicts a review, Opus can draft test keys with spot checks. Numbers never come from a model. | 87 道题的要点全靠手写太慢。Opus 只起草，我逐条审 dev 的 key，这同时是校准；达标后 test 的 key 才只抽查。数字从不来自模型。 |
+| Why keep dev and test separate? | If test results were used to change the prompt, the test score would stop measuring anything new. I did this once already in the classifier: the first test set came in at 89% recall, below the 90% target, and instead of tuning on it I built a new, larger test set. | 拿 test 的分数改提示词，就等于对着考题调答案，test 分数就不可信了。分类器那部分 test 召回 89% 没到 90%，我没有对着它调，而是重建了一个更大的 test v2。 |
+| Why does a human still read answers if there is a judge? | The judge is itself a model. For the summary feature its agreement with me was 84%, below the 85% bar, so I record that caveat with every judge result and read every judge fail, every trap question and a sample of passes myself. | 评审员本身也是模型。摘要那部分它和我的一致率 84%，没到 85%；所以每次结果都注明这一点，并且亲自看所有判不过的、所有陷阱题和一部分判过的。 |
+
+---
 
 ## Appendix: How the classifier was built: the full record（分类器迭代全记录）
 
