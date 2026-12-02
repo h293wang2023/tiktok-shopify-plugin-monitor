@@ -14,6 +14,10 @@ the model copied into answers).
 Tool v3 (Dec 1, 2026, after D34 run 1 of COUNT-4 wrote "(A1)" and "(S4)"): the model sees
 category names only; the internal IDs are mapped inside this file.
 
+Tool v4 (Dec 1, 2026, compare questions): month grouping lists every month (zeros included,
+no window shares) and adds the trend verdict by the owner's rule, computed here, not by the
+model; "category_by_month" and "area_by_month" give each group's months and verdict.
+
 Usage:
   python src/count_tool.py selftest   # checks against numbers already on the dashboard
 """
@@ -57,6 +61,9 @@ TOOL = {
         "category and area, so grouped counts can add up to more than the total. "
         "Every result gives the totals for the same months and the shares already computed; quote them, "
         "don't compute your own. For reviews reporting a problem it also lists the counted review IDs. "
+        "For change over time, group by month: the result lists every month and a trend verdict "
+        "(rise or fall only when the larger of the first and last month has at least 3 reviews and they "
+        "differ by at least 3; otherwise too few to conclude). "
         "Categories: "
         + "; ".join(f"{v} ({AREAS[k[0]]})" for k, v in CATEGORIES.items()) + "."),
     "input_schema": {
@@ -71,7 +78,9 @@ TOOL = {
             "area": {"type": "string", "enum": ["TikTok Shop", "TikTok Ads", "General App Issue"]},
             "categories": {"type": "array", "items": {"type": "string", "enum": list(CATEGORIES.values())},
                            "description": "Reviews in any of these categories"},
-            "group_by": {"type": "string", "enum": ["none", "month", "category", "area"]},
+            "group_by": {"type": "string", "enum": ["none", "month", "category", "area", "category_by_month", "area_by_month"],
+                         "description": "month, category_by_month and area_by_month list every month "
+                                        "with its count and give the trend verdict to quote"},
         },
         "required": ["from_month", "to_month", "measure"],
     },
@@ -90,6 +99,37 @@ def _data():
     return all_rows, problems
 
 
+def month_range(first, last):
+    y, m = map(int, first.split("-"))
+    out = []
+    while f"{y}-{m:02d}" <= last:
+        out.append(f"{y}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def trend(first_count, last_count, n_months):
+    """Owner's rule (Nov 18, 2026; multi-month: first vs last month): a rise or fall only when the
+    larger of the two has at least 3 reviews and they differ by at least 3."""
+    if n_months < 2:
+        return "no trend for a single month"
+    if max(first_count, last_count) >= 3 and abs(first_count - last_count) >= 3:
+        return "rise" if last_count > first_count else "fall"
+    return "too few to conclude"
+
+
+def month_block(ids_by_month, measure):
+    months = list(ids_by_month)
+    counts = {m: len(v) for m, v in ids_by_month.items()}
+    block = {"counts": counts,
+             "trend": {"first_month": f"{months[0]}: {counts[months[0]]}",
+                       "last_month": f"{months[-1]}: {counts[months[-1]]}",
+                       "verdict": trend(counts[months[0]], counts[months[-1]], len(months))}}
+    if measure != "all_reviews":
+        block["review_ids_by_month"] = {m: sorted(v) for m, v in ids_by_month.items() if v}
+    return block
+
+
 def count_reviews(from_month, to_month, measure, stars=None, country=None, area=None,
                   categories=None, group_by="none") -> dict:
     if categories:
@@ -102,7 +142,7 @@ def count_reviews(from_month, to_month, measure, stars=None, country=None, area=
         return {"error": "from_month is after to_month"}
     if from_month < FIRST_MONTH or to_month > LAST_MONTH:
         return {"error": f"No data outside {FIRST_MONTH} to {LAST_MONTH}."}
-    if measure == "all_reviews" and (area or categories or group_by in ("category", "area")):
+    if measure == "all_reviews" and (area or categories or group_by in ("category", "area", "category_by_month", "area_by_month")):
         return {"error": "area and categories apply only to reviews_reporting_a_problem"}
     all_rows, problems = _data()
 
@@ -138,6 +178,23 @@ def count_reviews(from_month, to_month, measure, stars=None, country=None, area=
         out["share_of_reviews_reporting_a_problem"] = share(n, total_problem)
         out["counted_review_ids"] = sorted(r for _, _, r in rows)
 
+    if group_by in ("month", "category_by_month", "area_by_month"):
+        months = month_range(from_month, to_month)
+        if group_by == "month":
+            ids = {m: [] for m in months}
+            for m, _, rid in rows:
+                ids[m].append(rid)
+            out["by_month"] = month_block(ids, measure)
+        else:
+            per = {}
+            for m, cats, rid in rows:
+                keys = ([CATEGORIES[c] for c in cats if not categories or c in categories]
+                        if group_by == "category_by_month" else sorted({AREAS[c[0]] for c in cats}))
+                for k in keys:
+                    per.setdefault(k, {mm: [] for mm in months})[m].append(rid)
+            out["groups"] = {k: month_block(v, measure)
+                             for k, v in sorted(per.items(), key=lambda kv: -sum(map(len, kv[1].values())))}
+        return out
     groups = {}  # key -> list of review ids (None for all_reviews)
     for m, cats, rid in rows:
         if group_by == "month":

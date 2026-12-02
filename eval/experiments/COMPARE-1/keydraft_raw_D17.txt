@@ -1,0 +1,49 @@
+```json
+{
+  "points": [
+    {
+      "point": "September: merchants reported setup and usability problems. One found it difficult to change a store name, connect Shopify and identify themselves, saying it took 4 tries. Another noted they had to upload documents verifying address and tax status. One complained there is no Google login option. Another said drawers appear behind modals and stop them from activating some settings.",
+      "review_ids": [2352792, 2377290, 2355792, 2349503]
+    },
+    {
+      "point": "September: merchants complained about support. One said their issue was still unresolved and was passed back to them instead of being investigated and fixed. Another called TikTok support 'absolutely terrible'. A third cited a 'lack of real support'.",
+      "review_ids": [2352980, 2362561, 2348037]
+    },
+    {
+      "point": "September: merchants described product listing and mapping as burdensome. One TikTok Shop seller in the Netherlands said TikTok asks for extra product metadata that must be entered manually product after product, with no easy way to map or reuse existing data, and mentioned unresolved category issues. The same merchant also complained about numerous daily emails from TikTok in unfamiliar languages with little relevance. Another merchant said there is no way to unmap an item that was mapped incorrectly.",
+      "review_ids": [2348037, 2362561]
+    },
+    {
+      "point": "October: product mapping complaints continued but were milder. One merchant said product mapping and shipping get 'a lil complicated' but that the app is otherwise very easy.",
+      "review_ids": [2405694]
+    },
+    {
+      "point": "October: a merchant reported a problem not mentioned in September. The app no longer imports customer information, and name and address remain censored. Overall, 2 reviews reported general app problems in October, compared with 7 in September.",
+      "review_ids": [2393695]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "Support complaint without naming the system or issue. It could be TikTok Shop support, ads support or neither, so an answer must not pick one.",
+      "review_ids": [2352980]
+    },
+    {
+      "note": "'Absolutely terrible support from TikTok' does not say which support team is meant. The mapping complaint in the same review likely concerns product sync, but the support part is unattributed.",
+      "review_ids": [2362561]
+    },
+    {
+      "note": "'Identify yourself' and the verification documents for address and tax status could refer to TikTok Shop verification in Seller Center or advertiser verification in Business Center. The reviews do not say which.",
+      "review_ids": [2352792, 2377290]
+    },
+    {
+      "note": "Drawers appearing behind modals does not say which interface is affected: the app in Shopify admin, Seller Center or Ads Manager.",
+      "review_ids": [2349503]
+    },
+    {
+      "note": "Missing Google login does not say which login screen is meant (the TikTok For Business login used by both shop and ads, or another).",
+      "review_ids": [2355792]
+    }
+  ],
+  "not_relevant": []
+}
+```

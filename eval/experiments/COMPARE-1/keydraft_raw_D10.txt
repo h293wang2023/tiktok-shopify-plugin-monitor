@@ -1,0 +1,37 @@
+```json
+{
+  "points": [
+    {
+      "point": "TikTok Shop orders arrive without usable customer details: one merchant says customer information is no longer imported and the name and address stay censored, and another keeps getting orders with no legitimate shipping address, which they say is affecting their shipping rate.",
+      "review_ids": [2393695, 2393983]
+    },
+    {
+      "point": "Products in restricted or special categories are held up on TikTok Shop. Kids' shirts were marked 'restricted' with a large amount of documentation requested, a merchant has waited about a year for manual approval of a special category with nothing happening, and another lists category issues as still unresolved.",
+      "review_ids": [2330417, 2338088, 2348037]
+    },
+    {
+      "point": "TikTok Shop asks for additional product metadata even when the information already exists in other product fields, with no easy way to map or reuse it, so it has to be entered by hand for product after product.",
+      "review_ids": [2348037]
+    },
+    {
+      "point": "There is no way to unmap an item once it has been mapped incorrectly.",
+      "review_ids": [2362561]
+    },
+    {
+      "point": "A request to close a seller account made four months earlier has not been acted on, and the account manager stopped responding once closure was requested.",
+      "review_ids": [2392652]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The missing or censored customer name and address on orders is not tied to a system: the reviews don't say whether order data fails to come through the Shopify app sync or is withheld in TikTok Shop itself, so an answer must not pick one.",
+      "review_ids": [2393695, 2393983]
+    },
+    {
+      "note": "The merchant only calls TikTok Shop's 'financial discipline' unacceptable and doesn't say which money issue (payouts, holds, deductions, fees) is meant, so it can't be matched to an earlier problem or counted as new.",
+      "review_ids": [2316315]
+    }
+  ],
+  "not_relevant": [2306160, 2307406, 2308730, 2323082, 2327003, 2330462, 2352980, 2377290, 2386098, 2388925, 2405694]
+}
+```
