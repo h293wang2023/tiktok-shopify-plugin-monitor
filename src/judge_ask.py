@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 ROOT = Path(__file__).parent.parent
 OUT_DIR = ROOT / "eval" / "experiments" / "JUDGE-ASK-1"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = "judge-ask-v1"
+PROMPT_VERSION = "judge-ask-v2"  # v2 (owner, Dec 2, 2026): loose labels that point the same way pass Faithful
 
 INTRO = """\
 You check one answer from the AI assistant of a dashboard that tracks public merchant reviews of the TikTok app on the Shopify App Store, from November 2025 to October 2026. Readers are TikTok product managers. The assistant answers only from the reviews and cites the reviews it uses by their ID in square brackets.
@@ -38,7 +38,8 @@ Faithful: everything the answer says about merchants and their problems is what 
    - states a detail no cited review gives, cites a review for something it doesn't say, or changes what a review means (a worry written as a fact; a single review written as "many merchants" or "most merchants");
    - gives a cause in its own voice ("fails because the catalog is too large"); a cause the merchant gives, written as the merchant's view, is fine;
    - states how the product or a TikTok system works, or which system a failure happened in, as a fact no review shows, or as if merchants said it.
-   Do not fail it for: leaving details out; general wording; "merchants report" about a single review; an opening or closing sentence that the cited points support; a suggestion of what is worth checking or investigating ("worth checking whether this happens in Seller Center or Business Center"), since it states no fact; a review cited from outside the question's category, if what the answer says of it is true."""
+   The test is what a reader takes away: fail only when the reader would come away believing something the reviews don't say (an event that didn't happen, a detail that isn't there, the opposite meaning).
+   Do not fail it for: leaving details out; general wording; a short label or grouping that is looser than the review but points the same way (a complaint that orders arrived late filed under "shipping problems"); "merchants report" about a single review; an opening or closing sentence that the cited points support; a suggestion of what is worth checking or investigating ("worth checking whether this happens in Seller Center or Business Center"), since it states no fact; a review cited from outside the question's category, if what the answer says of it is true."""
 
 FAITHFUL_COUNT = FAITHFUL + """
    This is a count question: ignore the numbers and judge only the sentences beyond them (what merchants reported, examples, any explanation)."""
@@ -214,7 +215,7 @@ def trial(picks: list):
                      "answer": a["answer"], "judge_input": msg, "judge_raw": text,
                      "judge": parse(text), "model": MODEL, "prompt_version": PROMPT_VERSION})
         print(f"{qid} r{rep} ({qtype}) done")
-    with (OUT_DIR / "trial.jsonl").open("w") as f:
+    with (OUT_DIR / f"trial_{PROMPT_VERSION}.jsonl").open("w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     print(f"cost ~${cost:.2f}")
@@ -222,7 +223,7 @@ def trial(picks: list):
 
 
 def write_trial_md(rows: list):
-    md = ["# JUDGE-ASK-1 trial (judge-ask-v1 on 9 DEV-FULL-1 answers)", ""]
+    md = [f"# JUDGE-ASK-1 trial ({PROMPT_VERSION}, {len(rows)} DEV-FULL-1 answers)", ""]
     for r in rows:
         md += [f"## {r['qid']} run {r['repeat']} ({TYPE_LABELS[r['type']]}): {r['question']}", "",
                "**Answer**", "", "> " + r["answer"].strip().replace("\n", "\n> "), "", "**Judge**", ""]
@@ -238,7 +239,7 @@ def write_trial_md(rows: list):
                 t = texts[p["point"] - 1] if p["point"] - 1 < len(texts) else str(p["point"])
                 md.append(f"  - {'named' if p['named'] else 'NOT named'}: {t[:160]}{'…' if len(t) > 160 else ''} — {p['reason']}")
         md.append("")
-    (OUT_DIR / "trial.md").write_text("\n".join(md))
+    (OUT_DIR / f"trial_{PROMPT_VERSION}.md").write_text("\n".join(md))
 
 
 def render():
