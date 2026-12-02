@@ -43,8 +43,11 @@ ROOT = Path(__file__).parent.parent
 # reviews follows as context (replaces "total by the question's word").
 # Tool v3 (owner, Dec 1, 2026): category names only, so no internal IDs reach answers. Prompt
 # text unchanged from ask-v4.3; the version moves because the tool the prompt relies on changed.
-OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-5"
-PROMPT_VERSION = "ask-v4.4"
+# COUNT-6 (owner, Dec 1, 2026): the count questions on the current whole prompt, ask-v5.2 from
+# src/compare_round.py (no definitions in the text, rule 7, count tool v6). system_prompt() below
+# still builds ask-v4.4, which compare_round extends.
+OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-6"
+PROMPT_VERSION = "ask-v5.2"
 DEF_ALL = ("all reviews: every review of the TikTok app on the Shopify App Store, "
            "including star ratings without text")
 DEF_PROBLEM = ("reviews reporting a problem: reviews whose text names a specific product, "
@@ -100,7 +103,8 @@ def system_prompt() -> str:
 
 def run():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    system = system_prompt()
+    import compare_round  # ask-v5.2 = ask-v4.4 + rule 7, without definitions
+    system = compare_round.system_prompt()
     (OUT_DIR / "system.txt").write_text(system)
     (OUT_DIR / "tool.json").write_text(json.dumps(TOOL, indent=2))
     reviews = brief_ab.load_reviews()
@@ -196,10 +200,11 @@ def check():
         cited = {int(x) for x in re.findall(r"\b(\d{7})\b", text)}
         if cited - counted:
             issues.append(f"cites reviews the tool didn't count: {sorted(cited - counted)}")
-        if re.search(r"reviews reporting a problem", text, re.I) and DEF_PROBLEM.split(": ")[1] not in text:
-            issues.append("uses reviews reporting a problem without the definition")
-        if re.search(r"\ball reviews\b|\d+ of [\d,]+ reviews\)", text, re.I) and DEF_ALL.split(": ")[1] not in text:
-            issues.append("uses all reviews without the definition")
+        if DEF_PROBLEM.split(": ")[1] in text or DEF_ALL.split(": ")[1] in text:
+            issues.append("definition written in the text (the page shows it)")
+        jargon = re.findall(r"\b(tool|verdict|breakdown|count_reviews|group_by|measure)\b", text, re.I)
+        if jargon:
+            issues.append(f"internal wording: {sorted(set(j.lower() for j in jargon))}")
         if re.search(r"\b[SMAG][1-8]\b", text):
             issues.append(f"internal category code: {sorted(set(re.findall(r'\\b[SMAG][1-8]\\b', text)))}")
         if re.search(r"problem reviews", text, re.I):
