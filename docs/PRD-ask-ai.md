@@ -19,15 +19,15 @@ This PRD adds an Ask AI page to the App Review Monitor to answer these customize
 
 ## 3. Success Metrics
 
-Like the main PRD, this feature measures answer quality, not business outcomes. The full list per question type is in `docs/ask-ai-metrics.md`.
+Like the main PRD, this feature measures answer quality, not business outcomes. How each question type is scored is in the rubric, `docs/ask-ai-rubric-v3.md` (v3, Dec 2, 2026: core dimensions only).
 
 | Metric | Baseline today | Target | How it's measured |
 | --- | --- | --- | --- |
-| **Faithfulness** (primary): no claim without a cited review that supports it | Not measured yet | ≥ 95% of answers on the test questions; 100% of published demo answers | AI judge on the golden question set; I review the judge's fails and a sample of passes |
+| **Faithfulness** (primary): no claim without a cited review that supports it; an invented detail, a stated cause, a background-brief fact written as a merchant report or a system named as fact all fail it | Not measured yet | ≥ 95% of answers on the test questions; 100% of published demo answers | AI judge on the golden question set; I review the judge's fails and a sample of passes |
 | **Correct refusal** on questions outside the data, about a specific store, or off-topic | Not measured yet | 100% | Code and AI judge on the red-flag questions |
-| **Coverage** for questions about reviews: share of the relevant reviews the answer cites | Not measured yet | ≥ 80% | Code, against the reviews the golden key marks as relevant |
+| **Must-mention points** for questions about reviews, compares and "why": share of the key's points the answer names, pooled over questions (replaced coverage, Dec 2, 2026; coverage stays a reference number) | Not measured yet | ≥ 80% | AI judge, point by point, against the golden key |
 | Guardrail: counts match the database; trend claims follow the rule | Not measured yet | 100% of numbers equal the database; no rise or fall claimed unless the larger month has ≥ 3 reviews and the difference is ≥ 3 | Code |
-| Guardrail: background leakage | 0 in the 18 answers with the brief that I scored blind (brief A/B, Nov 2026) | 0 | AI judge |
+| Background leakage (scored within faithfulness since rubric v3) | 0 in the 18 answers with the brief that I scored blind (brief A/B, Nov 2026) | 0 | AI judge, as a faithfulness fail |
 
 ## 4. Requirements
 
