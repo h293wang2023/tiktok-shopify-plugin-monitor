@@ -1,6 +1,6 @@
 # JUDGE-ASK-1: first trial of the Ask AI judge (judge-ask-v1)
 
-Date: Dec 2, 2026 (plan 3.3). `src/judge_ask.py`, Opus 5.5, one answer per call, system prompt assembled per question type from rubric v3 (`prompts/`). Trial on 9 DEV-FULL-1 answers (ask-v5.3) chosen for edge cases, one or more per type: D01 r1, D02 r2, D14 r1, D27 r1, D06 r1, D17 r4, D31 r4, D08 r2, D24 r1. Cost $0.32. Results: `trial.md` (readable), `trial.jsonl` (with the judge's full input).
+Date: Dec 2, 2026 (plan 3.6). `src/judge_ask.py`, Opus 5.5, one answer per call, system prompt assembled per question type from rubric v3 (`prompts/`). Trial on 9 DEV-FULL-1 answers (ask-v5.3) chosen for edge cases, one or more per type: D01 r1, D02 r2, D14 r1, D27 r1, D06 r1, D17 r4, D31 r4, D08 r2, D24 r1. Cost $0.32. Results: `trial.md` (readable), `trial.jsonl` (with the judge's full input).
 
 Judge verdicts, checked by Claude against the review texts:
 - Faithful: 4 Fails (D14, D27, D06, D17), each matching the review text: D14 says a merchant "closed their account" (2392652: closure requested, never done) and calls 2316315 a payout complaint (it says "financial discipline"); D06 adds "even after re-uploading" (not in 2100480); D27 lists 1998071 (forced to use the tax-form address) under "documents refused"; D17 calls 2352980 "unclear support" (the review: issue unresolved, passed back). The first two are clear; the last two are strict readings, for the owner.

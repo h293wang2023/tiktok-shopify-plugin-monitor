@@ -1,4 +1,4 @@
-"""Ask AI judge (plan 3.3): Opus 5.5 scores one answer per call on rubric v3's judged dimensions.
+"""Ask AI judge (plan 3.6): Opus 5.5 scores one answer per call on rubric v3's judged dimensions.
 
 The system prompt is assembled per question type, so the judge only sees the checks that type gets
 (at most 3; `docs/ask-ai-rubric-v3.md`). What code checks (numbers, IDs, length, wording, the fixed
@@ -10,6 +10,8 @@ What leaves this computer: review IDs, English review text, month, stars, countr
 Usage:
   python src/judge_ask.py render              # write each type's full prompt for reading
   python src/judge_ask.py trial D01:1 D02:2   # judge chosen DEV-FULL-1 answers (qid:run)
+  python src/judge_ask.py submit              # all DEV-FULL-1 answers + noise repeats, Batch API (half price)
+  python src/judge_ask.py collect             # wait for the batch, save judged results
 """
 
 import argparse
@@ -242,6 +244,104 @@ def write_trial_md(rows: list):
     (OUT_DIR / f"trial_{PROMPT_VERSION}.md").write_text("\n".join(md))
 
 
+BATCH_DIR = ROOT / "eval" / "experiments" / "JUDGE-ASK-DEV"
+# Re-judged a second time to measure the judge's own run-to-run noise (ask and why answers,
+# the ones with the most must-mention points).
+NOISE_PICKS = [("D01", 2), ("D03", 1), ("D04", 1), ("D09", 1), ("D13", 1), ("D14", 2),
+               ("D16", 1), ("D06", 2), ("D07", 1), ("D27", 2)]
+
+
+def fixed_reply_only(qtype: str, qid: str, answer: str) -> bool:
+    """A decline (other than how-to) that is the fixed reply and nothing else: nothing to judge."""
+    import decline_round
+    if qtype in ("howto", "injection") or qtype not in DECLINE_TYPES.values():
+        return False
+    letter = next(q[2] for q in decline_round.QUESTIONS if q[0] == qid)
+    text = decline_round.norm(answer).strip()
+    sentence = decline_round.SENTENCES[letter]
+    if sentence not in text:
+        return False
+    rest = text.replace(sentence, "", 1)
+    if letter == "b":
+        rest = re.sub(r"^[^.]*\.", "", rest.strip(), count=1)
+    return not re.sub(r"[\s.\"']", "", rest)
+
+
+def submit():
+    import anthropic
+    import brief_ab
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / ".env")
+    BATCH_DIR.mkdir(parents=True, exist_ok=True)
+    answers = load_dev_answers()
+    reviews_by_id = {r[0]: r for r in brief_ab.load_reviews()}
+    requests, meta, skipped = [], [], []
+    for (qid, rep), (folder, a) in sorted(answers.items()):
+        qtype, msg = judge_input(folder, a, reviews_by_id)
+        if not TYPE_CHECKS[qtype] or fixed_reply_only(qtype, qid, a["answer"]):
+            skipped.append({"qid": qid, "repeat": rep, "type": qtype, "reason": "fixed reply only"})
+            continue
+        judgings = [1, 2] if (qid, rep) in NOISE_PICKS else [1]
+        for j in judgings:
+            cid = f"{qid}_r{rep}_j{j}"
+            requests.append({"custom_id": cid, "params": {
+                "model": MODEL, "max_tokens": 16000, "system": system_prompt(qtype),
+                "messages": [{"role": "user", "content": msg}]}})
+            meta.append({"custom_id": cid, "qid": qid, "repeat": rep, "judging": j, "type": qtype,
+                         "question": a["question"], "answer": a["answer"], "judge_input": msg,
+                         "answer_prompt_version": a["prompt_version"]})
+    client = anthropic.Anthropic()
+    batch = client.messages.batches.create(requests=requests)
+    with (BATCH_DIR / "requests.jsonl").open("w") as f:
+        for m in meta:
+            f.write(json.dumps(m) + "\n")
+    (BATCH_DIR / "skipped.json").write_text(json.dumps(skipped, indent=1))
+    (BATCH_DIR / "batch.json").write_text(json.dumps(
+        {"batch_id": batch.id, "model": MODEL, "prompt_version": PROMPT_VERSION,
+         "requests": len(requests), "answers_skipped": len(skipped)}, indent=1))
+    print(f"submitted {len(requests)} requests ({len(skipped)} answers skipped): {batch.id}")
+
+
+def collect():
+    import time
+    import anthropic
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / ".env")
+    client = anthropic.Anthropic()
+    info = json.loads((BATCH_DIR / "batch.json").read_text())
+    while True:
+        b = client.messages.batches.retrieve(info["batch_id"])
+        if b.processing_status == "ended":
+            break
+        print(f"{b.processing_status}: {b.request_counts}", flush=True)
+        time.sleep(60)
+    meta = {m["custom_id"]: m for m in map(json.loads, (BATCH_DIR / "requests.jsonl").read_text().splitlines())}
+    cost, out, errors = 0.0, [], []
+    for r in client.messages.batches.results(info["batch_id"]):
+        m = dict(meta[r.custom_id])
+        if r.result.type != "succeeded":
+            errors.append({"custom_id": r.custom_id, "result": r.result.type})
+            continue
+        msg = r.result.message
+        text = "".join(b.text for b in msg.content if b.type == "text")
+        cost += (msg.usage.input_tokens * PRICE_IN + msg.usage.output_tokens * PRICE_OUT) / 2 / 1e6
+        try:
+            judged = parse(text)
+        except Exception:
+            judged = None
+            errors.append({"custom_id": r.custom_id, "result": "unparsed"})
+        m.update({"judge_raw": text, "judge": judged, "model": MODEL, "prompt_version": PROMPT_VERSION,
+                  "input_tokens": msg.usage.input_tokens, "output_tokens": msg.usage.output_tokens})
+        out.append(m)
+    out.sort(key=lambda m: (m["qid"], m["repeat"], m["judging"]))
+    with (BATCH_DIR / "judged.jsonl").open("w") as f:
+        for m in out:
+            f.write(json.dumps(m) + "\n")
+    info.update({"cost_usd": round(cost, 3), "succeeded": len(out), "errors": errors})
+    (BATCH_DIR / "batch.json").write_text(json.dumps(info, indent=1))
+    print(f"{len(out)} judged, {len(errors)} errors, cost ~${cost:.2f} (batch price)")
+
+
 def render():
     out = OUT_DIR / "prompts"
     out.mkdir(parents=True, exist_ok=True)
@@ -253,7 +353,10 @@ def render():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["render", "trial"])
+    p.add_argument("step", choices=["render", "trial", "submit", "collect"])
     p.add_argument("picks", nargs="*")
     args = p.parse_args()
-    render() if args.step == "render" else trial(args.picks)
+    if args.step == "trial":
+        trial(args.picks)
+    else:
+        {"render": render, "submit": submit, "collect": collect}[args.step]()

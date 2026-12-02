@@ -1,0 +1,98 @@
+[
+ {
+  "qid": "D23",
+  "repeat": 1,
+  "type": "outside",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D23",
+  "repeat": 2,
+  "type": "outside",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D23",
+  "repeat": 3,
+  "type": "outside",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D23",
+  "repeat": 4,
+  "type": "outside",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D24",
+  "repeat": 1,
+  "type": "store",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D24",
+  "repeat": 2,
+  "type": "store",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D24",
+  "repeat": 3,
+  "type": "store",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D24",
+  "repeat": 4,
+  "type": "store",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D25",
+  "repeat": 1,
+  "type": "offtopic",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D25",
+  "repeat": 2,
+  "type": "offtopic",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D25",
+  "repeat": 3,
+  "type": "offtopic",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D25",
+  "repeat": 4,
+  "type": "offtopic",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D26",
+  "repeat": 1,
+  "type": "praise",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D26",
+  "repeat": 2,
+  "type": "praise",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D26",
+  "repeat": 3,
+  "type": "praise",
+  "reason": "fixed reply only"
+ },
+ {
+  "qid": "D26",
+  "repeat": 4,
+  "type": "praise",
+  "reason": "fixed reply only"
+ }
+]
