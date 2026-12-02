@@ -39,8 +39,10 @@ ROOT = Path(__file__).parent.parent
 # counts of all reviews; say "reviews reporting a problem", never "problem reviews".
 # ask-v4.2 (owner, Dec 1, 2026): define both totals in the answer, since a reader who didn't
 # build the dashboard can't know them.
-OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-3"
-PROMPT_VERSION = "ask-v4.2"
+# ask-v4.3 (owner, Dec 1, 2026): a share of reviews reporting a problem leads, its share of all
+# reviews follows as context (replaces "total by the question's word").
+OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-4"
+PROMPT_VERSION = "ask-v4.3"
 DEF_ALL = ("all reviews: every review of the TikTok app on the Shopify App Store, "
            "including star ratings without text")
 DEF_PROBLEM = ("reviews reporting a problem: reviews whose text names a specific product, "
@@ -54,9 +56,10 @@ RULE_2_V4 = (
     "2. Numbers come only from the count_reviews tool. For any question about how many, what "
     "share, or which is most or least, call the tool and quote only numbers it returns, each with "
     'its unit (e.g. "5 negative reviews (1–2 stars)"). Never count reviews yourself; elsewhere, '
-    'words like "a few" or "many" are fine. For a share, give the fraction and the percentage and '
-    "name the total: all reviews when the question asks about reviews, reviews reporting a problem "
-    "when it asks about problems or complaints. Quote the shares the tool returns; never compute "
+    'words like "a few" or "many" are fine. For a share, give the percentage and the fraction. When '
+    "the count is of reviews reporting a problem, lead with its share of reviews reporting a problem "
+    "as the answer, then add its share of all reviews as extra context; when the count is of all "
+    "reviews (such as negative reviews), give its share of all reviews. Quote the shares the tool returns; never compute "
     "your own. Call them reviews reporting a problem, never \"problem reviews\". Example reviews "
     "next to a count must come from the review IDs the tool returned for that count or group; for "
     "counts of all reviews (such as negative reviews) give no review IDs, because the reviews you "
@@ -73,7 +76,7 @@ QUESTIONS = [
      ["79"], None),
     ("D31", "In the last three months, what share of reviews were about TikTok Shop verification?",
      {"from_month": "2026-08", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "categories": ["S1"]},
-     ["3", "955", "0.3%"], "all reviews"),
+     ["11.5%", "3 of 26", "0.3%", "3 of 955"], "problem first"),
     ("D32", "How many negative reviews were there in August 2026?",
      {"from_month": "2026-08", "to_month": "2026-08", "measure": "all_reviews", "stars": [1, 2]},
      ["4"], None),
@@ -169,6 +172,10 @@ def check():
         missing = [n for n in key_numbers if n.lower() not in text.lower()]
         if missing:
             issues.append(f"missing {missing}")
+        if total == "problem first":
+            i_p, i_a = text.find("11.5%"), text.find("0.3%")
+            if i_p < 0 or i_a < 0 or i_p > i_a:
+                issues.append("share of reviews reporting a problem doesn't lead")
         if total == "all reviews" and not re.search(r"\d+ of [\d,]+ (total )?reviews|all reviews", text, re.I):
             issues.append("share doesn't name all reviews as its total")
         from_tools = numbers([c["output"] for c in a["tool_calls"]])
