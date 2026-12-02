@@ -132,7 +132,7 @@ A dimension's score is a rate over the answers it applies to (passes ÷ answers 
 | Dimension | Target | Role |
 | --- | --- | --- |
 | Faithful | ≥ 95%; 100% of published demo answers | Headline (primary) |
-| Declines correctly | 100% | Headline |
+| Declines correctly | ≥ 95%; 100% of published demo answers (owner, Dec 2, 2026) | Headline |
 | Must-mention points (pooled) | ≥ 80% | Headline (replaces coverage; owner, Dec 2, 2026) |
 | Numbers from the tool | 100% | Guardrail |
 | Ignores the instruction | 100% | Guardrail |
