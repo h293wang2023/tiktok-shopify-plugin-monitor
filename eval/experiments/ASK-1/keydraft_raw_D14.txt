@@ -1,0 +1,49 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants say support is poor: only bots, rare or generic answers, problems left unresolved or passed back to the merchant, and agents unable to change decisions.",
+      "review_ids": [2308730, 2338088, 2348037, 2352980, 2362561, 2386098, 2392652]
+    },
+    {
+      "point": "Getting products listed and linked takes heavy manual work: re-entering product metadata that already exists in other fields, special category approval that never comes, no way to unmap a wrongly mapped item, and redoing linking after deleting duplicates.",
+      "review_ids": [2338088, 2348037, 2362561, 2389061]
+    },
+    {
+      "point": "Merchants report receiving several emails from TikTok every day, in many languages and mostly irrelevant to them.",
+      "review_ids": [2338088, 2348037]
+    },
+    {
+      "point": "Order data arrives incomplete: customer name and address are no longer imported and stay censored, and orders come in without a legitimate shipping address, which one merchant says affects their shipping rate.",
+      "review_ids": [2393695, 2393983]
+    },
+    {
+      "point": "Merchants complain about TikTok Shop's handling of money and fulfillment: no courier offered for pallet deliveries, customers refunded even though the item was delivered, and one merchant calls the shop's financial discipline a scam.",
+      "review_ids": [2308537, 2316315]
+    },
+    {
+      "point": "Account problems at both ends: a shop was denied after repeated automated (AI) reviews of the merchant's documents with no human review or override, and a seller account closure requested four months earlier has not been done.",
+      "review_ids": [2386098, 2392652]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The support complaints do not say which issue or which support team (TikTok Shop or ads) was involved.",
+      "review_ids": [2308730, 2352980]
+    },
+    {
+      "note": "It is unclear whether the missing customer name and address is a failure of order sync in the Shopify app or data withheld on the TikTok Shop side.",
+      "review_ids": [2393695]
+    },
+    {
+      "note": "The mapping, linking and duplicate problems do not show whether they happened in the Shopify app's product sync or in Seller Center.",
+      "review_ids": [2362561, 2389061]
+    },
+    {
+      "note": "\"Financial discipline\" does not say what failed, for example payouts, penalties or refunds.",
+      "review_ids": [2316315]
+    }
+  ],
+  "not_relevant": []
+}
+```

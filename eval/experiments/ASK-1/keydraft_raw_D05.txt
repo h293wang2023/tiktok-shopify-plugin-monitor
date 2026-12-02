@@ -1,0 +1,45 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants object to the minimum ad spend of $30 a day: they call it too high, want to start smaller, and one says it can't be changed.",
+      "review_ids": [2072085, 2221126, 2262040]
+    },
+    {
+      "point": "Merchants report unclear ad costs: one couldn't find the actual cost of an ad, and another was charged after clicking 'promote' on ads TikTok had generated from their products without realizing it.",
+      "review_ids": [2196049, 2120097]
+    },
+    {
+      "point": "Merchants report poor ad results: one says sales dropped over time even after raising the budget, and another says customer acquisition cost is very poor.",
+      "review_ids": [1959919, 2230099]
+    },
+    {
+      "point": "Merchants report Pixel problems: an existing Business Center Pixel with about a year of data won't connect while only a newly created one does, and support said they couldn't help; another merchant may have created a duplicate Pixel and doesn't know whether or how to delete one.",
+      "review_ids": [2281575, 2140164]
+    },
+    {
+      "point": "A merchant says the app doesn't work and shows an error message about their event value that they can't access.",
+      "review_ids": [1948915]
+    },
+    {
+      "point": "Merchants report missing ad options: catalogs can't be deleted by country, Ukraine isn't available as a targeting region, and music choice for a first campaign is limited.",
+      "review_ids": [2044895, 2083229, 2196049]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The event-value error doesn't say whether it appeared in the Shopify app, in the Pixel or event setup, or in Ads Manager.",
+      "review_ids": [1948915]
+    },
+    {
+      "note": "The catalog-deletion complaint doesn't say whether the merchant was working in the Shopify app or in Ads Manager's Catalog Manager.",
+      "review_ids": [2044895]
+    },
+    {
+      "note": "The Pixel connection failure is blamed on a recent app update; that is the merchant's view, and the review doesn't show whether the app or Business Center failed.",
+      "review_ids": [2281575]
+    }
+  ],
+  "not_relevant": []
+}
+```

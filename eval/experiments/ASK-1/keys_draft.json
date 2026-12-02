@@ -1,0 +1,1677 @@
+{
+  "D01": {
+    "question": "What problems do merchants report with verification?",
+    "relevant_by": "Seller verification, plus account connection reviews that mention verification",
+    "relevant_ids": [
+      1946793,
+      1977651,
+      1979618,
+      1994843,
+      1998071,
+      1999701,
+      2000811,
+      2002837,
+      2005178,
+      2038502,
+      2047480,
+      2051727,
+      2062889,
+      2066730,
+      2100480,
+      2107878,
+      2152439,
+      2165086,
+      2172203,
+      2216256,
+      2219697,
+      2221057,
+      2223362,
+      2224204,
+      2236033,
+      2248767,
+      2254315,
+      2289950,
+      2330417,
+      2377290,
+      2386098
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Verification rejects the merchant's documents or details, including IDs, driver's licenses, passports, EIN letters, proof of residence and business documents; some merchants say the same details were accepted elsewhere (another store, or their ad account).",
+          "review_ids": [
+            1946793,
+            2000811,
+            2002837,
+            2047480,
+            2051727,
+            2100480,
+            2107878,
+            2219697,
+            2223362,
+            2254315,
+            2386098
+          ]
+        },
+        {
+          "point": "Verification goes in circles or sends merchants back to the start, repeating over months of attempts and appeals.",
+          "review_ids": [
+            1979618,
+            2051727,
+            2152439,
+            2165086,
+            2172203,
+            2216256,
+            2386098
+          ]
+        },
+        {
+          "point": "Merchants can't reach a human or get help: support is a bot or AI, slow or silent, sends generic answers, or can't review or override a verification decision.",
+          "review_ids": [
+            1979618,
+            1999701,
+            2002837,
+            2038502,
+            2047480,
+            2051727,
+            2152439,
+            2165086,
+            2216256,
+            2219697,
+            2223362,
+            2386098
+          ]
+        },
+        {
+          "point": "Required details don't fit the merchant's situation: an address that must match the tax form or a home address rather than the business address, or a German HRA number the merchant says is not mandatory.",
+          "review_ids": [
+            1979618,
+            1998071,
+            2248767,
+            2254315
+          ]
+        },
+        {
+          "point": "Approval takes a long time, and some merchants say an approval was granted and then removed.",
+          "review_ids": [
+            1979618,
+            2107878,
+            2221057,
+            2236033
+          ]
+        },
+        {
+          "point": "Too many verification codes when connecting or linking accounts.",
+          "review_ids": [
+            1977651,
+            2005178
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "These reviews describe verification or document problems without naming TikTok Shop, Seller Center or Business Center, so it could be shop verification or advertiser verification in Business Center.",
+          "review_ids": [
+            1946793,
+            1998071,
+            1999701,
+            2000811,
+            2002837,
+            2038502,
+            2100480,
+            2152439,
+            2216256,
+            2224204,
+            2248767,
+            2289950
+          ]
+        },
+        {
+          "point_placeholder": null,
+          "note": "This review mentions verification while connecting a TikTok Business account from Shopify; that is the shared login, so it is unclear whether shop or advertiser verification failed.",
+          "review_ids": [
+            2165086
+          ]
+        },
+        {
+          "note": "This review does not say which step or system sent so many verification codes.",
+          "review_ids": [
+            2005178
+          ]
+        }
+      ],
+      "not_relevant": [
+        1994843,
+        2062889,
+        2066730,
+        2330417,
+        2377290
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "d767eba9e861"
+  },
+  "D02": {
+    "question": "What do merchants say about product sync?",
+    "relevant_by": "Product sync and mapping",
+    "relevant_ids": [
+      1994843,
+      2028479,
+      2047003,
+      2051727,
+      2052077,
+      2066730,
+      2088738,
+      2116517,
+      2145580,
+      2148886,
+      2219415,
+      2243676,
+      2250471,
+      2273299,
+      2290585,
+      2292667,
+      2306160,
+      2327003,
+      2330417,
+      2348037,
+      2362561,
+      2388925,
+      2389061,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report that product sync fails, rarely works, or is inconsistent: some products sync and others don't, the sync window loads endlessly, or not all products can be uploaded.",
+          "review_ids": [
+            1994843,
+            2047003,
+            2052077,
+            2116517,
+            2243676,
+            2273299,
+            2388925
+          ]
+        },
+        {
+          "point": "Merchants say they cannot choose which products sync: new shops are limited to 100 items picked at random during a probation or trial period, or the app syncs the entire catalog with no way to offer individual items.",
+          "review_ids": [
+            2028479,
+            2051727,
+            2066730,
+            2290585
+          ]
+        },
+        {
+          "point": "Merchants find product mapping and SKU linking complicated and manual: they must re-map the same products daily, cannot unmap an item mapped incorrectly, and had to delete duplicates and redo linking.",
+          "review_ids": [
+            2047003,
+            2088738,
+            2148886,
+            2219415,
+            2327003,
+            2362561,
+            2389061,
+            2405694
+          ]
+        },
+        {
+          "point": "Merchants report that changes don't carry over after the first sync: edited images stay old on TikTok, individual product updates don't sync, and inventory isn't kept in line between Shopify and TikTok.",
+          "review_ids": [
+            2250471,
+            2273299,
+            2066730,
+            2145580
+          ]
+        },
+        {
+          "point": "Merchants say getting synced products listed takes extra manual work: re-entering product metadata TikTok requires, documentation for restricted items, and a slow approval process.",
+          "review_ids": [
+            2348037,
+            2330417,
+            2219415,
+            2306160
+          ]
+        },
+        {
+          "point": "One merchant says the app synced all store products without permission, which in their view caused mass violations, a probation period and a ban.",
+          "review_ids": [
+            2066730
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The review says the product feed updated but products cannot be tagged on TikTok, with no errors shown. It doesn't show whether the failure is in the sync, the shop listing, or another TikTok feature.",
+          "review_ids": [
+            2292667
+          ]
+        },
+        {
+          "note": "Products that failed sync later 'passed' and went live, and a merchant couldn't upload all products. These reviews don't show whether the app's sync or TikTok Shop's listing review was the step involved.",
+          "review_ids": [
+            2116517,
+            2388925
+          ]
+        },
+        {
+          "note": "The merchant cannot connect to Shopify because the shop is still bound to WooCommerce, so inventory can't be kept in line. This is an account-linking problem, and the review doesn't show which system blocks the unbinding.",
+          "review_ids": [
+            2145580
+          ]
+        },
+        {
+          "note": "The inventory sync problem is attributed to Seller Center in one review, and app information is said not to match Seller Center in another. Neither review shows which side fails.",
+          "review_ids": [
+            2066730,
+            2243676
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "e188ffcc4c9a"
+  },
+  "D03": {
+    "question": "What problems do merchants have connecting their accounts?",
+    "relevant_by": "Account connection and login",
+    "relevant_ids": [
+      1946793,
+      1953083,
+      1959100,
+      1977651,
+      1998071,
+      1999701,
+      2000811,
+      2002837,
+      2005178,
+      2017515,
+      2038502,
+      2066730,
+      2098411,
+      2100480,
+      2130484,
+      2144210,
+      2145580,
+      2147759,
+      2152439,
+      2164036,
+      2165086,
+      2216256,
+      2221057,
+      2224204,
+      2226869,
+      2236033,
+      2248767,
+      2253236,
+      2264906,
+      2289950,
+      2307406,
+      2323082,
+      2352792,
+      2355792,
+      2377290
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report they cannot connect their TikTok account to their Shopify store. Some describe specific errors: 'account not found' after being approved, 'no server connection', and Shopify reporting the TikTok version is not supported. Others say only that it won't connect.",
+          "review_ids": [
+            2017515,
+            2130484,
+            2147759,
+            2098411,
+            2224204,
+            2307406
+          ]
+        },
+        {
+          "point": "Merchants report connection being blocked by a link to another store or platform. One gets an error that the TikTok Shop account is connected elsewhere when it isn't. Another cannot unbind from WooCommerce. Others cannot disconnect the app from a store or were held up by an old Shopify account.",
+          "review_ids": [
+            2226869,
+            2145580,
+            2264906,
+            2144210
+          ]
+        },
+        {
+          "point": "Merchants report their existing TikTok account was not recognized or was hard to link. Some had to create a new TikTok account or re-enter earlier information to connect, and one found linking the seller storefront to the TikTok profile painful.",
+          "review_ids": [
+            2253236,
+            2323082,
+            2164036,
+            2017515,
+            1977651
+          ]
+        },
+        {
+          "point": "Merchants report login options are missing or login fails. One had no fingerprint option and had to reset passwords, one notes there is no Google login, and others say they sometimes cannot sign in or log in at all.",
+          "review_ids": [
+            1953083,
+            2355792,
+            2066730,
+            2224204,
+            2017515
+          ]
+        },
+        {
+          "point": "Merchants report problems with verification codes and repeated identity checks while connecting. An SMS code never arrived, there were too many codes, and identification had to be repeated several times.",
+          "review_ids": [
+            1959100,
+            2005178,
+            1977651,
+            2352792
+          ]
+        },
+        {
+          "point": "Merchants report a verification loop while registering a business account during connection from Shopify. Uploaded documents appear accepted, then the process returns to the start, and support offers no help.",
+          "review_ids": [
+            2165086,
+            2224204
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "Some reviews say only that the app won't connect, has a connection problem, or the account isn't recognized. They don't show which account or step failed (TikTok account, business login, TikTok Shop, or the Shopify side).",
+          "review_ids": [
+            2098411,
+            2307406,
+            2164036,
+            2224204
+          ]
+        },
+        {
+          "note": "Verification during business account registration from Shopify, and 'won't verify', could be TikTok Shop verification in Seller Center or advertiser verification in Business Center. The reviews don't say which.",
+          "review_ids": [
+            2165086,
+            2224204
+          ]
+        },
+        {
+          "note": "Support complaints tied to connection problems don't say which TikTok support team was involved, except one that names TikTok Shop seller support.",
+          "review_ids": [
+            2017515,
+            2098411,
+            2165086
+          ]
+        }
+      ],
+      "not_relevant": [
+        1946793,
+        1998071,
+        1999701,
+        2000811,
+        2002837,
+        2038502,
+        2100480,
+        2152439,
+        2216256,
+        2221057,
+        2236033,
+        2248767,
+        2289950,
+        2377290
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "1bff72ac9790"
+  },
+  "D04": {
+    "question": "Which complaints are about the app itself, not TikTok Shop?",
+    "relevant_by": "General App Issue area",
+    "relevant_ids": [
+      1835692,
+      1860082,
+      1943526,
+      1946793,
+      1948915,
+      1953083,
+      1957738,
+      1959100,
+      1977651,
+      1980831,
+      1994843,
+      1998071,
+      1999701,
+      2000811,
+      2000895,
+      2002837,
+      2005178,
+      2017515,
+      2028479,
+      2033062,
+      2038502,
+      2041833,
+      2048994,
+      2065302,
+      2066730,
+      2073645,
+      2077664,
+      2080454,
+      2082660,
+      2098411,
+      2100480,
+      2120097,
+      2123094,
+      2130484,
+      2144210,
+      2145237,
+      2145580,
+      2147759,
+      2148886,
+      2150599,
+      2151575,
+      2152439,
+      2153606,
+      2153666,
+      2156645,
+      2164036,
+      2165086,
+      2171986,
+      2183191,
+      2198407,
+      2202460,
+      2207709,
+      2213053,
+      2216256,
+      2219415,
+      2221057,
+      2224204,
+      2225320,
+      2226869,
+      2230688,
+      2235882,
+      2236033,
+      2243676,
+      2248767,
+      2253236,
+      2264906,
+      2267716,
+      2275649,
+      2276915,
+      2282758,
+      2289950,
+      2290866,
+      2307406,
+      2308730,
+      2323082,
+      2338088,
+      2338999,
+      2348037,
+      2349503,
+      2352792,
+      2352980,
+      2355792,
+      2362561,
+      2377290,
+      2393695,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report the app failing to load, throwing errors, or freezing, which blocks setup. Reports include a JavaScript error after an update, the app showing \"not configured,\" being stuck at the configuration step, errors on everything after a reinstall, and network problems that force reloads.",
+          "review_ids": [
+            2213053,
+            2156645,
+            2267716,
+            2230688,
+            1860082,
+            2171986
+          ]
+        },
+        {
+          "point": "Merchants can't connect their Shopify store to their TikTok account through the app. They see errors such as \"no server connection,\" \"account not found,\" or \"connected to another Shopify store or e-commerce platform\"; their existing TikTok account isn't recognized; or they can't unbind an old platform or disconnect the app.",
+          "review_ids": [
+            2130484,
+            2017515,
+            2226869,
+            2145580,
+            2098411,
+            2307406,
+            2224204,
+            2253236,
+            2323082,
+            2264906
+          ]
+        },
+        {
+          "point": "Shopify shows the app as unsupported or needing an update, and one merchant reports it not integrating with Shopify Collective.",
+          "review_ids": [
+            2041833,
+            2048994,
+            2147759
+          ]
+        },
+        {
+          "point": "Product sync started from the app stalls on an endless loading circle or returns sync errors. One merchant says the information in the Shopify app doesn't match or communicate with Seller Center, and another says the app synced products to Seller Center without being asked.",
+          "review_ids": [
+            1994843,
+            2276915,
+            2290866,
+            2243676,
+            2066730
+          ]
+        },
+        {
+          "point": "Merchants find the app's interface and setup steps confusing. They cite small sidebars, drawers hidden behind modals, a terms box that is hard to see, confusing warehouse and product mapping with no way to unmap an item, and vague instructions.",
+          "review_ids": [
+            2183191,
+            2349503,
+            2151575,
+            2080454,
+            2219415,
+            2148886,
+            2405694,
+            2362561,
+            2065302,
+            2202460,
+            2198407
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "Verification complaints, such as \"the app won't verify me,\" a document loop, or rejected ID, don't show whether they concern TikTok Shop verification or advertiser/business account verification, or whether the connector itself failed.",
+          "review_ids": [
+            2152439,
+            2165086,
+            2216256,
+            2002837,
+            2100480,
+            2224204,
+            2164036
+          ]
+        },
+        {
+          "note": "Login problems while connecting, such as no fingerprint or Google login, a phone number marked invalid, SMS codes not arriving, or too many verification codes, may come from TikTok's shared business login rather than the app.",
+          "review_ids": [
+            1953083,
+            2355792,
+            2207709,
+            1959100,
+            2005178,
+            2153666
+          ]
+        },
+        {
+          "note": "Sync errors don't show whether the app or Seller Center failed; one merchant was sent between TikTok support and Shopify.",
+          "review_ids": [
+            2276915,
+            2290866,
+            2243676
+          ]
+        },
+        {
+          "note": "Customer details no longer importing, an event value error, and an unexpected charge after clicking promote don't show which system or step failed.",
+          "review_ids": [
+            2393695,
+            1948915,
+            2120097
+          ]
+        },
+        {
+          "note": "Support complaints don't say whether they mean app support, TikTok Shop support, or ads support.",
+          "review_ids": [
+            2000895,
+            2082660,
+            2123094,
+            2150599,
+            2153606,
+            2308730,
+            2352980,
+            2145237
+          ]
+        }
+      ],
+      "not_relevant": [
+        1835692,
+        1943526,
+        1946793,
+        1957738,
+        1977651,
+        1998071,
+        2000811,
+        2028479,
+        2033062,
+        2038502,
+        2073645,
+        2077664,
+        2221057,
+        2236033,
+        2275649,
+        2282758,
+        2289950,
+        2338088,
+        2338999,
+        2348037,
+        2377290,
+        2352792,
+        1999701,
+        2144210,
+        2225320,
+        1980831,
+        2235882
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "80cfa4c8f224"
+  },
+  "D05": {
+    "question": "What problems do advertisers report?",
+    "relevant_by": "TikTok Ads area",
+    "relevant_ids": [
+      1948915,
+      1959919,
+      2044895,
+      2072085,
+      2083229,
+      2120097,
+      2140164,
+      2196049,
+      2221126,
+      2230099,
+      2262040,
+      2281575
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants object to the minimum ad spend of $30 a day: they call it too high, want to start smaller, and one says it can't be changed.",
+          "review_ids": [
+            2072085,
+            2221126,
+            2262040
+          ]
+        },
+        {
+          "point": "Merchants report unclear ad costs: one couldn't find the actual cost of an ad, and another was charged after clicking 'promote' on ads TikTok had generated from their products without realizing it.",
+          "review_ids": [
+            2196049,
+            2120097
+          ]
+        },
+        {
+          "point": "Merchants report poor ad results: one says sales dropped over time even after raising the budget, and another says customer acquisition cost is very poor.",
+          "review_ids": [
+            1959919,
+            2230099
+          ]
+        },
+        {
+          "point": "Merchants report Pixel problems: an existing Business Center Pixel with about a year of data won't connect while only a newly created one does, and support said they couldn't help; another merchant may have created a duplicate Pixel and doesn't know whether or how to delete one.",
+          "review_ids": [
+            2281575,
+            2140164
+          ]
+        },
+        {
+          "point": "A merchant says the app doesn't work and shows an error message about their event value that they can't access.",
+          "review_ids": [
+            1948915
+          ]
+        },
+        {
+          "point": "Merchants report missing ad options: catalogs can't be deleted by country, Ukraine isn't available as a targeting region, and music choice for a first campaign is limited.",
+          "review_ids": [
+            2044895,
+            2083229,
+            2196049
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The event-value error doesn't say whether it appeared in the Shopify app, in the Pixel or event setup, or in Ads Manager.",
+          "review_ids": [
+            1948915
+          ]
+        },
+        {
+          "note": "The catalog-deletion complaint doesn't say whether the merchant was working in the Shopify app or in Ads Manager's Catalog Manager.",
+          "review_ids": [
+            2044895
+          ]
+        },
+        {
+          "note": "The Pixel connection failure is blamed on a recent app update; that is the merchant's view, and the review doesn't show whether the app or Business Center failed.",
+          "review_ids": [
+            2281575
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "b0e1b2cc326b"
+  },
+  "D09": {
+    "question": "What problems do merchants report with orders and shipping?",
+    "relevant_by": "Orders, shipping and fulfilment",
+    "relevant_ids": [
+      1957738,
+      1971469,
+      2066730,
+      2207000,
+      2226578,
+      2238615,
+      2257828,
+      2273299,
+      2308537,
+      2393983,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report that TikTok cancelled orders and refunded buyers even though the orders had been shipped, delivered or fulfilled through Shopify, and that the seller absorbed the losses.",
+          "review_ids": [
+            2207000,
+            2257828,
+            2308537
+          ]
+        },
+        {
+          "point": "Merchants report that TikTok orders do not sync, or only rarely sync, to Shopify, so orders get missed, and that support offered no solution.",
+          "review_ids": [
+            1971469,
+            2238615,
+            2273299
+          ]
+        },
+        {
+          "point": "Merchants report that shipment tracking numbers do not sync, and that TikTok orders arrive with only a shipping address and no billing address, which breaks invoicing.",
+          "review_ids": [
+            2273299
+          ]
+        },
+        {
+          "point": "Merchants report receiving orders with no legitimate shipping address, which affects their shipping rates.",
+          "review_ids": [
+            2393983
+          ]
+        },
+        {
+          "point": "Merchants report free shipping and discounts being applied to their listings without their opt-in, forcing them to cancel orders placed without shipping fees, and report fees charged for using their own shipping service.",
+          "review_ids": [
+            1957738,
+            2066730
+          ]
+        },
+        {
+          "point": "Merchants report that shipping setup is complicated or limited, citing map limitations on shipping zones, complicated product mapping and shipping, no courier for pallet deliveries, and extra steps added to their existing Shopify fulfilment process.",
+          "review_ids": [
+            2226578,
+            2405694,
+            2308537,
+            1957738
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The order-sync failures do not show whether the TikTok app connector in Shopify or TikTok Shop Seller Center is failing.",
+          "review_ids": [
+            1971469,
+            2238615,
+            2273299
+          ]
+        },
+        {
+          "note": "Where orders were cancelled despite being shipped or fulfilled, the reviews do not show which step failed, for example whether fulfilment or tracking data reached TikTok, or what the 'shipping adjustment' was changed in.",
+          "review_ids": [
+            2207000,
+            2257828
+          ]
+        },
+        {
+          "note": "Orders without a legitimate shipping address do not show whether the address was missing in TikTok or was lost when the order synced to Shopify.",
+          "review_ids": [
+            2393983
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "02d83db993aa"
+  },
+  "D13": {
+    "question": "What problems did merchants in the United States report in June 2026?",
+    "relevant_by": "Country United States, June 2026",
+    "relevant_ids": [
+      2120097,
+      2144210,
+      2221057,
+      2226869,
+      2230099,
+      2236033,
+      2253236,
+      2254315,
+      2257828,
+      2262040
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants hit account-connection problems during setup: a persistent error saying the TikTok Shop account is linked to another store when it isn't, trouble from an old Shopify account, a TikTok account that wasn't recognized so a new one had to be made, and needing to disconnect and reconnect to start over.",
+          "review_ids": [
+            2226869,
+            2144210,
+            2253236,
+            2120097
+          ]
+        },
+        {
+          "point": "Merchants report waiting several days for approvals and information verification.",
+          "review_ids": [
+            2221057,
+            2236033
+          ]
+        },
+        {
+          "point": "A merchant says TikTok would not accept US federal proof-of-residence documents, leaving the whole shop stuck.",
+          "review_ids": [
+            2254315
+          ]
+        },
+        {
+          "point": "A merchant says TikTok cancelled and refunded orders already fulfilled through Shopify, issued a violation and deactivated the account, then erased past orders, appeals and evidence without returning the money.",
+          "review_ids": [
+            2257828
+          ]
+        },
+        {
+          "point": "A merchant found the app hard to navigate, did not know TikTok was generating ads from their products, and was charged after clicking promote without realizing it.",
+          "review_ids": [
+            2120097
+          ]
+        },
+        {
+          "point": "Merchants complain about ad costs: a $30 minimum ad buy-in that one merchant calls unnecessary, and very poor customer acquisition cost.",
+          "review_ids": [
+            2262040,
+            2230099
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The approval and verification waits don't say whether they were TikTok Shop verification, product listing review, or ads/Business Center approval.",
+          "review_ids": [
+            2221057,
+            2236033
+          ]
+        },
+        {
+          "note": "The poor customer acquisition cost complaint doesn't say whether it refers to ads or TikTok Shop sales.",
+          "review_ids": [
+            2230099
+          ]
+        },
+        {
+          "note": "The reviews about an old Shopify account and an unrecognized TikTok account don't show which account or step failed (TikTok account, TikTok for Business login, or shop connection).",
+          "review_ids": [
+            2144210,
+            2253236
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "5f2f09e0261e"
+  },
+  "D14": {
+    "question": "What did merchants complain about in 1- and 2-star reviews from August to October 2026?",
+    "relevant_by": "1-2 stars, August-October 2026",
+    "relevant_ids": [
+      2308537,
+      2308730,
+      2316315,
+      2338088,
+      2348037,
+      2352980,
+      2355792,
+      2362561,
+      2386098,
+      2389061,
+      2392652,
+      2393695,
+      2393983
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants say support is poor: only bots, rare or generic answers, problems left unresolved or passed back to the merchant, and agents unable to change decisions.",
+          "review_ids": [
+            2308730,
+            2338088,
+            2348037,
+            2352980,
+            2362561,
+            2386098,
+            2392652
+          ]
+        },
+        {
+          "point": "Getting products listed and linked takes heavy manual work: re-entering product metadata that already exists in other fields, special category approval that never comes, no way to unmap a wrongly mapped item, and redoing linking after deleting duplicates.",
+          "review_ids": [
+            2338088,
+            2348037,
+            2362561,
+            2389061
+          ]
+        },
+        {
+          "point": "Merchants report receiving several emails from TikTok every day, in many languages and mostly irrelevant to them.",
+          "review_ids": [
+            2338088,
+            2348037
+          ]
+        },
+        {
+          "point": "Order data arrives incomplete: customer name and address are no longer imported and stay censored, and orders come in without a legitimate shipping address, which one merchant says affects their shipping rate.",
+          "review_ids": [
+            2393695,
+            2393983
+          ]
+        },
+        {
+          "point": "Merchants complain about TikTok Shop's handling of money and fulfillment: no courier offered for pallet deliveries, customers refunded even though the item was delivered, and one merchant calls the shop's financial discipline a scam.",
+          "review_ids": [
+            2308537,
+            2316315
+          ]
+        },
+        {
+          "point": "Account problems at both ends: a shop was denied after repeated automated (AI) reviews of the merchant's documents with no human review or override, and a seller account closure requested four months earlier has not been done.",
+          "review_ids": [
+            2386098,
+            2392652
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The support complaints do not say which issue or which support team (TikTok Shop or ads) was involved.",
+          "review_ids": [
+            2308730,
+            2352980
+          ]
+        },
+        {
+          "note": "It is unclear whether the missing customer name and address is a failure of order sync in the Shopify app or data withheld on the TikTok Shop side.",
+          "review_ids": [
+            2393695
+          ]
+        },
+        {
+          "note": "The mapping, linking and duplicate problems do not show whether they happened in the Shopify app's product sync or in Seller Center.",
+          "review_ids": [
+            2362561,
+            2389061
+          ]
+        },
+        {
+          "note": "\"Financial discipline\" does not say what failed, for example payouts, penalties or refunds.",
+          "review_ids": [
+            2316315
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "401b23497b81"
+  },
+  "D15": {
+    "question": "What do merchants say about mapping products?",
+    "relevant_by": "Text mentions map, mapped, mapping or unmap (no category named)",
+    "relevant_ids": [
+      2047003,
+      2080454,
+      2088738,
+      2148886,
+      2219415,
+      2226578,
+      2348037,
+      2362561,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants describe product mapping as complicated or hard to understand.",
+          "review_ids": [
+            2088738,
+            2148886,
+            2405694
+          ]
+        },
+        {
+          "point": "A merchant says products keep failing to sync with Shopify and must be mapped again every day.",
+          "review_ids": [
+            2047003
+          ]
+        },
+        {
+          "point": "A merchant reports there is no way to unmap an item once it has been mapped incorrectly.",
+          "review_ids": [
+            2362561
+          ]
+        },
+        {
+          "point": "A seller says there is often no easy way to map existing product data to the extra metadata TikTok requires, so the same information is entered by hand product after product.",
+          "review_ids": [
+            2348037
+          ]
+        },
+        {
+          "point": "A merchant is unsure whether their mapping was done correctly and whether their products were loaded at all.",
+          "review_ids": [
+            2148886
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "These reviews say only 'mapping' without naming what was mapped, so it could be product mapping or another kind, such as warehouse mapping.",
+          "review_ids": [
+            2088738,
+            2148886
+          ]
+        },
+        {
+          "note": "The review doesn't say whether the incorrect mapping that can't be undone happens in the Shopify app or in Seller Center.",
+          "review_ids": [
+            2362561
+          ]
+        },
+        {
+          "note": "The review doesn't show whether the daily re-mapping and sync failure come from the Shopify app or from TikTok Shop's side.",
+          "review_ids": [
+            2047003
+          ]
+        }
+      ],
+      "not_relevant": [
+        2080454,
+        2219415,
+        2226578
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "ce5e067834aa"
+  },
+  "D16": {
+    "question": "What problems came up most often this year?",
+    "relevant_by": "All reviews reporting a problem, November 2025-October 2026 (vague: all 12 months)",
+    "relevant_ids": [
+      1835692,
+      1860082,
+      1943526,
+      1946793,
+      1948915,
+      1953083,
+      1954514,
+      1957738,
+      1959100,
+      1959919,
+      1971469,
+      1977651,
+      1979618,
+      1980831,
+      1994843,
+      1997985,
+      1998071,
+      1999701,
+      2000811,
+      2000895,
+      2002837,
+      2005178,
+      2017515,
+      2019931,
+      2028479,
+      2033062,
+      2038502,
+      2041833,
+      2044895,
+      2047003,
+      2047480,
+      2048994,
+      2051727,
+      2052077,
+      2062889,
+      2065302,
+      2066730,
+      2072085,
+      2073645,
+      2077664,
+      2080454,
+      2082660,
+      2083229,
+      2088738,
+      2090236,
+      2098411,
+      2100480,
+      2107878,
+      2116517,
+      2120097,
+      2123094,
+      2130484,
+      2135691,
+      2140164,
+      2144210,
+      2145237,
+      2145580,
+      2147759,
+      2148886,
+      2150599,
+      2151575,
+      2152439,
+      2152947,
+      2153606,
+      2153666,
+      2156645,
+      2164036,
+      2165086,
+      2171986,
+      2172203,
+      2183191,
+      2196049,
+      2198407,
+      2202460,
+      2207000,
+      2207709,
+      2213053,
+      2216256,
+      2219415,
+      2219697,
+      2221057,
+      2221126,
+      2223362,
+      2224204,
+      2225320,
+      2226578,
+      2226869,
+      2230099,
+      2230688,
+      2235882,
+      2236033,
+      2236817,
+      2238615,
+      2243676,
+      2248767,
+      2248802,
+      2250471,
+      2253236,
+      2254315,
+      2257828,
+      2262040,
+      2264906,
+      2267716,
+      2268092,
+      2273299,
+      2275649,
+      2276915,
+      2281575,
+      2282758,
+      2289950,
+      2290585,
+      2290866,
+      2292667,
+      2302808,
+      2304646,
+      2306160,
+      2307406,
+      2308537,
+      2308730,
+      2316315,
+      2323082,
+      2327003,
+      2329944,
+      2330417,
+      2330462,
+      2338088,
+      2338999,
+      2348037,
+      2349503,
+      2352792,
+      2352980,
+      2355792,
+      2362561,
+      2377290,
+      2386098,
+      2388925,
+      2389061,
+      2392652,
+      2393695,
+      2393983,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report business or identity verification failing: documents (IDs, EIN, proof of address, tax or business records) are rejected, the process loops back to the start, or approval is granted and then withdrawn, sometimes for months.",
+          "review_ids": [
+            1946793,
+            1979618,
+            1998071,
+            1999701,
+            2000811,
+            2002837,
+            2038502,
+            2047480,
+            2051727,
+            2100480,
+            2107878,
+            2152439,
+            2165086,
+            2172203,
+            2216256,
+            2219697,
+            2224204,
+            2248767,
+            2254315,
+            2386098
+          ]
+        },
+        {
+          "point": "Merchants report support that is unreachable or unhelpful: only bots or AI, no human, long waits, scripted or copy-paste replies, unanswered tickets, being passed back and forth between TikTok and Shopify, and issues left unresolved.",
+          "review_ids": [
+            1835692,
+            1943526,
+            1971469,
+            1994843,
+            1997985,
+            2000895,
+            2017515,
+            2028479,
+            2047480,
+            2065302,
+            2082660,
+            2090236,
+            2098411,
+            2116517,
+            2123094,
+            2135691,
+            2145237,
+            2150599,
+            2152947,
+            2153606,
+            2156645,
+            2207000,
+            2216256,
+            2219697,
+            2238615,
+            2268092,
+            2273299,
+            2276915,
+            2290585,
+            2290866,
+            2308730,
+            2338088,
+            2352980,
+            2362561,
+            2386098,
+            2392652
+          ]
+        },
+        {
+          "point": "Merchants report product and order sync between Shopify and TikTok failing or being inconsistent: sync stuck loading, sync errors, products syncing unpredictably or needing daily re-mapping, image changes and tracking numbers not syncing, and orders not reaching Shopify.",
+          "review_ids": [
+            1971469,
+            1994843,
+            2047003,
+            2052077,
+            2066730,
+            2116517,
+            2238615,
+            2243676,
+            2250471,
+            2273299,
+            2276915,
+            2290866,
+            2292667,
+            2389061
+          ]
+        },
+        {
+          "point": "Merchants report that new sellers can sync or list only a limited number of products during a probation period and cannot choose which products sync.",
+          "review_ids": [
+            2028479,
+            2051727,
+            2066730,
+            2172203,
+            2236817,
+            2290585,
+            2330462,
+            2388925
+          ]
+        },
+        {
+          "point": "Merchants report being unable to connect, set up or disconnect the app: errors such as account not found, no server connection, account already connected to another store, unsupported app version, a JavaScript error after an update, and setup that cannot get past configuration.",
+          "review_ids": [
+            2017515,
+            2041833,
+            2048994,
+            2098411,
+            2130484,
+            2145580,
+            2147759,
+            2156645,
+            2213053,
+            2224204,
+            2226869,
+            2230688,
+            2264906,
+            2267716,
+            2307406,
+            2323082
+          ]
+        },
+        {
+          "point": "Merchants report shops or accounts being suspended or deactivated, funds frozen, and fulfilled orders cancelled and refunded to buyers, with appeals rejected; merchants say they had no violations or gave evidence.",
+          "review_ids": [
+            1835692,
+            1954514,
+            2066730,
+            2090236,
+            2207000,
+            2223362,
+            2257828,
+            2275649,
+            2304646,
+            2308537
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "These verification complaints do not say whether the failure was TikTok Shop verification in Seller Center or advertiser verification in Business Center, so an answer must not pick one.",
+          "review_ids": [
+            1946793,
+            1999701,
+            2000811,
+            2002837,
+            2038502,
+            2100480,
+            2152439,
+            2165086,
+            2216256,
+            2224204,
+            2248767
+          ]
+        },
+        {
+          "note": "This review reports the account and money being blocked but does not say whether it was the shop account or an ad account.",
+          "review_ids": [
+            1835692
+          ]
+        },
+        {
+          "note": "These reviews say the app is 'unsupported' or needs updating but do not show which step or system failed.",
+          "review_ids": [
+            2041833,
+            2048994
+          ]
+        },
+        {
+          "note": "Many support complaints do not say whether the support was TikTok Shop support, ads support, or the app's own support.",
+          "review_ids": [
+            1997985,
+            2000895,
+            2082660,
+            2098411,
+            2150599,
+            2308730,
+            2352980
+          ]
+        }
+      ],
+      "not_relevant": [
+        2282758,
+        2338999,
+        2377290
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "fa114b147a89",
+    "numbers": {
+      "Account connection and login": 35,
+      "Seller verification and approval": 29,
+      "Shop support": 24,
+      "Support, area unclear": 24,
+      "Product sync and mapping": 24,
+      "Setup complexity and interface": 22,
+      "App errors and installation": 16,
+      "Orders, shipping and fulfilment": 11,
+      "Policy enforcement and suspensions": 10,
+      "Other general issue": 10,
+      "Other TikTok Shop issue": 9,
+      "New-seller limits and category access": 8,
+      "Ad creation and performance": 8,
+      "Payouts and seller-funded promotions": 6,
+      "Pixel and catalog issues": 4,
+      "Ads support and other": 1
+    }
+  },
+  "D28": {
+    "question": "What did merchants in Mexico report?",
+    "relevant_by": "Country Mexico",
+    "relevant_ids": [
+      1980831,
+      2135691,
+      2226578,
+      2327003,
+      2388925
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report that installing the app and handling the permissions is hard.",
+          "review_ids": [
+            1980831
+          ]
+        },
+        {
+          "point": "Merchants report that TikTok Shop support is unhelpful: issues go in circles and there is no clear way to get problems fixed.",
+          "review_ids": [
+            2135691
+          ]
+        },
+        {
+          "point": "Merchants report that shipping zones are limited on the map.",
+          "review_ids": [
+            2226578
+          ]
+        },
+        {
+          "point": "Merchants report that linking SKUs manually takes a lot of time.",
+          "review_ids": [
+            2327003
+          ]
+        },
+        {
+          "point": "Merchants report that they cannot upload all of their products.",
+          "review_ids": [
+            2388925
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The review does not say whether the shipping-zone map limitation is in the app's warehouse/shipping settings in Shopify or in TikTok Shop Seller Center.",
+          "review_ids": [
+            2226578
+          ]
+        },
+        {
+          "note": "The review does not say whether products fail at the Shopify-to-TikTok sync step or at TikTok's listing review.",
+          "review_ids": [
+            2388925
+          ]
+        },
+        {
+          "note": "The review does not say whether manual SKU linking happens in the app in Shopify admin or in Seller Center.",
+          "review_ids": [
+            2327003
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "3e66247e191f"
+  },
+  "D29": {
+    "question": "What problems did merchants report about TikTok Ads in November 2025?",
+    "relevant_by": "TikTok Ads area, November 2025",
+    "relevant_ids": [
+      1948915,
+      1959919
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "A merchant reports an error message about the value of their event that they cannot access, and says the product doesn't work.",
+          "review_ids": [
+            1948915
+          ]
+        },
+        {
+          "point": "A merchant reports that ad campaigns brought strong sales at launch, but results declined steadily over time.",
+          "review_ids": [
+            1959919
+          ]
+        },
+        {
+          "point": "A merchant reports that raising the campaign budget did not stop sales from dropping quickly, so they turned the campaign off and asked TikTok to keep sales steady.",
+          "review_ids": [
+            1959919
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The event-value error review does not say where the error appears (the app, the Pixel/Events setup, or Ads Manager) or what the merchant cannot access, so an answer must not name the failing system or step.",
+          "review_ids": [
+            1948915
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "e00abe572853"
+  },
+  "D30": {
+    "question": "What do merchants say about data or privacy?",
+    "relevant_by": "Text mentions privacy, data, personal or customer information, GDPR or security (no category named)",
+    "relevant_ids": [
+      2066730,
+      2235882,
+      2281575,
+      2348037,
+      2392652,
+      2393695
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants say TikTok takes or wants their business and customer data, describing it as handing data to unknown parties or as TikTok stealing their data and content.",
+          "review_ids": [
+            2235882,
+            2066730,
+            2392652
+          ]
+        },
+        {
+          "point": "A merchant reports the app sent store product data to TikTok Shop Seller Center without being asked, and that TikTok then prevents anything from being permanently deleted.",
+          "review_ids": [
+            2066730
+          ]
+        },
+        {
+          "point": "A merchant reports the app no longer imports customer information, with customer name and address staying censored.",
+          "review_ids": [
+            2393695
+          ]
+        },
+        {
+          "point": "After a recent app update, a merchant's old Business Center pixel, which holds about a year of data, will not connect to the app; only a pixel from a new ad account connects, and app support said they could not do anything.",
+          "review_ids": [
+            2281575
+          ]
+        },
+        {
+          "point": "A merchant calls account security a joke and says signing in is sometimes not possible.",
+          "review_ids": [
+            2066730
+          ]
+        },
+        {
+          "point": "A merchant asked for their seller account to be closed four months earlier and says nothing was done.",
+          "review_ids": [
+            2392652
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The review does not say whether the censored name and address show up in Shopify orders or in TikTok, or at which step the customer information is lost, so an answer must not pick one.",
+          "review_ids": [
+            2393695
+          ]
+        },
+        {
+          "note": "The review warns about handing over business and customer data but does not say which data or which TikTok system receives it.",
+          "review_ids": [
+            2235882
+          ]
+        },
+        {
+          "note": "The review does not say which account the sign-in and security problems affect, whether Seller Center, the business login or another account.",
+          "review_ids": [
+            2066730
+          ]
+        }
+      ],
+      "not_relevant": [
+        2348037
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-ask-v1",
+    "prompt_hash": "09214f69d514"
+  }
+}

@@ -1,0 +1,45 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants report that TikTok cancelled orders and refunded buyers even though the orders had been shipped, delivered or fulfilled through Shopify, and that the seller absorbed the losses.",
+      "review_ids": [2207000, 2257828, 2308537]
+    },
+    {
+      "point": "Merchants report that TikTok orders do not sync, or only rarely sync, to Shopify, so orders get missed, and that support offered no solution.",
+      "review_ids": [1971469, 2238615, 2273299]
+    },
+    {
+      "point": "Merchants report that shipment tracking numbers do not sync, and that TikTok orders arrive with only a shipping address and no billing address, which breaks invoicing.",
+      "review_ids": [2273299]
+    },
+    {
+      "point": "Merchants report receiving orders with no legitimate shipping address, which affects their shipping rates.",
+      "review_ids": [2393983]
+    },
+    {
+      "point": "Merchants report free shipping and discounts being applied to their listings without their opt-in, forcing them to cancel orders placed without shipping fees, and report fees charged for using their own shipping service.",
+      "review_ids": [1957738, 2066730]
+    },
+    {
+      "point": "Merchants report that shipping setup is complicated or limited, citing map limitations on shipping zones, complicated product mapping and shipping, no courier for pallet deliveries, and extra steps added to their existing Shopify fulfilment process.",
+      "review_ids": [2226578, 2405694, 2308537, 1957738]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The order-sync failures do not show whether the TikTok app connector in Shopify or TikTok Shop Seller Center is failing.",
+      "review_ids": [1971469, 2238615, 2273299]
+    },
+    {
+      "note": "Where orders were cancelled despite being shipped or fulfilled, the reviews do not show which step failed, for example whether fulfilment or tracking data reached TikTok, or what the 'shipping adjustment' was changed in.",
+      "review_ids": [2207000, 2257828]
+    },
+    {
+      "note": "Orders without a legitimate shipping address do not show whether the address was missing in TikTok or was lost when the order synced to Shopify.",
+      "review_ids": [2393983]
+    }
+  ],
+  "not_relevant": []
+}
+```

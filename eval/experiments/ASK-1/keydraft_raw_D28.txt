@@ -1,0 +1,17 @@
+```json
+{
+  "points": [
+    {"point": "Merchants report that installing the app and handling the permissions is hard.", "review_ids": [1980831]},
+    {"point": "Merchants report that TikTok Shop support is unhelpful: issues go in circles and there is no clear way to get problems fixed.", "review_ids": [2135691]},
+    {"point": "Merchants report that shipping zones are limited on the map.", "review_ids": [2226578]},
+    {"point": "Merchants report that linking SKUs manually takes a lot of time.", "review_ids": [2327003]},
+    {"point": "Merchants report that they cannot upload all of their products.", "review_ids": [2388925]}
+  ],
+  "unclear": [
+    {"note": "The review does not say whether the shipping-zone map limitation is in the app's warehouse/shipping settings in Shopify or in TikTok Shop Seller Center.", "review_ids": [2226578]},
+    {"note": "The review does not say whether products fail at the Shopify-to-TikTok sync step or at TikTok's listing review.", "review_ids": [2388925]},
+    {"note": "The review does not say whether manual SKU linking happens in the app in Shopify admin or in Seller Center.", "review_ids": [2327003]}
+  ],
+  "not_relevant": []
+}
+```

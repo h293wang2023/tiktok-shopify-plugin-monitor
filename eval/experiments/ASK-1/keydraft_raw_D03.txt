@@ -1,0 +1,45 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants report they cannot connect their TikTok account to their Shopify store. Some describe specific errors: 'account not found' after being approved, 'no server connection', and Shopify reporting the TikTok version is not supported. Others say only that it won't connect.",
+      "review_ids": [2017515, 2130484, 2147759, 2098411, 2224204, 2307406]
+    },
+    {
+      "point": "Merchants report connection being blocked by a link to another store or platform. One gets an error that the TikTok Shop account is connected elsewhere when it isn't. Another cannot unbind from WooCommerce. Others cannot disconnect the app from a store or were held up by an old Shopify account.",
+      "review_ids": [2226869, 2145580, 2264906, 2144210]
+    },
+    {
+      "point": "Merchants report their existing TikTok account was not recognized or was hard to link. Some had to create a new TikTok account or re-enter earlier information to connect, and one found linking the seller storefront to the TikTok profile painful.",
+      "review_ids": [2253236, 2323082, 2164036, 2017515, 1977651]
+    },
+    {
+      "point": "Merchants report login options are missing or login fails. One had no fingerprint option and had to reset passwords, one notes there is no Google login, and others say they sometimes cannot sign in or log in at all.",
+      "review_ids": [1953083, 2355792, 2066730, 2224204, 2017515]
+    },
+    {
+      "point": "Merchants report problems with verification codes and repeated identity checks while connecting. An SMS code never arrived, there were too many codes, and identification had to be repeated several times.",
+      "review_ids": [1959100, 2005178, 1977651, 2352792]
+    },
+    {
+      "point": "Merchants report a verification loop while registering a business account during connection from Shopify. Uploaded documents appear accepted, then the process returns to the start, and support offers no help.",
+      "review_ids": [2165086, 2224204]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "Some reviews say only that the app won't connect, has a connection problem, or the account isn't recognized. They don't show which account or step failed (TikTok account, business login, TikTok Shop, or the Shopify side).",
+      "review_ids": [2098411, 2307406, 2164036, 2224204]
+    },
+    {
+      "note": "Verification during business account registration from Shopify, and 'won't verify', could be TikTok Shop verification in Seller Center or advertiser verification in Business Center. The reviews don't say which.",
+      "review_ids": [2165086, 2224204]
+    },
+    {
+      "note": "Support complaints tied to connection problems don't say which TikTok support team was involved, except one that names TikTok Shop seller support.",
+      "review_ids": [2017515, 2098411, 2165086]
+    }
+  ],
+  "not_relevant": [1946793, 1998071, 1999701, 2000811, 2002837, 2038502, 2100480, 2152439, 2216256, 2221057, 2236033, 2248767, 2289950, 2377290]
+}
+```
