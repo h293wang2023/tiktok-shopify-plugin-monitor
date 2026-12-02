@@ -311,9 +311,40 @@ def askai():
                 item_ids=[ids[q] for q in sorted(by_q)])
 
 
+def askai_dev_full():
+    """Golden dev questions (33) and the DEV-FULL-1 run (ask-v5.3, 4 repeats). Answers only:
+    the AI judge's scores are added once the judge prompt exists (plan 3.6)."""
+    folder = EXP / "DEV-FULL-1"
+    answers = []
+    for sub in sorted(p for p in folder.iterdir() if p.is_dir()):
+        answers += [json.loads(l) for l in (sub / "answers.jsonl").read_text().splitlines()]
+    questions = {}
+    for a in answers:
+        questions.setdefault(a["qid"], {"qid": a["qid"], "question": a["question"], "type": a["type"]})
+    ds = dataset("ask-ai-golden-dev",
+                 "Golden dev questions D01-D34 (D19 removed), Dec 2026. Keys live in the round folders "
+                 "(WHY-1, COMPARE-1, ASK-1, decline and count checks); D27 adds a test-only review "
+                 "with an injected instruction.",
+                 [questions[q] for q in sorted(questions)], "ask-ai")
+    ids = {it["qid"]: it["id"] for it in ds.get_items()}
+    by_rep = defaultdict(dict)
+    for a in answers:
+        by_rep[a["repeat"]][a["qid"]] = a
+    for rep, by_q in sorted(by_rep.items()):
+        def task(item, by_q=by_q):
+            a = by_q[item["qid"]]
+            return {"answer": a["answer"], "tool_calls": len(a["tool_calls"]),
+                    "input_tokens": a["input_tokens"], "output_tokens": a["output_tokens"]}
+
+        run(ds, f"DEV-FULL-1-r{rep}", task, [],
+            {"prompt_version": answers[0]["prompt_version"], "model": answers[0]["model"],
+             "brief": "ask-ai-brief-v1", "tool": "count_reviews v6", "repeat": rep},
+            item_ids=[ids[q] for q in sorted(by_q)])
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("what", choices=["classification", "summaries", "askai"])
+    p.add_argument("what", choices=["classification", "summaries", "askai", "askai-dev-full"])
     p.add_argument("--sets", default="dev,test")
     a = p.parse_args()
-    {"classification": lambda: classification(a.sets.split(",")), "summaries": summaries, "askai": askai}[a.what]()
+    {"classification": lambda: classification(a.sets.split(",")), "summaries": summaries, "askai": askai, "askai-dev-full": askai_dev_full}[a.what]()
