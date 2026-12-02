@@ -41,8 +41,10 @@ ROOT = Path(__file__).parent.parent
 # build the dashboard can't know them.
 # ask-v4.3 (owner, Dec 1, 2026): a share of reviews reporting a problem leads, its share of all
 # reviews follows as context (replaces "total by the question's word").
-OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-4"
-PROMPT_VERSION = "ask-v4.3"
+# Tool v3 (owner, Dec 1, 2026): category names only, so no internal IDs reach answers. Prompt
+# text unchanged from ask-v4.3; the version moves because the tool the prompt relies on changed.
+OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-5"
+PROMPT_VERSION = "ask-v4.4"
 DEF_ALL = ("all reviews: every review of the TikTok app on the Shopify App Store, "
            "including star ratings without text")
 DEF_PROBLEM = ("reviews reporting a problem: reviews whose text names a specific product, "
@@ -75,7 +77,7 @@ QUESTIONS = [
      {"from_month": "2025-11", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "stars": [1]},
      ["79"], None),
     ("D31", "In the last three months, what share of reviews were about TikTok Shop verification?",
-     {"from_month": "2026-08", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "categories": ["S1"]},
+     {"from_month": "2026-08", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "categories": ["Seller verification and approval"]},
      ["11.5%", "3 of 26", "0.3%", "3 of 955"], "problem first"),
     ("D32", "How many negative reviews were there in August 2026?",
      {"from_month": "2026-08", "to_month": "2026-08", "measure": "all_reviews", "stars": [1, 2]},
@@ -198,6 +200,8 @@ def check():
             issues.append("uses reviews reporting a problem without the definition")
         if re.search(r"\ball reviews\b|\d+ of [\d,]+ reviews\)", text, re.I) and DEF_ALL.split(": ")[1] not in text:
             issues.append("uses all reviews without the definition")
+        if re.search(r"\b[SMAG][1-8]\b", text):
+            issues.append(f"internal category code: {sorted(set(re.findall(r'\\b[SMAG][1-8]\\b', text)))}")
         if re.search(r"problem reviews", text, re.I):
             issues.append('says "problem reviews"')
         words = len(text.split())

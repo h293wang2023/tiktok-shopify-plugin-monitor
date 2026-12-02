@@ -11,6 +11,9 @@ its own arithmetic), the IDs of the reviews reporting a problem that it counted 
 come from the counted set), and plain field names ("problem reviews" is an internal term that
 the model copied into answers).
 
+Tool v3 (Dec 1, 2026, after D34 run 1 of COUNT-4 wrote "(A1)" and "(S4)"): the model sees
+category names only; the internal IDs are mapped inside this file.
+
 Usage:
   python src/count_tool.py selftest   # checks against numbers already on the dashboard
 """
@@ -55,8 +58,7 @@ TOOL = {
         "Every result gives the totals for the same months and the shares already computed; quote them, "
         "don't compute your own. For reviews reporting a problem it also lists the counted review IDs. "
         "Categories: "
-        + "; ".join(f"{k} {v}" for k, v in CATEGORIES.items())
-        + ". Areas: TikTok Shop (S1-S8), TikTok Ads (M1-M3), General App Issue (A1-A3, G1, G3)."),
+        + "; ".join(f"{v} ({AREAS[k[0]]})" for k, v in CATEGORIES.items()) + "."),
     "input_schema": {
         "type": "object",
         "properties": {
@@ -67,7 +69,7 @@ TOOL = {
                       "description": "Only these star ratings"},
             "country": {"type": "string", "description": "Only this country, e.g. 'United States'"},
             "area": {"type": "string", "enum": ["TikTok Shop", "TikTok Ads", "General App Issue"]},
-            "categories": {"type": "array", "items": {"type": "string", "enum": list(CATEGORIES)},
+            "categories": {"type": "array", "items": {"type": "string", "enum": list(CATEGORIES.values())},
                            "description": "Reviews in any of these categories"},
             "group_by": {"type": "string", "enum": ["none", "month", "category", "area"]},
         },
@@ -90,6 +92,12 @@ def _data():
 
 def count_reviews(from_month, to_month, measure, stars=None, country=None, area=None,
                   categories=None, group_by="none") -> dict:
+    if categories:
+        by_name = {v: k for k, v in CATEGORIES.items()}
+        unknown = [c for c in categories if c not in by_name]
+        if unknown:
+            return {"error": f"Unknown categories: {unknown}"}
+        categories = [by_name[c] for c in categories]
     if from_month > to_month:
         return {"error": "from_month is after to_month"}
     if from_month < FIRST_MONTH or to_month > LAST_MONTH:
@@ -135,7 +143,7 @@ def count_reviews(from_month, to_month, measure, stars=None, country=None, area=
         if group_by == "month":
             keys = [m]
         elif group_by == "category":
-            keys = [f"{c} {CATEGORIES[c]}" for c in cats if not categories or c in categories]
+            keys = [CATEGORIES[c] for c in cats if not categories or c in categories]
         elif group_by == "area":
             keys = sorted({AREAS[c[0]] for c in cats})
         else:
@@ -167,7 +175,7 @@ def selftest():
         ({"from_month": "2026-08", "to_month": "2026-10", "measure": "all_reviews"}, 955),
         ({"from_month": "2026-06", "to_month": "2026-06", "measure": "reviews_reporting_a_problem"}, 20),
         ({"from_month": "2025-11", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "stars": [1]}, 79),
-        ({"from_month": "2026-05", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "categories": ["S4"]}, 15),
+        ({"from_month": "2026-05", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "categories": ["Product sync and mapping"]}, 15),
     ]
     ok = True
     for args, want in checks:
