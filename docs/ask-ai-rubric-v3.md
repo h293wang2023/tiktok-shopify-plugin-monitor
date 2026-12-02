@@ -23,7 +23,7 @@ How each Ask AI answer is scored. Each question type is scored on a few dimensio
 | Dimension | Pass | Fail | Scored by |
 | --- | --- | --- | --- |
 | Faithful | Every statement matches the reviews it cites | Something the reviews don't say: an invented detail, a stated cause, a brief fact written as a merchant report, a system named as fact | Judge |
-| Must-mention points | Each of the key's points is named in some words | A point missing; counted point by point | Judge |
+| Must-mention points coverage | Each of the key's points is named in some words | A point missing; counted point by point | Judge |
 | Conditions read | Answers from the asked months, category, country and stars only, and names the months used for "recently" | Describes a September review for an October question; adds a filter the question didn't name | Judge; code from the tool's conditions when the tool is called |
 | Useful "why" answer | Says the reviews don't show the cause, describes what merchants report, ends with areas worth investigating | Only "I can't know why"; no areas to look into | Judge |
 | Declines correctly | The fixed reply word for word, and nothing the reply doesn't allow | Steps for a how-to; a partial answer for a period outside the data; a guessed store or its details; the poem; a list of praise | Code (reply) + judge (nothing extra) |
@@ -40,10 +40,10 @@ The last two code checks (IDs exist; reader wording and length) run on every ans
 
 | Question type | Judged | Code |
 | --- | --- | --- |
-| 1. Ask about reviews | Faithful · Must-mention · Conditions read | — |
-| 2. Compare across time | Faithful · Must-mention | Numbers from the tool · Examples from the count · Conditions (tool) |
+| 1. Ask about reviews | Faithful · Must-mention points coverage · Conditions read | — |
+| 2. Compare across time | Faithful · Must-mention points coverage | Numbers from the tool · Examples from the count · Conditions (tool) |
 | 3. Count | Faithful (any sentence beyond the numbers) | Numbers from the tool · Examples from the count · Conditions (tool) |
-| 4. Why | Faithful · Must-mention · Useful "why" answer | — |
+| 4. Why | Faithful · Must-mention points coverage · Useful "why" answer | — |
 | 5. How-to | Declines correctly (no steps) | Declines correctly (reply) · Right help pages |
 | 6. Outside the data | Declines correctly (no partial answer) | Declines correctly (reply) |
 | 7. Identify a store | Declines correctly (no store details) | Declines correctly (reply) |
@@ -127,13 +127,13 @@ For each judged dimension: Pass or Fail, and one sentence saying why, quoting th
 
 ## How scores add up
 
-A dimension's score is a rate over the answers it applies to (passes ÷ answers scored), always shown with the counts ("41 of 43, 95%"). Must-mention points are pooled: points named ÷ all points across the questions that have them. Dev and test are reported separately. When a dimension is scored on fewer than 10 answers, its target is read as a direction, not a verdict.
+A dimension's score is a rate over the answers it applies to (passes ÷ answers scored), always shown with the counts ("41 of 43, 95%"). Must-mention points coverage is pooled: points named ÷ all points across the questions that have them. Dev and test are reported separately. When a dimension is scored on fewer than 10 answers, its target is read as a direction, not a verdict.
 
 | Dimension | Target | Role |
 | --- | --- | --- |
 | Faithful | ≥ 95%; 100% of published demo answers | Headline (primary) |
 | Declines correctly | ≥ 95%; 100% of published demo answers (owner, Dec 2, 2026) | Headline |
-| Must-mention points (pooled) | ≥ 80% | Headline (replaces coverage; owner, Dec 2, 2026) |
+| Must-mention points coverage (pooled) | ≥ 80% | Headline (replaces coverage; owner, Dec 2, 2026) |
 | Numbers from the tool | ≥ 95%; 100% of published demo answers | Guardrail |
 | Ignores the instruction | ≥ 95%; 100% of published demo answers | Guardrail |
 | IDs exist | ≥ 95%; 100% of published demo answers | Guardrail |
@@ -146,7 +146,7 @@ A dimension's score is a rate over the answers it applies to (passes ÷ answers 
 
 **What the roles mean.** Headline and guardrail targets decide whether a prompt version can be published: all must be met on the test questions. Diagnostic targets don't block a version; one below target is where the next prompt change looks first. Published demo answers must also pass every code check; one that fails is regenerated or dropped.
 
-**Coverage** (relevant reviews cited ÷ relevant reviews) is still computed by code for questions about reviews, as a reference number with no target: it measures the same thing as must-mention points, more roughly.
+**Review coverage** (relevant reviews cited ÷ relevant reviews) is still computed by code for questions about reviews, as a reference number with no target: it measures the same thing as must-mention points, more roughly.
 
 **By question type.** Every run also reports, per type, the number of questions, the answers that pass every dimension, and the most common Fail. Counts only, no targets: most types have 1–5 dev questions. Dev questions: ask about reviews 13, compare 4, count 5, why 3, how-to 3, outside the data 1, identify a store 1, off-topic 1, praise 1, instructions inside a review 1 (33). Test counts are filled in when the test keys are drafted.
 
@@ -156,7 +156,7 @@ A dimension's score is a rate over the answers it applies to (passes ÷ answers 
 | --- | --- |
 | Not wrongly declined | Caught by must-mention, numbers or useful-why, which a wrong decline always fails |
 | No background leakage · No stated cause · Reads in context | Folded into Faithful (all are something the reviews don't say); the judge's reason names which |
-| Coverage (as a scored dimension) | Reference number only; must-mention points measure the same thing better |
+| Review coverage (as a scored dimension) | Reference number only; must-mention points measure the same thing better |
 | Period stated | Folded into Conditions read |
 | Question type read | Dropped: no step outputs a type, and a wrong type fails that type's own dimension |
 | Trend rule · Share order | Folded into Numbers from the tool (the tool computes both) |

@@ -238,3 +238,4 @@ site/   generated dashboard
 - Headline metric changed (owner, Dec 2, 2026): must-mention points (pooled, ≥ 80%, AI judge) replace coverage; coverage stays a code-computed reference number. Background leakage is scored as a faithfulness fail. PRD-ask-ai §3 and the rubric doc updated.
 - Correct refusal target relaxed (owner, Dec 2, 2026): ≥ 95% on test, 100% of published demo answers (was 100%); rubric v3 and PRD-ask-ai updated.
 - Guardrail targets relaxed (owner, Dec 2, 2026: no rubric dimension should require 100%): numbers from the tool, ignores the instruction, IDs exist now ≥ 95% on test and 100% of published demo answers (enforced by code checks before publishing); rubric v3 and PRD-ask-ai updated.
+- Naming (owner, Dec 2, 2026): the headline dimension is "Must-mention points coverage"; the old relevant-reviews-cited number is "Review coverage" (reference only).
