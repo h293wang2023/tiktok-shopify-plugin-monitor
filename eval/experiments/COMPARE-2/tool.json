@@ -1,0 +1,87 @@
+{
+  "name": "count_reviews",
+  "description": "Count reviews of the TikTok app on the Shopify App Store from the dashboard database (data covers 2025-11 to 2026-10; a review counts in the month of its date, or its edit date if edited). Use it for every number in an answer: how many, what share, which is most or least. measure: 'all_reviews' counts every review, with or without text; 'reviews_reporting_a_problem' counts reviews whose text reports a specific problem. Negative reviews are all_reviews with stars [1, 2]. area and categories apply only to reviews_reporting_a_problem. One review can be in more than one category and area, so grouped counts can add up to more than the total. Every result gives the totals for the same months and the shares already computed; quote them, don't compute your own. For reviews reporting a problem it also lists the counted review IDs. For change over time, group by month: the result lists every month and a trend verdict (rise or fall only when the larger of the first and last month has at least 3 reviews and they differ by at least 3; otherwise too few to conclude). Categories: Seller verification and approval (TikTok Shop); Policy enforcement and suspensions (TikTok Shop); New-seller limits and category access (TikTok Shop); Product sync and mapping (TikTok Shop); Orders, shipping and fulfilment (TikTok Shop); Payouts and seller-funded promotions (TikTok Shop); Shop support (TikTok Shop); Other TikTok Shop issue (TikTok Shop); Pixel and catalog issues (TikTok Ads); Ad creation and performance (TikTok Ads); Ads support and other (TikTok Ads); Account connection and login (General App Issue); App errors and installation (General App Issue); Setup complexity and interface (General App Issue); Support, area unclear (General App Issue); Other general issue (General App Issue).",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "from_month": {
+        "type": "string",
+        "description": "First month, YYYY-MM"
+      },
+      "to_month": {
+        "type": "string",
+        "description": "Last month, YYYY-MM (inclusive)"
+      },
+      "measure": {
+        "type": "string",
+        "enum": [
+          "all_reviews",
+          "reviews_reporting_a_problem"
+        ]
+      },
+      "stars": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "description": "Only these star ratings"
+      },
+      "country": {
+        "type": "string",
+        "description": "Only this country, e.g. 'United States'"
+      },
+      "area": {
+        "type": "string",
+        "enum": [
+          "TikTok Shop",
+          "TikTok Ads",
+          "General App Issue"
+        ]
+      },
+      "categories": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "Seller verification and approval",
+            "Policy enforcement and suspensions",
+            "New-seller limits and category access",
+            "Product sync and mapping",
+            "Orders, shipping and fulfilment",
+            "Payouts and seller-funded promotions",
+            "Shop support",
+            "Other TikTok Shop issue",
+            "Pixel and catalog issues",
+            "Ad creation and performance",
+            "Ads support and other",
+            "Account connection and login",
+            "App errors and installation",
+            "Setup complexity and interface",
+            "Support, area unclear",
+            "Other general issue"
+          ]
+        },
+        "description": "Reviews in any of these categories"
+      },
+      "group_by": {
+        "type": "string",
+        "enum": [
+          "none",
+          "month",
+          "category",
+          "area",
+          "category_by_month",
+          "area_by_month"
+        ],
+        "description": "month, category_by_month and area_by_month list every month with its count and give the trend verdict to quote"
+      }
+    },
+    "required": [
+      "from_month",
+      "to_month",
+      "measure"
+    ]
+  }
+}

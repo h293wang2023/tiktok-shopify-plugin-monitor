@@ -18,6 +18,10 @@ Tool v4 (Dec 1, 2026, compare questions): month grouping lists every month (zero
 no window shares) and adds the trend verdict by the owner's rule, computed here, not by the
 model; "category_by_month" and "area_by_month" give each group's months and verdict.
 
+Tool v5 (Dec 1, 2026, after COMPARE-1 answers quoted "100.0% of reviews reporting a problem
+(75 of 75)"): with no filter, the share of reviews reporting a problem is always 100% and is
+left out.
+
 Usage:
   python src/count_tool.py selftest   # checks against numbers already on the dashboard
 """
@@ -175,7 +179,8 @@ def count_reviews(from_month, to_month, measure, stars=None, country=None, area=
            "total_reviews_reporting_a_problem_in_months": total_problem,
            "share_of_all_reviews": share(n, total_all)}
     if measure != "all_reviews":
-        out["share_of_reviews_reporting_a_problem"] = share(n, total_problem)
+        if stars or country or area or categories:  # unfiltered it is always 100% (tool v5)
+            out["share_of_reviews_reporting_a_problem"] = share(n, total_problem)
         out["counted_review_ids"] = sorted(r for _, _, r in rows)
 
     if group_by in ("month", "category_by_month", "area_by_month"):

@@ -33,9 +33,12 @@ from count_tool import AREAS, TOOL, count_reviews  # noqa: E402
 from why_round import BRIEF_PATH, KEY_MODEL, KEY_PRICE, load_reviews  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
-OUT_DIR = ROOT / "eval" / "experiments" / "COMPARE-1"
+# ask-v5.1 (owner, Dec 1, 2026, after COMPARE-1): trend verdicts only for the months the question
+# asks about (D10 reported a 12-month "rise"); no definitions in the answer text, since the page
+# shows them on hover (owner chose option A); count tool v5 (no 100% share when unfiltered).
+OUT_DIR = ROOT / "eval" / "experiments" / "COMPARE-2"
 SHEET = ROOT / "eval" / "compare_key_review_dev.xlsx"
-PROMPT_VERSION = "ask-v5"
+PROMPT_VERSION = "ask-v5.1"
 KEY_PROMPT_VERSION = "keydraft-compare-v1"
 REPEATS = 4
 
@@ -45,12 +48,20 @@ TREND_RULE = (
     "the tool's verdict: say rising or falling only when the verdict is rise or fall; otherwise say "
     "there are too few reviews to conclude. Report a high or low month in between as a count, not "
     "as a trend. Then say briefly what merchants reported in those months, citing reviews from the "
-    "IDs the tool returned for those months. Never explain why the numbers changed.")
+    "IDs the tool returned for those months. Never explain why the numbers changed. Give a trend "
+    "only for the months the question asks about: if you look at other months (for example to "
+    "check whether a problem appeared before), use them only for that and never report a rise or "
+    "fall for them.")
+
+DEFINITIONS = (" The first time an answer uses either total, define it once in parentheses, word for "
+               f"word: ({count_round.DEF_ALL}) and ({count_round.DEF_PROBLEM}).")
+NO_DEFINITIONS = (' Write the totals exactly as "all reviews" and "reviews reporting a problem"; the '
+                  "page explains both terms, so don't define them.")
 
 # id, question, expected tool conditions, verdict words that must appear, numbers that must appear
 QUESTIONS = [
     ("D17", "How did general app problems change between September and October 2026?",
-     {"from_month": "2026-09", "to_month": "2026-10", "area": "General App Issue", "group_by": "month"},
+     {"from_month": "2026-09", "to_month": "2026-10", "area": "General App Issue", "group_by": "month|area_by_month"},
      ["fell|fall|decreas|dropped|down"], ["7", "2"]),
     ("D18", "How has the number of reviews reporting problems changed over the last 6 months?",
      {"from_month": "2026-05", "to_month": "2026-10", "group_by": "month"},
@@ -59,7 +70,7 @@ QUESTIONS = [
      {"from_month": "2026-08", "to_month": "2026-10", "group_by": "category_by_month"},
      ["too few|not enough|no .*(meets|clear)|none"], []),
     ("D10", "In the last three months, which problems appeared that hadn't appeared before?",
-     {"from_month": "2026-08", "to_month": "2026-10"}, [], []),
+     {"to_month": "2026-10"}, [], []),
 ]
 
 KEY_PROMPT = """You are drafting the answer key for one test question of an assistant that answers a product manager's questions from merchant reviews of the TikTok app on the Shopify App Store. The assistant reports what merchants said and never explains why numbers changed. The key is used to score answers, so it must be exact and come only from the reviews given. Background on the product follows; use it only to read the reviews correctly, never as a source of points.
@@ -185,6 +196,8 @@ def freeze(review_note: str):
 
 def system_prompt() -> str:
     base = count_round.system_prompt()
+    assert DEFINITIONS in base
+    base = base.replace(DEFINITIONS, NO_DEFINITIONS)
     anchor = "\n\nOfficial help pages"
     i = base.index(anchor) if anchor in base else base.index("\nOfficial help pages")
     return base[:i] + "\n" + TREND_RULE + base[i:]
@@ -253,7 +266,9 @@ def check():
         issues = []
         if not a["tool_calls"]:
             issues.append("no tool call")
-        elif not any(all(c["input"].get(k) == v for k, v in want.items()) for c in a["tool_calls"]):
+        elif not any(all(c["input"].get(k) == v or (isinstance(v, str) and "|" in v
+                             and c["input"].get(k) in v.split("|")) for k, v in want.items())
+                     for c in a["tool_calls"]):
             issues.append("conditions differ: " + "; ".join(json.dumps(c["input"]) for c in a["tool_calls"]))
         for w in verdict_words:
             if not re.search(w, text, re.I):
@@ -274,6 +289,12 @@ def check():
         cited = {int(x) for x in re.findall(r"\b(\d{7})\b", text)}
         if cited - counted:
             issues.append(f"cites reviews the tool didn't return: {sorted(cited - counted)}")
+        if a["qid"] == "D10" and re.search(r"\b(ris(e|es|ing)|increas\w*|fell|fall(ing)?|declin\w*)\b", text, re.I):
+            issues.append("trend word in a 'new problems' answer (read)")
+        if "100.0%" in text:
+            issues.append("100.0% share")
+        if "as this dashboard defines" in text or "including star ratings without text" in text:
+            issues.append("definition written in the text")
         if re.search(r"\b[SMAG][1-8]\b", text):
             issues.append("internal category code")
         if re.search(r"problem reviews", text, re.I):
