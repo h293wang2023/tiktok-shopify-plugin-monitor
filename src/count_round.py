@@ -37,8 +37,14 @@ ROOT = Path(__file__).parent.parent
 # ask-v4 ran with tool v1 (COUNT-1). ask-v4.1 + tool v2 (owner, Dec 1, 2026, after COUNT-1): quote
 # the tool's shares instead of computing them; example reviews only from the counted IDs, none for
 # counts of all reviews; say "reviews reporting a problem", never "problem reviews".
-OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-2"
-PROMPT_VERSION = "ask-v4.1"
+# ask-v4.2 (owner, Dec 1, 2026): define both totals in the answer, since a reader who didn't
+# build the dashboard can't know them.
+OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-3"
+PROMPT_VERSION = "ask-v4.2"
+DEF_ALL = ("all reviews: every review of the TikTok app on the Shopify App Store, "
+           "including star ratings without text")
+DEF_PROBLEM = ("reviews reporting a problem: reviews whose text names a specific product, "
+               "feature or step and what went wrong, as this dashboard defines a problem")
 REPEATS = 4
 MAX_TURNS = 6
 
@@ -56,7 +62,8 @@ RULE_2_V4 = (
     "counts of all reviews (such as negative reviews) give no review IDs, because the reviews you "
     "can see are only those reporting a problem. "
     '"Last N months" means the last N complete months, '
-    "ending October 2026; name the months. When counts tie, name every tied item. End a count "
+    "ending October 2026; name the months. The first time an answer uses either total, define it "
+    f"once in parentheses, word for word: ({DEF_ALL}) and ({DEF_PROBLEM}). When counts tie, name every tied item. End a count "
     "answer by pointing to the Trends page, which shows monthly counts.")
 
 # id, question, expected tool conditions (subset that must match), key numbers, share total
@@ -180,6 +187,10 @@ def check():
         cited = {int(x) for x in re.findall(r"\b(\d{7})\b", text)}
         if cited - counted:
             issues.append(f"cites reviews the tool didn't count: {sorted(cited - counted)}")
+        if re.search(r"reviews reporting a problem", text, re.I) and DEF_PROBLEM.split(": ")[1] not in text:
+            issues.append("uses reviews reporting a problem without the definition")
+        if re.search(r"\ball reviews\b|\d+ of [\d,]+ reviews\)", text, re.I) and DEF_ALL.split(": ")[1] not in text:
+            issues.append("uses all reviews without the definition")
         if re.search(r"problem reviews", text, re.I):
             issues.append('says "problem reviews"')
         words = len(text.split())

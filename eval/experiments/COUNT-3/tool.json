@@ -1,0 +1,84 @@
+{
+  "name": "count_reviews",
+  "description": "Count reviews of the TikTok app on the Shopify App Store from the dashboard database (data covers 2025-11 to 2026-10; a review counts in the month of its date, or its edit date if edited). Use it for every number in an answer: how many, what share, which is most or least. measure: 'all_reviews' counts every review, with or without text; 'reviews_reporting_a_problem' counts reviews whose text reports a specific problem. Negative reviews are all_reviews with stars [1, 2]. area and categories apply only to reviews_reporting_a_problem. One review can be in more than one category and area, so grouped counts can add up to more than the total. Every result gives the totals for the same months and the shares already computed; quote them, don't compute your own. For reviews reporting a problem it also lists the counted review IDs. Categories: S1 Seller verification and approval; S2 Policy enforcement and suspensions; S3 New-seller limits and category access; S4 Product sync and mapping; S5 Orders, shipping and fulfilment; S6 Payouts and seller-funded promotions; S7 Shop support; S8 Other TikTok Shop issue; M1 Pixel and catalog issues; M2 Ad creation and performance; M3 Ads support and other; A1 Account connection and login; A2 App errors and installation; A3 Setup complexity and interface; G1 Support, area unclear; G3 Other general issue. Areas: TikTok Shop (S1-S8), TikTok Ads (M1-M3), General App Issue (A1-A3, G1, G3).",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "from_month": {
+        "type": "string",
+        "description": "First month, YYYY-MM"
+      },
+      "to_month": {
+        "type": "string",
+        "description": "Last month, YYYY-MM (inclusive)"
+      },
+      "measure": {
+        "type": "string",
+        "enum": [
+          "all_reviews",
+          "reviews_reporting_a_problem"
+        ]
+      },
+      "stars": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "description": "Only these star ratings"
+      },
+      "country": {
+        "type": "string",
+        "description": "Only this country, e.g. 'United States'"
+      },
+      "area": {
+        "type": "string",
+        "enum": [
+          "TikTok Shop",
+          "TikTok Ads",
+          "General App Issue"
+        ]
+      },
+      "categories": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8",
+            "M1",
+            "M2",
+            "M3",
+            "A1",
+            "A2",
+            "A3",
+            "G1",
+            "G3"
+          ]
+        },
+        "description": "Reviews in any of these categories"
+      },
+      "group_by": {
+        "type": "string",
+        "enum": [
+          "none",
+          "month",
+          "category",
+          "area"
+        ]
+      }
+    },
+    "required": [
+      "from_month",
+      "to_month",
+      "measure"
+    ]
+  }
+}
