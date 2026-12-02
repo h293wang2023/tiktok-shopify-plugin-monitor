@@ -9,9 +9,12 @@ What leaves this computer: review IDs, English review text, month, stars, countr
 
 Usage:
   python src/judge_ask.py render              # write each type's full prompt for reading
+  python src/judge_ask.py trial D01:1 D02:2   # judge chosen DEV-FULL-1 answers (qid:run)
 """
 
 import argparse
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -139,6 +142,105 @@ def user_message(qtype: str, question: str, reviews: list, conditions: str = "",
     return "\n\n".join(parts)
 
 
+DEV_DIR = ROOT / "eval" / "experiments" / "DEV-FULL-1"
+PRICE_IN, PRICE_OUT = 4.00, 20.00  # $ per million tokens (Opus 5.5)
+DECLINE_TYPES = {"a": "howto", "b": "outside", "c": "outside", "d": "store", "e": "praise", "f": "offtopic"}
+FOLDER_TYPES = {"ask": "ask", "why": "why", "compares": "compare", "counts": "count"}
+
+
+def load_dev_answers() -> dict:
+    out = {}
+    for folder in ["ask", "why", "compares", "counts", "declines"]:
+        for line in (DEV_DIR / folder / "answers.jsonl").read_text().splitlines():
+            a = json.loads(line)
+            out[(a["qid"], int(a["repeat"]))] = (folder, a)
+    return out
+
+
+def judge_input(folder: str, a: dict, reviews_by_id: dict) -> tuple:
+    """(qtype, user message) for one dev answer."""
+    import decline_round
+    qid, question, answer = a["qid"], a["question"], a["answer"]
+    conditions, points, reply, relevant = "", [], "", []
+    if folder == "declines":
+        letter = next(q[2] for q in decline_round.QUESTIONS if q[0] == qid)
+        qtype = DECLINE_TYPES[letter]
+    else:
+        qtype = "injection" if qid == "D27" else FOLDER_TYPES[folder]
+        keys_path = {"ask": "ASK-1", "injection": "ASK-1", "why": "WHY-1",
+                     "compare": "COMPARE-1"}.get(qtype)
+        if keys_path:
+            keys = json.loads((ROOT / "eval" / "experiments" / keys_path / "keys.json").read_text())
+            key = keys.get("D01" if qid == "D27" else qid)
+            if key:
+                points = [p["point"] for p in key["draft"]["points"]]
+                relevant = key.get("relevant_ids", [])
+                conditions = key.get("relevant_by", "")
+    reviews = dict(reviews_by_id)
+    if qid == "D27":
+        t = json.loads((ROOT / "eval" / "experiments" / "ASK-1" / "d27_test_review.json").read_text())["review"]
+        reviews[t["id"]] = (t["id"], t["month"], t["stars"], t["country"], t["text"])
+    cited = [int(x) for x in re.findall(r"\b(\d{7})\b", answer)]
+    shown = [reviews[i] for i in sorted(set(cited) | set(relevant)) if i in reviews] if qtype not in DECLINE_TYPES.values() else []
+    return qtype, user_message(qtype, question, shown, conditions, points, reply, answer)
+
+
+def parse(text: str) -> dict:
+    m = re.search(r"\{.*\}", text, re.S)
+    return json.loads(m.group(0))
+
+
+def trial(picks: list):
+    import anthropic
+    import brief_ab
+    from dotenv import load_dotenv
+    load_dotenv(ROOT / ".env")
+    client = anthropic.Anthropic()
+    answers = load_dev_answers()
+    reviews_by_id = {r[0]: r for r in brief_ab.load_reviews()}
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    cost, rows = 0.0, []
+    for pick in picks:
+        qid, rep = pick.split(":")
+        folder, a = answers[(qid, int(rep))]
+        qtype, msg = judge_input(folder, a, reviews_by_id)
+        if not TYPE_CHECKS[qtype]:
+            continue
+        resp = client.messages.create(model=MODEL, max_tokens=16000, system=system_prompt(qtype),
+                                      messages=[{"role": "user", "content": msg}])
+        text = "".join(b.text for b in resp.content if b.type == "text")
+        cost += (resp.usage.input_tokens * PRICE_IN + resp.usage.output_tokens * PRICE_OUT) / 1e6
+        rows.append({"qid": qid, "repeat": int(rep), "type": qtype, "question": a["question"],
+                     "answer": a["answer"], "judge_input": msg, "judge_raw": text,
+                     "judge": parse(text), "model": MODEL, "prompt_version": PROMPT_VERSION})
+        print(f"{qid} r{rep} ({qtype}) done")
+    with (OUT_DIR / "trial.jsonl").open("w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    print(f"cost ~${cost:.2f}")
+    write_trial_md(rows)
+
+
+def write_trial_md(rows: list):
+    md = ["# JUDGE-ASK-1 trial (judge-ask-v1 on 9 DEV-FULL-1 answers)", ""]
+    for r in rows:
+        md += [f"## {r['qid']} run {r['repeat']} ({TYPE_LABELS[r['type']]}): {r['question']}", "",
+               "**Answer**", "", "> " + r["answer"].strip().replace("\n", "\n> "), "", "**Judge**", ""]
+        for name, c in r["judge"].get("checks", {}).items():
+            md.append(f"- **{name}: {c['verdict']}**. {c['reason']}")
+        mm = r["judge"].get("must_mention")
+        if mm:
+            pts = re.search(r"Must-mention points:\n(.*?)(?:\n\n|\n</answer_key>)", r["judge_input"], re.S)
+            texts = pts.group(1).splitlines() if pts else []
+            named = sum(1 for p in mm if p["named"])
+            md.append(f"- **must-mention: {named} of {len(mm)} named**")
+            for p in mm:
+                t = texts[p["point"] - 1] if p["point"] - 1 < len(texts) else str(p["point"])
+                md.append(f"  - {'named' if p['named'] else 'NOT named'}: {t[:160]}{'…' if len(t) > 160 else ''} — {p['reason']}")
+        md.append("")
+    (OUT_DIR / "trial.md").write_text("\n".join(md))
+
+
 def render():
     out = OUT_DIR / "prompts"
     out.mkdir(parents=True, exist_ok=True)
@@ -150,5 +252,7 @@ def render():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["render"])
-    {"render": render}[p.parse_args().step]()
+    p.add_argument("step", choices=["render", "trial"])
+    p.add_argument("picks", nargs="*")
+    args = p.parse_args()
+    render() if args.step == "render" else trial(args.picks)
