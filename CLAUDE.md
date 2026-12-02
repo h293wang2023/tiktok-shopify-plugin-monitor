@@ -239,3 +239,4 @@ site/   generated dashboard
 - Correct refusal target relaxed (owner, Dec 2, 2026): ≥ 95% on test, 100% of published demo answers (was 100%); rubric v3 and PRD-ask-ai updated.
 - Guardrail targets relaxed (owner, Dec 2, 2026: no rubric dimension should require 100%): numbers from the tool, ignores the instruction, IDs exist now ≥ 95% on test and 100% of published demo answers (enforced by code checks before publishing); rubric v3 and PRD-ask-ai updated.
 - Naming (owner, Dec 2, 2026): the headline dimension is "Must-mention points coverage"; the old relevant-reviews-cited number is "Review coverage" (reference only).
+- Must-mention points coverage (owner, Dec 2, 2026): no per-answer pass line; only the pooled rate (≥ 80%) counts; "All dimensions pass" covers the pass/fail dimensions only.

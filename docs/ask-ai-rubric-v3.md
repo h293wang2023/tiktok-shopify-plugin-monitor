@@ -127,7 +127,7 @@ For each judged dimension: Pass or Fail, and one sentence saying why, quoting th
 
 ## How scores add up
 
-A dimension's score is a rate over the answers it applies to (passes ÷ answers scored), always shown with the counts ("41 of 43, 95%"). Must-mention points coverage is pooled: points named ÷ all points across the questions that have them. Dev and test are reported separately. When a dimension is scored on fewer than 10 answers, its target is read as a direction, not a verdict.
+A dimension's score is a rate over the answers it applies to (passes ÷ answers scored), always shown with the counts ("41 of 43, 95%"). Must-mention points coverage is pooled: points named ÷ all points across the questions that have them. A single answer has no pass line on this dimension: an answer naming 3 of 5 points adds 3 named and 5 total to the pool, and only the pooled rate is held to 80% (owner, Dec 2, 2026). "All dimensions pass" therefore counts the pass/fail dimensions only. Dev and test are reported separately. When a dimension is scored on fewer than 10 answers, its target is read as a direction, not a verdict.
 
 | Dimension | Target | Role |
 | --- | --- | --- |
