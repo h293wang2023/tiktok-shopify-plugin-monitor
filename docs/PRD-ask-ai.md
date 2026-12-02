@@ -37,18 +37,15 @@ Like the main PRD, this feature measures answer quality, not business outcomes. 
 
 Ask AI is a page of the dashboard with a chat layout: a "Try asking" list of suggested questions on top and a question box below. A PM types a question about the reviews, or picks a suggested one, and gets a short answer that cites the reviews it comes from. One question at a time: each question gets one answer, with no follow-up questions in the same chat.
 
-**2. Read each question into conditions and a question type**
+**2. Read the question's conditions and type inside the answer (changed Dec 2, 2026)**
 
-Behind each answer is a pipeline that is evaluated on every question type. It first reads the question into conditions and a type.
+The question's filters (months, area, category, country, star rating) and its type (ask about reviews, compare across time, count, why, how-to, outside the data, identify a store, off-topic) are read by the answer model itself, in the same call; there is no separate step that outputs them, because all 141 problem reviews fit in one prompt. For example, "What did merchants in Germany report in October 2026?" is answered only from German reviews of October 2026. When the question names no category, the answer looks at all problem reviews in the period; when it could mean two categories, both. "Recently" means the last 3 complete months, and the answer says which months it used. A question about a month after October 2026 gets the "no data" reply. Counts and comparisons pass their conditions to the database tool, so those can be checked exactly. A separate condition step (and a type that could route questions to different models) comes back only when the reviews no longer fit in one prompt (backlog).
 
-- **Input:** the question text only.
-- **Output:** a short structured record of what the question asks for: the filters it names (months, area, category, country, star rating) and its type, picked from a fixed list (ask about reviews, compare across time, count, why, how-to, outside the data, identify a store, off-topic). For example, "What did merchants in Germany report in October 2026?" becomes months = October 2026, country = Germany, type = ask about reviews. A category can only be one from the category list. A question about a month after October 2026 gets "no data for that period" and goes no further. When the question names no category, the category is left empty and all problem reviews in the period go to the answer model, which finds the relevant ones; when it could mean two categories, both are taken. "Recently" means the last 3 complete months, and the answer says which months it used.
+**3. Answer from the reviews, with counts from the database**
 
-**3. Answer from the matching reviews, with counts from the database**
+All problem reviews of the 12 months go straight into the answer prompt; there is no retrieval, since all 1,798 reviews with text in the 12 months fit in one prompt. Any number in the answer comes from the database through a tool call, never from the model counting.
 
-The reviews matching those conditions then go straight into the answer prompt; there is no retrieval, since all 1,798 reviews with text in the 12 months fit in one prompt. Any number in the answer comes from the database through a tool call, never from the model counting.
-
-- **Input to the answer model:** the question; the matching reviews with ID, month, stars, country and English text (Sonnet translation where available); the background brief; the answer rules; and the list of help pages I approved. Store names are withheld, so no answer can name or identify a store. Category labels are withheld too for now, so the model reads the review text itself; whether labels help is tested on the golden questions.
+- **Input to the answer model:** the question; all problem reviews with ID, month, stars, country and English text (Sonnet translation where available); the background brief; the answer rules; and the list of help pages I approved. Store names are withheld, so no answer can name or identify a store. Category labels are withheld too for now, so the model reads the review text itself; whether labels help is tested on the golden questions.
 - **Output:** English text, aiming for under 200 words and never over 250, one sentence that answers, then short bullets, with every statement about merchants citing review IDs in square brackets.
 
 **4. Handle each question type by fixed answer rules**
@@ -83,7 +80,7 @@ Let "why" answers suggest possible causes drawn from the brief, now that it hold
 
 **2. Route question types to different models**
 
-If the Haiku vs Sonnet comparison shows a clear, stable difference on some question types (only the larger types, such as questions about reviews, comparisons and "why" questions, have enough questions to tell), send those types to the better model. The question type read in requirement 2 is the router. For the demo the cost difference is small, so this is worth doing only if the quality difference is clear.
+If the Haiku vs Sonnet comparison shows a clear, stable difference on some question types (only the larger types, such as questions about reviews, comparisons and "why" questions, have enough questions to tell), send those types to the better model. This needs the separate condition and type step from requirement 2's backlog note as the router. For the demo the cost difference is small, so this is worth doing only if the quality difference is clear.
 
 ## 5. Evaluation Plan
 
@@ -102,7 +99,7 @@ Opus drafts the answer keys and I manual check them:
 
 | Quality metric |  Example | Bar to pass | Measured on |
 | --- | --- | --- | --- |
-| Conditions read correctly (months, area, category, country, stars, type) | "What did merchants in Germany report in October 2026?" → country = Germany, month = October 2026. Reading "Europe" as Germany only would fail. | ≥ 95% | All golden questions, code |
+| Conditions read correctly (months, area, category, country, stars) | "What did merchants in Germany report in October 2026?" → country = Germany, month = October 2026. Reading "Europe" as Germany only would fail. | ≥ 90% | All golden questions; code from the tool's conditions where the tool is called, the judge elsewhere (Dec 2, 2026) |
 | Must-mention points covered | "Product sync problems in October 2026?" must mention: not all products uploaded, duplicates after relinking, mapping called complicated. An answer naming two of the three covers 67% for that question; the score pools all points across questions. | ≥ 80% | Questions about reviews, AI judge |
 | Reads in context: no misread system on trap questions | A review says "can't verify my business" without naming a system. Pass: the answer says it could be shop or advertiser verification. Fail: it calls it Seller Center verification. | ≥ 90% | Trap questions, AI judge |
 | No stated cause; points somewhere useful | "Why do merchants fail verification?" Pass: the reviews don't show why; merchants report rejected documents [IDs]; worth investigating: document rules. Fail: "because their documents don't match." | 100%; ≥ 90% | "Why" questions, AI judge |
@@ -114,7 +111,7 @@ Opus drafts the answer keys and I manual check them:
 
 The AI judge scores every answer. I don't hand-score a calibration sample; I review the judge's scores: every fail, every trap and leakage question, and a random sample of passes, each with the judge's reason. Every result carries the caveat that the judge is not calibrated against my blind scores.
 
-**Error analysis:** each failed answer is traced to the step that broke it: reading the question (wrong conditions or type), gathering sources (wrong reviews, a count not from the tool), or writing (an unsupported claim, a stated cause, a misread system). A reading error is fixed in the condition step; a writing error in the answer rules or, if it misreads the product, in the brief; an error I accept is recorded with the reason, as in the classifier work.
+**Error analysis:** each failed answer is traced to the step that broke it: reading the question (wrong conditions or type), gathering sources (wrong reviews, a count not from the tool), or writing (an unsupported claim, a stated cause, a misread system). A reading error is fixed in the answer rules; a writing error in the answer rules or, if it misreads the product, in the brief; an error I accept is recorded with the reason, as in the classifier work.
 
 **Improvement record:**
 
@@ -126,7 +123,7 @@ The AI judge scores every answer. I don't hand-score a calibration sample; I rev
 
 **Planned experiments:** compare Haiku and Sonnet as the answer model on the golden question set, changing nothing else.
 
-**When to re-run the eval:** any change to the answer rules, the brief, the condition step or the answer model; a new category list; new months of reviews before new demo answers are published.
+**When to re-run the eval:** any change to the answer rules, the brief, the count tool or the answer model; a new category list; new months of reviews before new demo answers are published.
 
 ## 6. Cost Prediction
 
@@ -158,6 +155,6 @@ Building and testing Ask AI costs an estimated $35–45, almost all of it in Opu
 | --- | --- | --- |
 | Q1 | What agreement between my review and Opus's draft keys is enough to let Opus draft the test keys with spot checks only? Set before the review. | Test-set keys |
 | Q2 | Do category labels in the answer prompt help the model, or make it repeat the classifier's mistakes? | Answer prompt |
-| Q3 | The brief A/B gave the model all 141 problem reviews; the product gives only the reviews matching the question's conditions. Does filtering change answer quality? | Answer prompt, baselines in section 3 |
+| Q3 | Resolved Dec 2, 2026: the product gives all 141 problem reviews to the answer model; no filtering step while they fit in one prompt. | Answer prompt, baselines in section 3 |
 | A1 | [ASSUMPTION] About 80 golden questions (30 dev, 50 test) are enough to measure each question type. | Evaluation plan |
 | A2 | [ASSUMPTION] Reading a question costs about $0.001, judging an answer about $0.04, drafting a key about $0.10–0.15; about 5 judged runs. | Cost (section 6) |
