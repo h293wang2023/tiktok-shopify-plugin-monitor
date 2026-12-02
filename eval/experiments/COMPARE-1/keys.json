@@ -1,0 +1,309 @@
+{
+  "D17": {
+    "question": "How did general app problems change between September and October 2026?",
+    "relevant_ids": [
+      2348037,
+      2349503,
+      2352792,
+      2352980,
+      2355792,
+      2362561,
+      2377290,
+      2393695,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "September: merchants reported setup and usability problems. One found it difficult to change a store name, connect Shopify and identify themselves, saying it took 4 tries. Another noted they had to upload documents verifying address and tax status. One complained there is no Google login option. Another said drawers appear behind modals and stop them from activating some settings.",
+          "review_ids": [
+            2352792,
+            2377290,
+            2355792,
+            2349503
+          ]
+        },
+        {
+          "point": "September: merchants complained about support. One said their issue was still unresolved and was passed back to them instead of being investigated and fixed. Another called TikTok support 'absolutely terrible'. A third cited a 'lack of real support'.",
+          "review_ids": [
+            2352980,
+            2362561,
+            2348037
+          ]
+        },
+        {
+          "point": "September: merchants described product listing and mapping as burdensome. One TikTok Shop seller in the Netherlands said TikTok asks for extra product metadata that must be entered manually product after product, with no easy way to map or reuse existing data, and mentioned unresolved category issues. The same merchant also complained about numerous daily emails from TikTok in unfamiliar languages with little relevance. Another merchant said there is no way to unmap an item that was mapped incorrectly.",
+          "review_ids": [
+            2348037,
+            2362561
+          ]
+        },
+        {
+          "point": "October: product mapping complaints continued but were milder. One merchant said product mapping and shipping get 'a lil complicated' but that the app is otherwise very easy.",
+          "review_ids": [
+            2405694
+          ]
+        },
+        {
+          "point": "October: a merchant reported a problem not mentioned in September. The app no longer imports customer information, and name and address remain censored. Overall, 2 reviews reported general app problems in October, compared with 7 in September.",
+          "review_ids": [
+            2393695
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "Support complaint without naming the system or issue. It could be TikTok Shop support, ads support or neither, so an answer must not pick one.",
+          "review_ids": [
+            2352980
+          ]
+        },
+        {
+          "note": "'Absolutely terrible support from TikTok' does not say which support team is meant. The mapping complaint in the same review likely concerns product sync, but the support part is unattributed.",
+          "review_ids": [
+            2362561
+          ]
+        },
+        {
+          "note": "'Identify yourself' and the verification documents for address and tax status could refer to TikTok Shop verification in Seller Center or advertiser verification in Business Center. The reviews do not say which.",
+          "review_ids": [
+            2352792,
+            2377290
+          ]
+        },
+        {
+          "note": "Drawers appearing behind modals does not say which interface is affected: the app in Shopify admin, Seller Center or Ads Manager.",
+          "review_ids": [
+            2349503
+          ]
+        },
+        {
+          "note": "Missing Google login does not say which login screen is meant (the TikTok For Business login used by both shop and ads, or another).",
+          "review_ids": [
+            2355792
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-compare-v1",
+    "review": "Opus 5.5 draft accepted by the owner as drafted, no rows edited (Dec 1, 2026)."
+  },
+  "D10": {
+    "question": "In the last three months, which problems appeared that hadn't appeared before?",
+    "relevant_ids": [
+      1835692,
+      1860082,
+      1943526,
+      1946793,
+      1948915,
+      1953083,
+      1954514,
+      1957738,
+      1959100,
+      1959919,
+      1971469,
+      1977651,
+      1979618,
+      1980831,
+      1994843,
+      1997985,
+      1998071,
+      1999701,
+      2000811,
+      2000895,
+      2002837,
+      2005178,
+      2017515,
+      2019931,
+      2028479,
+      2033062,
+      2038502,
+      2041833,
+      2044895,
+      2047003,
+      2047480,
+      2048994,
+      2051727,
+      2052077,
+      2062889,
+      2065302,
+      2066730,
+      2072085,
+      2073645,
+      2077664,
+      2080454,
+      2082660,
+      2083229,
+      2088738,
+      2090236,
+      2098411,
+      2100480,
+      2107878,
+      2116517,
+      2120097,
+      2123094,
+      2130484,
+      2135691,
+      2140164,
+      2144210,
+      2145237,
+      2145580,
+      2147759,
+      2148886,
+      2150599,
+      2151575,
+      2152439,
+      2152947,
+      2153606,
+      2153666,
+      2156645,
+      2164036,
+      2165086,
+      2171986,
+      2172203,
+      2183191,
+      2196049,
+      2198407,
+      2202460,
+      2207000,
+      2207709,
+      2213053,
+      2216256,
+      2219415,
+      2219697,
+      2221057,
+      2221126,
+      2223362,
+      2224204,
+      2225320,
+      2226578,
+      2226869,
+      2230099,
+      2230688,
+      2235882,
+      2236033,
+      2236817,
+      2238615,
+      2243676,
+      2248767,
+      2248802,
+      2250471,
+      2253236,
+      2254315,
+      2257828,
+      2262040,
+      2264906,
+      2267716,
+      2268092,
+      2273299,
+      2275649,
+      2276915,
+      2281575,
+      2282758,
+      2289950,
+      2290585,
+      2290866,
+      2292667,
+      2302808,
+      2304646,
+      2306160,
+      2307406,
+      2308537,
+      2308730,
+      2316315,
+      2323082,
+      2327003,
+      2329944,
+      2330417,
+      2330462,
+      2338088,
+      2338999,
+      2348037,
+      2349503,
+      2352792,
+      2352980,
+      2355792,
+      2362561,
+      2377290,
+      2386098,
+      2388925,
+      2389061,
+      2392652,
+      2393695,
+      2393983,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "TikTok Shop orders arrive without usable customer details: one merchant says customer information is no longer imported and the name and address stay censored, and another keeps getting orders with no legitimate shipping address, which they say is affecting their shipping rate.",
+          "review_ids": [
+            2393695,
+            2393983
+          ]
+        },
+        {
+          "point": "Products in restricted or special categories are held up on TikTok Shop. Kids' shirts were marked 'restricted' with a large amount of documentation requested, a merchant has waited about a year for manual approval of a special category with nothing happening, and another lists category issues as still unresolved.",
+          "review_ids": [
+            2330417,
+            2338088,
+            2348037
+          ]
+        },
+        {
+          "point": "TikTok Shop asks for additional product metadata even when the information already exists in other product fields, with no easy way to map or reuse it, so it has to be entered by hand for product after product.",
+          "review_ids": [
+            2348037
+          ]
+        },
+        {
+          "point": "There is no way to unmap an item once it has been mapped incorrectly.",
+          "review_ids": [
+            2362561
+          ]
+        },
+        {
+          "point": "A request to close a seller account made four months earlier has not been acted on, and the account manager stopped responding once closure was requested.",
+          "review_ids": [
+            2392652
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The missing or censored customer name and address on orders is not tied to a system: the reviews don't say whether order data fails to come through the Shopify app sync or is withheld in TikTok Shop itself, so an answer must not pick one.",
+          "review_ids": [
+            2393695,
+            2393983
+          ]
+        },
+        {
+          "note": "The merchant only calls TikTok Shop's 'financial discipline' unacceptable and doesn't say which money issue (payouts, holds, deductions, fees) is meant, so it can't be matched to an earlier problem or counted as new.",
+          "review_ids": [
+            2316315
+          ]
+        }
+      ],
+      "not_relevant": [
+        2306160,
+        2307406,
+        2308730,
+        2323082,
+        2327003,
+        2330462,
+        2352980,
+        2377290,
+        2386098,
+        2388925,
+        2405694
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-compare-v1",
+    "review": "Opus 5.5 draft accepted by the owner as drafted, no rows edited (Dec 1, 2026)."
+  }
+}
