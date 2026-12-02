@@ -22,6 +22,10 @@ Tool v5 (Dec 1, 2026, after COMPARE-1 answers quoted "100.0% of reviews reportin
 (75 of 75)"): with no filter, the share of reviews reporting a problem is always 100% and is
 left out.
 
+Tool v6 (Dec 1, 2026, after COMPARE-2 answers wrote 'The tool's verdict is "too few to conclude"'):
+the trend result is plain reader wording ("falling", "rising", "too few reviews to say whether it
+is rising or falling") under the key "result", not "verdict".
+
 Usage:
   python src/count_tool.py selftest   # checks against numbers already on the dashboard
 """
@@ -65,9 +69,9 @@ TOOL = {
         "category and area, so grouped counts can add up to more than the total. "
         "Every result gives the totals for the same months and the shares already computed; quote them, "
         "don't compute your own. For reviews reporting a problem it also lists the counted review IDs. "
-        "For change over time, group by month: the result lists every month and a trend verdict "
-        "(rise or fall only when the larger of the first and last month has at least 3 reviews and they "
-        "differ by at least 3; otherwise too few to conclude). "
+        "For change over time, group by month: the result lists every month and the trend "
+        "(rising or falling only when the larger of the first and last month has at least 3 reviews and they "
+        "differ by at least 3; otherwise too few reviews to say). "
         "Categories: "
         + "; ".join(f"{v} ({AREAS[k[0]]})" for k, v in CATEGORIES.items()) + "."),
     "input_schema": {
@@ -84,7 +88,7 @@ TOOL = {
                            "description": "Reviews in any of these categories"},
             "group_by": {"type": "string", "enum": ["none", "month", "category", "area", "category_by_month", "area_by_month"],
                          "description": "month, category_by_month and area_by_month list every month "
-                                        "with its count and give the trend verdict to quote"},
+                                        "with its count and the trend"},
         },
         "required": ["from_month", "to_month", "measure"],
     },
@@ -116,10 +120,10 @@ def trend(first_count, last_count, n_months):
     """Owner's rule (Nov 18, 2026; multi-month: first vs last month): a rise or fall only when the
     larger of the two has at least 3 reviews and they differ by at least 3."""
     if n_months < 2:
-        return "no trend for a single month"
+        return "one month only, no trend"
     if max(first_count, last_count) >= 3 and abs(first_count - last_count) >= 3:
-        return "rise" if last_count > first_count else "fall"
-    return "too few to conclude"
+        return "rising" if last_count > first_count else "falling"
+    return "too few reviews to say whether it is rising or falling"
 
 
 def month_block(ids_by_month, measure):
@@ -128,7 +132,7 @@ def month_block(ids_by_month, measure):
     block = {"counts": counts,
              "trend": {"first_month": f"{months[0]}: {counts[months[0]]}",
                        "last_month": f"{months[-1]}: {counts[months[-1]]}",
-                       "verdict": trend(counts[months[0]], counts[months[-1]], len(months))}}
+                       "result": trend(counts[months[0]], counts[months[-1]], len(months))}}
     if measure != "all_reviews":
         block["review_ids_by_month"] = {m: sorted(v) for m, v in ids_by_month.items() if v}
     return block

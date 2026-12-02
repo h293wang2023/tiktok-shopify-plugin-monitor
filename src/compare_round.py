@@ -36,22 +36,27 @@ ROOT = Path(__file__).parent.parent
 # ask-v5.1 (owner, Dec 1, 2026, after COMPARE-1): trend verdicts only for the months the question
 # asks about (D10 reported a 12-month "rise"); no definitions in the answer text, since the page
 # shows them on hover (owner chose option A); count tool v5 (no 100% share when unfiltered).
-OUT_DIR = ROOT / "eval" / "experiments" / "COMPARE-2"
+# ask-v5.2 (owner, Dec 1, 2026, after COMPARE-2 D11 wrote 'The tool's verdict is "too few to
+# conclude"'): rule 7 no longer says "the tool's verdict"; answers never mention the tool or how
+# numbers were counted; count tool v6 gives the trend in plain words.
+OUT_DIR = ROOT / "eval" / "experiments" / "COMPARE-3"
 SHEET = ROOT / "eval" / "compare_key_review_dev.xlsx"
-PROMPT_VERSION = "ask-v5.1"
+PROMPT_VERSION = "ask-v5.2"
 KEY_PROMPT_VERSION = "keydraft-compare-v1"
 REPEATS = 4
 
 TREND_RULE = (
     "7. For a question about change over time, call count_reviews grouped by month (or "
-    "category_by_month / area_by_month), list every month's count, and state the trend exactly as "
-    "the tool's verdict: say rising or falling only when the verdict is rise or fall; otherwise say "
-    "there are too few reviews to conclude. Report a high or low month in between as a count, not "
+    "category_by_month / area_by_month), list every month's count, and give the trend the result "
+    "states: say rising or falling only when it says so; otherwise say the monthly counts are too "
+    "small to tell whether it is rising or falling. Report a high or low month in between as a count, not "
     "as a trend. Then say briefly what merchants reported in those months, citing reviews from the "
     "IDs the tool returned for those months. Never explain why the numbers changed. Give a trend "
     "only for the months the question asks about: if you look at other months (for example to "
     "check whether a problem appeared before), use them only for that and never report a rise or "
-    "fall for them.")
+    "fall for them. Write as the dashboard's assistant reporting the numbers: never mention the "
+    "tool, a verdict, or how the numbers were counted or grouped (no \"the tool gives\", "
+    "\"verdict\", \"breakdown\"), and never quote the tool's wording in quotation marks.")
 
 DEFINITIONS = (" The first time an answer uses either total, define it once in parentheses, word for "
                f"word: ({count_round.DEF_ALL}) and ({count_round.DEF_PROBLEM}).")
@@ -68,7 +73,7 @@ QUESTIONS = [
      ["fell|fall|decreas|dropped|down"], ["16", "20", "13", "12", "7"]),
     ("D11", "In the last three months, which problems are increasing?",
      {"from_month": "2026-08", "to_month": "2026-10", "group_by": "category_by_month"},
-     ["too few|not enough|no .*(meets|clear)|none"], []),
+     ["too few|too small|not enough|no .*(meets|clear)|none"], []),
     ("D10", "In the last three months, which problems appeared that hadn't appeared before?",
      {"to_month": "2026-10"}, [], []),
 ]
@@ -291,6 +296,10 @@ def check():
             issues.append(f"cites reviews the tool didn't return: {sorted(cited - counted)}")
         if a["qid"] == "D10" and re.search(r"\b(ris(e|es|ing)|increas\w*|fell|fall(ing)?|declin\w*)\b", text, re.I):
             issues.append("trend word in a 'new problems' answer (read)")
+        jargon = re.findall(r"\b(tool|verdict|breakdown|category_by_month|area_by_month|count_reviews|"
+                            r"group_by|too few to conclude)\b", text, re.I)
+        if jargon:
+            issues.append(f"internal wording: {sorted(set(j.lower() for j in jargon))}")
         if "100.0%" in text:
             issues.append("100.0% share")
         if "as this dashboard defines" in text or "including star ratings without text" in text:
