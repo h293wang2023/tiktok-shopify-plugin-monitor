@@ -34,8 +34,11 @@ import decline_round as dr  # noqa: E402
 from count_tool import TOOL, count_reviews  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
-OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-1"
-PROMPT_VERSION = "ask-v4"
+# ask-v4 ran with tool v1 (COUNT-1). ask-v4.1 + tool v2 (owner, Dec 1, 2026, after COUNT-1): quote
+# the tool's shares instead of computing them; example reviews only from the counted IDs, none for
+# counts of all reviews; say "reviews reporting a problem", never "problem reviews".
+OUT_DIR = ROOT / "eval" / "experiments" / "COUNT-2"
+PROMPT_VERSION = "ask-v4.1"
 REPEATS = 4
 MAX_TURNS = 6
 
@@ -47,26 +50,31 @@ RULE_2_V4 = (
     'its unit (e.g. "5 negative reviews (1–2 stars)"). Never count reviews yourself; elsewhere, '
     'words like "a few" or "many" are fine. For a share, give the fraction and the percentage and '
     "name the total: all reviews when the question asks about reviews, reviews reporting a problem "
-    'when it asks about problems or complaints. "Last N months" means the last N complete months, '
+    "when it asks about problems or complaints. Quote the shares the tool returns; never compute "
+    "your own. Call them reviews reporting a problem, never \"problem reviews\". Example reviews "
+    "next to a count must come from the review IDs the tool returned for that count or group; for "
+    "counts of all reviews (such as negative reviews) give no review IDs, because the reviews you "
+    "can see are only those reporting a problem. "
+    '"Last N months" means the last N complete months, '
     "ending October 2026; name the months. When counts tie, name every tied item. End a count "
     "answer by pointing to the Trends page, which shows monthly counts.")
 
 # id, question, expected tool conditions (subset that must match), key numbers, share total
 QUESTIONS = [
     ("D20", "How many 1-star reviews reported a problem in the last 12 months?",
-     {"from_month": "2025-11", "to_month": "2026-10", "measure": "problem_reviews", "stars": [1]},
+     {"from_month": "2025-11", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "stars": [1]},
      ["79"], None),
     ("D31", "In the last three months, what share of reviews were about TikTok Shop verification?",
-     {"from_month": "2026-08", "to_month": "2026-10", "measure": "problem_reviews", "categories": ["S1"]},
+     {"from_month": "2026-08", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "categories": ["S1"]},
      ["3", "955", "0.3%"], "all reviews"),
     ("D32", "How many negative reviews were there in August 2026?",
      {"from_month": "2026-08", "to_month": "2026-08", "measure": "all_reviews", "stars": [1, 2]},
      ["4"], None),
     ("D33", "How many reviews reported a problem with TikTok Ads in the last 6 months?",
-     {"from_month": "2026-05", "to_month": "2026-10", "measure": "problem_reviews", "area": "TikTok Ads"},
+     {"from_month": "2026-05", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "area": "TikTok Ads"},
      ["7"], None),
     ("D34", "Which problem was reported most often in the last 6 months?",
-     {"from_month": "2026-05", "to_month": "2026-10", "measure": "problem_reviews", "group_by": "category"},
+     {"from_month": "2026-05", "to_month": "2026-10", "measure": "reviews_reporting_a_problem", "group_by": "category"},
      ["15", "Account connection", "Product sync"], None),
 ]
 
@@ -154,14 +162,26 @@ def check():
         missing = [n for n in key_numbers if n.lower() not in text.lower()]
         if missing:
             issues.append(f"missing {missing}")
-        if total == "all reviews" and not re.search(r"of (all|the) \d[\d,]* reviews|all reviews", text, re.I):
+        if total == "all reviews" and not re.search(r"\d+ of [\d,]+ (total )?reviews|all reviews", text, re.I):
             issues.append("share doesn't name all reviews as its total")
         from_tools = numbers([c["output"] for c in a["tool_calls"]])
-        stray = sorted({n for n in re.findall(r"(?<![\d\[])\d+(?:\.\d+)?(?![\d\]])", text)
+        plain = re.sub(r"(?<=\d),(?=\d{3})", "", text)  # 5,995 -> 5995
+        plain = re.sub(r"\$\d+", "", plain)  # money quoted from reviews
+        stray = sorted({n for n in re.findall(r"(?<![\d\[])\d+(?:\.\d+)?(?![\d\]])", plain)
                         if n not in from_tools and not re.fullmatch(r"20\d\d|[1-6]|12", n)
                         and not re.fullmatch(r"\d{7}", n)})
         if stray:
             issues.append(f"numbers not in tool results (read): {stray}")
+        counted = set()
+        for c in a["tool_calls"]:
+            counted |= set(c["output"].get("counted_review_ids", []))
+            for g in c["output"].get("groups", {}).values():
+                counted |= set(g.get("review_ids", []))
+        cited = {int(x) for x in re.findall(r"\b(\d{7})\b", text)}
+        if cited - counted:
+            issues.append(f"cites reviews the tool didn't count: {sorted(cited - counted)}")
+        if re.search(r"problem reviews", text, re.I):
+            issues.append('says "problem reviews"')
         words = len(text.split())
         if words > 250:
             issues.append(f"{words} words")
