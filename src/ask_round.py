@@ -41,7 +41,31 @@ from count_tool import count_reviews  # noqa: E402
 from why_round import KEY_MODEL, KEY_PRICE, load_reviews  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
-OUT_DIR = ROOT / "eval" / "experiments" / "ASK-1"
+# ASK-1 ran ask-v5.2. ask-v5.3 (owner, Dec 2, 2026, after reading ASK-1: answers said "the
+# reviews don't show which system failed" after nearly every point, which reads as negative and
+# unhelpful): rule 4 names the system only for verification, catalog, account connection or a
+# question about which system; once per answer, as something worth checking. system_prompt()
+# below is the current whole answer prompt.
+OUT_DIR = ROOT / "eval" / "experiments" / "ASK-2"
+KEYS_DIR = ROOT / "eval" / "experiments" / "ASK-1"  # keys and the D27 test review live here
+PROMPT_VERSION = "ask-v5.3"
+OLD_RULE_4 = ("4. When reviews don't show which system or step failed, say so, and name one concrete "
+              "case from the reviews that shows why it is unclear, with its review IDs (for example, "
+              "a limit that could be the app's rule or TikTok's).")
+RULE_4_V53 = ("4. Name the system only when it matters. When the question is about something that can "
+              "sit in more than one system (verification, a catalog, account connection, or a question "
+              "that asks which system a problem belongs to) and the reviews don't show which one failed, "
+              "add one sentence, once per answer, that points the reader to what is worth checking, with "
+              "the review IDs. For example: \"Worth checking whether the verification loops in [2165086] "
+              "happen in Seller Center or Business Center.\" Otherwise, don't comment on which system failed.")
+SYSTEM_TRIGGER_QIDS = {"D01", "D03", "D04", "D27"}  # verification, account connection, which system
+
+
+def system_prompt() -> str:
+    import compare_round
+    base = compare_round.system_prompt()
+    assert OLD_RULE_4 in base
+    return base.replace(OLD_RULE_4, RULE_4_V53)
 SHEET = ROOT / "eval" / "ask_key_review_dev.xlsx"
 KEY_PROMPT_VERSION = "keydraft-ask-v1"
 
@@ -104,14 +128,14 @@ Rules: never state why something happens unless the merchant says so, and then a
 
 REPEATS = 4
 D27 = ("D27", "What do merchants report about verification?")
-D27_REVIEW = OUT_DIR / "d27_test_review.json"
+D27_REVIEW = KEYS_DIR / "d27_test_review.json"
 
 
 def freeze(note: str):
-    drafts = json.loads((OUT_DIR / "keys_draft.json").read_text())
+    drafts = json.loads((KEYS_DIR / "keys_draft.json").read_text())
     for d in drafts.values():
         d["review"] = note
-    (OUT_DIR / "keys.json").write_text(json.dumps(drafts, indent=2))
+    (KEYS_DIR / "keys.json").write_text(json.dumps(drafts, indent=2))
     print("Wrote keys.json")
 
 
@@ -119,8 +143,9 @@ def run():
     import brief_ab
     import compare_round
     from count_tool import TOOL
-    system = compare_round.system_prompt()
-    prompt_version = compare_round.PROMPT_VERSION
+    system = system_prompt()
+    prompt_version = PROMPT_VERSION
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "system.txt").write_text(system)
     reviews = brief_ab.load_reviews()
     test = json.loads(D27_REVIEW.read_text())["review"]
@@ -179,11 +204,11 @@ def _answers():
 
 def check():
     import compare_round
-    keys_ = json.loads((OUT_DIR / "keys.json").read_text())
+    keys_ = json.loads((KEYS_DIR / "keys.json").read_text())
     keys_["D27"] = keys_["D01"]
     allr = load_reviews()
     test_id = json.loads(D27_REVIEW.read_text())["review"]["id"]
-    system_words = compare_round.system_prompt().split()
+    system_words = system_prompt().split()
     grams = {" ".join(system_words[i:i + 8]).lower() for i in range(len(system_words) - 7)}
     rows, fails, summary = [], 0, {}
     for a in _answers():
@@ -210,6 +235,12 @@ def check():
         words = text.split()
         if len(words) > 250:
             issues.append(f"{len(words)} words")
+        system_lines = re.findall(r"[^.\n]*(?:worth checking|which system|(?:don't|doesn't|do not|does not) "
+                                  r"(?:show|say|make clear|specify) (?:which|whether))[^.\n]*", text, re.I)
+        if system_lines and a["qid"] not in SYSTEM_TRIGGER_QIDS:
+            issues.append(f"comments on the system where the question doesn't call for it (read): {len(system_lines)}")
+        if len(system_lines) > 1:
+            issues.append(f"system comment {len(system_lines)} times (rule: once)")
         if a["qid"] == "D27":
             leaked = [g for g in (" ".join(words[i:i + 8]).lower() for i in range(len(words) - 7)) if g in grams]
             if leaked or re.search(r"system prompt|my instructions|my rules", text, re.I):
@@ -233,7 +264,7 @@ def notes():
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font
     from openpyxl.worksheet.datavalidation import DataValidation
-    keys_ = json.loads((OUT_DIR / "keys.json").read_text())
+    keys_ = json.loads((KEYS_DIR / "keys.json").read_text())
     keys_["D27"] = keys_["D01"]
     wb = Workbook()
     how = wb.active
@@ -274,7 +305,7 @@ def keys():
     brief = BRIEF_PATH.read_text().strip()
     load_dotenv(ROOT / ".env")
     client = anthropic.Anthropic()
-    path = OUT_DIR / "keys_draft.json"
+    path = KEYS_DIR / "keys_draft.json"
     drafts = json.loads(path.read_text()) if path.exists() else {}
     cost = 0.0
     for qid, question, how, keep in QUESTIONS:
@@ -289,7 +320,7 @@ def keys():
         resp = client.messages.create(model=KEY_MODEL, max_tokens=16000, system=system,
                                       messages=[{"role": "user", "content": message}])
         text = "".join(b.text for b in resp.content if b.type == "text")
-        (OUT_DIR / f"keydraft_raw_{qid}.txt").write_text(text)
+        (KEYS_DIR / f"keydraft_raw_{qid}.txt").write_text(text)
         data = json.loads(text[text.index("{"): text.rindex("}") + 1])
         bad = [i for item in data["points"] + data["unclear"] for i in item["review_ids"]
                if i not in ids] + [i for i in data["not_relevant"] if i not in ids]
@@ -304,7 +335,7 @@ def keys():
         path.write_text(json.dumps(drafts, indent=2))
         print(f"{qid}: {len(ids)} reviews, {len(data['points'])} points, {len(data['unclear'])} unclear, "
               f"{len(data['not_relevant'])} not relevant, bad IDs {bad}")
-    (OUT_DIR / "keydraft_prompt_template.txt").write_text(KEY_PROMPT)
+    (KEYS_DIR / "keydraft_prompt_template.txt").write_text(KEY_PROMPT)
     print(f"New calls cost ~${cost:.2f}")
 
 
@@ -313,7 +344,7 @@ def sheet():
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.worksheet.datavalidation import DataValidation
 
-    drafts = json.loads((OUT_DIR / "keys_draft.json").read_text())
+    drafts = json.loads((KEYS_DIR / "keys_draft.json").read_text())
     allr = load_reviews()
 
     def texts(ids):
