@@ -8,6 +8,7 @@ reply were not sent to the judge and count as passing the judge's part.
 
 Usage:
   python src/score_judge_ask.py
+  python src/score_judge_ask.py compare JUDGE-ASK-DEV JUDGE-FAITH-1 --runs 1 2   # two answer sets side by side
 """
 
 import json
@@ -136,5 +137,54 @@ def main():
     print("\n".join(out))
 
 
+def summarize(folder: str, runs=None, qids=None) -> dict:
+    """Faithful and must-mention for one judged set (judging 1 only), optionally limited to runs / questions."""
+    path = judge_ask.ROOT / "eval" / "experiments" / folder / "judged.jsonl"
+    rows = [json.loads(l) for l in path.read_text().splitlines()]
+    rows = [r for r in rows if r["judging"] == 1 and r["judge"]
+            and (runs is None or r["repeat"] in runs) and (qids is None or r["qid"] in qids)]
+    out = {"faith": [0, 0], "mm": [0, 0], "by_type": defaultdict(lambda: [0, 0]), "fails": []}
+    for r in rows:
+        c = r["judge"].get("checks", {}).get("faithful")
+        if c:
+            ok = c["verdict"].lower() == "pass"
+            out["faith"][0] += ok
+            out["faith"][1] += 1
+            out["by_type"][r["type"]][0] += ok
+            out["by_type"][r["type"]][1] += 1
+            if not ok:
+                out["fails"].append(f"{r['qid']} r{r['repeat']}")
+        for p in r["judge"].get("must_mention", []):
+            out["mm"][0] += bool(p["named"])
+            out["mm"][1] += 1
+    return out
+
+
+def compare(a: str, b: str, runs):
+    b_rows = [json.loads(l) for l in (judge_ask.ROOT / "eval" / "experiments" / b / "judged.jsonl").read_text().splitlines()]
+    qids = {r["qid"] for r in b_rows}
+    sa, sb = summarize(a, runs, qids), summarize(b, runs, qids)
+    lines = [f"# Faithful: {a} vs {b} (runs {', '.join(map(str, runs))}, same {len(qids)} questions)", "",
+             f"| | {a} | {b} |", "| --- | --- | --- |",
+             f"| Faithful | {pct(*sa['faith'])} | {pct(*sb['faith'])} |",
+             f"| Must-mention points (pooled) | {pct(*sa['mm'])} | {pct(*sb['mm'])} |"]
+    for t in ["ask", "injection", "why", "compare", "count"]:
+        lines.append(f"| Faithful, {judge_ask.TYPE_LABELS[t]} | {pct(*sa['by_type'][t])} | {pct(*sb['by_type'][t])} |")
+    lines += ["", f"Faithful Fails, {a}: {', '.join(sa['fails'])}", "", f"Faithful Fails, {b}: {', '.join(sb['fails'])}"]
+    (judge_ask.ROOT / "eval" / "experiments" / b / "compare.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", nargs="?", default="score", choices=["score", "compare"])
+    ap.add_argument("sets", nargs="*")
+    ap.add_argument("--runs", nargs="*", type=int, default=[1, 2])
+    args = ap.parse_args()
+    if args.step == "compare":
+        compare(args.sets[0], args.sets[1], args.runs)
+    else:
+        if args.sets:
+            DIR = judge_ask.ROOT / "eval" / "experiments" / args.sets[0]
+        main()

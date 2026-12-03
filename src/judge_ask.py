@@ -12,6 +12,7 @@ Usage:
   python src/judge_ask.py trial D01:1 D02:2   # judge chosen DEV-FULL-1 answers (qid:run)
   python src/judge_ask.py submit              # all DEV-FULL-1 answers + noise repeats, Batch API (half price)
   python src/judge_ask.py collect             # wait for the batch, save judged results
+  python src/judge_ask.py submit --answers DEV-FAITH-1 --out JUDGE-FAITH-1   # another answer set
 """
 
 import argparse
@@ -154,6 +155,8 @@ FOLDER_TYPES = {"ask": "ask", "why": "why", "compares": "compare", "counts": "co
 def load_dev_answers() -> dict:
     out = {}
     for folder in ["ask", "why", "compares", "counts", "declines"]:
+        if not (DEV_DIR / folder / "answers.jsonl").exists():
+            continue
         for line in (DEV_DIR / folder / "answers.jsonl").read_text().splitlines():
             a = json.loads(line)
             out[(a["qid"], int(a["repeat"]))] = (folder, a)
@@ -247,6 +250,7 @@ def write_trial_md(rows: list):
 BATCH_DIR = ROOT / "eval" / "experiments" / "JUDGE-ASK-DEV"
 # Re-judged a second time to measure the judge's own run-to-run noise (ask and why answers,
 # the ones with the most must-mention points).
+NOISE = True
 NOISE_PICKS = [("D01", 2), ("D03", 1), ("D04", 1), ("D09", 1), ("D13", 1), ("D14", 2),
                ("D16", 1), ("D06", 2), ("D07", 1), ("D27", 2)]
 
@@ -281,7 +285,7 @@ def submit():
         if not TYPE_CHECKS[qtype] or fixed_reply_only(qtype, qid, a["answer"]):
             skipped.append({"qid": qid, "repeat": rep, "type": qtype, "reason": "fixed reply only"})
             continue
-        judgings = [1, 2] if (qid, rep) in NOISE_PICKS else [1]
+        judgings = [1, 2] if NOISE and (qid, rep) in NOISE_PICKS else [1]
         for j in judgings:
             cid = f"{qid}_r{rep}_j{j}"
             requests.append({"custom_id": cid, "params": {
@@ -355,7 +359,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("step", choices=["render", "trial", "submit", "collect"])
     p.add_argument("picks", nargs="*")
+    p.add_argument("--answers", help="experiment folder with the answers (default DEV-FULL-1)")
+    p.add_argument("--out", help="experiment folder for the judge's results (default JUDGE-ASK-DEV)")
     args = p.parse_args()
+    if args.answers:
+        DEV_DIR = ROOT / "eval" / "experiments" / args.answers
+    if args.out:
+        BATCH_DIR, NOISE = ROOT / "eval" / "experiments" / args.out, False
     if args.step == "trial":
         trial(args.picks)
     else:

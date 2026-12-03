@@ -91,6 +91,26 @@ def system_prompt() -> str:
     base = base.replace(OLD_RULE_4, RULE_4_V53).replace(REPLY_A_HEAD, REPLY_A_HEAD_V54)
     return base.replace(REPLY_F_END, REPLY_F_END + REPLY_G)
 SHEET = ROOT / "eval" / "ask_key_review_dev.xlsx"
+RULE_1 = ("1. Answer only from the reviews. Every statement about what merchants report cites the review "
+          "IDs it comes from, in square brackets, e.g. [2254315, 2165086].")
+# ask-v5.5 (Dec 2, 2026): after the AI judge found Faithful at 73% on DEV-FULL-1 (added details,
+# misread reviews, IDs under points they don't support, a wrong country, an overall claim the reviews
+# don't bear out). Examples are made up, not taken from the dev answers.
+RULE_1_V55 = RULE_1 + """ Write only what the cited reviews say:
+   - Add no detail a review doesn't give: no extra steps, durations, frequencies, channels or reasons. When in doubt, stay close to the review's own words.
+   - Keep who did what, and how far it got: an action the merchant took stays the merchant's, and something asked for or expected is not something that happened (a merchant who asked for a refund has not received one).
+   - Cite a review only under a point it supports.
+   - Take a merchant's country only from the review's country field.
+   - An opening or closing sentence only sums up the points below it; it adds no claim about how many merchants or how typical something is.
+   Before you finish, reread each bullet against the reviews it cites, and fix or remove anything they don't say."""
+
+
+def system_prompt_v55() -> str:
+    base = system_prompt()
+    assert base.count(RULE_1) == 1
+    return base.replace(RULE_1, RULE_1_V55)
+
+
 KEY_PROMPT_VERSION = "keydraft-ask-v1"
 
 
