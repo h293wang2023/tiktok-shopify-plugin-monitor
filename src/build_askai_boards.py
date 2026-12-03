@@ -190,6 +190,8 @@ const N = {json.dumps(n_answers)};
 const INCLUDED = {json.dumps(included)};
 const GREETING = {greeting_idx};
 const LANDING = {'true' if landing else 'false'};
+// How long "Reading the reviews…" shows before the answer (owner, Dec 3, 2026: 1 s was too short).
+const LOADING_MS = 2500;
 const CHIPS = LANDING ? QS.map((q) => q.id) : ASK;{short_js}
 function greeting() {{
   const i = GREETING >= 0 ? GREETING : Math.floor(Math.random() * N.D36);
@@ -210,7 +212,7 @@ class Component extends DCLogic {{
     this.setState({{ thread: this.state.thread.concat([item]), seq: this.state.seq + 1 }});
     setTimeout(() => {{
       this.setState({{ thread: this.state.thread.map((t) => t.key === key ? Object.assign({{}}, t, {{ loading: false }}) : t) }});
-    }}, 1000);
+    }}, LOADING_MS);
     setTimeout(() => {{
       const el = document.getElementById(key);
       if (el && el.scrollIntoView) el.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
@@ -220,7 +222,7 @@ class Component extends DCLogic {{
     this.setState({{ thread: this.state.thread.map((t) => t.key === key ? Object.assign({{}}, t, {{ loading: true, error: false }}) : t) }});
     setTimeout(() => {{
       this.setState({{ thread: this.state.thread.map((t) => t.key === key ? Object.assign({{}}, t, {{ loading: false }}) : t) }});
-    }}, 1000);
+    }}, LOADING_MS);
   }}
   renderVals() {{
     const thread = this.state.thread;
