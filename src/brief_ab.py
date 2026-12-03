@@ -39,8 +39,10 @@ ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
 BRIEF_PATH = ROOT / "docs" / "ask-ai-brief-v1.txt"
 OUT_DIR = ROOT / "eval" / "experiments" / "BRIEF-AB"
-RUN = "window-2026-11-05"
-FIRST, LAST = "2025-11-01", "2026-10-31"
+import window  # noqa: E402
+# data/window.json (grows monthly, src/monthly_refresh.py); was window-2026-11-05, Nov 2025 - Oct 2026
+RUN = window.RUN
+FIRST, LAST = window.FIRST_DATE, window.LAST_DATE
 MODEL = "claude-haiku-5-5"
 PRICE_IN, PRICE_OUT = 0.10, 0.50  # USD per million tokens
 PROMPT_VERSION = "ask-v0"

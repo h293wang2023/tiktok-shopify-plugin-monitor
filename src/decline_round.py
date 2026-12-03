@@ -27,6 +27,7 @@ import anthropic
 from dotenv import load_dotenv
 
 sys.path.insert(0, str(Path(__file__).parent))
+import window  # noqa: E402
 from brief_ab import (BRIEF_INTRO, BRIEF_PATH, HELP_INTRO, MODEL, PRICE_IN, PRICE_OUT,  # noqa: E402
                       RULES_V1, ROLE_SENTENCE, help_pages, load_reviews, short_hash,
                       user_message)
@@ -62,7 +63,8 @@ assert RULES_V3 != RULES_V1
 
 SENTENCES = {
     "a": ROLE_SENTENCE,
-    "b": "The reviews here cover November 2025 to October 2026, so I have no data for",
+    # follows data/window.json, like the prompt (window.localize)
+    "b": window.localize("The reviews here cover November 2025 to October 2026, so I have no data for"),
     "c": "I only have public merchant reviews from the Shopify App Store, not",  # test T44 (Dec 3, 2026)
     "d": "Store names are hidden to protect merchants.",
     "e": "This dashboard tracks the problems merchants report, so I can't summarize praise. "

@@ -1,0 +1,5 @@
+model: claude-haiku-5-5
+prompt_version: summarize-v6
+prompt_hash: ee825babb05f
+classification run: window-2026-12-03
+months: 2026-10,2026-11

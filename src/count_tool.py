@@ -40,7 +40,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 ROOT = Path(__file__).parent.parent
 DB_PATH = ROOT / "data" / "reviews.db"
-FIRST_MONTH, LAST_MONTH = "2025-11", "2026-10"
+import window  # noqa: E402
+FIRST_MONTH, LAST_MONTH = window.FIRST_MONTH, window.LAST_MONTH  # data/window.json (grows monthly)
 
 CATEGORIES = {
     "S1": "Seller verification and approval", "S2": "Policy enforcement and suspensions",
@@ -102,7 +103,7 @@ def _data():
     conn = sqlite3.connect(DB_PATH)
     all_rows = [(d[:7], r, c or "unknown") for d, r, c in conn.execute(
         "SELECT review_date, rating, country FROM reviews WHERE review_date BETWEEN ? AND ?",
-        (FIRST_MONTH + "-01", LAST_MONTH + "-31"))]
+        (window.FIRST_DATE, window.LAST_DATE))]
     problems = {rid: (m, s, c, frozenset(cats)) for rid, (m, s, c, _, cats) in load_reviews().items()}
     return all_rows, problems
 

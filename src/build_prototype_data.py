@@ -23,13 +23,16 @@ from score import AREAS, CATEGORY_ORDER, REFERENCE_TRANSLATION  # noqa: E402
 from score_summary import load_points, read_config  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-RUN = ROOT / "data" / "runs" / "window-2026-11-05" / "config.txt"
+import window  # noqa: E402
+RUN = ROOT / "data" / "runs" / window.RUN / "config.txt"  # data/window.json (was window-2026-11-05)
 AREA_ORDER = ["TikTok Shop", "Marketing", "General & app setup"]
 AREA_NAME = {"TikTok Shop": "TikTok Shop", "Marketing": "TikTok Ads", "General & app setup": "General App Issue"}
 # Display-only names (owner, Nov 10, 2026); IDs and the frozen category list are unchanged.
 DISPLAY_NAME = {"M3": "Ads support and other"}
-# Haiku summaries: dev months were run in S2, test months in S2-test.
-EXPERIMENT = {"dev": "S2", "test": "S2-test"}
+# Haiku summaries (summarize-v6): dev months were run in S2, test months in S2-test, later months by
+# src/monthly_refresh.py in S2-prod. All three share model, prompt version and prompt hash, and a
+# stored summary is found by those plus the hash of the month's input, so one config finds them all.
+SUMMARY_CONFIG = window.SUMMARY_EXPERIMENT
 
 
 def mask(store: str) -> str:
@@ -45,7 +48,7 @@ def month_label(month: str) -> str:
     return f"{d.strftime('%B')} {d.year}"
 
 
-def build_month(conn, run_cfg, info, fixes, ref, split, month):
+def build_month(conn, run_cfg, info, fixes, ref, month):
     name = lambda c: DISPLAY_NAME.get(c, info[c][0])  # noqa: E731
     rows = conn.execute(
         """SELECT r.review_id, r.rating, r.review_date, r.is_edited, r.body, r.store_name, r.country,
@@ -67,7 +70,7 @@ def build_month(conn, run_cfg, info, fixes, ref, split, month):
         for c in cats:
             reviews.setdefault(c, []).append(rv)
 
-    _, points = load_points(conn, read_config(EXPERIMENT[split]), run_cfg, month)
+    _, points = load_points(conn, read_config(SUMMARY_CONFIG), run_cfg, month)
     if points is None:
         raise SystemExit(f"{month}: no stored summary matches the current reviews; re-run src/summarize.py")
     areas = []
@@ -88,16 +91,15 @@ def build_month(conn, run_cfg, info, fixes, ref, split, month):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--months", nargs="+", required=True)
+    ap.add_argument("--months", nargs="+", help="default: every month in data/window.json")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     run_cfg = dict(l.split(": ", 1) for l in RUN.read_text().splitlines() if ": " in l)
-    split = {r["month"]: r["split"] for r in csv.DictReader(open(ROOT / "eval" / "summary_months.csv"))}
     conn = sqlite3.connect(summarize.DB_PATH)
     ref = dict(conn.execute("SELECT review_id, translation FROM translations WHERE model = ? AND prompt_version = ?",
                             REFERENCE_TRANSLATION).fetchall())
     info, fixes = summarize.category_info(), overrides.load()
-    months = [build_month(conn, run_cfg, info, fixes, ref, split[m], m) for m in args.months]
+    months = [build_month(conn, run_cfg, info, fixes, ref, m) for m in (args.months or window.months())]
     Path(args.out).write_text(json.dumps(months, ensure_ascii=False, indent=1))
     for m in months:
         print(m["label"], m["total"], {a["name"]: (a["count"], len(a["points"])) for a in m["areas"]})

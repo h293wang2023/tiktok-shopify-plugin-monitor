@@ -1,0 +1,20 @@
+{
+ "first_month": "2025-11",
+ "last_month": "2026-11",
+ "classification_run": "window-2026-12-03",
+ "summary_experiment": "S2-prod",
+ "history": [
+  {
+   "date": "2026-11-05",
+   "last_month": "2026-10",
+   "classification_run": "window-2026-11-05",
+   "note": "12-month backfill (Nov 2025 - Oct 2026); the snapshot every evaluation was run on"
+  },
+  {
+   "date": "2026-12-03",
+   "last_month": "2026-11",
+   "classification_run": "window-2026-12-03",
+   "note": "monthly refresh (src/monthly_refresh.py), 2026-11 added"
+  }
+ ]
+}

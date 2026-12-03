@@ -39,6 +39,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from brief_ab import BRIEF_PATH, short_hash  # noqa: E402
 from count_tool import count_reviews  # noqa: E402
 from why_round import KEY_MODEL, KEY_PRICE, load_reviews  # noqa: E402
+import window  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 # ASK-1 ran ask-v5.2. ask-v5.3 (owner, Dec 2, 2026, after reading ASK-1: answers said "the
@@ -108,7 +109,8 @@ RULE_1_V55 = RULE_1 + """ Write only what the cited reviews say:
 def system_prompt_v55() -> str:
     base = system_prompt()
     assert base.count(RULE_1) == 1
-    return base.replace(RULE_1, RULE_1_V55)
+    # Dates follow data/window.json; on the evaluation snapshot (Nov 2025 - Oct 2026) the text is unchanged.
+    return window.localize(base.replace(RULE_1, RULE_1_V55))
 
 
 KEY_PROMPT_VERSION = "keydraft-ask-v1"
