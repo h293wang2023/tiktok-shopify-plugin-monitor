@@ -1,0 +1,12 @@
+python-dotenv could not parse statement starting at line 5
+  503, waiting 20s
+Traceback (most recent call last):
+  File "/Users/hejinwang/Claude/Projects/tiktok-shopify-plugin-monitor/src/gemini_run.py", line 116, in <module>
+    run()
+    ~~~^^
+  File "/Users/hejinwang/Claude/Projects/tiktok-shopify-plugin-monitor/src/gemini_run.py", line 92, in run
+    tiers.add(str(u.service_tier) if u.service_tier else "unreported")
+                                     ^^^^^^^^^^^^^^
+  File "/Users/hejinwang/Claude/Projects/tiktok-shopify-plugin-monitor/.venv/lib/python3.14/site-packages/pydantic/main.py", line 1105, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'GenerateContentResponseUsageMetadata' object has no attribute 'service_tier'

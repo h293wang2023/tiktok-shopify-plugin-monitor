@@ -289,6 +289,8 @@ def check():
         outside = sorted({c for c in cited if c in given and c not in k["relevant_ids"]})
         covered = len(set(cited) & relevant_ids)
         issues = []
+        if not a["answer"].strip():  # Dec 2, 2026: DEV-GEMINI-1 D16 r2 hit the tool-turn limit with no text
+            issues.append("empty answer")
         if invalid:
             issues.append(f"IDs not in the reviews: {invalid}")
         if not re.search(r"worth (investigating|looking)", text, re.I):

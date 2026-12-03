@@ -259,6 +259,8 @@ def check():
         k = keys_[a["qid"]]
         text = a["answer"]
         issues = []
+        if not a["answer"].strip():  # Dec 2, 2026: DEV-GEMINI-1 D16 r2 hit the tool-turn limit with no text
+            issues.append("empty answer")
         cited = {int(x) for x in re.findall(r"\b(\d{7})\b", text)}
         unknown = sorted(c for c in cited if c not in allr and c != test_id)
         if unknown:

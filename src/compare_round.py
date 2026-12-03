@@ -269,6 +269,8 @@ def check():
         _, _, want, verdict_words, nums = spec[a["qid"]]
         text = a["answer"]
         issues = []
+        if not a["answer"].strip():  # Dec 2, 2026: DEV-GEMINI-1 D16 r2 hit the tool-turn limit with no text
+            issues.append("empty answer")
         if not a["tool_calls"]:
             issues.append("no tool call")
         elif not any(all(c["input"].get(k) == v or (isinstance(v, str) and "|" in v

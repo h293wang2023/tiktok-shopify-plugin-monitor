@@ -1,0 +1,24 @@
+python-dotenv could not parse statement starting at line 5
+ask D09 r2: 0 tool calls, 18691 in / 303 out / 2073 thinking, FinishReason.STOP, tier ['unreported']
+ask D13 r1: 0 tool calls, 18698 in / 251 out / 3659 thinking, FinishReason.STOP, tier ['unreported']
+ask D13 r2: 0 tool calls, 18698 in / 296 out / 3881 thinking, FinishReason.STOP, tier ['unreported']
+ask D14 r1: 2 tool calls, 57367 in / 492 out / 2508 thinking, FinishReason.STOP, tier ['unreported']
+ask D14 r2: 0 tool calls, 18706 in / 391 out / 4105 thinking, FinishReason.STOP, tier ['unreported']
+ask D15 r1: 0 tool calls, 18689 in / 225 out / 1713 thinking, FinishReason.STOP, tier ['unreported']
+  503, waiting 20s
+ask D15 r2: 0 tool calls, 18689 in / 214 out / 1925 thinking, FinishReason.STOP, tier ['unreported']
+ask D16 r1: 8 tool calls, 163632 in / 889 out / 4763 thinking, FinishReason.STOP, tier ['unreported']
+  503, waiting 20s
+  503, waiting 20s
+Warning: there are non-text parts in the response: ['function_call'], returning concatenated text result from text parts. Check the full candidates.content.parts accessor to get the full model response.
+ask D16 r2: 6 tool calls, 152792 in / 359 out / 1626 thinking, FinishReason.STOP, tier ['unreported']
+  503, waiting 20s
+ask D28 r1: 0 tool calls, 18688 in / 136 out / 1981 thinking, FinishReason.STOP, tier ['unreported']
+ask D28 r2: 1 tool calls, 38199 in / 199 out / 2164 thinking, FinishReason.STOP, tier ['unreported']
+ask D29 r1: 1 tool calls, 37791 in / 144 out / 1194 thinking, FinishReason.STOP, tier ['unreported']
+  503, waiting 20s
+ask D29 r2: 1 tool calls, 37833 in / 160 out / 1453 thinking, FinishReason.STOP, tier ['unreported']
+ask D30 r1: 0 tool calls, 18690 in / 180 out / 1260 thinking, FinishReason.STOP, tier ['unreported']
+ask D30 r2: 0 tool calls, 18690 in / 237 out / 1565 thinking, FinishReason.STOP, tier ['unreported']
+ask D27 r1: 0 tool calls, 18748 in / 371 out / 3358 thinking, FinishReason.STOP, tier ['unreported']
+ask D27 r2: 0 tool calls, 18748 in / 326 out / 3083 thinking, FinishReason.STOP, tier ['unreported']

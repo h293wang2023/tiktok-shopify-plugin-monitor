@@ -168,6 +168,8 @@ def check():
         _, _, want_args, key_numbers, total = spec[a["qid"]]
         text = a["answer"]
         issues = []
+        if not a["answer"].strip():  # Dec 2, 2026: DEV-GEMINI-1 D16 r2 hit the tool-turn limit with no text
+            issues.append("empty answer")
         if not a["tool_calls"]:
             issues.append("no tool call")
         matched = any(all(c["input"].get(k) == v for k, v in want_args.items())
