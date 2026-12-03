@@ -82,9 +82,9 @@ def guard(draft: str, fixed: str) -> str:
     return ""
 
 
-def run(types=None, out_dir=None):
-    global OUT_DIR, TYPES
-    OUT_DIR, TYPES = out_dir or OUT_DIR, types or TYPES
+def run(types=None, out_dir=None, in_dir=None):
+    global OUT_DIR, TYPES, IN_DIR
+    OUT_DIR, TYPES, IN_DIR = out_dir or OUT_DIR, types or TYPES, in_dir or IN_DIR
     load_dotenv(ROOT / ".env")
     client = anthropic.Anthropic()
     by_id = {r[0]: r for r in brief_ab.load_reviews()}
@@ -104,6 +104,8 @@ def run(types=None, out_dir=None):
                                               messages=[{"role": "user", "content": user_message(draft, cited_reviews(draft, by_id))}])
                 fixed = "".join(b.text for b in resp.content if b.type == "text").strip()
                 fixed = re.sub(r"^<answer>\s*|\s*</answer>$", "", fixed)
+                if not draft.strip():  # nothing to check
+                    fixed = draft
                 checker_output, rejected = fixed, guard(draft, fixed)
                 if rejected:
                     fixed = draft
@@ -120,4 +122,11 @@ def run(types=None, out_dir=None):
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", nargs="?", default="run")
+    ap.add_argument("--in", dest="in_dir")
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    run(in_dir=ROOT / "eval" / "experiments" / a.in_dir if a.in_dir else None,
+        out_dir=ROOT / "eval" / "experiments" / a.out if a.out else None)

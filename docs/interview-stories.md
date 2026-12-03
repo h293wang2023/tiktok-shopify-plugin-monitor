@@ -26,6 +26,7 @@ cases can be traced later.
 | 10 | An AI design critique, and turning my taste into written standards | Dashboard design (PRD §5.8) | AI-assisted design critique, copy governance, product judgment, design standards | Nov 11, 2026 |
 | 11 | The model can only choose from what you show it | Ask AI answer prompt (Ask AI PRD) | Prompt iteration, context design (descriptions like tool descriptions), error analysis, checking keys and questions | Dec 1, 2026 |
 | 12 | Dropping RAG: decide first whether every question needs the knowledge | Ask AI sources (Ask AI PRD) | RAG judgment, chunking, retrieval evaluation, context design, honest A/B reporting | Dec 1, 2026 |
+| 13 | Faithfulness from 73% to 100%: a judge, a prompt, a model swap that didn't help, and a checker that needed its own guards | Ask AI evaluation (dev) | LLM-as-judge calibration, Batch API, error-driven prompt rules, model comparison, self-check step, code guards, setting targets before the test | Dec 2, 2026 |
 
 ---
 
@@ -1260,6 +1261,109 @@ Give the model product context so it doesn't read reviews too literally, without
 
 ---
 
+
+## Case 13: Faithfulness from 73% to 100%: a judge, a prompt, a model swap that didn't help, and a checker that needed its own guards
+
+### What happened (timeline)
+
+All on Dec 2, 2026, on the dev golden questions (never the test set).
+
+| Step | What was done | Key numbers |
+| --- | --- | --- |
+| 1. Judge prompt | Wrote the AI judge (Opus 5.5) from the trimmed rubric: one answer per call, and each question type sees only its own 1–3 checks. Reason first, then Pass/Fail | 10 per-type prompts |
+| 2. Calibrating the judge on 9 answers | The judge failed 4 answers on Faithful. I checked them: 2 were real (a closed account that was never closed; an invented "re-uploading"), 2 were loose labels pointing the same way, which I judged fine. Rule added: fail only when a reader would believe something the reviews don't say | Trial $0.32 + $0.19 |
+| 3. Scoring all dev answers | Batch API (half price); 16 declines that were only the fixed reply not sent; 10 answers judged twice to measure the judge's own noise | 126 requests, $2.41; verdicts agreed 21/21 on re-judging |
+| 4. The finding | Faithful far below target; every other headline met. Spot-checked 11 cited reviews: the judge was right each time | Faithful 76/104 (73%), target then 95% |
+| 5. Prompt fix | Rule 1 got five specific sub-rules, one per error kind (no added details; keep who did what; cite a review only where it supports; country from the review; summary sentences claim nothing extra) and a reread. Its example was made up, not taken from the dev answers | 73% → 90% on the same 26 questions x 2 runs; must-mention 80% → 81% |
+| 6. A different model | To test "is Haiku too weak?" with my own Gemini key: Gemini 4 Hydrogen returned 503 "high demand" for every call, so Gemini 3.8 Flash, same prompt | Faithful 83%; ~2 min per answer vs ~10 s for Haiku; same kinds of errors |
+| 7. A separate check-and-fix step | A second Haiku call gets the answer plus the full text of every review it cites, and fixes only unsupported wording. Run on the same 52 drafts, so the step alone explains any change | 90% → 100% (52/52); must-mention unchanged; ~$0.001 per answer |
+| 8. The checker broke rules too | Reading its changes: it recounted reviews and changed the tool's numbers (7 → 6); turned "the reviews don't show why" into "point to why" (a stated cause); flattened 11 bullets into 5 paragraphs. Fixed with a prompt line plus code guards: if a number changes, a new ID appears, or the bullet count changes, keep the draft | 3 side effects, all caught |
+| 9. Target | I lowered the Faithful target to 90% on the test set, before any test run: on ~50 answers 95% and 90% can't be told apart (±8 points), and the judge can miss errors. Published demo answers still need 100% | Decided before the test run |
+
+### Where it sits in the project
+
+```
+… → rubric v3 → AI judge → [dev scoring → Faithful 73% → prompt v5.5 → (Gemini) → check step] → full dev run → test keys → one test run
+                                         ▲ this case
+```
+
+The judge's first full scoring showed the assistant's biggest risk: answers that sound right but say things the cited reviews don't. This case is how that was measured and fixed before the test set.
+
+### 中文版
+
+**背景（Situation）**
+Ask AI 根据商家评论回答 PM 的问题，每句话都要标出引用的评论 ID。"忠于评论"（Faithful）是首要指标：PM 会照着回答去做决定，一句评论没说过的话就可能误导他们。我先写了一个 AI 评分员（Opus 5.5），第一次给全部开发题打分，Faithful 只有 73%，目标是 95%。
+
+**任务（Task）**
+先确认 73% 是真问题还是评分员太严，再在不碰测试集的前提下把它提上去，同时不让回答变差（要点覆盖不能降）。
+
+**行动（Action）**
+1. **先校准评分员：**试评 9 个回答，它判了 4 个不忠实。我逐个对照原评论：2 个是真错（账户其实没关成、编了"重新上传"），2 个只是标签比原文笼统、方向没错，我认为不算错。于是给评分员加了一条标准："读者读完会不会以为评论说了它没说的事"。
+2. **全部打分，用 Batch 省一半钱：**只有固定回复的拒答不送去评；10 个回答评两次，量评分员自己的波动。共 126 个请求，$2.41，重评的结论 21/21 一致。我又抽查了 11 条原评论，评分员说的都对。所以问题在回答，不在评分员。
+3. **改提示词：**把错误分成几类，每类写一条具体规则（不加细节、谁做的保持原样、ID 只放在它支持的那句后面、国家只看评论本身、总结句不额外下判断），再加一句"写完对照检查"。例子是我另编的，没用开发题里的原句，避免分数虚高。结果从 73% 升到 90%，要点覆盖没降。
+4. **测试"是不是模型太弱"：**用我自己的 Gemini key。强模型 Hydrogen 一直返回 503（太忙），改用 Gemini 3.8 Flash，同一份提示词：83%，每个回答要 2 分钟（Haiku 约 10 秒），错误类型也一样。换模型没有解决问题。
+5. **加一个独立的核对步骤：**回答写完后，再调用一次 Haiku，只做一件事：拿着引用评论的全文逐句核对，只改对不上的地方。用同样 52 份底稿跑，这样变化只来自这一步。结果从 90% 升到 100%，要点覆盖不变，每个回答多花约 $0.001。
+6. **核对者自己也越界：**我逐个看了它改过的回答，发现三处：自己重新数评论，改了工具给的数字；把"评论没说明原因"改成"评论指出了原因"；把 11 个要点改成 5 段。对策是提示词加一句，再加代码护栏：只要改了数字、加了新 ID 或要点数量变了，就丢掉修改、保留原稿。
+7. **调整目标：**在跑测试集之前，我把 Faithful 目标从 95% 改成 90%。原因：50 个左右的回答，误差有 ±8 个点，95% 和 90% 分不清；评分员也会漏判。公开 Demo 的回答仍要求 100%。
+
+**结果（Result）**
+- 开发集上 Faithful 从 73% 到 90%（改提示词），再到 100%（加核对步骤），要点覆盖保持在 80–81%。
+- 换成 Gemini Flash 没有帮助（83%），而且慢得多。
+- 整套流程在全部开发题上的结果、测试集结果：尚未测。
+
+**收获**
+- 先校准评分员，再相信它的分数。
+- 规则要具体到错误类型；一句"不要编造"不够。
+- 让模型"边写边查"不如单独一步"只查"。
+- 让 AI 检查 AI，检查者也要被检查；能用代码确定的规则（数字、ID、结构）交给代码。
+- 换模型之前先看错误类型：同一类错，换一个同档模型解决不了。
+
+**两分钟口述版（中文）**
+> "我在给评论仪表盘做问答助手，最重要的指标是回答要忠于评论。我先写了一个 AI 评分员，试评 9 个回答时，我逐个对照原评论来校准它，定下'只有让读者误会才算错'。然后用 Batch 给全部开发题打分，花了两块多美元，结果忠实率只有 73%。我抽查了 11 条原评论，评分员都对，问题在回答。我先改提示词：把错误按类型拆成五条具体规则，例子用自己编的，避免记住开发题。忠实率升到 90%。接着我想知道是不是模型太弱，用 Gemini Flash 试了同一份提示词，83%，还慢了十几倍，错误类型也一样。最后我加了一个独立的核对步骤：回答写完，再让模型拿着引用评论的全文逐句核对，只改对不上的地方。在同样 52 份底稿上，忠实率到了 100%，每个回答只多花一千分之一美元。但我看它改过的内容时发现，核对者自己也会越界：重数评论改了数字，把'没说明原因'改成了'指出了原因'。所以我加了代码护栏，数字、ID、结构一变就保留原稿。最大的收获是：让 AI 检查 AI，检查者本身也需要被检查。"
+
+### English version
+
+**Situation**
+Ask AI answers a PM's questions from merchant reviews and cites the review IDs behind every statement. Faithfulness is the primary metric: PMs act on the answer, and one sentence the reviews don't support can mislead them. I wrote an AI judge (Opus 5.5); its first full scoring of the dev answers put Faithful at 73% against a 95% target.
+
+**Task**
+Find out whether 73% was real or a strict judge, then raise it without touching the test set and without making answers worse elsewhere (must-mention coverage must not drop).
+
+**Action**
+1. **Calibrated the judge first:** on a 9-answer trial it failed 4 answers on Faithful. I checked each against the reviews: 2 were real errors (an account "closed" that was never closed; an invented "re-uploading"), 2 were loose labels pointing the same way, which I judged fine. I added the rule: fail only when a reader would come away believing something the reviews don't say.
+2. **Scored everything through the Batch API at half price:** declines that were only the fixed reply weren't sent; 10 answers were judged twice to measure the judge's own noise. 126 requests, $2.41; re-judged verdicts agreed 21 of 21. I spot-checked 11 cited reviews; the judge was right each time, so the problem was the answers.
+3. **Prompt fix:** I grouped the errors by kind and wrote one specific rule per kind (no added details; keep who did what; cite a review only where it supports the claim; country only from the review; summary sentences claim nothing extra), plus a reread. The example was made up rather than taken from the dev answers, so the score wouldn't be inflated. 73% → 90%, must-mention unchanged.
+4. **Tested "is the model too weak?":** with my own Gemini key. Gemini 4 Hydrogen returned 503 "high demand" on every call, so Gemini 3.8 Flash on the same prompt: 83%, about 2 minutes per answer against ~10 seconds for Haiku, and the same kinds of errors.
+5. **A separate check-and-fix step:** after the answer, a second Haiku call gets the answer plus the full text of every review it cites and fixes only unsupported wording. Run on the same 52 drafts so the change comes from this step alone: 90% → 100%, must-mention unchanged, about $0.001 per answer.
+6. **The checker overstepped too:** reading its changes, it had recounted reviews and changed the tool's numbers, turned "the reviews don't show why" into "the reviews point to why" (a stated cause), and flattened 11 bullets into 5 paragraphs. Fix: one prompt line plus code guards: if a number changes, a new review ID appears, or the bullet count changes, the draft is kept.
+7. **Target:** before any test run, I lowered the Faithful target from 95% to 90%: on about 50 answers the range is ±8 points, so 95% and 90% can't be told apart, and the judge can miss errors. Published demo answers still need 100%.
+
+**Result**
+- Dev Faithful went from 73% to 90% with the prompt, and to 100% with the check step; must-mention coverage stayed at 80–81%.
+- Gemini Flash didn't help (83%) and was far slower.
+- The full pipeline on all dev questions and the test set: not yet measured.
+
+**What I learned**
+- Calibrate the judge before trusting its scores.
+- Rules have to name the kind of error; "don't make things up" isn't enough.
+- A model checking while it writes is weaker than a separate step that only checks.
+- When AI checks AI, the checker needs checking too; rules code can verify exactly (numbers, IDs, structure) belong in code.
+- Look at the kinds of errors before swapping models: a same-class model makes the same mistakes.
+
+**2-minute spoken version**
+> "I'm building a question-answering assistant on a review dashboard, and the key metric is that answers stay faithful to the reviews they cite. I wrote an AI judge and calibrated it on 9 answers by checking its calls against the reviews myself, settling on 'it's an error only if a reader would be misled'. Then I scored all dev answers through the Batch API for about two dollars: faithfulness was only 73%. I spot-checked 11 reviews and the judge was right, so the answers were the problem. First I fixed the prompt: five specific rules, one per kind of error, with a made-up example so the model couldn't just memorize the dev questions. That got 90%. Then I wanted to know if the model was too weak, so I tried Gemini Flash on the same prompt: 83%, over ten times slower, with the same kinds of errors. Finally I added a separate check step: after the answer is written, a second call reads the full text of every cited review and fixes only what doesn't match. On the same 52 drafts, faithfulness hit 100%, for a tenth of a cent per answer. But reading its edits, I found the checker overstepping: it recounted reviews and changed numbers, and turned 'the reviews don't show why' into a cause. So I added code guards that keep the original whenever numbers, IDs or structure change. The lesson: when AI checks AI, the checker needs checking too."
+
+### Likely follow-up questions
+
+| Question | Answer (EN) | 回答要点（中文） |
+| --- | --- | --- |
+| How do you know the judge is right? | I calibrated it on a trial, checked its Fails against the reviews (11 spot checks, all right), and measured its noise by judging 10 answers twice. It can still miss errors: one re-judge caught a mislabel an earlier Pass missed, so a Pass isn't proof, and I review a sample of Passes. | 先在试评上校准，再对照原评论抽查它判的错（11 条都对），并让它把 10 个回答各评两次量波动。它仍会漏判：有一次重评抓到了上次漏掉的错，所以"通过"不等于没问题，我会抽查判为通过的回答。 |
+| Isn't 100% on 52 answers too good to be true? | It means the judge found no errors in 52 answers; the 95% range is about 93–100%, and the judge can miss things. The full dev run and the test set will tell. | 意思是评分员在 52 个回答里没找到错；95% 置信区间大约 93–100%，评分员也会漏。要看全量开发题和测试集的结果。 |
+| Why not just use a bigger model? | The errors were close-reading slips, and the same-class Gemini model made the same ones. A dedicated check step fixed them for about $0.001 per answer; a bigger model is 20x the price and wasn't needed. Whether Sonnet alone would reach 100% is untested. | 错误是"读得不够细"，同档的 Gemini 犯同样的错。专门的核对步骤每个回答约 $0.001 就修好了；大模型贵 20 倍，暂时不需要。Sonnet 单独能否做到没测。 |
+| Isn't lowering the target moving the goalposts? | It was changed before any test run and recorded with the reasons (±8-point range on ~50 answers, judge misses); the demo answers still need 100%. Changing it after seeing the test result would be moving the goalposts. | 在跑测试集之前改的，原因写进了 PRD（约 50 个回答 ±8 个点、评分员会漏判）；Demo 仍要求 100%。看了测试成绩再改，才是挪球门。 |
+| Doesn't the checker risk deleting useful content? | That's why must-mention coverage is tracked alongside: it stayed at 81%. The code guards also block structural rewrites. | 所以要同时看要点覆盖：没降，仍是 81%。代码护栏也挡住了结构性的大改。 |
+
+---
 
 ## Diagram: how Ask AI is evaluated (dev and test)
 

@@ -32,13 +32,14 @@ import brief_ab  # noqa: E402
 import compare_round  # noqa: E402
 import count_round  # noqa: E402
 import decline_round  # noqa: E402
+import meta_round  # noqa: E402
 import why_round  # noqa: E402
 from count_tool import TOOL, count_reviews  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 OUT_DIR = ROOT / "eval" / "experiments" / "DEV-FULL-1"
 PROMPT_VERSION = "ask-v5.3"  # what DEV-FULL-1 ran
-ONLY_TYPES = ["declines", "why", "counts", "compares", "ask"]
+ONLY_TYPES = ["declines", "why", "counts", "compares", "ask"]  # DEV-FULL-1 had no meta questions
 REPEATS = 4
 MAX_TURNS = 6
 
@@ -48,6 +49,7 @@ TYPES = {  # folder: (module, [(qid, question)])
     "counts": (count_round, [(q[0], q[1]) for q in count_round.QUESTIONS]),
     "compares": (compare_round, [(q[0], q[1]) for q in compare_round.QUESTIONS]),
     "ask": (ask_round, [(q[0], q[1]) for q in ask_round.QUESTIONS] + [ask_round.D27]),
+    "meta": (meta_round, list(meta_round.QUESTIONS)),  # D35, D36 (reply g, ask-v5.4 on)
 }
 
 

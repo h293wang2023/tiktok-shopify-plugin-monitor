@@ -342,9 +342,92 @@ def askai_dev_full():
             item_ids=[ids[q] for q in sorted(by_q)])
 
 
+JUDGED_RUNS = [  # experiment name, answer folders (later ones replace earlier per question type), judge folders, note
+    ("DEV-FULL-1", ["DEV-FULL-1"], ["JUDGE-ASK-DEV"],
+     "Haiku, ask-v5.3, all 33 dev questions x 4; judged by judge-ask-v2 (Opus 5.5, Batch)"),
+    ("DEV-FAITH-1", ["DEV-FAITH-1"], ["JUDGE-FAITH-1"],
+     "Haiku, ask-v5.5 (faithfulness rules), 26 open questions x 2; judge-ask-v2"),
+    ("DEV-GEMINI-1", ["DEV-GEMINI-1"], ["JUDGE-GEMINI-1"],
+     "gemini-3.8-flash, ask-v5.5, 26 open questions x 2; judge-ask-v2"),
+    ("DEV-VERIFY", ["DEV-VERIFY-1", "DEV-VERIFY-2"], ["JUDGE-VERIFY-1", "JUDGE-VERIFY-2"],
+     "DEV-FAITH-1 drafts + check-and-fix step (verify-v1; why answers verify-v2) + code guards; judge-ask-v3"),
+    ("DEV-FULL-2", ["DEV-FULL-2"], ["JUDGE-FULL-2"],
+     "Full pipeline: Haiku ask-v5.5 + check step verify-v2 + guards, all 35 dev questions x 4; judge-ask-v3"),
+]
+
+
+def askai_judged(only=None):
+    """Ask AI dev runs with the AI judge's scores (Dec 2, 2026): one Opik experiment per run and
+    repeat, each answer scored on the judged checks it got (0/1 with the judge's reason) and
+    must-mention points (share named). Answers the judge didn't see (fixed-reply declines, reply g)
+    carry no judge score."""
+    class Judge(base_metric.BaseMetric):
+        def score(self, judge=None, **kwargs):
+            if not judge:
+                return []
+            out = [score_result.ScoreResult(name=k, value=float(v["verdict"].strip().lower() == "pass"),
+                                            reason=v["reason"]) for k, v in judge.get("checks", {}).items()]
+            mm = judge.get("must_mention") or []
+            if mm:
+                named = sum(bool(p["named"]) for p in mm)
+                out.append(score_result.ScoreResult(
+                    name="must_mention_share", value=named / len(mm),
+                    reason="; ".join(f"{p['point']}: {'named' if p['named'] else 'NOT named'}" for p in mm)))
+            return out
+
+    for name, answer_dirs, judge_dirs, note in JUDGED_RUNS:
+        if only and name not in only:
+            continue
+        answers = {}
+        for d in answer_dirs:
+            if not (EXP / d).exists():
+                continue
+            for sub in sorted(p for p in (EXP / d).iterdir() if p.is_dir()):
+                f = sub / "answers.jsonl"
+                if f.exists():
+                    for l in f.read_text().splitlines():
+                        a = json.loads(l)
+                        answers[(a["qid"], int(a["repeat"]))] = a
+        judged = {}
+        for d in judge_dirs:
+            f = EXP / d / "judged.jsonl"
+            if f.exists():
+                for l in f.read_text().splitlines():
+                    r = json.loads(l)
+                    if r.get("judging", 1) == 1:
+                        judged[(r["qid"], int(r["repeat"]))] = r["judge"]
+        if not answers or not judged:
+            print("skipped", name, "(no answers or no judge results yet)")
+            continue
+        questions = {}
+        for a in answers.values():
+            questions.setdefault(a["qid"], {"qid": a["qid"], "question": a["question"], "type": a.get("type", "meta")})
+        ds = dataset("ask-ai-golden-dev",
+                     "Golden dev questions (D19 removed; D35, D36 added Dec 2, 2026). Keys live in the round "
+                     "folders (WHY-1, COMPARE-1, ASK-1, decline and count checks); D27 adds a test-only review "
+                     "with an injected instruction.", [questions[q] for q in sorted(questions)], "ask-ai")
+        ids = {it["qid"]: it["id"] for it in ds.get_items()}
+        first = next(iter(answers.values()))
+        for rep in sorted({r for _, r in answers}):
+            by_q = {q: a for (q, r), a in answers.items() if r == rep}
+
+            def task(item, by_q=by_q, rep=rep):
+                a = by_q[item["qid"]]
+                return {"answer": a["answer"], "draft_answer": a.get("draft_answer", ""),
+                        "guard": a.get("guard", ""), "tool_calls": len(a.get("tool_calls", [])),
+                        "judge": judged.get((item["qid"], rep))}
+
+            run(ds, f"{name}-judged-r{rep}", task, [Judge(name="judge", track=False)],
+                {"note": note, "answer_prompt": first.get("prompt_version"), "model": first.get("model"),
+                 "check_step": first.get("verify_prompt_version", "none"), "judge_dirs": judge_dirs, "repeat": rep},
+                item_ids=[ids[q] for q in sorted(by_q)])
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("what", choices=["classification", "summaries", "askai", "askai-dev-full"])
+    p.add_argument("what", choices=["classification", "summaries", "askai", "askai-dev-full", "askai-judged"])
     p.add_argument("--sets", default="dev,test")
+    p.add_argument("--runs", nargs="*", help="askai-judged: only these runs (names in JUDGED_RUNS)")
     a = p.parse_args()
-    {"classification": lambda: classification(a.sets.split(",")), "summaries": summaries, "askai": askai, "askai-dev-full": askai_dev_full}[a.what]()
+    {"classification": lambda: classification(a.sets.split(",")), "summaries": summaries, "askai": askai,
+     "askai-dev-full": askai_dev_full, "askai-judged": lambda: askai_judged(a.runs)}[a.what]()
