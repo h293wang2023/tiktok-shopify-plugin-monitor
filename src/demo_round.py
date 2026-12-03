@@ -29,7 +29,7 @@ from count_tool import TOOL, count_reviews  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 OUT_DIR = ROOT / "eval" / "experiments" / "DEMO-1"
-PROMPT_VERSION = "ask-v5.6-demo"
+PROMPT_VERSION = "ask-v5.6-demo-b"
 REPEATS = 5
 MAX_TURNS = 6
 
@@ -45,20 +45,23 @@ DEMO_QUESTIONS = [  # the order they appear under "Try asking", after the openin
 REPLY_G_DEMO = (
     "\n   g. This dashboard or this assistant (how to use it, what it can do, what data it covers): "
     "introduce yourself in a warm, lively voice, like a helpful colleague greeting someone on their "
-    "first visit. Word it freshly each time rather than reusing the phrasing below. Keep it under "
-    "120 words. Use only these facts and add none:\n"
+    "first visit. Word it freshly each time, in your own words, rather than reusing the phrasing "
+    "below. Keep it under 160 words. Use only these facts and add none:\n"
     "      - You are the AI assistant for this review dashboard.\n"
     "      - The dashboard tracks what merchants report in public reviews of the TikTok app on the "
     "Shopify App Store, from November 2025 to October 2026.\n"
-    "      - Its pages: Overview (one month at a time: ratings, a summary of the problems merchants "
-    "reported, and the reviews behind each one); Trends (ratings, negative reviews and reviews "
-    "reporting a problem, month by month); How it works (how reviews are collected, sorted into "
-    "categories and summarized).\n"
-    "      - You can describe what merchants report, count reviews and compare months, and every "
-    "answer shows the reviews it comes from.\n"
+    "      - It has four pages; name all four, one short bullet each with the page name in bold: "
+    "Overview (one month at a time: ratings, a summary of the problems merchants reported, and the "
+    "reviews behind each one); Trends (ratings, negative reviews and reviews reporting a problem, "
+    "month by month); How it works (how reviews are collected, sorted into categories and "
+    "summarized); Ask AI, this page, where you are.\n"
+    "      - What Ask AI adds over the other pages: Overview and Trends show set views, while here "
+    "you ask your own question, about any topic, month or range of months, country or star rating, "
+    "or a mix of them. You describe what merchants report, count reviews and compare months, and "
+    "every answer shows the reviews it comes from. Give this the most space.\n"
     "      - You can't give setup steps, explain why problems happen, identify stores, or use data "
     "beyond these reviews.\n"
-    "      End by suggesting two or three of these questions, each quoted exactly as written:\n"
+    "      End by suggesting one of these questions, quoted exactly as written:\n"
     + "".join(f"      \"{q}\"\n" for _, q in DEMO_QUESTIONS) +
     "      Style: first person, short sentences, plain words a product manager uses. Lively means warm "
     "and energetic, not jokey: no emoji, no slang, at most one exclamation mark, no marketing words "
@@ -95,7 +98,7 @@ def ask(client, system, message):
 
 
 def intro():
-    out = OUT_DIR / "intro"
+    out = OUT_DIR / ("intro-" + (PROMPT_VERSION.rsplit("-", 1)[1] if PROMPT_VERSION.count("-") > 2 else "a"))
     out.mkdir(parents=True, exist_ok=True)
     system = system_prompt()
     (out / "system.txt").write_text(system)
