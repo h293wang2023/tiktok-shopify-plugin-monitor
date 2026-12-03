@@ -117,7 +117,7 @@ Scored by an Opus 5.5 judge (not calibrated against the owner's blind scores; ev
 
 - Read the public reviews of the TikTok app on the Shopify App Store and save them locally.
 - For each review, keep the date, star rating, text, store name, country, and how long the store has used the app.
-- MVP scope: the last 12 complete calendar months (Nov 2025 – Oct 2026 as of Nov 2026, about 4,500 reviews). Changed from 9 two-week periods on Nov 5, 2026 (owner).
+- Data window: from November 2025, growing by one complete calendar month each month (owner, Dec 3, 2026). It started as the last 12 complete months (Nov 2025 – Oct 2026, about 4,500 reviews; changed from 9 two-week periods on Nov 5, 2026), the snapshot every evaluation ran on. A monthly refresh (`src/monthly_refresh.py`) adds the new month and re-fetches the 3 months before it, because reviews keep appearing on Shopify weeks after their dates.
 - Each run only fetches new reviews. Each review version is processed only once. An edited review replaces its earlier version, counts in the month of its edit date, and is classified again.
 
 **2. Check the listing is healthy**

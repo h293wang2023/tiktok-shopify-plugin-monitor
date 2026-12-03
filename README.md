@@ -17,8 +17,8 @@ The TikTok app on Shopify has about 16,000 public reviews (4.8★), with several
 1. **Collect** the public reviews (date, rating, text, store, country), politely, without signing in.
 2. **Classify** each written review with Claude Haiku: does it report a concrete problem, and which of 16 categories in three areas (TikTok Shop, TikTok Ads, General App Issue) does it belong to? The model sees only the text, not the star rating, so a 5★ review that reports a real problem isn't missed. Non-English reviews are translated in the same call; the ones shown on the page are re-translated by Sonnet.
 3. **Summarize** each month with Claude Haiku: one short point per category, citing the reviews behind it, with no guessed causes.
-4. **Answer questions** with Ask AI: a PM asks about the reviews ("What do merchants say about product sync?", "Did catalog problems rise in the last 3 months?") and gets a short answer that cites review IDs. Haiku reads all 141 problem reviews of the 12 months plus a short background brief; counts and trends come from a database tool, never counted by the model; a second Haiku call checks the answer against the full text of the cited reviews and fixes unsupported wording, with code guards on numbers, IDs and structure. How-to, store-name, off-topic and out-of-range questions get fixed replies. On the public site visitors pick from suggested questions whose answers were generated and checked in advance.
-5. **Show** it on a dashboard: an Overview per month (app health, the summary, reviews by issue category), Trends over 12 months, Ask AI, and a How it works page with the measured results.
+4. **Answer questions** with Ask AI: a PM asks about the reviews ("What do merchants say about product sync?", "Did catalog problems rise in the last 3 months?") and gets a short answer that cites review IDs. Haiku reads every problem review in the data window (141 in the 12 months it was evaluated on) plus a short background brief; counts and trends come from a database tool, never counted by the model; a second Haiku call checks the answer against the full text of the cited reviews and fixes unsupported wording, with code guards on numbers, IDs and structure. How-to, store-name, off-topic and out-of-range questions get fixed replies. On the public site visitors pick from suggested questions whose answers were generated and checked in advance.
+5. **Show** it on a dashboard: an Overview per month (app health, the summary, reviews by issue category), Trends by month, Ask AI, and a How it works page with the measured results.
 
 | | |
 | --- | --- |
@@ -102,6 +102,9 @@ site/   generated dashboard (next step)
 Python 3.14 with a local virtual environment; the Anthropic API key goes in `.env` as `ANTHROPIC_API_KEY`.
 
 ```bash
+# Add one complete month: fetch (re-fetching the 3 months before it), classify, translate,
+# summarize, export the dashboard data, and write a report in docs/monthly-refresh-<month>.md
+python src/monthly_refresh.py --month 2026-12
 # Fetch every review back to a date
 python src/fetch_reviews.py --since 2025-11-01 --newest-only
 # Classify the reviews with text in a date window
@@ -112,7 +115,7 @@ python src/summarize.py --run window-2026-11-05 --split test --experiment S2-tes
 python src/score.py --experiment C2d-test-v2
 ```
 
-A single command that runs the whole month (fetch, check the listing, classify, summarize, build the site) comes with the site build.
+The data window starts at November 2025 and grows by one month each month (`data/window.json`). Checking the App Store listing and building the site join the monthly command with the site build.
 
 Every model result is stored with the model name, prompt version and a hash of the input, so re-running a step never pays twice for the same work.
 
