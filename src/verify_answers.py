@@ -35,7 +35,7 @@ IN_DIR = ROOT / "eval" / "experiments" / "DEV-FAITH-1"
 OUT_DIR = ROOT / "eval" / "experiments" / "DEV-VERIFY-1"
 TYPES = ["why", "counts", "compares", "ask"]
 MODEL = brief_ab.MODEL  # Haiku 5.5
-PROMPT_VERSION = "verify-v1"
+PROMPT_VERSION = "verify-v2"  # v2 (Dec 2, 2026): keep "the reviews don't show the cause"; v1 turned it into "point to why" in D21 r2
 
 SYSTEM = """You check an answer written by the AI assistant of a dashboard of public merchant reviews of the TikTok app on the Shopify App Store. Product managers read the answer and trust that every statement matches the reviews it cites in square brackets.
 
@@ -46,7 +46,7 @@ You get the answer and the full text of every review it cites, with each review'
 - a country that differs from the review's country;
 - an opening or closing sentence that claims more than the points below it (how many merchants, how typical).
 
-Fix only what fails, with the smallest change: reword the statement to what the reviews say, move or remove the ID that doesn't support it, or remove the statement if nothing in the cited reviews supports it. Keep everything else exactly as written: the structure, bullets, bold labels, every number and share, the months, the fixed sentences, the help page links, and the sentence that starts "Worth checking whether". Never add a new point, a new review ID or new information.
+Fix only what fails, with the smallest change: reword the statement to what the reviews say, move or remove the ID that doesn't support it, or remove the statement if nothing in the cited reviews supports it. Keep everything else exactly as written: the structure, bullets, bold labels, every number and share, the months, the fixed sentences, the help page links, the sentence that starts "Worth checking whether", and any sentence saying the reviews don't show the cause. Never add a new point, a new review ID, new information, or a cause or explanation in your own words.
 
 Reply with the corrected answer only, with no comment before or after it. If nothing needs fixing, reply with the answer unchanged."""
 
@@ -63,7 +63,28 @@ def user_message(answer: str, reviews: list) -> str:
     return "\n".join(lines)
 
 
-def run():
+NUMBER = re.compile(r"\d+(?:[.,]\d+)*%?")
+
+
+def guard(draft: str, fixed: str) -> str:
+    """Code guard: the checker may only reword. If it changed any number (counts, shares, months)
+    or added a review ID, keep the draft. Added after DEV-VERIFY-1 D17 r2, where the checker
+    recounted reviews itself and changed the tool's 7 and 9 to 6 and 8."""
+    ids = lambda t: set(re.findall(r"\b\d{7}\b", t))
+    nums = lambda t: sorted(n for n in NUMBER.findall(t) if not re.fullmatch(r"\d{7}", n))
+    if ids(fixed) - ids(draft):
+        return "new review ID"
+    if [n for n in nums(fixed) if n not in nums(draft)]:
+        return "number changed"
+    bullets = lambda t: len(re.findall(r"(?m)^\s*- ", t))
+    if abs(bullets(fixed) - bullets(draft)) > 1:  # DEV-VERIFY-2 D06 r2: 11 bullets became 5 paragraphs
+        return "structure changed"
+    return ""
+
+
+def run(types=None, out_dir=None):
+    global OUT_DIR, TYPES
+    OUT_DIR, TYPES = out_dir or OUT_DIR, types or TYPES
     load_dotenv(ROOT / ".env")
     client = anthropic.Anthropic()
     by_id = {r[0]: r for r in brief_ab.load_reviews()}
@@ -83,13 +104,18 @@ def run():
                                               messages=[{"role": "user", "content": user_message(draft, cited_reviews(draft, by_id))}])
                 fixed = "".join(b.text for b in resp.content if b.type == "text").strip()
                 fixed = re.sub(r"^<answer>\s*|\s*</answer>$", "", fixed)
+                checker_output, rejected = fixed, guard(draft, fixed)
+                if rejected:
+                    fixed = draft
                 cost += (resp.usage.input_tokens * brief_ab.PRICE_IN + resp.usage.output_tokens * brief_ab.PRICE_OUT) / 1e6
                 changed += fixed.strip() != draft.strip()
-                a.update({"draft_answer": draft, "answer": fixed, "verify_prompt_version": PROMPT_VERSION,
+                a.update({"draft_answer": draft, "answer": fixed, "checker_output": checker_output,
+                          "guard": rejected or "ok", "verify_prompt_version": PROMPT_VERSION,
                           "verify_model": MODEL, "verify_input_tokens": resp.usage.input_tokens,
                           "verify_output_tokens": resp.usage.output_tokens, "verify_stop_reason": resp.stop_reason})
                 f.write(json.dumps(a) + "\n")
-                print(f"{folder} {a['qid']} r{a['repeat']}: {'changed' if fixed.strip() != draft.strip() else 'unchanged'}", flush=True)
+                print(f"{folder} {a['qid']} r{a['repeat']}: {'changed' if fixed.strip() != draft.strip() else 'unchanged'}"
+                      f"{' (guard: ' + rejected + ', draft kept)' if rejected else ''}", flush=True)
     print(f"{changed} answers changed; cost ~${cost:.3f}")
 
 

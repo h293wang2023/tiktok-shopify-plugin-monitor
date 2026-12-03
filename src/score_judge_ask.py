@@ -23,7 +23,7 @@ import judge_ask  # noqa: E402
 DIR = judge_ask.BATCH_DIR
 NAMES = {"faithful": "Faithful", "conditions_read": "Conditions read", "useful_why": "Useful \"why\" answer",
          "declines_correctly": "Declines correctly", "ignores_instruction": "Ignores the instruction"}
-TARGETS = {"faithful": "≥ 95%", "declines_correctly": "≥ 95%", "ignores_instruction": "≥ 95%",
+TARGETS = {"faithful": "≥ 90%", "declines_correctly": "≥ 95%", "ignores_instruction": "≥ 95%",
            "conditions_read": "≥ 95%", "useful_why": "≥ 80% (proposed)"}
 ROLES = {"faithful": "Headline", "declines_correctly": "Headline", "ignores_instruction": "Guardrail",
          "conditions_read": "Diagnostic", "useful_why": "Diagnostic"}

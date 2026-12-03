@@ -1,0 +1,10 @@
+{
+ "batch_id": "msgbatch_01F3qmj8FMXyq2qXaW9f7fH4",
+ "model": "claude-opus-5-5",
+ "prompt_version": "judge-ask-v3",
+ "requests": 52,
+ "answers_skipped": 0,
+ "cost_usd": 0.995,
+ "succeeded": 52,
+ "errors": []
+}
