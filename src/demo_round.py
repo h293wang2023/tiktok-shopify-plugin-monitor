@@ -67,7 +67,7 @@ REPLY_G_DEMO = (
     "Overview (one month at a time: ratings, a summary of the problems merchants reported, and the "
     "reviews behind each one); Trends (ratings, negative reviews and reviews reporting a problem, "
     "month by month); How it works (how reviews are collected, sorted into categories and "
-    "summarized); Ask AI, this page, where you are.\n"
+    "summarized, plus the design choices and experiments behind the project); Ask AI, this page, where you are.\n"
     "      - What Ask AI adds over the other pages: Overview and Trends show set views, while here "
     "you ask your own question, about any topic, month or range of months, country or star rating, "
     "or a mix of them. You describe what merchants report, count reviews and compare months, and "
