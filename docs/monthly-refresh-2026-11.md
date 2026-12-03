@@ -28,40 +28,34 @@ Categories: Support, area unclear 3, Other general issue 1, Setup complexity and
 
 | Month | All reviews before → after | Reviews reporting a problem before → after |
 |---|---|---|
-| September 2026 | 315 → 316 | 7 → 7 |
-| October 2026 | 224 → 256 | 7 → 8 |
+| July 2026 | 549 → 550 | 13 → 13 |
+| August 2026 | 416 → 478 | 12 → 12 |
+| September 2026 | 316 → 372 | 7 → 7 |
 
 ## Fetch
 
-New reviews in the database: 189 (September 2026 1, October 2026 33, November 2026 140, December 2026 15).
+New reviews in the database: 120 (July 2026 1, August 2026 62, September 2026 56, December 2026 1).
 
-Edited reviews found: 1 (an edit moves a review to the month of its edit date and is re-classified).
-
-| Review | Date before → after | Owner override? |
-|---|---|---|
-| 2407367 | 2026-10-25 → 2026-11-18 | no |
-
-Edits of reviews older than the fetched months are not caught (Shopify lists reviews by first posting).
+Reviews that appear or are edited before August 2026 are not caught (only the 3 months before the new month are fetched again).
 
 ## Models and cost
 
-- Summaries written for: 2026-10,2026-11.
-- Translations (Sonnet, new non-English problem reviews): 2.
+- Summaries written for: none (all stored).
+- Translations (Sonnet, new non-English problem reviews): 0.
 
-- 57 of 1859 window reviews to classify (claude-haiku-5-5 / classify-v4 / b9063f8c3dba / effort default)
-- Done: 57 saved, 0 failed. Tokens in/out: 195519/4040 (~$0.022 at claude-haiku-5-5 list price)
-- Wrote /Users/hejinwang/Claude/Projects/tiktok-shopify-plugin-monitor/eval/experiments/S2-prod/summaries.md; new calls cost ~$0.003
+- 40 of 1899 window reviews to classify (claude-haiku-5-5 / classify-v4 / b9063f8c3dba / effort default)
+- Done: 40 saved, 0 failed. Tokens in/out: 136678/2183 (~$0.015 at claude-haiku-5-5 list price)
 
 ## Count tool self-test
 
 ```
 BAD   256 (want 224) {'from_month': '2026-10', 'to_month': '2026-10', 'measure': 'all_reviews'}
 BAD     6 (want 5) {'from_month': '2026-10', 'to_month': '2026-10', 'measure': 'all_reviews', 'stars': [1, 2]}
-BAD  6028 (want 5995) {'from_month': '2025-11', 'to_month': '2026-10', 'measure': 'all_reviews'}
+BAD  6147 (want 5995) {'from_month': '2025-11', 'to_month': '2026-10', 'measure': 'all_reviews'}
 BAD   142 (want 141) {'from_month': '2025-11', 'to_month': '2026-10', 'measure': 'reviews_reporting_a_problem'}
 BAD    76 (want 75) {'from_month': '2025-11', 'to_month': '2026-10', 'measure': 'reviews_reporting_a_problem', 'area': 'TikTok Shop'}
 BAD    27 (want 26) {'from_month': '2026-08', 'to_month': '2026-10', 'measure': 'reviews_reporting_a_problem'}
-BAD   988 (want 955) {'from_month': '2026-08', 'to_month': '2026-10', 'measure': 'all_reviews'}
+BAD  1106 (want 955) {'from_month': '2026-08', 'to_month': '2026-10', 'measure': 'all_reviews'}
 ok     20 (want 20) {'from_month': '2026-06', 'to_month': '2026-06', 'measure': 'reviews_reporting_a_problem'}
 BAD    80 (want 79) {'from_month': '2025-11', 'to_month': '2026-10', 'measure': 'reviews_reporting_a_problem', 'stars': [1]}
 ok     15 (want 15) {'from_month': '2026-05', 'to_month': '2026-10', 'measure': 'reviews_reporting_a_problem', 'categories': ['Product sync and mapping']}

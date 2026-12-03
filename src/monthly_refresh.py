@@ -6,9 +6,9 @@ one script refreshes everything that depends on it. Steps, in order:
   1. Check the month: complete (it has ended) and the month after the window's last month
      (or the last month again, to re-run a refresh).
   2. Back up data/reviews.db.
-  3. Fetch reviews newest first, back to the start of the month before the new month
-     (owner, Dec 3, 2026, Q1: one extra month catches recent edits; edits of older reviews
-     are missed, since Shopify lists reviews by first posting, and the report says so).
+  3. Fetch reviews newest first, back to the start of the 3rd month before the new month
+     (owner, Dec 3, 2026: reviews appear on Shopify weeks after their dates, and edits move
+     reviews; older changes are missed, since Shopify lists reviews by first posting).
   4. Classify every review with text in the new window with the final classifier (C2d,
      Haiku, classify-v4). Stored results are reused, so only new and edited reviews cost
      anything. A new production run, data/runs/window-<today>/.
@@ -52,6 +52,9 @@ PY = str(ROOT / ".venv" / "bin" / "python")
 CLASSIFIER_PROMPT = ROOT / "eval" / "experiments" / "C2d" / "prompt.txt"
 CLASSIFIER_VERSION = "classify-v4"
 SUMMARY_EXPERIMENT = "S2-prod"
+# Months fetched again before the new month (owner, Dec 3, 2026: 3, after the November refresh found
+# 33 October reviews and 1 September review that appeared on Shopify weeks after their dates).
+FETCH_BACK_MONTHS = 3
 DASHBOARD_DATA = ROOT / "data" / "dashboard_months.json"
 AREA_NAME = {"TikTok Shop": "TikTok Shop", "Marketing": "TikTok Ads", "General & app setup": "General App Issue"}
 
@@ -138,9 +141,11 @@ def main():
     print(f"Backup: {backup.name}")
 
     # 3. Fetch.
-    prev = month.split("-")
-    prev = f"{int(prev[0]) - 1}-12" if prev[1] == "01" else f"{prev[0]}-{int(prev[1]) - 1:02d}"
-    since = prev + "-01"
+    since = month
+    for _ in range(FETCH_BACK_MONTHS):
+        y, m = map(int, since.split("-"))
+        since = f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+    since += "-01"
     fetch_out = "skipped" if args.skip_fetch else step(
         log, f"Fetch reviews back to {since}", ["src/fetch_reviews.py", "--since", since, "--newest-only"])
 
@@ -193,6 +198,13 @@ def main():
     write_report(conn, month, w, old_last, before, after, new_ids, now, edited, fetch_out, classify_out,
                  translate_out, missing, summary_out, selftest, backup, new_run)
     print(f"\nReport: docs/monthly-refresh-{month}.md; log: {run_dir / 'refresh.log'}")
+
+
+def since_month(month: str) -> str:
+    for _ in range(FETCH_BACK_MONTHS):
+        y, m = map(int, month.split("-"))
+        month = f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+    return month
 
 
 def costs(*outputs) -> list:
@@ -255,7 +267,8 @@ def write_report(conn, month, w, old_last, before, after, new_ids, now, edited, 
               "| Review | Date before → after | Owner override? |", "|---|---|---|"]
         L += [f"| {rid} | {d0} → {d1} | {'yes: check it still fits' if rid in fixes else 'no'} |" for rid, d0, d1 in edited]
         L.append("")
-    L += ["Edits of reviews older than the fetched months are not caught (Shopify lists reviews by first posting).", ""]
+    L += [f"Reviews that appear or are edited before {window.label(since_month(month))} are not caught (only the "
+          f"{FETCH_BACK_MONTHS} months before the new month are fetched again).", ""]
 
     tr = re.findall(r"(\d+) reviews to check", translate_out)
     L += ["## Models and cost", "",

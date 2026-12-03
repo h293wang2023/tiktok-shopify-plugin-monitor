@@ -5,4 +5,4 @@ effort: default (not set)
 set: window
 prompt source: /Users/hejinwang/Claude/Projects/tiktok-shopify-plugin-monitor/eval/experiments/C2d/prompt.txt
 examples: none
-window: 2025-11-01 to 2026-11-30 (1859 reviews with text)
+window: 2025-11-01 to 2026-11-30 (1899 reviews with text)
