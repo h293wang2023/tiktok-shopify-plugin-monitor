@@ -235,12 +235,39 @@ class Component extends DCLogic {{
   }}
 }}
 """
-    header = '<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); width: 100%; max-width: 860px; margin: 0 auto; padding-top: var(--space-6)">\n<span></span>\n<h1 style="margin: 0; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask AI</span><svg width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="Ask AI assistant" style="flex: none;"><rect width="64" height="64" rx="16" fill="var(--accent)"></rect><path d="M32 14v6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="32" cy="12" r="3.5" fill="#fe2c55"></circle><rect x="15" y="21" width="34" height="27" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect><path d="M12 31v8M52 31v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="25.5" cy="33" r="3" fill="var(--ink)"></circle><circle cx="38.5" cy="33" r="3" fill="var(--ink)"></circle><path d="M27 40.5q5 4 10 0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"></path></svg></h1>\n<div style="justify-self: end"><sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if></div>\n</header>' if landing else '<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); max-width: 860px">\n<div style="display: flex; flex-direction: column; gap: var(--space-1)">\n<h1 class="h1">Ask AI</h1>\n<p class="muted" style="margin: 0; font-size: 15px">Ask about the merchant reviews on this site. Every answer cites the reviews it comes from.</p>\n</div>\n<sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if>\n</header>'
+    header = '<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); width: 100%; max-width: 860px; margin: 0 auto; padding: var(--space-4) var(--space-5) 0; box-sizing: border-box">\n<span></span>\n<h1 style="margin: 0; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask AI</span><svg width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="Ask AI assistant" style="flex: none;"><rect width="64" height="64" rx="16" fill="var(--accent)"></rect><path d="M32 14v6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="32" cy="12" r="3.5" fill="#fe2c55"></circle><rect x="15" y="21" width="34" height="27" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect><path d="M12 31v8M52 31v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="25.5" cy="33" r="3" fill="var(--ink)"></circle><circle cx="38.5" cy="33" r="3" fill="var(--ink)"></circle><path d="M27 40.5q5 4 10 0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"></path></svg></h1>\n<div style="justify-self: end"><sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if></div>\n</header>' if landing else '<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); max-width: 860px">\n<div style="display: flex; flex-direction: column; gap: var(--space-1)">\n<h1 class="h1">Ask AI</h1>\n<p class="muted" style="margin: 0; font-size: 15px">Ask about the merchant reviews on this site. Every answer cites the reviews it comes from.</p>\n</div>\n<sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if>\n</header>'
     header = header.replace("{{{{", "{{").replace("}}}}", "}}")  # copied from the escaped template text
     landing_css = (".chat{margin-left:auto;margin-right:auto}"
                    # the sidebar stays put while the page scrolls, as on Overview and Trends (owner, Dec 3, 2026)
                    "@media (min-width: 801px){nav[aria-label=\"Main\"]{position:sticky;top:0;height:100vh;"
                    "align-self:flex-start;overflow-y:auto}}") if landing else ""
+    if landing:  # one bordered panel holds the conversation, the suggested questions and the box (owner, Dec 3, 2026)
+        main_style = ("flex: 999 1 560px; min-width: 0; height: 100vh; box-sizing: border-box; "
+                      "padding: var(--space-6) var(--space-8); display: flex; flex-direction: column")
+        panel_open = ('<section aria-label="Conversation" style="flex: 1; min-height: 0; display: flex; '
+                      'flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-md); '
+                      'background: var(--surface); overflow: hidden">\n')
+        panel_close = "</section>\n"
+        landing_style = ("flex: 1; min-height: 0; overflow-y: auto; box-sizing: border-box; display: flex; "
+                         "flex-direction: column; align-items: center; justify-content: center; "
+                         "gap: var(--space-5); padding: var(--space-6) var(--space-6) 64px")
+        chat_wrap_style = "flex: 1; min-height: 0; display: flex; flex-direction: column"
+        scroll_open = ('<div style="flex: 1; min-height: 0; overflow-y: auto; '
+                       'padding: var(--space-5) var(--space-5) var(--space-6)">')
+        scroll_close = "</div>"
+        bottom_style = ("gap: var(--space-3); padding: var(--space-3) 0 var(--space-4); "
+                        "width: calc(100% - 2 * var(--space-5))")
+    else:
+        main_style = ("flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-6) var(--space-8) "
+                      "var(--space-8); display: flex; flex-direction: column; gap: var(--space-6)")
+        panel_open = panel_close = scroll_open = scroll_close = ""
+        landing_style = ("min-height: calc(100vh - 56px); box-sizing: border-box; display: flex; flex-direction: column; "
+                         "align-items: center; justify-content: center; gap: var(--space-5); padding-bottom: 48px")
+        chat_wrap_style = ("display: flex; flex-direction: column; gap: var(--space-6); min-height: calc(100vh - var(--space-6)); "
+                           "margin-bottom: calc(-1 * var(--space-8))")
+        bottom_style = ("gap: var(--space-3); padding-top: var(--space-5); padding-bottom: var(--space-6); border-top: 1px solid "
+                        "var(--line); position: sticky; bottom: 0; z-index: 3; background: var(--ground)")
+    root_min = "100vh" if landing else f"{height}px"  # the panel fills the window, so the page itself never scrolls
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -256,14 +283,14 @@ class Component extends DCLogic {{
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>{css}{EXTRA_CSS}{landing_css}</style>
 </helmet>
-<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: {height}px">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: {root_min}">
 
 {nav}
 
-<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-6) var(--space-8) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6)">
-
+<main style="{main_style}">
+{panel_open}
 <sc-if value="{{{{ isLanding }}}}" hint-placeholder-val="{{{{ false }}}}">
-<div style="min-height: calc(100vh - 56px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-5); padding-bottom: 48px">
+<div style="{landing_style}">
 <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Ask AI assistant" style="flex: none; margin-bottom: -4px"><rect width="64" height="64" rx="16" fill="var(--accent)"></rect><path d="M32 14v6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="32" cy="12" r="3.5" fill="#fe2c55"></circle><rect x="15" y="21" width="34" height="27" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect><path d="M12 31v8M52 31v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="25.5" cy="33" r="3" fill="var(--ink)"></circle><circle cx="38.5" cy="33" r="3" fill="var(--ink)"></circle><path d="M27 40.5q5 4 10 0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"></path></svg>
 <h1 class="h1" style="text-align: center">What would you like to know about merchant reviews?</h1>
 <div style="width: 100%; max-width: 760px; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-muted); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); cursor: not-allowed" aria-disabled="true">
@@ -278,10 +305,10 @@ class Component extends DCLogic {{
 </div>
 </sc-if>
 <sc-if value="{{{{ showChat }}}}" hint-placeholder-val="{{{{ true }}}}">
-<div style="display: flex; flex-direction: column; gap: var(--space-6); min-height: calc(100vh - var(--space-6)); margin-bottom: calc(-1 * var(--space-8))">
+<div style="{chat_wrap_style}">
 {header}
 
-<div class="chat" style="gap: var(--space-6); flex: 1">
+{scroll_open}<div class="chat" style="gap: var(--space-6); flex: 1">
 <sc-for list="{{{{ thread }}}}" as="item" hint-placeholder-count="1">
 <div id="{{{{ item.key }}}}" style="display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: 16px">
 <sc-if value="{{{{ item.showQuestion }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="bubble-user">{{{{ item.question }}}}</div></sc-if>
@@ -299,9 +326,9 @@ class Component extends DCLogic {{
 </div>
 </div>
 </sc-for>
-</div>
+</div>{scroll_close}
 
-<div class="chat" style="gap: var(--space-3); padding-top: var(--space-5); padding-bottom: var(--space-6); border-top: 1px solid var(--line); position: sticky; bottom: 0; z-index: 3; background: var(--ground)">
+<div class="chat" style="{bottom_style}">
 <span class="small" style="font-weight: 700">Try asking</span>
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
 <sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{{{ chip.pick }}}}">{{{{ chip.label }}}}</button></sc-for>
@@ -316,7 +343,7 @@ class Component extends DCLogic {{
 
 </div>
 </sc-if>
-</main>
+{panel_close}</main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":{height}}}}}'>{js}</script>
