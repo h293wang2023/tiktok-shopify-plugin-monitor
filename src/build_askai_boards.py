@@ -165,7 +165,7 @@ AI_TILE = ('<span class="tile-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><p
 ASK = [q for q in ORDER if q != "D36"]  # the opening reply shows on load; the other 4 are suggested questions
 
 
-def board(title, initial, blocks, height, greeting_idx):
+def board(title, initial, blocks, height, greeting_idx, landing=False):
     """Ask AI page, stack mode (owner chose Q3b, Dec 3, 2026), opening reply shown on load.
 
     initial: thread items after the greeting. blocks: [(qid, idx)] answers to include.
@@ -182,6 +182,8 @@ const ASK = {json.dumps(ASK)};
 const N = {json.dumps(n_answers)};
 const INCLUDED = {json.dumps(included)};
 const GREETING = {greeting_idx};
+const LANDING = {'true' if landing else 'false'};
+const CHIPS = LANDING ? QS.map((q) => q.id) : ASK;
 function greeting() {{
   const i = GREETING >= 0 ? GREETING : Math.floor(Math.random() * N.D36);
   return {{ key: 'g' + Date.now(), qid: 'D36', idx: i, loading: false, error: false, greeting: true }};
@@ -189,7 +191,7 @@ function greeting() {{
 class Component extends DCLogic {{
   constructor(props) {{
     super(props);
-    this.state = {{ thread: [greeting()].concat({json.dumps(initial)}), seq: 1 }};
+    this.state = {{ thread: (LANDING ? [] : [greeting()]).concat({json.dumps(initial)}), seq: 1 }};
     this.next = {{}};
   }}
   ask(qid) {{
@@ -223,10 +225,12 @@ class Component extends DCLogic {{
       return o;
     }});
     return {{
-      chips: ASK.map((id) => ({{ label: QS.find((q) => q.id === id).label, pick: () => this.ask(id) }})),
+      chips: CHIPS.map((id) => ({{ label: QS.find((q) => q.id === id).label, pick: () => this.ask(id) }})),
       thread: items,
-      hasQuestions: thread.length > 1,
-      newChat: () => this.setState({{ thread: [greeting()] }}),
+      hasQuestions: LANDING ? thread.length > 0 : thread.length > 1,
+      isLanding: LANDING && thread.length === 0,
+      showChat: !(LANDING && thread.length === 0),
+      newChat: () => this.setState({{ thread: LANDING ? [] : [greeting()] }}),
     }};
   }}
 }}
@@ -252,6 +256,22 @@ class Component extends DCLogic {{
 
 <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-6) var(--space-8) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6)">
 
+<sc-if value="{{{{ isLanding }}}}" hint-placeholder-val="{{{{ false }}}}">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding-top: 120px; gap: var(--space-5)">
+<h1 class="h1" style="text-align: center">What would you like to know about merchant reviews?</h1>
+<div style="width: 100%; max-width: 760px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4)">
+<label for="q1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</label>
+<input id="q1" type="text" disabled placeholder="To keep this demo secure and within budget, you can only ask the suggested questions below." style="font: inherit; font-size: 15px; border: 0; padding: 0; background: none; color: var(--ink); cursor: not-allowed; outline: none">
+<div style="display: flex; justify-content: flex-end"><button type="button" class="btn btn-dark" disabled aria-label="Send" style="width: 36px; padding: 0; opacity: .3; cursor: not-allowed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 760px">
+<sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="5"><button type="button" class="chip" onClick="{{{{ chip.pick }}}}">{{{{ chip.label }}}}</button></sc-for>
+</div>
+<p class="small muted" style="margin: 0; text-align: center">Each answer was generated in advance by the same AI pipeline and checked before publishing.</p>
+</div>
+</sc-if>
+<sc-if value="{{{{ showChat }}}}" hint-placeholder-val="{{{{ true }}}}">
+<div style="display: flex; flex-direction: column; gap: var(--space-6)">
 <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); max-width: 860px">
 <div style="display: flex; flex-direction: column; gap: var(--space-1)">
 <h1 class="h1">Ask AI</h1>
@@ -293,6 +313,8 @@ class Component extends DCLogic {{
 <p class="small muted" style="margin: 0">Each answer was generated in advance by the same AI pipeline and checked before publishing.</p>
 </div>
 
+</div>
+</sc-if>
 </main>
 </div>
 </x-dc>
@@ -310,9 +332,10 @@ BOARDS = {
     "AskAI-S3-error.dc.html": ("Ask AI · error", [item("D34", 0, error=True)], [("D34", 0)], 1400, 0),
     "AskAI-S5-answer.dc.html": ("Ask AI · answer with citations", [item("D34", 0)], [("D34", 0)], 2200, 0),
     "AskAI-Q3b-stack.dc.html": ("Ask AI · clickable", [], ALL, 1400, -1),
+    "AskAI-L1-landing.dc.html": ("Ask AI · first screen with a question box", [], ALL, 1100, -1, True),
 }
 (OUT / "project").mkdir(parents=True, exist_ok=True)
-for f, (t, init, blocks, h, g) in BOARDS.items():
-    s = board(t, init, blocks, h, g)
+for f, (t, init, blocks, h, g, *land) in BOARDS.items():
+    s = board(t, init, blocks, h, g, *land)
     (OUT / "project" / f).write_text(s)
     print(f, len(s))
