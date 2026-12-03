@@ -257,14 +257,14 @@ class Component extends DCLogic {{
 <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: var(--space-6) var(--space-8) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6)">
 
 <sc-if value="{{{{ isLanding }}}}" hint-placeholder-val="{{{{ false }}}}">
-<div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding-top: 120px; gap: var(--space-5)">
+<div style="min-height: calc(100vh - 56px); box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-5); padding-bottom: 48px">
 <h1 class="h1" style="text-align: center">What would you like to know about merchant reviews?</h1>
 <div style="width: 100%; max-width: 760px; box-sizing: border-box; border: 1px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4)">
 <label for="q1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</label>
 <input id="q1" type="text" disabled placeholder="To keep this demo secure and within budget, you can only ask the suggested questions below." style="font: inherit; font-size: 15px; border: 0; padding: 0; background: none; color: var(--ink); cursor: not-allowed; outline: none">
 <div style="display: flex; justify-content: flex-end"><button type="button" class="btn btn-dark" disabled aria-label="Send" style="width: 36px; padding: 0; opacity: .3; cursor: not-allowed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div>
 </div>
-<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 760px">
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 860px">
 <sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="5"><button type="button" class="chip" onClick="{{{{ chip.pick }}}}">{{{{ chip.label }}}}</button></sc-for>
 </div>
 <p class="small muted" style="margin: 0; text-align: center">Each answer was generated in advance by the same AI pipeline and checked before publishing.</p>
