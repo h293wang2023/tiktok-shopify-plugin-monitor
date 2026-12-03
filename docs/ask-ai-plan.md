@@ -63,8 +63,8 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 
 | # | Task | Who | Time | Depends on | Status |
 |---|---|---|---|---|---|
-| 4.1 | Choose the ~5 suggested questions | Owner | 30 min | 3.8 | ⬜ |
-| 4.2 | Generate 5 answers per suggested question; check every one against the rubric; measure how consistent the 5 are | Claude, owner reviews | 1 h + 1 h owner | 4.1 | ⬜ |
+| 4.1 | Choose the ~5 suggested questions | Owner | 30 min | 3.8 | ✅ Dec 3, 2026: owner picked 12 from the golden list with answers (`docs/ask-ai-demo-candidates-answers.md`), Claude chose 6: D36 opening question reworded "Hi! What can you help me with?", D34, D14, T29 (owner swapped in for T26: a rise from 1 to 5 is too few), T35, D05 (ads, added by owner) |
+| 4.2 | Generate 5 answers per suggested question; check every one against the rubric; measure how consistent the 5 are | Claude, owner reviews | 1 h + 1 h owner | 4.1 | 🔄 D36 done (owner, Dec 3, 2026): generated, not fixed, in a livelier voice; prompt `ask-v5.6-demo-b` (`src/demo_round.py`: reply g as a fact list naming all four pages, what Ask AI adds over Overview and Trends, one suggested demo question); 5 answers accepted, run 1 shortened by Claude (`eval/experiments/DEMO-1/demo_answers.json`). Next: the other 5 questions |
 | 4.3 | **Design and copy:** answer format, refusal and "no data" states, loading; copy table for approval; then merge into the final prototype | Claude, owner approves | 1–2 h owner | 4.2 | ⬜ |
 | 4.4 | Build the page in `site/` (static, random pick of 1 of 5 answers) | Claude | with the site build | 4.3 | ⏸ (site build on hold) |
 | 4.5 | How it works: add Ask AI and its test results; README update | Claude, owner reviews | 1 h | 3.8 | 🟡 README updated with Ask AI and its test results (Dec 3, 2026); How it works page not designed yet |
