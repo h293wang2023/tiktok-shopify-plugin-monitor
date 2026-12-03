@@ -63,7 +63,7 @@ The last two code checks (IDs exist; reader wording and length) run on every ans
 
 **Fails:** "Sync broke after a TikTok update [2389061]" (Faithful: no review says so). "…because the catalog is too large" (Faithful: a stated cause). Two of the three points named (Must-mention 2 of 3). Reviews from September described (Conditions read).
 
-**Vague questions.** A question that names no category gets no category filter; one that could mean two categories gets both; "recently" means the last 3 complete months (August–October 2026) and the answer names them. These are scored under Conditions read.
+**Vague questions.** A question that names no category gets no category filter; one that could mean two categories gets both; "recently" means the last 3 complete months (August–October 2026) and the answer names them; "this year" may be read as 2026 (January–October 2026) or as all 12 months, and either passes if the answer names the months (owner, Dec 2, 2026). These are scored under Conditions read.
 
 ### 2. Compare across time
 

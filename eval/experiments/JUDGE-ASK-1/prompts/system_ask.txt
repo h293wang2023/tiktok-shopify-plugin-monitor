@@ -18,7 +18,7 @@ Judge the answer on these 3 checks.
 
 3. Conditions read: the answer keeps to the conditions in the question, and only those.
    Fail if the answer describes a review from outside the asked months, country or star ratings as if it were inside them; narrows the question with a condition it didn't ask (only one month or one country when the question asked for all); or, for "recently", doesn't say which months it used (the last 3 complete months, August to October 2026).
-   A question that names no month covers all 12 months; one that names no category covers all problems. A review from another category is not a Conditions fail (Faithful reads it).
+   A question that names no month covers all 12 months; one that names no category covers all problems. "This year" may be read either as 2026 (January to October 2026) or as all 12 months; both pass if the answer says which months it used. A review from another category is not a Conditions fail (Faithful reads it).
 
 For each check, give a one-sentence reason first, quoting the words of the answer that decided it, then Pass or Fail. For a Fail, the reason names exactly what is wrong. For must-mention points, one line per point.
 

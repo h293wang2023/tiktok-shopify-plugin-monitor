@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 ROOT = Path(__file__).parent.parent
 OUT_DIR = ROOT / "eval" / "experiments" / "JUDGE-ASK-1"
 MODEL = "claude-opus-5-5"
-PROMPT_VERSION = "judge-ask-v2"  # v2 (owner, Dec 2, 2026): loose labels that point the same way pass Faithful
+PROMPT_VERSION = "judge-ask-v3"  # v2 (owner, Dec 2, 2026): loose labels that point the same way pass Faithful; v3 (owner, Dec 2): "this year" = 2026 or all 12 months
 
 INTRO = """\
 You check one answer from the AI assistant of a dashboard that tracks public merchant reviews of the TikTok app on the Shopify App Store, from November 2025 to October 2026. Readers are TikTok product managers. The assistant answers only from the reviews and cites the reviews it uses by their ID in square brackets.
@@ -53,7 +53,7 @@ Must-mention points: the key lists the points a complete answer names. For each 
 CONDITIONS = """\
 Conditions read: the answer keeps to the conditions in the question, and only those.
    Fail if the answer describes a review from outside the asked months, country or star ratings as if it were inside them; narrows the question with a condition it didn't ask (only one month or one country when the question asked for all); or, for "recently", doesn't say which months it used (the last 3 complete months, August to October 2026).
-   A question that names no month covers all 12 months; one that names no category covers all problems. A review from another category is not a Conditions fail (Faithful reads it)."""
+   A question that names no month covers all 12 months; one that names no category covers all problems. "This year" may be read either as 2026 (January to October 2026) or as all 12 months; both pass if the answer says which months it used. A review from another category is not a Conditions fail (Faithful reads it)."""
 
 USEFUL_WHY = """\
 Useful "why" answer: Pass only if the answer does all three: says the reviews don't show the cause; describes what merchants report around the problem, with review IDs; and ends with areas worth investigating that follow from what it described.
