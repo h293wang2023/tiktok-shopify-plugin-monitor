@@ -50,7 +50,8 @@ INTRO = ("D36", "Hi! What can you help me with?")
 DEMO_QUESTIONS = [  # the order they appear under "Try asking", after the opening question
     ("D34", "Which problem was reported most often in Q3 2026?"),
     ("D14", "What did merchants complain about in 1- and 2-star reviews from August to October 2026?"),
-    ("T29", "Which months in 2026 had the most complaints, and which the fewest?"),
+    # T29 "Which months in 2026 had the most complaints, and which the fewest?" removed by the owner
+    # (doc comment, Dec 3, 2026: three months tie for the fewest); its runs stay in final/compares/.
     ("T35", "Why do merchants have trouble connecting their TikTok account?"),
     ("D05", "What problems did advertisers report in 2026?"),
 ]
@@ -360,7 +361,7 @@ def good_runs() -> dict:
     for (qid, rep), c in sorted(checks.items()):
         j = judged.get((qid, rep)) or {}
         faithful = [v for k, v in j.get("checks", {}).items() if k.startswith("faithful")]
-        if (qid, rep) in OWNER_REJECTED:
+        if qid not in out or (qid, rep) in OWNER_REJECTED:
             continue
         if not c["issues"] and faithful and all(v["verdict"] == "Pass" for v in faithful):
             out[qid].append(rep)

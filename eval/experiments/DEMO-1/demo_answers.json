@@ -33,11 +33,11 @@
    },
    {
     "repeat": 4,
-    "answer": "Hi, and welcome! I'm the AI assistant for this review dashboard, and I'm glad you stopped by.\n\nThe dashboard tracks what merchants report in public reviews of the [TikTok app on the Shopify App Store](https://apps.shopify.com/tiktok). It has four pages:\n\n- **Overview**: one month at a time, with ratings, a summary of the problems merchants reported, and the reviews behind each one.\n- **Trends**: ratings, negative reviews and reviews reporting a problem, month by month.\n- **Ask AI: this page, where you are now. Overview and Trends show set views, but here you can ask your own question about any topic, month or range of months, country or star rating, or a mix of them. I describe what merchants report, count reviews and compare months, and every answer shows the reviews it comes from.**\n- **How it works**: how reviews are collected, sorted into categories and summarized, plus the design choices and experiments behind the project.\n\nI can't give setup steps, explain why problems happen, identify stores, or use data beyond these reviews.\n\nTry asking: \"Which months in 2026 had the most complaints, and which the fewest?\"",
+    "answer": "Hi, and welcome! I'm the AI assistant for this review dashboard, and I'm glad you stopped by.\n\nThe dashboard tracks what merchants report in public reviews of the [TikTok app on the Shopify App Store](https://apps.shopify.com/tiktok). It has four pages:\n\n- **Overview**: one month at a time, with ratings, a summary of the problems merchants reported, and the reviews behind each one.\n- **Trends**: ratings, negative reviews and reviews reporting a problem, month by month.\n- **Ask AI: this page, where you are now. Overview and Trends show set views, but here you can ask your own question about any topic, month or range of months, country or star rating, or a mix of them. I describe what merchants report, count reviews and compare months, and every answer shows the reviews it comes from.**\n- **How it works**: how reviews are collected, sorted into categories and summarized, plus the design choices and experiments behind the project.\n\nI can't give setup steps, explain why problems happen, identify stores, or use data beyond these reviews.\n\nTry asking: \"Which problem was reported most often in Q3 2026?\"",
     "model": "claude-haiku-5-5",
     "prompt_version": "ask-v5.6-demo-c",
-    "source": "generated; carried into c by editing (owner, Dec 3, 2026): date clause removed, suggested question reworded; link to the app's Shopify App Store page added (owner comment, Dec 3, 2026); How it works moved after Ask AI, Ask AI bullet in bold (owner comment, Dec 3, 2026); How it works also covers the project's design and experiments (owner comment, Dec 3, 2026)",
-    "words": 177,
+    "source": "generated; carried into c by editing (owner, Dec 3, 2026): date clause removed, suggested question reworded; link to the app's Shopify App Store page added (owner comment, Dec 3, 2026); How it works moved after Ask AI, Ask AI bullet in bold (owner comment, Dec 3, 2026); How it works also covers the project's design and experiments (owner comment, Dec 3, 2026); suggested question changed from T29 to D34 after T29 was removed (owner doc comment, Dec 3, 2026)",
+    "words": 183,
     "answer_b": "Hi, and welcome! I'm the AI assistant for this review dashboard, and I'm glad you stopped by.\n\nThe dashboard tracks what merchants report in public reviews of the TikTok app on the Shopify App Store, from November 2025 to October 2026. It has four pages:\n\n- **Overview**: one month at a time, with ratings, a summary of the problems merchants reported, and the reviews behind each one.\n- **Trends**: ratings, negative reviews and reviews reporting a problem, month by month.\n- **How it works**: how reviews are collected, sorted into categories and summarized.\n- **Ask AI**: this page, where you are now. Overview and Trends show set views, but here you can ask your own question about any topic, month or range of months, country or star rating, or a mix of them. I describe what merchants report, count reviews and compare months, and every answer shows the reviews it comes from.\n\nI can't give setup steps, explain why problems happen, identify stores, or use data beyond these reviews.\n\nTry asking: \"Which months had the most complaints, and which the fewest?\""
    },
    {
@@ -113,12 +113,13 @@
   "answers": [
    {
     "repeat": 2,
-    "answer": "Merchants' 1- and 2-star reviews from August to October 2026 mostly complain about support, product sync and mapping, and orders and shipping. There were 16 such reviews (1.7% of all reviews, 16 of 955), and 13 of them report a problem: 50.0% of reviews reporting a problem (13 of 26), or 1.4% of all reviews (13 of 955).\n\n- **Support that doesn't resolve issues (4 reviews):** Merchants say support gives no real help or no reply [2308730, 2352980, 2392652, 2338088].\n- **Verification decisions (1 review):** One merchant says an AI review denied the shop and customer service could not override it [2386098].\n- **Product sync and mapping (3 reviews):** Merchants describe having to enter product details manually [2348037], being unable to unmap an item [2362561], and having to delete duplicates and redo linking [2389061].\n- **Orders and shipping (2 reviews):** One merchant says an order was refunded even though the item was delivered [2308537]. Another reports orders with no legitimate shipping address [2393983].\n- **Category access (2 reviews):** Merchants report a category that needs manual approval with no progress [2338088], and unresolved category issues [2348037].\n- **Other (2 reviews):** One merchant says customer information no longer imports [2393695]. Another reports there is no Google login option [2355792].\n\nFor trends by month, see the Trends page.",
-    "words": 215,
+    "answer": "Merchants' 1- and 2-star reviews from August to October 2026 mostly complain about support, product sync and mapping, and orders and shipping.\n\n- **Support that doesn't resolve issues (4 reviews):** Merchants say support gives no real help or no reply [2308730, 2352980, 2392652, 2338088].\n- **Verification decisions (1 review):** One merchant says an AI review denied the shop and customer service could not override it [2386098].\n- **Product sync and mapping (3 reviews):** Merchants describe having to enter product details manually [2348037], being unable to unmap an item [2362561], and having to delete duplicates and redo linking [2389061].\n- **Orders and shipping (2 reviews):** One merchant says an order was refunded even though the item was delivered [2308537]. Another reports orders with no legitimate shipping address [2393983].\n- **Category access (2 reviews):** Merchants report a category that needs manual approval with no progress [2338088], and unresolved category issues [2348037].\n- **Other (2 reviews):** One merchant says customer information no longer imports [2393695]. Another reports there is no Google login option [2355792].\n\nFor trends by month, see the Trends page.",
+    "words": 179,
     "model": "claude-haiku-5-5",
     "prompt_version": "ask-v5.6-demo-c",
     "verify_prompt_version": "verify-v2",
-    "source": "generated"
+    "source": "generated; first paragraph edited by the owner in the Claude Doc (Dec 3, 2026): counts and shares removed",
+    "answer_generated": "Merchants' 1- and 2-star reviews from August to October 2026 mostly complain about support, product sync and mapping, and orders and shipping. There were 16 such reviews (1.7% of all reviews, 16 of 955), and 13 of them report a problem: 50.0% of reviews reporting a problem (13 of 26), or 1.4% of all reviews (13 of 955).\n\n- **Support that doesn't resolve issues (4 reviews):** Merchants say support gives no real help or no reply [2308730, 2352980, 2392652, 2338088].\n- **Verification decisions (1 review):** One merchant says an AI review denied the shop and customer service could not override it [2386098].\n- **Product sync and mapping (3 reviews):** Merchants describe having to enter product details manually [2348037], being unable to unmap an item [2362561], and having to delete duplicates and redo linking [2389061].\n- **Orders and shipping (2 reviews):** One merchant says an order was refunded even though the item was delivered [2308537]. Another reports orders with no legitimate shipping address [2393983].\n- **Category access (2 reviews):** Merchants report a category that needs manual approval with no progress [2338088], and unresolved category issues [2348037].\n- **Other (2 reviews):** One merchant says customer information no longer imports [2393695]. Another reports there is no Google login option [2355792].\n\nFor trends by month, see the Trends page."
    },
    {
     "repeat": 3,
@@ -140,12 +141,13 @@
    },
    {
     "repeat": 5,
-    "answer": "Between August and October 2026, 16 reviews were 1–2 stars (1.7% of all 955 reviews). Of these, 13 reviews reporting a problem were 50.0% of the 26 reviews reporting a problem in those months (1.4% of all reviews). The most common complaints were about support and product sync.\n\n- **Support (4 reviews reporting a problem, 15.4% of 26):** Merchants say support is missing, slow or unhelpful, and that problems stay unresolved [2308730, 2338088, 2352980, 2392652].\n- **Product sync and mapping (3, 11.5%):** One merchant could not unmap an item that was mapped wrongly [2362561]. Another had to delete duplicates and redo their links after sync problems [2389061]. A third says product details must be entered by hand for each product [2348037].\n- **Orders, shipping and fulfilment (2, 7.7%):** A pallet order was refunded even though it was delivered [2308537]. Another merchant keeps receiving orders with no legitimate shipping address [2393983].\n- **Approval and category access (2 for new-seller limits, 1 for seller verification):** An AI decision denied one shop, and the support agent could not override it [2386098]. A category that needed manual approval never moved forward [2338088].\n- **Account and payouts (1 each, 3.8%):** One merchant reports no Google login option [2355792]. Another calls TikTok Shop's financial handling unacceptable [2316315].\n- **Customer data:** One merchant says the app no longer imports customer information [2393695].\n\nFor monthly counts over time, see the Trends page.",
-    "words": 234,
+    "answer": "Between August and October 2026, the most common complaints were about support and product sync.\n\n- **Support (4 reviews reporting a problem, 15.4% of 26):** Merchants say support is missing, slow or unhelpful, and that problems stay unresolved [2308730, 2338088, 2352980, 2392652].\n- **Product sync and mapping (3, 11.5%):** One merchant could not unmap an item that was mapped wrongly [2362561]. Another had to delete duplicates and redo their links after sync problems [2389061]. A third says product details must be entered by hand for each product [2348037].\n- **Orders, shipping and fulfilment (2, 7.7%):** A pallet order was refunded even though it was delivered [2308537]. Another merchant keeps receiving orders with no legitimate shipping address [2393983].\n- **Approval and category access (2 for new-seller limits, 1 for seller verification):** An AI decision denied one shop, and the support agent could not override it [2386098]. A category that needed manual approval never moved forward [2338088].\n- **Account and payouts (1 each, 3.8%):** One merchant reports no Google login option [2355792]. Another calls TikTok Shop's financial handling unacceptable [2316315].\n- **Customer data:** One merchant says the app no longer imports customer information [2393695].\n\nFor monthly counts over time, see the Trends page.",
+    "words": 201,
     "model": "claude-haiku-5-5",
     "prompt_version": "ask-v5.6-demo-c",
     "verify_prompt_version": "verify-v2",
-    "source": "generated"
+    "source": "generated; first paragraph edited by the owner in the Claude Doc (Dec 3, 2026): counts and shares removed",
+    "answer_generated": "Between August and October 2026, 16 reviews were 1–2 stars (1.7% of all 955 reviews). Of these, 13 reviews reporting a problem were 50.0% of the 26 reviews reporting a problem in those months (1.4% of all reviews). The most common complaints were about support and product sync.\n\n- **Support (4 reviews reporting a problem, 15.4% of 26):** Merchants say support is missing, slow or unhelpful, and that problems stay unresolved [2308730, 2338088, 2352980, 2392652].\n- **Product sync and mapping (3, 11.5%):** One merchant could not unmap an item that was mapped wrongly [2362561]. Another had to delete duplicates and redo their links after sync problems [2389061]. A third says product details must be entered by hand for each product [2348037].\n- **Orders, shipping and fulfilment (2, 7.7%):** A pallet order was refunded even though it was delivered [2308537]. Another merchant keeps receiving orders with no legitimate shipping address [2393983].\n- **Approval and category access (2 for new-seller limits, 1 for seller verification):** An AI decision denied one shop, and the support agent could not override it [2386098]. A category that needed manual approval never moved forward [2338088].\n- **Account and payouts (1 each, 3.8%):** One merchant reports no Google login option [2355792]. Another calls TikTok Shop's financial handling unacceptable [2316315].\n- **Customer data:** One merchant says the app no longer imports customer information [2393695].\n\nFor monthly counts over time, see the Trends page."
    },
    {
     "repeat": 7,
@@ -155,57 +157,6 @@
     "prompt_version": "ask-v5.6-demo-c",
     "verify_prompt_version": "verify-v2",
     "source": "generated (replacement)"
-   }
-  ]
- },
- "T29": {
-  "question": "Which months in 2026 had the most complaints, and which the fewest?",
-  "status": "awaiting owner read",
-  "answers": [
-   {
-    "repeat": 1,
-    "answer": "June 2026 had the most complaints, with 20 reviews reporting a problem. March, September and October tied for the fewest, with 7 reviews reporting a problem each.\n\nMonthly counts of reviews reporting a problem in 2026: January 10, February 13, March 7, April 15, May 16, June 20, July 13, August 12, September 7, October 7. From January to October the trend is falling.\n\nWhat merchants reported:\n- **June (most):** Orders were cancelled and refunded even though they were fulfilled via Shopify, and an account was deactivated [2257828]. Verification wasn't possible without an HRA number [2248767]. Product images didn't update after changes in Shopify [2250471]. Orders weren't syncing [2238615].\n- **March, September and October (fewest):** In March, products synced unpredictably [2116517] and the account couldn't connect (\"no server connection\") [2130484]. In September, a support issue stayed unresolved [2352980], and a mis-mapped item couldn't be unmapped [2362561]. In October, orders came with no legitimate shipping address [2393983], and customer information was no longer imported [2393695].\n\nFor monthly counts over time, see the Trends page.",
-    "words": 173,
-    "model": "claude-haiku-5-5",
-    "prompt_version": "ask-v5.6-demo-c",
-    "verify_prompt_version": "verify-v2",
-    "source": "generated"
-   },
-   {
-    "repeat": 2,
-    "answer": "June 2026 had the most reviews reporting a problem, with 20. March, September and October 2026 tied for the fewest, with 7 each. Across January to October 2026, reviews reporting a problem were 2.5% of all reviews (120 of 4,800).\n\n- **Most, June 2026 (20):** Merchants reported orders not syncing [2238615], images not updating after Shopify changes [2250471], and verification problems, including verification not passing without an HRA number [2248767] and US federal proof of residence not being accepted [2254315]. One merchant said their orders were cancelled and refunded even though they were fulfilled via Shopify, and their account was deactivated [2257828].\n- **Fewest, March 2026 (7):** Reports included IDs not being accepted [2107878] and a connection failing with \"no server connection\" [2130484].\n- **Fewest, September 2026 (7):** Reports included no way to unmap an item mapped incorrectly [2362561] and no Google login option [2355792].\n- **Fewest, October 2026 (7):** Reports included orders arriving with no legitimate shipping address [2393983] and an AI decision denying a shop that support could not override [2386098].\n\nWorth checking whether the verification problems in [2248767, 2254315, 2107878] happen in Seller Center or Business Center.\n\nFor monthly counts across all of 2026, see the Trends page.",
-    "words": 201,
-    "model": "claude-haiku-5-5",
-    "prompt_version": "ask-v5.6-demo-c",
-    "verify_prompt_version": "verify-v2",
-    "source": "generated"
-   },
-   {
-    "repeat": 3,
-    "answer": "June 2026 had the most reviews reporting a problem (20), and March, September and October 2026 tied for the fewest (7 each). Across January to October 2026, 120 reviews reported a problem, 2.5% of all reviews (120 of 4,800).\n\nMonthly counts of reviews reporting a problem:\n- January: 10\n- February: 13\n- March: 7\n- April: 15\n- May: 16\n- June: 20\n- July: 13\n- August: 12\n- September: 7\n- October: 7\n\nWhat merchants reported in the high and low months:\n- **June (most):** One merchant said TikTok would not accept their proof of residence documents [2254315]. One said orders were cancelled and refunded even though they had been fulfilled through Shopify, and their account was deactivated [2257828]. Another said only a limited number of products could be synced at the start [2236817].\n- **March, September and October (fewest):** In March, merchants described approvals that were granted and then deleted [2107878], and products that failed to sync and later went live anyway [2116517]. In September, one merchant said listing products meant a lot of manual work [2348037], and another said there was no way to unmap an item that was mapped incorrectly [2362561]. In October, one merchant said orders arrived with no legitimate shipping address [2393983].\n\nFor more detail on monthly counts, see the Trends page.",
-    "words": 220,
-    "model": "claude-haiku-5-5",
-    "prompt_version": "ask-v5.6-demo-c",
-    "verify_prompt_version": "verify-v2",
-    "source": "generated"
-   },
-   {
-    "repeat": 4,
-    "answer": "**June 2026 had the most complaints, with 20 reviews reporting a problem. March, September and October 2026 tied for the fewest, with 7 reviews reporting a problem each.**\n\n- **June (20):** Documents rejected as proof of residence, and orders cancelled and refunded even though they were fulfilled [2254315, 2257828]. Orders not syncing and images not updating after Shopify changes [2238615, 2250471].\n- **March (7):** Some products sync and others don't, and failed products can later publish [2116517]. Support agents lacked the knowledge to help [2123094].\n- **September (7):** Each product needed manual entry of details that were already in other fields [2348037]. A mapped item could not be unmapped [2362561].\n- **October (7):** Orders arrived without a valid shipping address [2393983]. Customer name and address no longer import [2393695].\n\nYou can see the monthly counts for all reviews and for negative reviews on the Trends page.",
-    "words": 146,
-    "model": "claude-haiku-5-5",
-    "prompt_version": "ask-v5.6-demo-c",
-    "verify_prompt_version": "verify-v2",
-    "source": "generated"
-   },
-   {
-    "repeat": 5,
-    "answer": "June 2026 had the most reviews reporting a problem, with 20. March, September and October tied for the fewest, with 7 each. Across January to October 2026, there were 120 reviews reporting a problem, 2.5% of all reviews (120 of 4,800).\n\nMonthly counts of reviews reporting a problem:\n- January: 10\n- February: 13\n- March: 7\n- April: 15\n- May: 16\n- June: 20\n- July: 13\n- August: 12\n- September: 7\n- October: 7\n\nIn June, merchants reported:\n- Orders cancelled and refunded to buyers even though they were fulfilled via Shopify, and an account deactivated after a violation [2257828]\n- US federal proof of residence that TikTok said it could not verify [2254315]\n- Orders not syncing, so they get missed [2238615]\n- Product images not updating after changes in Shopify [2250471]\n\nFor monthly counts over time, see the Trends page.",
-    "words": 146,
-    "model": "claude-haiku-5-5",
-    "prompt_version": "ask-v5.6-demo-c",
-    "verify_prompt_version": "verify-v2",
-    "source": "generated"
    }
   ]
  },
@@ -310,5 +261,8 @@
     "source": "generated (replacement)"
    }
   ]
+ },
+ "_removed": {
+  "T29": "Removed from the demo by the owner (doc comment, Dec 3, 2026): three months tie for the fewest, which reads oddly. Answers stay in eval/experiments/DEMO-1/final/compares/."
  }
 }
