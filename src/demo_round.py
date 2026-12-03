@@ -346,8 +346,13 @@ def judge():
     print(f"cost ~${cost:.2f}")
 
 
+# Runs the owner rejected after reading (doc comment, Dec 3, 2026: D34 answer 5, a flat list without labels).
+OWNER_REJECTED = {("D34", 5)}
+
+
 def good_runs() -> dict:
-    """qid -> repeats that pass every code check and the judge's Faithful check (the publish bar)."""
+    """qid -> repeats that pass every code check and the judge's Faithful check (the publish bar),
+    minus runs the owner rejected."""
     checks = {(r["qid"], r["repeat"]): r for r in json.loads((FINAL_DIR / "checks.json").read_text())}
     judged = {(j["qid"], j["repeat"]): j["judge"] for j in
               map(json.loads, (FINAL_DIR / "judged.jsonl").read_text().splitlines())}
@@ -355,6 +360,8 @@ def good_runs() -> dict:
     for (qid, rep), c in sorted(checks.items()):
         j = judged.get((qid, rep)) or {}
         faithful = [v for k, v in j.get("checks", {}).items() if k.startswith("faithful")]
+        if (qid, rep) in OWNER_REJECTED:
+            continue
         if not c["issues"] and faithful and all(v["verdict"] == "Pass" for v in faithful):
             out[qid].append(rep)
     return out
@@ -364,8 +371,9 @@ def extra(max_tries: int = 4):
     """Replace answers that miss the publish bar: new runs (r6, r7, ...) through the same draft,
     check-and-fix, guards, code checks and judge, until each question has 5 good answers."""
     import verify_answers
+    # Replacements use the saved prompt the other runs were made with; reply g's How it works
+    # line changed after the run (opening answers only), so it can differ from system_prompt().
     system = (DRAFT_DIR / "system.txt").read_text()
-    assert system == system_prompt()
     prompt_hash = brief_ab.short_hash(system + brief_ab.short_hash(json.dumps(TOOL, sort_keys=True)))
     reviews = brief_ab.load_reviews()
     by_id = {r[0]: r for r in reviews}

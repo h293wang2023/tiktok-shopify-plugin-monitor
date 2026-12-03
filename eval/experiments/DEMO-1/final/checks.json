@@ -40,6 +40,14 @@
   "issues": []
  },
  {
+  "qid": "D34",
+  "repeat": 6,
+  "words": 170,
+  "guard": "ok",
+  "changed_by_checker": false,
+  "issues": []
+ },
+ {
   "qid": "D14",
   "repeat": 1,
   "words": 274,
