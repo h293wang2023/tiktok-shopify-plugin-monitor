@@ -53,16 +53,17 @@
  },
  "D34": {
   "question": "Which problem was reported most often in Q3 2026?",
-  "status": "awaiting owner read",
+  "status": "3 answers corrected by hand; awaiting owner read",
   "answers": [
    {
     "repeat": 1,
-    "answer": "Product sync and mapping was a problem reported in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0% of reviews reporting a problem), or 2.5% of all reviews (32 of 1280).\n\n- **Sync reliability:** One merchant says the sync only rarely works [2273299]. Another says the app syncs the entire inventory and offers no way to pick individual items [2290585].\n- **Tagging and unmapping:** After a product feed update, one merchant says TikTok still couldn't tag their products [2292667]. Another says there is no way to unmap an item that was mapped incorrectly [2362561].\n- **Manual work:** One merchant says linking SKUs manually takes a lot of time [2327003]. Another describes entering the same product information manually for product after product [2348037].\n\nFor monthly counts, see the Trends page.",
-    "words": 134,
+    "answer": "Product sync and mapping was the problem reported most often in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0%), or 0.6% of all reviews (8 of 1,280).\n\n- **Sync reliability:** One merchant says the sync only rarely works [2273299]. Another says the app syncs the entire inventory and offers no way to pick individual items [2290585].\n- **Tagging and unmapping:** After a product feed update, one merchant says TikTok still couldn't tag their products [2292667]. Another says there is no way to unmap an item that was mapped incorrectly [2362561].\n- **Manual work:** One merchant says linking SKUs manually takes a lot of time [2327003]. Another describes entering the same product information manually for product after product [2348037].\n\nFor monthly counts, see the Trends page.",
+    "words": 131,
     "model": "claude-haiku-5-5",
     "prompt_version": "ask-v5.6-demo-c",
     "verify_prompt_version": "verify-v2",
-    "source": "generated"
+    "source": "generated; first sentence corrected by hand (owner, Dec 3, 2026): share of all reviews was the 32 problem reviews' 2.5%, now product sync's own 0.6% (8 of 1,280); now says most often",
+    "answer_generated": "Product sync and mapping was a problem reported in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0% of reviews reporting a problem), or 2.5% of all reviews (32 of 1280).\n\n- **Sync reliability:** One merchant says the sync only rarely works [2273299]. Another says the app syncs the entire inventory and offers no way to pick individual items [2290585].\n- **Tagging and unmapping:** After a product feed update, one merchant says TikTok still couldn't tag their products [2292667]. Another says there is no way to unmap an item that was mapped incorrectly [2362561].\n- **Manual work:** One merchant says linking SKUs manually takes a lot of time [2327003]. Another describes entering the same product information manually for product after product [2348037].\n\nFor monthly counts, see the Trends page."
    },
    {
     "repeat": 2,
@@ -84,21 +85,23 @@
    },
    {
     "repeat": 4,
-    "answer": "**Product sync and mapping** was the most-reported problem in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0% of reviews reporting a problem), or 2.5% of all reviews (32 of 1,280).\n\n- **Sync is unreliable and can't be limited to chosen items:** one merchant says the sync \"only rarely works\" [2273299], and another says there is no way to offer individual items [2290585].\n- **Mapping is manual and slow:** linking SKUs by hand \"takes a lot of time\" [2327003], and a merchant describes \"the amount of manual work required to get products properly listed\" [2348037].\n- **Mistakes can't be undone:** one merchant reports \"no way to unmap an item if mapped incorrectly\" [2362561].\n- **Other listing problems:** products still could not be tagged after a feed update [2292667], and a merchant selling restricted shirts was asked for a lot of documentation when porting products from Shopify [2330417].\n\nFor monthly counts, see the Trends page.",
+    "answer": "**Product sync and mapping** was the most-reported problem in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0% of reviews reporting a problem), or 0.6% of all reviews (8 of 1,280).\n\n- **Sync is unreliable and can't be limited to chosen items:** one merchant says the sync \"only rarely works\" [2273299], and another says there is no way to offer individual items [2290585].\n- **Mapping is manual and slow:** linking SKUs by hand \"takes a lot of time\" [2327003], and a merchant describes \"the amount of manual work required to get products properly listed\" [2348037].\n- **Mistakes can't be undone:** one merchant reports \"no way to unmap an item if mapped incorrectly\" [2362561].\n- **Other listing problems:** products still could not be tagged after a feed update [2292667], and a merchant selling restricted shirts was asked for a lot of documentation when porting products from Shopify [2330417].\n\nFor monthly counts, see the Trends page.",
     "words": 159,
     "model": "claude-haiku-5-5",
     "prompt_version": "ask-v5.6-demo-c",
     "verify_prompt_version": "verify-v2",
-    "source": "generated"
+    "source": "generated; first sentence corrected by hand (owner, Dec 3, 2026): share of all reviews was the 32 problem reviews' 2.5%, now product sync's own 0.6% (8 of 1,280)",
+    "answer_generated": "**Product sync and mapping** was the most-reported problem in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0% of reviews reporting a problem), or 2.5% of all reviews (32 of 1,280).\n\n- **Sync is unreliable and can't be limited to chosen items:** one merchant says the sync \"only rarely works\" [2273299], and another says there is no way to offer individual items [2290585].\n- **Mapping is manual and slow:** linking SKUs by hand \"takes a lot of time\" [2327003], and a merchant describes \"the amount of manual work required to get products properly listed\" [2348037].\n- **Mistakes can't be undone:** one merchant reports \"no way to unmap an item if mapped incorrectly\" [2362561].\n- **Other listing problems:** products still could not be tagged after a feed update [2292667], and a merchant selling restricted shirts was asked for a lot of documentation when porting products from Shopify [2330417].\n\nFor monthly counts, see the Trends page."
    },
    {
     "repeat": 5,
-    "answer": "Product sync and mapping was among the reported problems in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0%), or 2.5% of all reviews (32 of 1,280).\n\n- Sync covers the whole inventory, with no way to offer individual items. This merchant has over 1,000 items or variants [2290585].\n- Manual SKU linking takes a lot of time [2327003]. A merchant could not unmap an item that was mapped incorrectly [2362561].\n- After a product feed update, TikTok still could not tag products [2292667].\n- Sync rarely works, and syncing individual products does not work [2273299].\n- Adding products to the shop is difficult [2306160].\n- Entering product details by hand, product after product, is very time-consuming for larger catalogues [2348037].\n- Porting products from Shopify was confusing. Kids' shirts were 'restricted', and TikTok Shop requested a lot of documentation [2330417].\n\nFor monthly counts, see the Trends page.",
-    "words": 153,
+    "answer": "Product sync and mapping was the problem reported most often in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0%), or 0.6% of all reviews (8 of 1,280).\n\n- Sync covers the whole inventory, with no way to offer individual items. This merchant has over 1,000 items or variants [2290585].\n- Manual SKU linking takes a lot of time [2327003]. A merchant could not unmap an item that was mapped incorrectly [2362561].\n- After a product feed update, TikTok still could not tag products [2292667].\n- Sync rarely works, and syncing individual products does not work [2273299].\n- Adding products to the shop is difficult [2306160].\n- Entering product details by hand, product after product, is very time-consuming for larger catalogues [2348037].\n- Porting products from Shopify was confusing. Kids' shirts were 'restricted', and TikTok Shop requested a lot of documentation [2330417].\n\nFor monthly counts, see the Trends page.",
+    "words": 154,
     "model": "claude-haiku-5-5",
     "prompt_version": "ask-v5.6-demo-c",
     "verify_prompt_version": "verify-v2",
-    "source": "generated"
+    "source": "generated; first sentence corrected by hand (owner, Dec 3, 2026): share of all reviews was the 32 problem reviews' 2.5%, now product sync's own 0.6% (8 of 1,280); \"among the reported problems\" now says most often",
+    "answer_generated": "Product sync and mapping was among the reported problems in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0%), or 2.5% of all reviews (32 of 1,280).\n\n- Sync covers the whole inventory, with no way to offer individual items. This merchant has over 1,000 items or variants [2290585].\n- Manual SKU linking takes a lot of time [2327003]. A merchant could not unmap an item that was mapped incorrectly [2362561].\n- After a product feed update, TikTok still could not tag products [2292667].\n- Sync rarely works, and syncing individual products does not work [2273299].\n- Adding products to the shop is difficult [2306160].\n- Entering product details by hand, product after product, is very time-consuming for larger catalogues [2348037].\n- Porting products from Shopify was confusing. Kids' shirts were 'restricted', and TikTok Shop requested a lot of documentation [2330417].\n\nFor monthly counts, see the Trends page."
    }
   ]
  },

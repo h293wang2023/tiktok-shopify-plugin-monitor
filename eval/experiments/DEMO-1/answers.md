@@ -91,15 +91,17 @@ You could start with: "Which months in 2026 had the most complaints, and which t
 | 4 | 159 | pass | faithful Pass | – | used |
 | 5 | 153 | pass | faithful Pass | – | used |
 
-### Run 1
+### Run 1 (corrected by hand)
 
-Product sync and mapping was a problem reported in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0% of reviews reporting a problem), or 2.5% of all reviews (32 of 1280).
+Product sync and mapping was the problem reported most often in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0%), or 0.6% of all reviews (8 of 1,280).
 
 - **Sync reliability:** One merchant says the sync only rarely works [2273299]. Another says the app syncs the entire inventory and offers no way to pick individual items [2290585].
 - **Tagging and unmapping:** After a product feed update, one merchant says TikTok still couldn't tag their products [2292667]. Another says there is no way to unmap an item that was mapped incorrectly [2362561].
 - **Manual work:** One merchant says linking SKUs manually takes a lot of time [2327003]. Another describes entering the same product information manually for product after product [2348037].
 
 For monthly counts, see the Trends page.
+
+*generated; first sentence corrected by hand (owner, Dec 3, 2026): share of all reviews was the 32 problem reviews' 2.5%, now product sync's own 0.6% (8 of 1,280); now says most often*
 
 ### Run 2
 
@@ -126,9 +128,9 @@ Check the monthly counts on the Trends page.
 
 You can see monthly counts on the Trends page.
 
-### Run 4
+### Run 4 (corrected by hand)
 
-**Product sync and mapping** was the most-reported problem in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0% of reviews reporting a problem), or 2.5% of all reviews (32 of 1,280).
+**Product sync and mapping** was the most-reported problem in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0% of reviews reporting a problem), or 0.6% of all reviews (8 of 1,280).
 
 - **Sync is unreliable and can't be limited to chosen items:** one merchant says the sync "only rarely works" [2273299], and another says there is no way to offer individual items [2290585].
 - **Mapping is manual and slow:** linking SKUs by hand "takes a lot of time" [2327003], and a merchant describes "the amount of manual work required to get products properly listed" [2348037].
@@ -137,9 +139,11 @@ You can see monthly counts on the Trends page.
 
 For monthly counts, see the Trends page.
 
-### Run 5
+*generated; first sentence corrected by hand (owner, Dec 3, 2026): share of all reviews was the 32 problem reviews' 2.5%, now product sync's own 0.6% (8 of 1,280)*
 
-Product sync and mapping was among the reported problems in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0%), or 2.5% of all reviews (32 of 1,280).
+### Run 5 (corrected by hand)
+
+Product sync and mapping was the problem reported most often in Q3 2026 (July to September 2026): 8 of 32 reviews reporting a problem (25.0%), or 0.6% of all reviews (8 of 1,280).
 
 - Sync covers the whole inventory, with no way to offer individual items. This merchant has over 1,000 items or variants [2290585].
 - Manual SKU linking takes a lot of time [2327003]. A merchant could not unmap an item that was mapped incorrectly [2362561].
@@ -150,6 +154,8 @@ Product sync and mapping was among the reported problems in Q3 2026 (July to Sep
 - Porting products from Shopify was confusing. Kids' shirts were 'restricted', and TikTok Shop requested a lot of documentation [2330417].
 
 For monthly counts, see the Trends page.
+
+*generated; first sentence corrected by hand (owner, Dec 3, 2026): share of all reviews was the 32 problem reviews' 2.5%, now product sync's own 0.6% (8 of 1,280); "among the reported problems" now says most often*
 
 ## D14: What did merchants complain about in 1- and 2-star reviews from August to October 2026?
 

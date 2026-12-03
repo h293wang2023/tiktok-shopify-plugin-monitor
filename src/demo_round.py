@@ -434,10 +434,15 @@ def report():
             out.append(f"| {a['repeat']} | {c['words']} | {'; '.join(c['issues']) or 'pass'} | {verdicts} | {named} | "
                        f"{'used' if a['repeat'] in chosen else 'dropped'} |")
         out.append("")
+        edited = {e["repeat"]: e for e in demo.get(qid, {}).get("answers", []) if "answer_generated" in e}
         for a in runs:
             if a["repeat"] not in chosen:
                 continue
             j = judged.get((qid, a["repeat"]), {})
+            if a["repeat"] in edited:  # corrected by hand: show the corrected text and say so
+                out += [f"### Run {a['repeat']} (corrected by hand)", "", edited[a["repeat"]]["answer"], "",
+                        f"*{edited[a['repeat']]['source']}*", ""]
+                continue
             out += [f"### Run {a['repeat']}", "", a["answer"].strip(), ""]
             missed = [p for p in j.get("must_mention", []) if not p["named"]]
             if missed:
@@ -448,12 +453,16 @@ def report():
             j, c = judged.get((qid, a["repeat"]), {}), checks[(qid, a["repeat"])]
             why = c["issues"] + [f"judge {k}: {v['reason']}" for k, v in j.get("checks", {}).items() if v["verdict"] != "Pass"]
             out += [f"<details><summary>Dropped run {a['repeat']}: {'; '.join(why)[:200]}</summary>", "", a["answer"].strip(), "", "</details>", ""]
-        demo[qid] = {"question": question, "status": "awaiting owner read",
+        status = demo.get(qid, {}).get("status", "awaiting owner read")
+        demo[qid] = {"question": question, "status": status,
                      "answers": [{"repeat": a["repeat"], "answer": a["answer"].strip(), "words": len(a["answer"].split()),
                                   "model": a["model"], "prompt_version": a["prompt_version"],
                                   "verify_prompt_version": a.get("verify_prompt_version"),
                                   "source": "generated" + (" (replacement)" if a.get("replacement") else "")}
                                  for a in runs if a["repeat"] in chosen]}
+        for i, e in enumerate(demo[qid]["answers"]):  # keep hand corrections
+            if e["repeat"] in edited:
+                demo[qid]["answers"][i] = edited[e["repeat"]]
     DEMO_FILE.write_text(json.dumps(demo, indent=1, ensure_ascii=False))
     (OUT_DIR / "answers.md").write_text("\n".join(out))
     print(f"Wrote {OUT_DIR / 'answers.md'}")
