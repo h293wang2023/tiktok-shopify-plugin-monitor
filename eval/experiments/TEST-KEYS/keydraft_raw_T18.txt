@@ -1,0 +1,45 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants report that verification rejects or won't read documents they consider valid and original, such as an IRS EIN letter, passports, driver's licenses, IDs, federal proof of residence and address documents.",
+      "review_ids": [1946793, 2002837, 2100480, 2107878, 2219697, 2254315, 2051727, 2223362, 2000811, 2386098]
+    },
+    {
+      "point": "Merchants describe verification looping or sending them back to the start after they upload documents, repeated over months.",
+      "review_ids": [2152439, 2172203, 2165086, 1979618, 2216256]
+    },
+    {
+      "point": "Some merchants report being approved and then having the approval removed later.",
+      "review_ids": [1979618, 2107878]
+    },
+    {
+      "point": "Verification rejects business or address details that differ from documents or from other accounts: a business address not matching the tax form, a separate home and kitchen address, details that passed on another store or on the ad account, and an HRA number required in Germany that the merchant says is not mandatory there.",
+      "review_ids": [1998071, 1979618, 2047480, 2051727, 2248767, 2289950]
+    },
+    {
+      "point": "Merchants say verification decisions are automated or made by AI with no manual or human review, and support (bots, automated emails, slow or no replies) cannot override or fix them.",
+      "review_ids": [2038502, 2386098, 2051727, 2223362, 1979618, 2047480, 2216256, 2219697, 1999701, 2152439, 2165086]
+    },
+    {
+      "point": "Merchants report long waits for registration, review and approval.",
+      "review_ids": [2221057, 2236033, 2062889, 1994843]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "These reviews mention verification or identity checks without saying whether it was TikTok Shop seller verification or advertiser verification in Business Center, so an answer must not pick one.",
+      "review_ids": [2152439, 2224204, 2216256, 1999701, 2038502, 2002837, 2100480, 1946793, 2248767, 2289950]
+    },
+    {
+      "note": "This merchant says they were registering a TikTok Business account through Shopify; the review does not show whether the verification was for the shop or for ads.",
+      "review_ids": [2165086]
+    },
+    {
+      "note": "This merchant says it won't connect, won't log in and won't verify, but does not show which step or system failed.",
+      "review_ids": [2224204]
+    }
+  ],
+  "not_relevant": [1977651, 2005178, 2066730, 2330417, 2377290]
+}
+```

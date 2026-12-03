@@ -1,0 +1,41 @@
+```json
+{
+  "points": [
+    {
+      "point": "A merchant reports the app does not let them upload all of their products.",
+      "review_ids": [2388925]
+    },
+    {
+      "point": "A merchant reports sync problems appeared suddenly after syncing had previously worked without issues.",
+      "review_ids": [2389061]
+    },
+    {
+      "point": "A merchant was told not to worry about duplicate products after linking, then had to delete all the duplicates and redo all the linking.",
+      "review_ids": [2389061]
+    },
+    {
+      "point": "A merchant says resolving the sync issues took a lot of work on their side, and calls the support person helpful but the app not.",
+      "review_ids": [2389061]
+    },
+    {
+      "point": "A merchant finds product mapping, along with shipping setup, gets complicated.",
+      "review_ids": [2405694]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The review doesn't say whether the products that won't upload are TikTok Shop listings or ads catalog items, or whether they fail at sync or at a later review step.",
+      "review_ids": [2388925]
+    },
+    {
+      "note": "The review doesn't say which system the duplicates appeared in, or whether the support that advised the merchant was TikTok Shop support, ads support or app support.",
+      "review_ids": [2389061]
+    },
+    {
+      "note": "The review doesn't say which part of product mapping is complicated, or whether it concerns the shop or the ads catalog.",
+      "review_ids": [2405694]
+    }
+  ],
+  "not_relevant": []
+}
+```

@@ -1,0 +1,45 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants report problems getting products onto TikTok: not all products can be uploaded, sync issues required linking items, deleting duplicates and redoing the linking, and product mapping is complicated.",
+      "review_ids": [2388925, 2389061, 2405694]
+    },
+    {
+      "point": "Merchants report TikTok orders arriving without usable customer details: name and address are censored and no longer imported, or orders come with no legitimate shipping address, which one merchant says affects their shipping rate.",
+      "review_ids": [2393695, 2393983]
+    },
+    {
+      "point": "A merchant reports their shop was denied during setup by an AI review after several rounds, even though they had provided all the requested documentation.",
+      "review_ids": [2386098]
+    },
+    {
+      "point": "Merchants report customer service was unhelpful: it could not review or override the shop denial, and it rarely answered or gave generic answers.",
+      "review_ids": [2386098, 2392652]
+    },
+    {
+      "point": "A merchant reports their request to close the seller account was not acted on after four months, and their account manager stopped responding once they asked.",
+      "review_ids": [2392652]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "\"Doesn't let me upload all my products\" does not show whether the product sync failed or the products did not pass TikTok's listing review.",
+      "review_ids": [2388925]
+    },
+    {
+      "note": "The reviews about missing or censored customer names and addresses do not show whether the data is missing in TikTok or lost when orders sync to Shopify.",
+      "review_ids": [2393695, 2393983]
+    },
+    {
+      "note": "\"Couldn't find any quality profile to work with\" does not say what kind of profile was meant, for example creators or something else.",
+      "review_ids": [2392652]
+    },
+    {
+      "note": "\"Shipping and all that nonsense\" does not say which shipping step or setting was the problem.",
+      "review_ids": [2405694]
+    }
+  ],
+  "not_relevant": []
+}
+```

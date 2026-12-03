@@ -1,0 +1,33 @@
+```json
+{
+  "points": [
+    {
+      "point": "A UK merchant reports that the seller bears the cost of free shipping, deducted from their payout within 5 business days.",
+      "review_ids": [1957738]
+    },
+    {
+      "point": "The same merchant reports that TikTok listed all their products at 40% off with free shipping over £22, which they say they never set up and could not opt out of.",
+      "review_ids": [1957738]
+    },
+    {
+      "point": "The merchant cancelled two orders because customers got free shipping and paid no shipping fees, despite correct shipping profiles.",
+      "review_ids": [1957738]
+    },
+    {
+      "point": "A UK merchant reports their funds were frozen for 90 days after their account was deactivated.",
+      "review_ids": [2090236]
+    },
+    {
+      "point": "The deactivation came with no explanation, the appeal was rejected with a blank reason field, and the merchant found no human support; the merchant believes a bot or automated moderation did it.",
+      "review_ids": [2090236]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The review says 'account deactivated' and 'funds frozen' without naming the system, so it does not show whether this was a TikTok Shop seller account or another TikTok account.",
+      "review_ids": [2090236]
+    }
+  ],
+  "not_relevant": [2073645]
+}
+```

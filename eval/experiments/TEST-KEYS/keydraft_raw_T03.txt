@@ -1,0 +1,45 @@
+```json
+{
+  "points": [
+    {
+      "point": "Orders placed on TikTok do not sync through to Shopify, so some get missed. Merchants also report inventory not syncing properly, products being sent to Seller Center without being requested, and only a limited number of products syncing at first.",
+      "review_ids": [1971469, 2238615, 2066730, 2236817]
+    },
+    {
+      "point": "The app won't load, connect, log in or complete setup or verification. Reports include a JavaScript error after the 21 May 2026 update that reinstalling didn't fix, a verification loop lasting 18 months, being unable to disconnect the app from Shopify, and occasional freezes.",
+      "review_ids": [2213053, 2152439, 2224204, 2230688, 2264906, 2171986]
+    },
+    {
+      "point": "Shops were banned, deactivated, restricted or put on a 100-product probation. Appeals were rejected, in one case with a blank reason, and funds were frozen for 90 days. Merchants say this was AI or bot moderation, even after they submitted legitimate documents.",
+      "review_ids": [2066730, 2090236, 2223362]
+    },
+    {
+      "point": "Support is described as unhelpful, unresponsive or without human agents. Issues stay unresolved or are passed back to the merchant, and TikTok Seller support can't help with app issues.",
+      "review_ids": [1971469, 2066730, 2090236, 2152439, 2238615, 2352980]
+    },
+    {
+      "point": "TikTok applied discounts and free shipping to listings without the merchant opting in, with the cost deducted from payouts. Merchants also report constant prompts to discount, offer deals or give products to influencers, high fees, and spam emails after closing the account.",
+      "review_ids": [1957738, 2066730, 2073645]
+    },
+    {
+      "point": "Merchants report shipping and fulfilment problems. Shipping through TikTok adds steps to existing Shopify fulfilment, there are fees for using their own shipping service, and there is no courier for pallet deliveries, with customers refunded even though the item was delivered.",
+      "review_ids": [1957738, 2066730, 2308537]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "'Won't verify' doesn't show whether it is TikTok Shop business verification in Seller Center or advertiser verification in Business Center, or which setup step failed.",
+      "review_ids": [2152439, 2224204]
+    },
+    {
+      "note": "'Not loading from shopify or from tiktok' doesn't show which system or screen fails to load.",
+      "review_ids": [2230688]
+    },
+    {
+      "note": "The complaint about support doesn't say what the issue was or whether it was TikTok Shop or ads support.",
+      "review_ids": [2352980]
+    }
+  ],
+  "not_relevant": []
+}
+```

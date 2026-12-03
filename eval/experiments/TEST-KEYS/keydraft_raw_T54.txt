@@ -1,0 +1,37 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants report a long wait to get paid from TikTok Shop, with order money held for about 30 days.",
+      "review_ids": [2019931, 2330462]
+    },
+    {
+      "point": "One merchant took down most of their listings after seeing how long payment takes.",
+      "review_ids": [2019931]
+    },
+    {
+      "point": "A merchant reports funds frozen for 90 days after their account was deactivated, with an appeal rejected without a reason.",
+      "review_ids": [2090236]
+    },
+    {
+      "point": "A merchant reports free-shipping and discount costs deducted from their payout for offers they say TikTok applied to their listings without letting them opt in or out.",
+      "review_ids": [1957738]
+    },
+    {
+      "point": "A merchant calls TikTok Shop's handling of money unacceptable and a scam but gives no specifics.",
+      "review_ids": [2316315]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The 'financial discipline' complaint does not say what went wrong: payout timing, deductions, or held funds.",
+      "review_ids": [2316315]
+    },
+    {
+      "note": "The review says the 40% discount and free-shipping offer were not set up by the merchant but does not show which setting or step applied them.",
+      "review_ids": [1957738]
+    }
+  ],
+  "not_relevant": [2073645]
+}
+```

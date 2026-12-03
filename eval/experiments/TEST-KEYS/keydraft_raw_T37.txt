@@ -1,0 +1,37 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants report that TikTok cancelled orders and refunded buyers even though the orders had already been shipped, delivered, or fulfilled through Shopify.",
+      "review_ids": [2207000, 2257828, 2308537]
+    },
+    {
+      "point": "One merchant reports that a simple shipping adjustment automatically cancelled 4 orders and fully refunded the customers, even though all had been shipped and delivered.",
+      "review_ids": [2207000]
+    },
+    {
+      "point": "One merchant reports that TikTok will not provide a courier for pallet deliveries, and that when they shipped anyway, the shipment was not recognised and the customer was refunded despite delivery.",
+      "review_ids": [2308537]
+    },
+    {
+      "point": "Merchants report that appeals with evidence such as tracking and delivery confirmation did not reverse the refunds: support gave templated replies or policy deflections, and the sellers absorbed the losses.",
+      "review_ids": [2207000, 2257828]
+    },
+    {
+      "point": "One merchant reports that the cancellations came with a violation and account deactivation, that past orders, appeals and evidence were later erased, and that the money was not returned.",
+      "review_ids": [2257828]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The review says orders were 'fulfilled via Shopify' but does not show whether the fulfilment or tracking reached TikTok, or where the process failed (the app's order sync or Seller Center).",
+      "review_ids": [2257828]
+    },
+    {
+      "note": "The review mentions a 'shipping adjustment' but does not say where it was made (Shopify, the TikTok app, or Seller Center).",
+      "review_ids": [2207000]
+    }
+  ],
+  "not_relevant": [1957738, 1971469, 2066730, 2226578, 2238615, 2273299, 2393983, 2405694]
+}
+```

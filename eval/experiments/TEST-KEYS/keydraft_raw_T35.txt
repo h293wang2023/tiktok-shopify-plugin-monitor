@@ -1,0 +1,37 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants report specific error messages when linking TikTok to Shopify: 'account not found' even after approval, 'no server connection', and 'current TikTok version is not supported'. Others say only that it won't connect.",
+      "review_ids": [2017515, 2130484, 2147759, 2098411, 2224204, 2307406, 2352792]
+    },
+    {
+      "point": "Existing or old connections block linking: some merchants get an 'already connected to another Shopify store or platform' error, cannot unbind from WooCommerce, or cannot disconnect the app. They also say support did not resolve it.",
+      "review_ids": [2226869, 2145580, 2144210, 2264906]
+    },
+    {
+      "point": "The TikTok account a merchant already has is not recognized. Some had to create a new account or re-enter earlier information, and one found it hard to link the seller storefront to the TikTok profile.",
+      "review_ids": [2253236, 2164036, 2323082, 1977651]
+    },
+    {
+      "point": "Merchants report login friction while connecting: no fingerprint or Google login option, SMS codes that never arrive, and too many verification codes.",
+      "review_ids": [1953083, 2355792, 1959100, 2005178, 1977651]
+    },
+    {
+      "point": "Identity or business verification blocks setup: documents are rejected (EIN, passport, driver's license, missing HRA number) or the process loops back to the start for weeks or months. Merchants say support and AI review did not help.",
+      "review_ids": [2165086, 2152439, 2216256, 2100480, 2002837, 1946793, 2248767, 2224204, 2038502, 1999701]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "These reviews do not say whether the verification is TikTok Shop verification in Seller Center or advertiser verification in Business Center, so an answer must not pick one.",
+      "review_ids": [2165086, 2152439, 2216256, 2100480, 2002837, 1946793, 2248767, 2224204, 2038502, 1999701, 2352792]
+    },
+    {
+      "note": "These connection failures do not say whether the merchant was connecting for TikTok Shop or for ads, or which step failed.",
+      "review_ids": [2098411, 2307406, 2164036, 2130484, 2147759, 2017515]
+    }
+  ],
+  "not_relevant": [2066730, 1998071, 2000811, 2221057, 2236033, 2289950, 2377290]
+}
+```

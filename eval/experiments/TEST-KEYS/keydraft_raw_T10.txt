@@ -1,0 +1,45 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants say their account or shop was suspended, deactivated or banned without violations or without any explanation.",
+      "review_ids": [1954514, 2090236]
+    },
+    {
+      "point": "Merchants report the store being approved and then taken down or deactivated; one was then asked to make videos showing their location and products.",
+      "review_ids": [2304646, 1979618]
+    },
+    {
+      "point": "Appeals against suspensions fail: one was rejected with a blank reason field, one was erased along with past orders and evidence after a ticket was opened, and another merchant calls the appeals process a joke.",
+      "review_ids": [2090236, 2257828, 2066730]
+    },
+    {
+      "point": "Merchants report losing money around a suspension: funds frozen for 90 days, or orders cancelled and refunded to buyers with the money not returned.",
+      "review_ids": [2090236, 2257828]
+    },
+    {
+      "point": "Merchants say they can reach only bots or automated review, with no human support to resolve the suspension.",
+      "review_ids": [2090236, 1979618, 2066730]
+    },
+    {
+      "point": "Merchants connect the violations behind a suspension to sync or order problems: one says the app synced all products without permission, causing mass violations, a ban and a 100-product probation; another says orders fulfilled via Shopify were cancelled, leading to a violation and deactivation.",
+      "review_ids": [2066730, 2257828]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The review says 'account deactivated' without saying whether it was a TikTok Shop seller account or an ad account, so an answer must not pick one.",
+      "review_ids": [2090236]
+    },
+    {
+      "note": "'They took us down' does not show whether the shop account, the approval or the listings were removed.",
+      "review_ids": [1979618]
+    },
+    {
+      "note": "Orders fulfilled via Shopify were cancelled, but the review does not show whether the failure was in the app's order or fulfillment sync or in Seller Center.",
+      "review_ids": [2257828]
+    }
+  ],
+  "not_relevant": [2207000, 2248802, 2268092, 2330417]
+}
+```

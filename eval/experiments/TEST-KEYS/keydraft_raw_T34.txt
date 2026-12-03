@@ -1,0 +1,41 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants say they can reach only a chatbot or automated replies and cannot get a live person.",
+      "review_ids": [1979618, 2028479, 2047480, 2090236, 2268092, 2338088]
+    },
+    {
+      "point": "Merchants say agents who do respond lack knowledge or cannot fix the problem, for example syncing, setup or category approval, and offer no solution or tell them to try again later.",
+      "review_ids": [1971469, 1994843, 2028479, 2066730, 2116517, 2135691, 2238615, 2290585, 2338088, 2348037]
+    },
+    {
+      "point": "Merchants report slow or missing replies: emails go unanswered, chat is broken or closed early, there is no phone support, and replies take days to months or are generic and templated.",
+      "review_ids": [1997985, 2028479, 2047480, 2152947, 2207000, 2219697, 2273299, 2292667, 2392652]
+    },
+    {
+      "point": "Merchants describe a runaround, being sent back and forth or told to take steps they cannot take, with issues dragging on for weeks to months (in one case a request to close a seller account went unactioned for four months).",
+      "review_ids": [1979618, 2135691, 2145580, 2392652]
+    },
+    {
+      "point": "Merchants say support would not review or reverse enforcement and approval decisions (deactivations, order cancellations, counterfeit flags, shop denial) even when they supplied evidence or appealed.",
+      "review_ids": [2066730, 2090236, 2207000, 2257828, 2386098]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "These reviews complain about support without saying whether it was TikTok Shop support, Shopify app support or another TikTok team.",
+      "review_ids": [1971469, 1994843, 2116517, 2273299, 2290585, 2292667]
+    },
+    {
+      "note": "Order and product sync failures handled by support do not show whether the Shopify app or Seller Center failed.",
+      "review_ids": [1971469, 2116517, 2238615, 2273299]
+    },
+    {
+      "note": "The product tagging issue does not show whether it concerns shop listings or the ads product feed or catalog.",
+      "review_ids": [2292667]
+    }
+  ],
+  "not_relevant": []
+}
+```

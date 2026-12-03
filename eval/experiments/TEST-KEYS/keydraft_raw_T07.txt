@@ -1,0 +1,37 @@
+```json
+{
+  "points": [
+    {
+      "point": "Merchants object to the minimum ad spend, a $30 daily minimum or buy-in, and say it is too high for getting started.",
+      "review_ids": [2072085, 2221126, 2262040]
+    },
+    {
+      "point": "Merchants report poor ad results: early sales fell off over time even after the budget was raised, and customer acquisition cost was very poor.",
+      "review_ids": [1959919, 2230099]
+    },
+    {
+      "point": "Merchants say ad costs are unclear: one could not find the actual cost of an ad, and another was charged after clicking 'promote' on ads TikTok had generated from their products without realizing it.",
+      "review_ids": [2120097, 2196049]
+    },
+    {
+      "point": "Ad creation is hard to find and navigate: one merchant found the ad option only by chance, another had to disconnect and reconnect to start over, and the music choice for a first campaign is very limited.",
+      "review_ids": [2120097, 2196049]
+    },
+    {
+      "point": "Ukraine is not available as an ad targeting region, which a Ukraine-focused store calls a critical limitation.",
+      "review_ids": [2083229]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "These reviews about declining results and poor customer acquisition cost do not say whether the campaigns were created in the app or in TikTok Ads Manager.",
+      "review_ids": [1959919, 2230099]
+    },
+    {
+      "note": "The complaint of 'no possibility of making changes' does not say whether it means the $30 daily budget or the ad itself.",
+      "review_ids": [2221126]
+    }
+  ],
+  "not_relevant": []
+}
+```

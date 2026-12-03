@@ -1,0 +1,33 @@
+```json
+{
+  "points": [
+    {
+      "point": "A merchant reports that a Pixel created in their old Business Center will not connect to the app; only a Pixel created with a new ad account connects, which leaves them unable to use about a year of data in the old Pixel.",
+      "review_ids": [2281575]
+    },
+    {
+      "point": "The same merchant says Shopify showed a Pixel connection message while the Pixel was not actually connected, believes a recent app update caused the problem, and says support told them it could do nothing.",
+      "review_ids": [2281575]
+    },
+    {
+      "point": "A merchant clicked Create Pixel when they may already have had one, and now doesn't know whether they have two Pixels, whether to delete one, or how.",
+      "review_ids": [2140164]
+    },
+    {
+      "point": "A merchant reports an error message about the value of their event that they cannot access.",
+      "review_ids": [1948915]
+    },
+    {
+      "point": "A merchant reports being unable to delete catalogs by country.",
+      "review_ids": [2044895]
+    }
+  ],
+  "unclear": [
+    {
+      "note": "The event-value error review doesn't say where the error appears or what kind of event it is, so an answer should not assume it is a Pixel event error or name the system or step that failed.",
+      "review_ids": [1948915]
+    }
+  ],
+  "not_relevant": []
+}
+```

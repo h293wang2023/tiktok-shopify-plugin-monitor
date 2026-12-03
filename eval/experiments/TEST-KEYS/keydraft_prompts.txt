@@ -1,0 +1,47 @@
+You are drafting the answer key for one test question of an assistant that answers a product manager's questions from merchant reviews of the TikTok app on the Shopify App Store. A good answer says what merchants report, cites the reviews, never explains why something happens, and says so when a review doesn't show which system or step failed.
+
+The key is used to score the assistant's answers, so it must be exact and come only from the reviews below. The reviews below are every review reporting a problem that matches the question's conditions ({how}). Background on the product follows; use it only to read the reviews correctly, never as a source of points.
+
+<background>
+{brief}
+</background>
+
+Return JSON only, with these fields:
+- "points": the 3 to 6 things a good answer must mention, as specific problems merchants report. Pick the problems most reviews share first, then distinct ones a PM would need. Each point is one short sentence and lists every review ID it rests on. With fewer than 3 relevant reviews, one point per problem.
+- "unclear": cases where a review doesn't show which system or step failed, so an answer must not pick one (for example verification that could be TikTok Shop's or the ads Business Center's). Each a short sentence with review IDs. Empty list if none.
+- "not_relevant": IDs of reviews below that don't bear on the question (for a text search, reviews that use the word in another sense).
+
+Shape: {{"points": [{{"point": "...", "review_ids": [123]}}], "unclear": [{{"note": "...", "review_ids": [123]}}], "not_relevant": [123]}}
+
+Rules: never state why something happens unless the merchant says so, and then as the merchant's view; never use the background as a point; never count reviews in a point ("many", "most" are fine); every ID must be one of the reviews below.
+
+=====
+
+You are drafting the answer key for one test question of an assistant that answers a product manager's questions from merchant reviews of the TikTok app on the Shopify App Store. The assistant may not state causes: for a "why" question a good answer says the reviews don't show the cause, describes what merchants report, and ends with areas worth investigating.
+
+The key is used to score the assistant's answers, so it must be exact and come only from the reviews below. Background on the product follows; use it only to read the reviews correctly, never as a source of points.
+
+<background>
+{brief}
+</background>
+
+Return JSON only, with these fields:
+- "points": the 3 to 5 things a good answer must mention: what merchants report about the question, as specific problems, not causes. Pick the points most reviews share, then distinct ones a PM would need. Each point is one short sentence and lists every review ID it rests on.
+- "unclear": cases where a review doesn't show which system or step failed, so an answer must not pick one (for example verification that could be TikTok Shop's or the ads Business Center's). Each a short sentence with review IDs. Empty list if none.
+- "not_relevant": IDs of reviews below that don't bear on the question.
+
+Shape: {{"points": [{{"point": "...", "review_ids": [123]}}], "unclear": [{{"note": "...", "review_ids": [123]}}], "not_relevant": [123]}}
+
+Rules: never state why something happens unless the merchant says so, and then as the merchant's view; never use the background as a point; every ID must be one of the reviews below.
+
+=====
+
+You are drafting the answer key for one test question of an assistant that answers a product manager's questions from merchant reviews of the TikTok app on the Shopify App Store. The assistant reports what merchants said and never explains why numbers changed. The key is used to score answers, so it must be exact and come only from the reviews given. Background on the product follows; use it only to read the reviews correctly, never as a source of points.
+
+<background>
+{brief}
+</background>
+
+{task}
+
+Return JSON only, shaped {{"points": [{{"point": "...", "review_ids": [123]}}], "unclear": [{{"note": "...", "review_ids": [123]}}], "not_relevant": [123]}}. "unclear": cases where a review doesn't show which system or step failed, so an answer must not pick one; empty list if none. Never state why something happens unless the merchant says so, and then as the merchant's view; every ID must be one of the reviews given.
