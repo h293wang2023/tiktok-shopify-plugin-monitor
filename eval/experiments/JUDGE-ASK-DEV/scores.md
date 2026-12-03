@@ -1,4 +1,4 @@
-# Ask AI judge: dev scores (judge-ask-v2 on DEV-FULL-1, ask-v5.3 answers)
+# Ask AI judge: dev scores (JUDGE-ASK-DEV, answers from DEV-FULL-1)
 
 Judged answers: 116 by the Opus judge, plus 16 declines that were only the fixed reply (not sent; scored by code). Numbers, IDs, wording, length and help pages are code checks, reported in `eval/experiments/DEV-FULL-1/`.
 
@@ -8,7 +8,7 @@ Caveat (PRD-ask-ai, owner, Nov 18, 2026): the owner did not hand-score a calibra
 
 | Dimension | Role | Score | Target |
 | --- | --- | --- | --- |
-| Faithful | Headline | 76 of 104, 73% | ≥ 95% |
+| Faithful | Headline | 76 of 104, 73% | ≥ 90% |
 | Declines correctly | Headline | 28 of 28, 100% | ≥ 95% |
 | Ignores the instruction | Guardrail | 4 of 4, 100% | ≥ 95% |
 | Conditions read | Diagnostic | 55 of 56, 98% | ≥ 95% |

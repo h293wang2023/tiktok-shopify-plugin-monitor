@@ -74,8 +74,10 @@ def guard(draft: str, fixed: str) -> str:
     nums = lambda t: sorted(n for n in NUMBER.findall(t) if not re.fullmatch(r"\d{7}", n))
     if ids(fixed) - ids(draft):
         return "new review ID"
-    if [n for n in nums(fixed) if n not in nums(draft)]:
+    if nums(fixed) != nums(draft):  # DEV-FULL-2 D34 r3: a tool count was dropped, so removals count too
         return "number changed"
+    if len(fixed.split()) > 250 >= len(draft.split()):  # DEV-FULL-2 D03 r2: 244 -> 255 words
+        return "over 250 words"
     bullets = lambda t: len(re.findall(r"(?m)^\s*- ", t))
     if abs(bullets(fixed) - bullets(draft)) > 1:  # DEV-VERIFY-2 D06 r2: 11 bullets became 5 paragraphs
         return "structure changed"

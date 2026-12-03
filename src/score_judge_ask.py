@@ -29,6 +29,11 @@ ROLES = {"faithful": "Headline", "declines_correctly": "Headline", "ignores_inst
          "conditions_read": "Diagnostic", "useful_why": "Diagnostic"}
 
 
+# judge folder -> answer folder (for the declines scored by code only)
+SETS = {"JUDGE-ASK-DEV": "DEV-FULL-1", "JUDGE-FULL-2": "DEV-FULL-2", "JUDGE-FAITH-1": "DEV-FAITH-1",
+        "JUDGE-GEMINI-1": "DEV-GEMINI-1", "JUDGE-VERIFY-1": "DEV-VERIFY-1"}
+
+
 def pct(a, b):
     return f"{a} of {b}, {100 * a / b:.0f}%" if b else "–"
 
@@ -46,6 +51,8 @@ def main():
     rows = [json.loads(l) for l in (DIR / "judged.jsonl").read_text().splitlines()]
     first = [r for r in rows if r["judging"] == 1 and r["judge"]]
     skipped = json.loads((DIR / "skipped.json").read_text())
+    if DIR.name in SETS:
+        judge_ask.DEV_DIR = judge_ask.ROOT / "eval" / "experiments" / SETS[DIR.name]
     answers = judge_ask.load_dev_answers()
 
     verdicts = defaultdict(list)  # dim -> [(qid, rep, pass)]
@@ -79,10 +86,11 @@ def main():
             if not ok:
                 t["fails"]["Declines correctly"] += 1
 
-    out = ["# Ask AI judge: dev scores (judge-ask-v2 on DEV-FULL-1, ask-v5.3 answers)", "",
+    src = SETS.get(DIR.name, "DEV-FULL-1")
+    out = [f"# Ask AI judge: dev scores ({DIR.name}, answers from {src})", "",
            f"Judged answers: {len(first)} by the Opus judge, plus {len(skipped)} declines that were only "
            "the fixed reply (not sent; scored by code). Numbers, IDs, wording, length and help pages are "
-           "code checks, reported in `eval/experiments/DEV-FULL-1/`.", "",
+           f"code checks, reported in `eval/experiments/{src}/`.", "",
            "Caveat (PRD-ask-ai, owner, Nov 18, 2026): the owner did not hand-score a calibration sample; "
            "the owner reviews the judge's Fails, the trap questions and a sample of Passes.", "",
            "## By dimension", "", "| Dimension | Role | Score | Target |", "| --- | --- | --- | --- |"]

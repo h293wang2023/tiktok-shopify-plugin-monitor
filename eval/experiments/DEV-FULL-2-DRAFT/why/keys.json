@@ -1,0 +1,394 @@
+{
+  "D06": {
+    "question": "Why do merchants fail verification?",
+    "categories": [
+      "S1"
+    ],
+    "extra_filter": [
+      "A1",
+      "verif"
+    ],
+    "relevant_ids": [
+      1946793,
+      1977651,
+      1979618,
+      1994843,
+      1998071,
+      1999701,
+      2000811,
+      2002837,
+      2005178,
+      2038502,
+      2047480,
+      2051727,
+      2062889,
+      2066730,
+      2100480,
+      2107878,
+      2152439,
+      2165086,
+      2172203,
+      2216256,
+      2219697,
+      2221057,
+      2223362,
+      2224204,
+      2236033,
+      2248767,
+      2254315,
+      2289950,
+      2330417,
+      2377290,
+      2386098
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report that their verification documents were rejected or not recognized, including EIN letters, IDs, passports, driver's licenses, proof of address or residence, and sometimes every document they submitted.",
+          "review_ids": [
+            1946793,
+            2002837,
+            2100480,
+            2107878,
+            2219697,
+            2254315,
+            2000811,
+            2223362,
+            2051727,
+            2386098
+          ]
+        },
+        {
+          "point": "Some merchants say the required details don't fit their business: they were forced to use the home address on their tax forms instead of their business address, or their home mailing address differed from their licensed premises, or a German merchant was asked for an HRA number that is not mandatory in Germany.",
+          "review_ids": [
+            1998071,
+            1979618,
+            2248767
+          ]
+        },
+        {
+          "point": "Merchants describe verification looping, with no final result: they were sent back to the start after uploading, went round in circles for months, or were approved and then taken down or deleted again.",
+          "review_ids": [
+            2165086,
+            2152439,
+            2172203,
+            1979618,
+            2107878
+          ]
+        },
+        {
+          "point": "Merchants say decisions come from automated or AI review with no manual review. Support could not explain, review or override denials, replied only with automated messages or a bot, or did not reply at all.",
+          "review_ids": [
+            2038502,
+            2051727,
+            2386098,
+            2223362,
+            2216256,
+            1979618,
+            2047480,
+            2152439,
+            2165086,
+            1999701,
+            2219697
+          ]
+        },
+        {
+          "point": "Merchants report that details accepted elsewhere were rejected: one merchant's same credentials had passed for another store, and another's same documents had verified their ad account.",
+          "review_ids": [
+            2047480,
+            2051727
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "These reviews mention verification or identity checks but give no signal whether this was TikTok Shop verification in Seller Center or advertiser verification in Business Center.",
+          "review_ids": [
+            1946793,
+            2002837,
+            2100480,
+            2038502,
+            2152439,
+            2216256,
+            1999701,
+            2248767,
+            2000811,
+            1998071
+          ]
+        },
+        {
+          "note": "This merchant describes registering a 'TikTok Business account' from Shopify, which is the shared login, so the failing verification could belong to either the shop or ads.",
+          "review_ids": [
+            2165086
+          ]
+        },
+        {
+          "note": "This review says the app won't connect, log in or verify, without saying which step or system failed.",
+          "review_ids": [
+            2224204
+          ]
+        },
+        {
+          "note": "This merchant mixes the verification loop with being unable to link or bulk upload during a new-seller probation, so it is unclear whether verification or a probation limit is blocking them.",
+          "review_ids": [
+            2172203
+          ]
+        }
+      ],
+      "not_relevant": [
+        1977651,
+        1994843,
+        2005178,
+        2062889,
+        2066730,
+        2221057,
+        2236033,
+        2289950,
+        2330417,
+        2377290
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Opus 5.5 draft accepted by the owner as drafted, no rows edited (Dec 1, 2026). Claude had flagged 4 rows for a look (D06 point 4 joins two complaints; D06 not-relevant list; D07 point 5 joins two blockers; D21 point 5 is about sync); owner kept them."
+  },
+  "D07": {
+    "question": "Why aren't merchants' products showing on TikTok?",
+    "categories": [
+      "S4"
+    ],
+    "extra_filter": null,
+    "relevant_ids": [
+      1994843,
+      2028479,
+      2047003,
+      2051727,
+      2052077,
+      2066730,
+      2088738,
+      2116517,
+      2145580,
+      2148886,
+      2219415,
+      2243676,
+      2250471,
+      2273299,
+      2290585,
+      2292667,
+      2306160,
+      2327003,
+      2330417,
+      2348037,
+      2362561,
+      2388925,
+      2389061,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report that product sync stalls, fails or is unpredictable: an endless loading spinner, only some products syncing or uploading, failed products later publishing on their own, and Shopify edits such as new images not carrying over.",
+          "review_ids": [
+            1994843,
+            2047003,
+            2052077,
+            2116517,
+            2243676,
+            2273299,
+            2388925,
+            2250471
+          ]
+        },
+        {
+          "point": "Merchants report that new shops are held in a probation or trial period that lets only about 100 items sync. They cannot choose which items, and they say leaving probation requires sales they cannot make with that limit.",
+          "review_ids": [
+            2028479,
+            2051727,
+            2066730
+          ]
+        },
+        {
+          "point": "Merchants report that TikTok's product requirements hold up listings: slow approval, restricted items needing extensive documentation, and extra product details that must be entered by hand, along with unresolved category issues.",
+          "review_ids": [
+            2219415,
+            2330417,
+            2348037
+          ]
+        },
+        {
+          "point": "Merchants find product, SKU and warehouse mapping confusing and manual. Some must redo it daily or after creating duplicates, cannot unmap wrong matches, or are unsure their products loaded.",
+          "review_ids": [
+            2047003,
+            2088738,
+            2148886,
+            2219415,
+            2327003,
+            2362561,
+            2389061,
+            2405694
+          ]
+        },
+        {
+          "point": "Some merchants are blocked before products can appear: one cannot connect the Shopify store because the TikTok account is still bound to WooCommerce, and another's TikTok Shop business verification was rejected after two submissions.",
+          "review_ids": [
+            2145580,
+            2051727
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The merchant says the 'product feed' updated but products still can't be tagged, with no errors shown. This could be the TikTok Shop listings or the ads catalog.",
+          "review_ids": [
+            2292667
+          ]
+        },
+        {
+          "note": "The merchant says information in the Shopify app does not match TikTok Seller Center, but the review doesn't show which side fails to sync.",
+          "review_ids": [
+            2243676
+          ]
+        },
+        {
+          "note": "These merchants say they can't upload all products or find adding products difficult, without saying which step blocks them.",
+          "review_ids": [
+            2306160,
+            2388925
+          ]
+        }
+      ],
+      "not_relevant": [
+        2290585
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Opus 5.5 draft accepted by the owner as drafted, no rows edited (Dec 1, 2026). Claude had flagged 4 rows for a look (D06 point 4 joins two complaints; D06 not-relevant list; D07 point 5 joins two blockers; D21 point 5 is about sync); owner kept them."
+  },
+  "D21": {
+    "question": "Why do merchants find the app's setup confusing?",
+    "categories": [
+      "A3"
+    ],
+    "extra_filter": null,
+    "relevant_ids": [
+      1957738,
+      1977651,
+      1980831,
+      1999701,
+      2028479,
+      2065302,
+      2077664,
+      2080454,
+      2120097,
+      2123094,
+      2148886,
+      2151575,
+      2153666,
+      2183191,
+      2198407,
+      2202460,
+      2207709,
+      2219415,
+      2243676,
+      2349503,
+      2352792,
+      2405694
+    ],
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants find warehouse mapping, product mapping and shipping settings confusing, and some are unsure whether they set them up correctly or whether products loaded.",
+          "review_ids": [
+            2077664,
+            2080454,
+            2148886,
+            2219415,
+            2405694
+          ]
+        },
+        {
+          "point": "Merchants describe instructions as vague, missing or contradictory, leaving them unsure what to do next or what to enter, and some call the setup more complex than it needs to be.",
+          "review_ids": [
+            2065302,
+            2202460,
+            2198407,
+            2243676,
+            2123094,
+            1980831,
+            2120097
+          ]
+        },
+        {
+          "point": "Merchants describe identification and verification as cumbersome and repetitive, including repeated verification codes, having to identify themselves several times, and difficulty linking the seller storefront to a TikTok profile.",
+          "review_ids": [
+            1999701,
+            2352792,
+            1977651
+          ]
+        },
+        {
+          "point": "Form and interface problems block or slow progress: a disappearing birthday field, a valid phone number rejected unless entered without formatting, drawers hidden behind modals, a hard-to-see terms checkbox, and small sidebars.",
+          "review_ids": [
+            2153666,
+            2207709,
+            2349503,
+            2151575,
+            2183191
+          ]
+        },
+        {
+          "point": "Merchants report that product sync fails, is slow or is limited to random batches, and that what the Shopify app shows does not match TikTok Seller Center; some add that support did not help.",
+          "review_ids": [
+            2243676,
+            2028479,
+            2219415,
+            2123094,
+            1999701
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "\"Identification\" and \"identify yourself\" could mean TikTok Shop verification in Seller Center, advertiser verification in Business Center, or the business account login, so an answer must not pick one.",
+          "review_ids": [
+            1999701,
+            2352792
+          ]
+        },
+        {
+          "note": "The review does not show which registration step had the missing birthday field after choosing \"corporate\": it could be the shop's business registration or the ads business information step.",
+          "review_ids": [
+            2153666
+          ]
+        },
+        {
+          "note": "The review does not say which form rejected the phone number.",
+          "review_ids": [
+            2207709
+          ]
+        },
+        {
+          "note": "It is unclear whether the support complaints refer to TikTok Shop support, ads support, or app support.",
+          "review_ids": [
+            2123094,
+            1999701,
+            2028479
+          ]
+        }
+      ],
+      "not_relevant": [
+        1957738
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Opus 5.5 draft accepted by the owner as drafted, no rows edited (Dec 1, 2026). Claude had flagged 4 rows for a look (D06 point 4 joins two complaints; D06 not-relevant list; D07 point 5 joins two blockers; D21 point 5 is about sync); owner kept them."
+  }
+}

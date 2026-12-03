@@ -1279,6 +1279,7 @@ All on Dec 2, 2026, on the dev golden questions (never the test set).
 | 7. A separate check-and-fix step | A second Haiku call gets the answer plus the full text of every review it cites, and fixes only unsupported wording. Run on the same 52 drafts, so the step alone explains any change | 90% → 100% (52/52); must-mention unchanged; ~$0.001 per answer |
 | 8. The checker broke rules too | Reading its changes: it recounted reviews and changed the tool's numbers (7 → 6); turned "the reviews don't show why" into "point to why" (a stated cause); flattened 11 bullets into 5 paragraphs. Fixed with a prompt line plus code guards: if a number changes, a new ID appears, or the bullet count changes, keep the draft | 3 side effects, all caught |
 | 9. Target | I lowered the Faithful target to 90% on the test set, before any test run: on ~50 answers 95% and 90% can't be told apart (±8 points), and the judge can miss errors. Published demo answers still need 100% | Decided before the test run |
+| 10. Full dev run | The whole pipeline (prompt v5.5 + check step + guards) on all 35 dev questions x 4 runs, judged in one batch. Reading the 2 Faithful Fails: one came from the checker itself (it changed a correct "Merchants report…" into "One merchant reports…" over three reviews), one from a sentence the checker is told to leave alone. Two more guards added after reading its edits: a number it drops, or an answer pushed over 250 words | Faithful 102/104 (98%) vs 76/104 (73%) at the start; must-mention 81% both; ~$2.2 judge |
 
 ### Where it sits in the project
 
@@ -1309,7 +1310,8 @@ Ask AI 根据商家评论回答 PM 的问题，每句话都要标出引用的评
 **结果（Result）**
 - 开发集上 Faithful 从 73% 到 90%（改提示词），再到 100%（加核对步骤），要点覆盖保持在 80–81%。
 - 换成 Gemini Flash 没有帮助（83%），而且慢得多。
-- 整套流程在全部开发题上的结果、测试集结果：尚未测。
+- 整套流程（提示词 v5.5 + 核对步骤 + 护栏）在全部 35 道开发题 × 4 次上：Faithful 102/104（98%），起点是 76/104（73%）；要点覆盖都是 81%。剩下 2 个错里，1 个是核对者自己改错的（把正确的"多位商家反映"改成"一位商家反映"），所以又加了两道护栏：删掉数字、或把回答改到 250 词以上，都保留原稿。
+- 测试集结果：尚未测。
 
 **收获**
 - 先校准评分员，再相信它的分数。
@@ -1341,7 +1343,8 @@ Find out whether 73% was real or a strict judge, then raise it without touching 
 **Result**
 - Dev Faithful went from 73% to 90% with the prompt, and to 100% with the check step; must-mention coverage stayed at 80–81%.
 - Gemini Flash didn't help (83%) and was far slower.
-- The full pipeline on all dev questions and the test set: not yet measured.
+- The full pipeline (prompt v5.5 + check step + guards) on all 35 dev questions x 4 runs: Faithful 102/104 (98%), against 76/104 (73%) at the start; must-mention 81% in both. Of the 2 remaining Fails, one was introduced by the checker (it turned a correct "Merchants report…" into "One merchant reports…"), so two more guards were added: a dropped number, or an answer pushed over 250 words, keeps the draft.
+- The test set: not yet measured.
 
 **What I learned**
 - Calibrate the judge before trusting its scores.
