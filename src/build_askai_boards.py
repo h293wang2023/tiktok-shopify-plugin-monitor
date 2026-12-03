@@ -287,10 +287,10 @@ class Component extends DCLogic {{
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2)">
 <label for="q2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</label>
-<input id="q2" class="input" type="text" placeholder="Pick a suggested question above" disabled style="background: var(--surface-muted); cursor: not-allowed">
+<input id="q2" class="input" type="text" placeholder="To keep this demo secure and within budget, you can only ask the suggested questions above." disabled style="background: var(--surface-muted); cursor: not-allowed">
 <button type="button" class="btn btn-dark" disabled style="height: 44px; padding: 0 var(--space-5); opacity: .4; cursor: not-allowed">Send</button>
 </div>
-<p class="small muted" style="margin: 0">To keep this demo secure and within budget, you can only ask the suggested questions above. Each answer was generated in advance by the same AI pipeline and checked before publishing.</p>
+<p class="small muted" style="margin: 0">Each answer was generated in advance by the same AI pipeline and checked before publishing.</p>
 </div>
 
 </main>
