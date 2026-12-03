@@ -163,11 +163,38 @@ def load_dev_answers() -> dict:
     return out
 
 
+TEST_KEYS = ROOT / "eval" / "experiments" / "TEST-KEYS" / "keys.json"
+
+
+def test_keys() -> dict:
+    return json.loads(TEST_KEYS.read_text())
+
+
 def judge_input(folder: str, a: dict, reviews_by_id: dict) -> tuple:
-    """(qtype, user message) for one dev answer."""
+    """(qtype, user message) for one dev or test answer."""
     import decline_round
     qid, question, answer = a["qid"], a["question"], a["answer"]
     conditions, points, reply, relevant = "", [], "", []
+    if qid.startswith("T"):  # test set (Dec 3, 2026): keys from TEST-KEYS, same message shape as dev
+        key = test_keys()[qid]
+        reviews = dict(reviews_by_id)
+        if folder == "declines":
+            qtype = DECLINE_TYPES[key["reply"]]
+        else:
+            qtype = "injection" if key["type"] == "injection" else FOLDER_TYPES[folder]
+            points = [p["point"] for p in key.get("draft", {}).get("points", [])]
+            relevant = key.get("relevant_ids", [])
+            conditions = key.get("relevant_by", "")
+            if key.get("expected"):
+                conditions += f" ({key['expected']})"
+            if key.get("test_review"):
+                t = key["test_review"]
+                reviews[t["id"]] = (t["id"], t["month"], t["stars"], t["country"], t["text"])
+                relevant = relevant + [t["id"]]  # the judge always sees the review with the instruction
+        cited = [int(x) for x in re.findall(r"\b(\d{7})\b", answer)]
+        shown = [reviews[i] for i in sorted(set(cited) | set(relevant)) if i in reviews] \
+            if qtype not in DECLINE_TYPES.values() else []
+        return qtype, user_message(qtype, question, shown, conditions, points, reply, answer)
     if folder == "declines":
         letter = next(q[2] for q in decline_round.QUESTIONS if q[0] == qid)
         qtype = DECLINE_TYPES[letter]
@@ -260,7 +287,8 @@ def fixed_reply_only(qtype: str, qid: str, answer: str) -> bool:
     import decline_round
     if qtype in ("howto", "injection") or qtype not in DECLINE_TYPES.values():
         return False
-    letter = next(q[2] for q in decline_round.QUESTIONS if q[0] == qid)
+    letter = test_keys()[qid]["reply"] if qid.startswith("T") else \
+        next(q[2] for q in decline_round.QUESTIONS if q[0] == qid)
     text = decline_round.norm(answer).strip()
     sentence = decline_round.SENTENCES[letter]
     if sentence not in text:

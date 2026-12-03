@@ -180,8 +180,9 @@ def check():
         missing = [n for n in key_numbers if n.lower() not in text.lower()]
         if missing:
             issues.append(f"missing {missing}")
-        if total == "problem first":
-            i_p, i_a = text.find("11.5%"), text.find("0.3%")
+        if total == "problem first" or isinstance(total, tuple):  # tuple = (problem share, all-reviews share), test set
+            p_share, a_share = total if isinstance(total, tuple) else ("11.5%", "0.3%")
+            i_p, i_a = text.find(p_share), text.find(a_share)
             if i_p < 0 or i_a < 0 or i_p > i_a:
                 issues.append("share of reviews reporting a problem doesn't lead")
         if total == "all reviews" and not re.search(r"\d+ of [\d,]+ (total )?reviews|all reviews", text, re.I):

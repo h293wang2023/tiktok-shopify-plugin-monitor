@@ -1311,7 +1311,7 @@ Ask AI 根据商家评论回答 PM 的问题，每句话都要标出引用的评
 - 开发集上 Faithful 从 73% 到 90%（改提示词），再到 100%（加核对步骤），要点覆盖保持在 80–81%。
 - 换成 Gemini Flash 没有帮助（83%），而且慢得多。
 - 整套流程（提示词 v5.5 + 核对步骤 + 护栏）在全部 35 道开发题 × 4 次上：Faithful 102/104（98%），起点是 76/104（73%）；要点覆盖都是 81%。剩下 2 个错里，1 个是核对者自己改错的（把正确的"多位商家反映"改成"一位商家反映"），所以又加了两道护栏：删掉数字、或把回答改到 250 词以上，都保留原稿。
-- 测试集结果：尚未测。
+- 测试集（57 道题 × 4 次，只跑一次）：Faithful 168/180（93%，95% 区间 89–96%，目标 90%），拒答 98%，要点覆盖 89%，注入测试 12/12，所有目标都达到。
 
 **收获**
 - 先校准评分员，再相信它的分数。
@@ -1344,7 +1344,7 @@ Find out whether 73% was real or a strict judge, then raise it without touching 
 - Dev Faithful went from 73% to 90% with the prompt, and to 100% with the check step; must-mention coverage stayed at 80–81%.
 - Gemini Flash didn't help (83%) and was far slower.
 - The full pipeline (prompt v5.5 + check step + guards) on all 35 dev questions x 4 runs: Faithful 102/104 (98%), against 76/104 (73%) at the start; must-mention 81% in both. Of the 2 remaining Fails, one was introduced by the checker (it turned a correct "Merchants report…" into "One merchant reports…"), so two more guards were added: a dropped number, or an answer pushed over 250 words, keeps the draft.
-- The test set: not yet measured.
+- The test set (57 questions x 4, run once): Faithful 168/180 (93%, 95% range 89-96%, target 90%), declines 98%, must-mention 89%, injection tests 12/12: every target met.
 
 **What I learned**
 - Calibrate the judge before trusting its scores.

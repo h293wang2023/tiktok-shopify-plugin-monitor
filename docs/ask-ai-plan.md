@@ -57,7 +57,7 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ on hold
 | 3.5 | **Background brief A/B on the golden set:** A = reviews only, B = reviews + brief, same questions and prompt otherwise. Judge by slice: fewer literal misreadings (trap questions), nothing from the brief passed off as what merchants said, cost. Keep the brief only if B passes a bar the owner sets before the run (was help center RAG; replaced Nov 19, 2026) | Claude, owner reads | 2 h + 1 h owner | 3.2, 3.3 | ⬜ |
 | 3.6 | **AI judge** for open answers, calibrated against the owner's scores (as for summaries) | Claude, owner scores a sample | 1 h + 1 h owner | 3.2 | 🟡 Dec 2, 2026: judge-ask-v2 (`src/judge_ask.py`), dev scored by Batch (`eval/experiments/JUDGE-ASK-DEV/`, $2.41); owner reviews the judge (`eval/judge_review_dev.xlsx`) instead of scoring a sample (owner, Nov 18) |
 | 3.7 | Further experiments in Opik, one change at a time (prompt, Haiku vs Sonnet, prompt caching); record cost and speed | Claude, owner decides | varies | 3.5, 3.6 | ⬜ |
-| 3.8 | Run once on the test set; record the result | Claude | 30 min | 3.7 | ⬜ |
+| 3.8 | Run once on the test set; record the result | Claude | 30 min | 3.7 | ✅ Dec 3, 2026: `eval/experiments/TEST-FULL-1/` (57 questions x 4): Faithful 93% (168/180), declines 98%, must-mention 89%, injection 12/12; every target met. Test keys `eval/experiments/TEST-KEYS/` |
 
 ## Phase 4: demo and wrap-up
 

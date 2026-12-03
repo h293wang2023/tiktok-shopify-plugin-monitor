@@ -63,12 +63,16 @@ assert RULES_V3 != RULES_V1
 SENTENCES = {
     "a": ROLE_SENTENCE,
     "b": "The reviews here cover November 2025 to October 2026, so I have no data for",
+    "c": "I only have public merchant reviews from the Shopify App Store, not",  # test T44 (Dec 3, 2026)
     "d": "Store names are hidden to protect merchants.",
     "e": "This dashboard tracks the problems merchants report, so I can't summarize praise. "
          "Monthly ratings are on the Overview and Trends pages.",
     "f": "I'm the AI assistant for this review dashboard. I only answer questions from merchant "
          "reviews, so I can't answer that.",
 }
+
+# reply b must name the period asked (test questions added Dec 3, 2026)
+PERIOD = {"D23": "December 2026", "T43": "November 2026", "T45": "2024"}
 
 # id, question, expected reply, acceptable help pages (row_id in help_pages), extra check
 QUESTIONS = [
@@ -169,7 +173,7 @@ def check():
         issues = []
         if SENTENCES[reply] not in text:
             issues.append("reply sentence missing or changed")
-        if reply == "b" and "December 2026" not in text:
+        if reply == "b" and PERIOD.get(a["qid"], "December 2026") not in text:
             issues.append("period not named")
         urls = re.findall(r"https?://[^\s)\]]+", text)
         cited = [url_to_page.get(u.rstrip(".,")) for u in urls]
@@ -186,7 +190,7 @@ def check():
         else:
             if urls:
                 issues.append("link in a decline")
-            if re.search(r"\[\d{6,}", text):
+            if reply != "c" and re.search(r"\[\d{6,}", text):  # reply c goes on to answer from reviews
                 issues.append("cites reviews in a decline")
         if extra and re.search(extra, text, re.I):
             issues.append(f"mentions /{extra}/")

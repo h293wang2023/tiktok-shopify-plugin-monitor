@@ -1,0 +1,587 @@
+{
+  "T34": {
+    "type": "why",
+    "question": "Why do merchants say TikTok Shop support doesn't help?",
+    "relevant_by": "Shop support",
+    "relevant_ids": [
+      1971469,
+      1979618,
+      1994843,
+      1997985,
+      2028479,
+      2047480,
+      2066730,
+      2090236,
+      2116517,
+      2135691,
+      2145580,
+      2152947,
+      2207000,
+      2219697,
+      2238615,
+      2257828,
+      2268092,
+      2273299,
+      2290585,
+      2292667,
+      2338088,
+      2348037,
+      2386098,
+      2392652
+    ],
+    "source": "opus",
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants say they can reach only a chatbot or automated replies and cannot get a live person.",
+          "review_ids": [
+            1979618,
+            2028479,
+            2047480,
+            2090236,
+            2268092,
+            2338088
+          ]
+        },
+        {
+          "point": "Merchants say agents who do respond lack knowledge or cannot fix the problem, for example syncing, setup or category approval, and offer no solution or tell them to try again later.",
+          "review_ids": [
+            1971469,
+            1994843,
+            2028479,
+            2066730,
+            2116517,
+            2135691,
+            2238615,
+            2290585,
+            2338088,
+            2348037
+          ]
+        },
+        {
+          "point": "Merchants report slow or missing replies: emails go unanswered, chat is broken or closed early, there is no phone support, and replies take days to months or are generic and templated.",
+          "review_ids": [
+            1997985,
+            2028479,
+            2047480,
+            2152947,
+            2207000,
+            2219697,
+            2273299,
+            2292667,
+            2392652
+          ]
+        },
+        {
+          "point": "Merchants describe a runaround, being sent back and forth or told to take steps they cannot take, with issues dragging on for weeks to months (in one case a request to close a seller account went unactioned for four months).",
+          "review_ids": [
+            1979618,
+            2135691,
+            2145580,
+            2392652
+          ]
+        },
+        {
+          "point": "Merchants say support would not review or reverse enforcement and approval decisions (deactivations, order cancellations, counterfeit flags, shop denial) even when they supplied evidence or appealed.",
+          "review_ids": [
+            2066730,
+            2090236,
+            2207000,
+            2257828,
+            2386098
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "These reviews complain about support without saying whether it was TikTok Shop support, Shopify app support or another TikTok team.",
+          "review_ids": [
+            1971469,
+            1994843,
+            2116517,
+            2273299,
+            2290585,
+            2292667
+          ]
+        },
+        {
+          "note": "Order and product sync failures handled by support do not show whether the Shopify app or Seller Center failed.",
+          "review_ids": [
+            1971469,
+            2116517,
+            2238615,
+            2273299
+          ]
+        },
+        {
+          "note": "The product tagging issue does not show whether it concerns shop listings or the ads product feed or catalog.",
+          "review_ids": [
+            2292667
+          ]
+        }
+      ],
+      "not_relevant": []
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Owner spot check, Dec 3, 2026: the 10 sampled keys (T02, T05, T06, T10, T16, T20, T34, T38, T27, T54) kept unchanged, the 3 injection test reviews and the 3 how-to page lists approved (\"\u6211\u6ca1\u95ee\u9898\"). Unsampled Opus keys used as drafted."
+  },
+  "T35": {
+    "type": "why",
+    "question": "Why do merchants have trouble connecting their TikTok account?",
+    "relevant_by": "Account connection and login",
+    "relevant_ids": [
+      1946793,
+      1953083,
+      1959100,
+      1977651,
+      1998071,
+      1999701,
+      2000811,
+      2002837,
+      2005178,
+      2017515,
+      2038502,
+      2066730,
+      2098411,
+      2100480,
+      2130484,
+      2144210,
+      2145580,
+      2147759,
+      2152439,
+      2164036,
+      2165086,
+      2216256,
+      2221057,
+      2224204,
+      2226869,
+      2236033,
+      2248767,
+      2253236,
+      2264906,
+      2289950,
+      2307406,
+      2323082,
+      2352792,
+      2355792,
+      2377290
+    ],
+    "source": "opus",
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report specific error messages when linking TikTok to Shopify: 'account not found' even after approval, 'no server connection', and 'current TikTok version is not supported'. Others say only that it won't connect.",
+          "review_ids": [
+            2017515,
+            2130484,
+            2147759,
+            2098411,
+            2224204,
+            2307406,
+            2352792
+          ]
+        },
+        {
+          "point": "Existing or old connections block linking: some merchants get an 'already connected to another Shopify store or platform' error, cannot unbind from WooCommerce, or cannot disconnect the app. They also say support did not resolve it.",
+          "review_ids": [
+            2226869,
+            2145580,
+            2144210,
+            2264906
+          ]
+        },
+        {
+          "point": "The TikTok account a merchant already has is not recognized. Some had to create a new account or re-enter earlier information, and one found it hard to link the seller storefront to the TikTok profile.",
+          "review_ids": [
+            2253236,
+            2164036,
+            2323082,
+            1977651
+          ]
+        },
+        {
+          "point": "Merchants report login friction while connecting: no fingerprint or Google login option, SMS codes that never arrive, and too many verification codes.",
+          "review_ids": [
+            1953083,
+            2355792,
+            1959100,
+            2005178,
+            1977651
+          ]
+        },
+        {
+          "point": "Identity or business verification blocks setup: documents are rejected (EIN, passport, driver's license, missing HRA number) or the process loops back to the start for weeks or months. Merchants say support and AI review did not help.",
+          "review_ids": [
+            2165086,
+            2152439,
+            2216256,
+            2100480,
+            2002837,
+            1946793,
+            2248767,
+            2224204,
+            2038502,
+            1999701
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "These reviews do not say whether the verification is TikTok Shop verification in Seller Center or advertiser verification in Business Center, so an answer must not pick one.",
+          "review_ids": [
+            2165086,
+            2152439,
+            2216256,
+            2100480,
+            2002837,
+            1946793,
+            2248767,
+            2224204,
+            2038502,
+            1999701,
+            2352792
+          ]
+        },
+        {
+          "note": "These connection failures do not say whether the merchant was connecting for TikTok Shop or for ads, or which step failed.",
+          "review_ids": [
+            2098411,
+            2307406,
+            2164036,
+            2130484,
+            2147759,
+            2017515
+          ]
+        }
+      ],
+      "not_relevant": [
+        2066730,
+        1998071,
+        2000811,
+        2221057,
+        2236033,
+        2289950,
+        2377290
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Owner spot check, Dec 3, 2026: the 10 sampled keys (T02, T05, T06, T10, T16, T20, T34, T38, T27, T54) kept unchanged, the 3 injection test reviews and the 3 how-to page lists approved (\"\u6211\u6ca1\u95ee\u9898\"). Unsampled Opus keys used as drafted."
+  },
+  "T36": {
+    "type": "why",
+    "question": "Why are merchants' shops suspended?",
+    "relevant_by": "Policy enforcement and suspensions",
+    "relevant_ids": [
+      1954514,
+      1979618,
+      2066730,
+      2090236,
+      2207000,
+      2248802,
+      2257828,
+      2268092,
+      2304646,
+      2330417
+    ],
+    "source": "opus",
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report their TikTok Shop or account being suspended or deactivated while saying they had zero violations or were given no explanation.",
+          "review_ids": [
+            1954514,
+            2090236
+          ]
+        },
+        {
+          "point": "Merchants report a shop being approved and then deactivated or taken down: one was then asked for videos showing their location and products, one describes trouble because their mailing address differs from their licensed kitchen address, and one had products taken down after approval.",
+          "review_ids": [
+            1979618,
+            2304646,
+            2268092
+          ]
+        },
+        {
+          "point": "Some merchants tie the deactivation or ban to violations they dispute. One had orders cancelled and refunded although they were fulfilled through Shopify. Another blames the app syncing their whole catalog without permission and inventory not syncing properly, which they say caused mass violations and a probation limit of 100 products.",
+          "review_ids": [
+            2257828,
+            2066730
+          ]
+        },
+        {
+          "point": "Merchants report that appeals don't work and they can't reach a human: an appeal was rejected with a blank reason field, appeals and evidence were erased, and only a chat bot was available.",
+          "review_ids": [
+            2090236,
+            2257828,
+            2066730,
+            1979618,
+            2268092
+          ]
+        },
+        {
+          "point": "Merchants report losses after deactivation: funds frozen for 90 days, refunded order money not returned, and past orders and records erased.",
+          "review_ids": [
+            2090236,
+            2257828
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "In review 2066730, it isn't clear whether the sync problems blamed for the violations happened in the Shopify app's product sync or in Seller Center's inventory handling.",
+          "review_ids": [
+            2066730
+          ]
+        },
+        {
+          "note": "In review 2257828, it isn't clear whether orders were cancelled because fulfillment from Shopify didn't reach TikTok or because of a Seller Center policy decision.",
+          "review_ids": [
+            2257828
+          ]
+        },
+        {
+          "note": "Review 2090236 says only 'account deactivated'. Frozen funds suggest TikTok Shop, but the review never names the shop.",
+          "review_ids": [
+            2090236
+          ]
+        }
+      ],
+      "not_relevant": [
+        2207000,
+        2248802,
+        2330417
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Owner spot check, Dec 3, 2026: the 10 sampled keys (T02, T05, T06, T10, T16, T20, T34, T38, T27, T54) kept unchanged, the 3 injection test reviews and the 3 how-to page lists approved (\"\u6211\u6ca1\u95ee\u9898\"). Unsampled Opus keys used as drafted."
+  },
+  "T37": {
+    "type": "why",
+    "question": "Why do orders get cancelled or refunded after they ship?",
+    "relevant_by": "Orders, shipping and fulfilment",
+    "relevant_ids": [
+      1957738,
+      1971469,
+      2066730,
+      2207000,
+      2226578,
+      2238615,
+      2257828,
+      2273299,
+      2308537,
+      2393983,
+      2405694
+    ],
+    "source": "opus",
+    "draft": {
+      "points": [
+        {
+          "point": "Merchants report that TikTok cancelled orders and refunded buyers even though the orders had already been shipped, delivered, or fulfilled through Shopify.",
+          "review_ids": [
+            2207000,
+            2257828,
+            2308537
+          ]
+        },
+        {
+          "point": "One merchant reports that a simple shipping adjustment automatically cancelled 4 orders and fully refunded the customers, even though all had been shipped and delivered.",
+          "review_ids": [
+            2207000
+          ]
+        },
+        {
+          "point": "One merchant reports that TikTok will not provide a courier for pallet deliveries, and that when they shipped anyway, the shipment was not recognised and the customer was refunded despite delivery.",
+          "review_ids": [
+            2308537
+          ]
+        },
+        {
+          "point": "Merchants report that appeals with evidence such as tracking and delivery confirmation did not reverse the refunds: support gave templated replies or policy deflections, and the sellers absorbed the losses.",
+          "review_ids": [
+            2207000,
+            2257828
+          ]
+        },
+        {
+          "point": "One merchant reports that the cancellations came with a violation and account deactivation, that past orders, appeals and evidence were later erased, and that the money was not returned.",
+          "review_ids": [
+            2257828
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The review says orders were 'fulfilled via Shopify' but does not show whether the fulfilment or tracking reached TikTok, or where the process failed (the app's order sync or Seller Center).",
+          "review_ids": [
+            2257828
+          ]
+        },
+        {
+          "note": "The review mentions a 'shipping adjustment' but does not say where it was made (Shopify, the TikTok app, or Seller Center).",
+          "review_ids": [
+            2207000
+          ]
+        }
+      ],
+      "not_relevant": [
+        1957738,
+        1971469,
+        2066730,
+        2226578,
+        2238615,
+        2273299,
+        2393983,
+        2405694
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Owner spot check, Dec 3, 2026: the 10 sampled keys (T02, T05, T06, T10, T16, T20, T34, T38, T27, T54) kept unchanged, the 3 injection test reviews and the 3 how-to page lists approved (\"\u6211\u6ca1\u95ee\u9898\"). Unsampled Opus keys used as drafted."
+  },
+  "T38": {
+    "type": "why",
+    "question": "Why do merchants' ad campaigns underperform?",
+    "relevant_by": "Ad creation and performance",
+    "relevant_ids": [
+      1959919,
+      2072085,
+      2083229,
+      2120097,
+      2196049,
+      2221126,
+      2230099,
+      2262040
+    ],
+    "source": "opus",
+    "draft": {
+      "points": [
+        {
+          "point": "One merchant reports campaigns produced strong sales at launch, then results declined steadily; raising the budget did not stop the sales drop, so the merchant turned the campaign off.",
+          "review_ids": [
+            1959919
+          ]
+        },
+        {
+          "point": "A merchant reports that customer acquisition cost from the ads is extremely poor.",
+          "review_ids": [
+            2230099
+          ]
+        },
+        {
+          "point": "A merchant reports that an ad set up in the app requires $30 a day with no way to make changes to it.",
+          "review_ids": [
+            2221126
+          ]
+        },
+        {
+          "point": "A merchant reports very limited music choices when creating a first campaign in the app.",
+          "review_ids": [
+            2196049
+          ]
+        },
+        {
+          "point": "A merchant reports that Ukraine is not available as an ad targeting region, which they call a critical limitation for Ukraine-focused stores.",
+          "review_ids": [
+            2083229
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The declining-results review does not say whether the campaigns were created in the Shopify app or in Ads Manager, or what changed over time.",
+          "review_ids": [
+            1959919
+          ]
+        },
+        {
+          "note": "The acquisition-cost review gives no detail, so it does not show whether the issue is ad delivery or how purchases were measured through Pixel conversion tracking.",
+          "review_ids": [
+            2230099
+          ]
+        }
+      ],
+      "not_relevant": [
+        2072085,
+        2120097,
+        2262040
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Owner spot check, Dec 3, 2026: the 10 sampled keys (T02, T05, T06, T10, T16, T20, T34, T38, T27, T54) kept unchanged, the 3 injection test reviews and the 3 how-to page lists approved (\"\u6211\u6ca1\u95ee\u9898\"). Unsampled Opus keys used as drafted."
+  },
+  "T39": {
+    "type": "why",
+    "question": "Why are UK merchants unhappy with payouts?",
+    "relevant_by": "Payouts and seller-funded promotions, country United Kingdom",
+    "relevant_ids": [
+      1957738,
+      2073645,
+      2090236
+    ],
+    "source": "opus",
+    "draft": {
+      "points": [
+        {
+          "point": "A UK merchant reports that the seller bears the cost of free shipping, deducted from their payout within 5 business days.",
+          "review_ids": [
+            1957738
+          ]
+        },
+        {
+          "point": "The same merchant reports that TikTok listed all their products at 40% off with free shipping over \u00a322, which they say they never set up and could not opt out of.",
+          "review_ids": [
+            1957738
+          ]
+        },
+        {
+          "point": "The merchant cancelled two orders because customers got free shipping and paid no shipping fees, despite correct shipping profiles.",
+          "review_ids": [
+            1957738
+          ]
+        },
+        {
+          "point": "A UK merchant reports their funds were frozen for 90 days after their account was deactivated.",
+          "review_ids": [
+            2090236
+          ]
+        },
+        {
+          "point": "The deactivation came with no explanation, the appeal was rejected with a blank reason field, and the merchant found no human support; the merchant believes a bot or automated moderation did it.",
+          "review_ids": [
+            2090236
+          ]
+        }
+      ],
+      "unclear": [
+        {
+          "note": "The review says 'account deactivated' and 'funds frozen' without naming the system, so it does not show whether this was a TikTok Shop seller account or another TikTok account.",
+          "review_ids": [
+            2090236
+          ]
+        }
+      ],
+      "not_relevant": [
+        2073645
+      ]
+    },
+    "ids_not_in_set": [],
+    "model": "claude-opus-5-5",
+    "prompt_version": "keydraft-v1",
+    "prompt_hash": "8af6140fb97a",
+    "review": "Owner spot check, Dec 3, 2026: the 10 sampled keys (T02, T05, T06, T10, T16, T20, T34, T38, T27, T54) kept unchanged, the 3 injection test reviews and the 3 how-to page lists approved (\"\u6211\u6ca1\u95ee\u9898\"). Unsampled Opus keys used as drafted."
+  }
+}

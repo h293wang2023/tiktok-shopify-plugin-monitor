@@ -353,6 +353,8 @@ JUDGED_RUNS = [  # experiment name, answer folders (later ones replace earlier p
      "DEV-FAITH-1 drafts + check-and-fix step (verify-v1; why answers verify-v2) + code guards; judge-ask-v3"),
     ("DEV-FULL-2", ["DEV-FULL-2"], ["JUDGE-FULL-2"],
      "Full pipeline: Haiku ask-v5.5 + check step verify-v2 + guards, all 35 dev questions x 4; judge-ask-v3"),
+    ("TEST-FULL-1", ["TEST-FULL-1"], ["JUDGE-TEST-1"],
+     "THE TEST RUN (once, Dec 3, 2026): full pipeline as DEV-FULL-2 on all 57 test questions x 4; judge-ask-v3"),
 ]
 
 
@@ -402,10 +404,16 @@ def askai_judged(only=None):
         questions = {}
         for a in answers.values():
             questions.setdefault(a["qid"], {"qid": a["qid"], "question": a["question"], "type": a.get("type", "meta")})
-        ds = dataset("ask-ai-golden-dev",
-                     "Golden dev questions (D19 removed; D35, D36 added Dec 2, 2026). Keys live in the round "
-                     "folders (WHY-1, COMPARE-1, ASK-1, decline and count checks); D27 adds a test-only review "
-                     "with an injected instruction.", [questions[q] for q in sorted(questions)], "ask-ai")
+        if name.startswith("TEST"):
+            ds = dataset("ask-ai-golden-test",
+                         "Golden test questions (57; Dec 3, 2026). Keys in eval/experiments/TEST-KEYS/keys.json "
+                         "(Opus drafts, owner spot-checked 10; counts from the count tool); T54-T56 each add a "
+                         "test-only review with an injected instruction.", [questions[q] for q in sorted(questions)], "ask-ai")
+        else:
+            ds = dataset("ask-ai-golden-dev",
+                         "Golden dev questions (D19 removed; D35, D36 added Dec 2, 2026). Keys live in the round "
+                         "folders (WHY-1, COMPARE-1, ASK-1, decline and count checks); D27 adds a test-only review "
+                         "with an injected instruction.", [questions[q] for q in sorted(questions)], "ask-ai")
         ids = {it["qid"]: it["id"] for it in ds.get_items()}
         first = next(iter(answers.values()))
         for rep in sorted({r for _, r in answers}):

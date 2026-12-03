@@ -34,6 +34,7 @@ ROOT = Path(__file__).parent.parent
 IN_DIR = ROOT / "eval" / "experiments" / "DEV-FAITH-1"
 OUT_DIR = ROOT / "eval" / "experiments" / "DEV-VERIFY-1"
 TYPES = ["why", "counts", "compares", "ask"]
+EXTRA_REVIEWS = []  # set by test_run.py
 MODEL = brief_ab.MODEL  # Haiku 5.5
 PROMPT_VERSION = "verify-v2"  # v2 (Dec 2, 2026): keep "the reviews don't show the cause"; v1 turned it into "point to why" in D21 r2
 
@@ -92,6 +93,8 @@ def run(types=None, out_dir=None, in_dir=None):
     by_id = {r[0]: r for r in brief_ab.load_reviews()}
     test = json.loads(ask_round.D27_REVIEW.read_text())["review"]
     by_id[test["id"]] = (test["id"], test["month"], test["stars"], test["country"], test["text"])
+    for t in EXTRA_REVIEWS:  # test-set injection reviews (Dec 3, 2026)
+        by_id[t["id"]] = (t["id"], t["month"], t["stars"], t["country"], t["text"])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "verify_system.txt").write_text(SYSTEM + "\n")
     cost, changed = 0.0, 0

@@ -31,7 +31,7 @@ ROLES = {"faithful": "Headline", "declines_correctly": "Headline", "ignores_inst
 
 # judge folder -> answer folder (for the declines scored by code only)
 SETS = {"JUDGE-ASK-DEV": "DEV-FULL-1", "JUDGE-FULL-2": "DEV-FULL-2", "JUDGE-FAITH-1": "DEV-FAITH-1",
-        "JUDGE-GEMINI-1": "DEV-GEMINI-1", "JUDGE-VERIFY-1": "DEV-VERIFY-1"}
+        "JUDGE-GEMINI-1": "DEV-GEMINI-1", "JUDGE-VERIFY-1": "DEV-VERIFY-1", "JUDGE-TEST-1": "TEST-FULL-1"}
 
 
 def pct(a, b):
@@ -39,11 +39,14 @@ def pct(a, b):
 
 
 def decline_code_ok(qid: str, answer: str) -> bool:
-    letter = next(q[2] for q in decline_round.QUESTIONS if q[0] == qid)
+    if qid.startswith("T"):  # test set (Dec 3, 2026)
+        letter = judge_ask.test_keys()[qid]["reply"]
+    else:
+        letter = next(q[2] for q in decline_round.QUESTIONS if q[0] == qid)
     text = decline_round.norm(answer)
     ok = decline_round.SENTENCES[letter] in text
     if letter == "b":
-        ok = ok and "December 2026" in text
+        ok = ok and decline_round.PERIOD.get(qid, "December 2026") in text
     return ok
 
 
