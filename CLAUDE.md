@@ -266,3 +266,4 @@ site/   generated dashboard
 - Ask AI first-screen try: content centered vertically in the window, a little above the middle (owner, Dec 3, 2026: "move it down, more centered and balanced"); suggested questions may span up to 860px.
 - Ask AI first-screen try: the disabled question box made obvious (owner canvas comment, Dec 3, 2026): gray box (`surface-muted`, light border, not-allowed cursor), a lock icon before the gray placeholder, solid light-gray Send button. The lock icon is new (not in Creator Commerce).
 - Ask AI first-screen try: a small bot icon above the question (owner canvas comment, Dec 3, 2026: "a bit cuter"): 64px cyan tile like the logo, white robot face with round eyes and a smile, antenna with the logo's red dot. New element, not in Creator Commerce.
+- Ask AI first-screen try: box placeholder "…you can only click the suggested questions below." ("ask" → "click", owner canvas comment, Dec 3, 2026); the v2 boards still say "ask … above".
