@@ -162,7 +162,12 @@ def answer_html(qid, idx):
 
 AI_TILE = ('<span class="tile-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 '
            '15l-1.8-4.6L6 9l4.2-1.4z"></path></svg></span>')
-ASK = [q for q in ORDER if q != "D36"]  # the opening reply shows on load; the other 4 are suggested questions
+ASK = [q for q in ORDER if q != "D36"]
+# Short chip labels under the conversation (owner, Dec 3, 2026: the questions should take as little room as
+# possible); the question bubble and the first screen keep the full wording. Draft copy.
+SHORT = {"D36": "What can you do?", "D34": "Top problem in Q3 2026",
+         "D14": "1–2★ complaints, Aug–Oct 2026", "T35": "Trouble connecting TikTok accounts",
+         "D05": "TikTok advertising problems in 2026"}  # the opening reply shows on load; the other 4 are suggested questions
 
 
 def board(title, initial, blocks, height, greeting_idx, landing=False):
@@ -171,6 +176,8 @@ def board(title, initial, blocks, height, greeting_idx, landing=False):
     initial: thread items after the greeting. blocks: [(qid, idx)] answers to include.
     greeting_idx: which opening reply to show; -1 picks one at random on load.
     """
+    short_js = "\nconst SHORT = " + json.dumps(SHORT) + ";" if landing else ""
+    short_field = " short: SHORT[id]," if landing else ""
     blocks = sorted(set(blocks) | {("D36", i) for i in range(len(demo["D36"]["answers"]))
                                    if greeting_idx in (-1, i)})
     answers = "\n".join(answer_html(q, i) for q, i in blocks)
@@ -183,7 +190,7 @@ const N = {json.dumps(n_answers)};
 const INCLUDED = {json.dumps(included)};
 const GREETING = {greeting_idx};
 const LANDING = {'true' if landing else 'false'};
-const CHIPS = LANDING ? QS.map((q) => q.id) : ASK;
+const CHIPS = LANDING ? QS.map((q) => q.id) : ASK;{short_js}
 function greeting() {{
   const i = GREETING >= 0 ? GREETING : Math.floor(Math.random() * N.D36);
   return {{ key: 'g' + Date.now(), qid: 'D36', idx: i, loading: false, error: false, greeting: true }};
@@ -225,7 +232,7 @@ class Component extends DCLogic {{
       return o;
     }});
     return {{
-      chips: CHIPS.map((id) => ({{ label: QS.find((q) => q.id === id).label, pick: () => this.ask(id) }})),
+      chips: CHIPS.map((id) => ({{ label: QS.find((q) => q.id === id).label,{short_field} pick: () => this.ask(id) }})),
       thread: items,
       hasQuestions: LANDING ? thread.length > 0 : thread.length > 1,
       isLanding: LANDING && thread.length === 0,
@@ -267,6 +274,7 @@ class Component extends DCLogic {{
                            "margin-bottom: calc(-1 * var(--space-8))")
         bottom_style = ("gap: var(--space-3); padding-top: var(--space-5); padding-bottom: var(--space-6); border-top: 1px solid "
                         "var(--line); position: sticky; bottom: 0; z-index: 3; background: var(--ground)")
+    chips_block = '<div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center">\n<span class="small" style="font-weight: 700; margin-right: var(--space-1)">Try asking</span>\n<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="5"><button type="button" class="chip" onClick="{{ chip.pick }}">{{ chip.short }}</button></sc-for>\n</div>' if landing else '<span class="small" style="font-weight: 700">Try asking</span>\n<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">\n<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ chip.pick }}">{{ chip.label }}</button></sc-for>\n</div>'
     root_min = "100vh" if landing else f"{height}px"  # the panel fills the window, so the page itself never scrolls
     return f"""<!doctype html>
 <html lang="en">
@@ -329,10 +337,7 @@ class Component extends DCLogic {{
 </div>{scroll_close}
 
 <div class="chat" style="{bottom_style}">
-<span class="small" style="font-weight: 700">Try asking</span>
-<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
-<sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{{{ chip.pick }}}}">{{{{ chip.label }}}}</button></sc-for>
-</div>
+{chips_block}
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2)">
 <label for="q2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</label>
 <input id="q2" class="input" type="text" placeholder="To keep this demo secure and within budget, you can only ask the suggested questions above." disabled style="background: var(--surface-muted); cursor: not-allowed">
