@@ -235,6 +235,9 @@ class Component extends DCLogic {{
   }}
 }}
 """
+    header = '<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); width: 100%; max-width: 860px; margin: 0 auto">\n<span></span>\n<h1 style="margin: 0; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask AI</span><svg width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="Ask AI assistant" style="flex: none;"><rect width="64" height="64" rx="16" fill="var(--accent)"></rect><path d="M32 14v6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="32" cy="12" r="3.5" fill="#fe2c55"></circle><rect x="15" y="21" width="34" height="27" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect><path d="M12 31v8M52 31v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="25.5" cy="33" r="3" fill="var(--ink)"></circle><circle cx="38.5" cy="33" r="3" fill="var(--ink)"></circle><path d="M27 40.5q5 4 10 0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"></path></svg></h1>\n<div style="justify-self: end"><sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if></div>\n</header>' if landing else '<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); max-width: 860px">\n<div style="display: flex; flex-direction: column; gap: var(--space-1)">\n<h1 class="h1">Ask AI</h1>\n<p class="muted" style="margin: 0; font-size: 15px">Ask about the merchant reviews on this site. Every answer cites the reviews it comes from.</p>\n</div>\n<sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if>\n</header>'
+    header = header.replace("{{{{", "{{").replace("}}}}", "}}")  # copied from the escaped template text
+    landing_css = ".chat{margin-left:auto;margin-right:auto}" if landing else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -248,7 +251,7 @@ class Component extends DCLogic {{
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
-<style>{css}{EXTRA_CSS}</style>
+<style>{css}{EXTRA_CSS}{landing_css}</style>
 </helmet>
 <div style="display: flex; flex-wrap: wrap; align-items: stretch; min-height: {height}px">
 
@@ -272,16 +275,10 @@ class Component extends DCLogic {{
 </div>
 </sc-if>
 <sc-if value="{{{{ showChat }}}}" hint-placeholder-val="{{{{ true }}}}">
-<div style="display: flex; flex-direction: column; gap: var(--space-6)">
-<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); max-width: 860px">
-<div style="display: flex; flex-direction: column; gap: var(--space-1)">
-<h1 class="h1">Ask AI</h1>
-<p class="muted" style="margin: 0; font-size: 15px">Ask about the merchant reviews on this site. Every answer cites the reviews it comes from.</p>
-</div>
-<sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if>
-</header>
+<div style="display: flex; flex-direction: column; gap: var(--space-6); min-height: calc(100vh - var(--space-6)); margin-bottom: calc(-1 * var(--space-8))">
+{header}
 
-<div class="chat" style="gap: var(--space-6)">
+<div class="chat" style="gap: var(--space-6); flex: 1">
 <sc-for list="{{{{ thread }}}}" as="item" hint-placeholder-count="1">
 <div id="{{{{ item.key }}}}" style="display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: 16px">
 <sc-if value="{{{{ item.showQuestion }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="bubble-user">{{{{ item.question }}}}</div></sc-if>
@@ -301,7 +298,7 @@ class Component extends DCLogic {{
 </sc-for>
 </div>
 
-<div class="chat" style="gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--line)">
+<div class="chat" style="gap: var(--space-3); padding-top: var(--space-5); padding-bottom: var(--space-6); border-top: 1px solid var(--line); position: sticky; bottom: 0; z-index: 3; background: var(--ground)">
 <span class="small" style="font-weight: 700">Try asking</span>
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">
 <sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{{{ chip.pick }}}}">{{{{ chip.label }}}}</button></sc-for>
