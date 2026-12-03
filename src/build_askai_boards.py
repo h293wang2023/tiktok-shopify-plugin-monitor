@@ -291,7 +291,6 @@ class Component extends DCLogic {{
 <button type="button" class="btn btn-dark" disabled style="height: 44px; padding: 0 var(--space-5); opacity: .4; cursor: not-allowed">Send</button>
 </div>
 <p class="small muted" style="margin: 0">To keep this demo secure and within budget, you can only ask the suggested questions above. Each answer was generated in advance by the same AI pipeline and checked before publishing.</p>
-<p class="small muted" style="margin: 0">Answers come from the 1,798 reviews with text posted from November 2025 to October 2026. Ask AI doesn't know about support tickets, Seller Center data or anything outside these reviews.</p>
 </div>
 
 </main>
