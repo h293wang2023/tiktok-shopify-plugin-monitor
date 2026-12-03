@@ -53,7 +53,7 @@ DEMO_QUESTIONS = [  # the order they appear under "Try asking", after the openin
     # T29 "Which months in 2026 had the most complaints, and which the fewest?" removed by the owner
     # (doc comment, Dec 3, 2026: three months tie for the fewest); its runs stay in final/compares/.
     ("T35", "Why do merchants have trouble connecting their TikTok account?"),
-    ("D05", "What problems did merchants report with TikTok advertising in 2026?")  # reworded by the owner Dec 3, 2026 (was "advertisers report"); answers generated with the old wording,
+    ("D05", "What problems did merchants report with TikTok advertising in 2026?"),  # reworded by the owner Dec 3, 2026 (was "advertisers report"); answers generated with the old wording
 ]
 
 REPLY_G_DEMO = (
