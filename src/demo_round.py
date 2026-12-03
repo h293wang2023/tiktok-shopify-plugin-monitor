@@ -346,6 +346,65 @@ def judge():
     print(f"cost ~${cost:.2f}")
 
 
+def good_runs() -> dict:
+    """qid -> repeats that pass every code check and the judge's Faithful check (the publish bar)."""
+    checks = {(r["qid"], r["repeat"]): r for r in json.loads((FINAL_DIR / "checks.json").read_text())}
+    judged = {(j["qid"], j["repeat"]): j["judge"] for j in
+              map(json.loads, (FINAL_DIR / "judged.jsonl").read_text().splitlines())}
+    out = {q: [] for q, _ in DEMO_QUESTIONS}
+    for (qid, rep), c in sorted(checks.items()):
+        j = judged.get((qid, rep)) or {}
+        faithful = [v for k, v in j.get("checks", {}).items() if k.startswith("faithful")]
+        if not c["issues"] and faithful and all(v["verdict"] == "Pass" for v in faithful):
+            out[qid].append(rep)
+    return out
+
+
+def extra(max_tries: int = 4):
+    """Replace answers that miss the publish bar: new runs (r6, r7, ...) through the same draft,
+    check-and-fix, guards, code checks and judge, until each question has 5 good answers."""
+    import verify_answers
+    system = (DRAFT_DIR / "system.txt").read_text()
+    assert system == system_prompt()
+    prompt_hash = brief_ab.short_hash(system + brief_ab.short_hash(json.dumps(TOOL, sort_keys=True)))
+    reviews = brief_ab.load_reviews()
+    by_id = {r[0]: r for r in reviews}
+    load_dotenv(ROOT / ".env")
+    client = anthropic.Anthropic()
+    cost = 0.0
+    for qid, question in DEMO_QUESTIONS:
+        folder, tries = TYPES[qid], 0
+        while len(good_runs()[qid]) < REPEATS and tries < max_tries:
+            tries += 1
+            reps = [a["repeat"] for a in final_answers() if a["qid"] == qid]
+            rep = max(reps) + 1
+            text, calls, c = ask(client, system, brief_ab.user_message(reviews, question))
+            cost += c
+            row = {"qid": qid, "question": question, "repeat": rep, "type": folder,
+                   "prompt_version": PROMPT_VERSION, "prompt_hash": prompt_hash, "model": brief_ab.MODEL,
+                   "answer": text, "tool_calls": calls, "replacement": True}
+            with (DRAFT_DIR / folder / "answers.jsonl").open("a") as f:
+                f.write(json.dumps(row) + "\n")
+            resp = client.messages.create(model=verify_answers.MODEL, max_tokens=16000, system=verify_answers.SYSTEM,
+                messages=[{"role": "user", "content": verify_answers.user_message(text, verify_answers.cited_reviews(text, by_id))}])
+            fixed = "".join(b.text for b in resp.content if b.type == "text").strip()
+            fixed = __import__("re").sub(r"^<answer>\s*|\s*</answer>$", "", fixed)
+            cost += (resp.usage.input_tokens * brief_ab.PRICE_IN + resp.usage.output_tokens * brief_ab.PRICE_OUT) / 1e6
+            checker_output, rejected = fixed, verify_answers.guard(text, fixed)
+            if rejected:
+                fixed = text
+            row.update({"draft_answer": text, "answer": fixed, "checker_output": checker_output,
+                        "guard": rejected or "ok", "verify_prompt_version": verify_answers.PROMPT_VERSION,
+                        "verify_model": verify_answers.MODEL})
+            with (FINAL_DIR / folder / "answers.jsonl").open("a") as f:
+                f.write(json.dumps(row) + "\n")
+            print(f"== {qid} r{rep} (replacement)", flush=True)
+            check()
+            judge()
+        print(f"{qid}: good runs {good_runs()[qid]}", flush=True)
+    print(f"answer + checker cost ~${cost:.3f} (judge cost printed above)")
+
+
 def report():
     """Reading file for the owner: every demo answer with its code checks and judge verdicts."""
     checks = {(r["qid"], r["repeat"]): r for r in json.loads((FINAL_DIR / "checks.json").read_text())}
@@ -361,31 +420,46 @@ def report():
     out += [f"## D36: {q['question']}", ""]
     for a in q["answers"]:
         out += [f"### Run {a['repeat']} ({a['words']} words)", "", a["answer"], ""]
+    good = good_runs()
     for qid, question in DEMO_QUESTIONS:
         runs = [a for a in final_answers() if a["qid"] == qid]
-        out += [f"## {qid}: {question}", "", "| Run | Words | Code checks | Judge | Must-mention |",
-                "|---|---|---|---|---|"]
+        chosen = good[qid][:REPEATS]
+        out += [f"## {qid}: {question}", "", "| Run | Words | Code checks | Judge | Must-mention | Demo |",
+                "|---|---|---|---|---|---|"]
         for a in runs:
             c, j = checks[(qid, a["repeat"])], judged.get((qid, a["repeat"]), {})
-            verdicts = ", ".join(f"{k} {v['verdict']}" for k, v in j.get("checks", {}).items()) or "–"
+            verdicts = ", ".join(f"{k} {v['verdict']}" for k, v in j.get("checks", {}).items()) or "judge output unreadable"
             mm = j.get("must_mention", [])
             named = f"{sum(p['named'] for p in mm)}/{len(mm)}" if mm else "–"
-            out.append(f"| {a['repeat']} | {c['words']} | {'; '.join(c['issues']) or 'pass'} | {verdicts} | {named} |")
+            out.append(f"| {a['repeat']} | {c['words']} | {'; '.join(c['issues']) or 'pass'} | {verdicts} | {named} | "
+                       f"{'used' if a['repeat'] in chosen else 'dropped'} |")
         out.append("")
         for a in runs:
+            if a["repeat"] not in chosen:
+                continue
             j = judged.get((qid, a["repeat"]), {})
             out += [f"### Run {a['repeat']}", "", a["answer"].strip(), ""]
-            for k, v in j.get("checks", {}).items():
-                if v["verdict"] != "Pass":
-                    out += [f"**Judge, {k}: {v['verdict']}.** {v['reason']}", ""]
             missed = [p for p in j.get("must_mention", []) if not p["named"]]
             if missed:
-                out += ["Must-mention points not named: " + " ".join(f"({p['point']}) {p['reason']}" for p in missed), ""]
+                out += ["*Key points not named (judge): " + " ".join(f"({p['point']}) {p['reason']}" for p in missed) + "*", ""]
+        for a in runs:
+            if a["repeat"] in chosen:
+                continue
+            j, c = judged.get((qid, a["repeat"]), {}), checks[(qid, a["repeat"])]
+            why = c["issues"] + [f"judge {k}: {v['reason']}" for k, v in j.get("checks", {}).items() if v["verdict"] != "Pass"]
+            out += [f"<details><summary>Dropped run {a['repeat']}: {'; '.join(why)[:200]}</summary>", "", a["answer"].strip(), "", "</details>", ""]
+        demo[qid] = {"question": question, "status": "awaiting owner read",
+                     "answers": [{"repeat": a["repeat"], "answer": a["answer"].strip(), "words": len(a["answer"].split()),
+                                  "model": a["model"], "prompt_version": a["prompt_version"],
+                                  "verify_prompt_version": a.get("verify_prompt_version"),
+                                  "source": "generated" + (" (replacement)" if a.get("replacement") else "")}
+                                 for a in runs if a["repeat"] in chosen]}
+    DEMO_FILE.write_text(json.dumps(demo, indent=1, ensure_ascii=False))
     (OUT_DIR / "answers.md").write_text("\n".join(out))
     print(f"Wrote {OUT_DIR / 'answers.md'}")
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["intro", "intro_c", "answer", "verify", "check", "judge", "report"])
+    p.add_argument("step", choices=["intro", "intro_c", "answer", "verify", "check", "judge", "extra", "report"])
     {"intro": intro, "intro_c": intro_c, "answer": answer, "verify": verify, "check": check,
-     "judge": judge, "report": report}[p.parse_args().step]()
+     "judge": judge, "extra": extra, "report": report}[p.parse_args().step]()

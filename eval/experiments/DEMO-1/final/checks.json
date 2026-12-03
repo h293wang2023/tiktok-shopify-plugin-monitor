@@ -82,6 +82,22 @@
   "issues": []
  },
  {
+  "qid": "D14",
+  "repeat": 6,
+  "words": 227,
+  "guard": "ok",
+  "changed_by_checker": true,
+  "issues": []
+ },
+ {
+  "qid": "D14",
+  "repeat": 7,
+  "words": 213,
+  "guard": "ok",
+  "changed_by_checker": true,
+  "issues": []
+ },
+ {
   "qid": "T29",
   "repeat": 1,
   "words": 173,
@@ -166,6 +182,32 @@
   "issues": []
  },
  {
+  "qid": "T35",
+  "repeat": 6,
+  "words": 274,
+  "guard": "ok",
+  "changed_by_checker": true,
+  "issues": [
+   "274 words"
+  ]
+ },
+ {
+  "qid": "T35",
+  "repeat": 7,
+  "words": 218,
+  "guard": "ok",
+  "changed_by_checker": true,
+  "issues": []
+ },
+ {
+  "qid": "T35",
+  "repeat": 8,
+  "words": 238,
+  "guard": "ok",
+  "changed_by_checker": false,
+  "issues": []
+ },
+ {
   "qid": "D05",
   "repeat": 1,
   "words": 218,
@@ -204,6 +246,42 @@
   "repeat": 5,
   "words": 248,
   "guard": "over 250 words",
+  "changed_by_checker": false,
+  "issues": []
+ },
+ {
+  "qid": "D05",
+  "repeat": 6,
+  "words": 251,
+  "guard": "ok",
+  "changed_by_checker": false,
+  "issues": [
+   "251 words"
+  ]
+ },
+ {
+  "qid": "D05",
+  "repeat": 7,
+  "words": 190,
+  "guard": "ok",
+  "changed_by_checker": true,
+  "issues": []
+ },
+ {
+  "qid": "D05",
+  "repeat": 8,
+  "words": 279,
+  "guard": "ok",
+  "changed_by_checker": false,
+  "issues": [
+   "279 words"
+  ]
+ },
+ {
+  "qid": "D05",
+  "repeat": 9,
+  "words": 230,
+  "guard": "ok",
   "changed_by_checker": false,
   "issues": []
  }
