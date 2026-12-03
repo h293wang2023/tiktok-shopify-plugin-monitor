@@ -10,8 +10,21 @@ are the demo questions, quoted exactly so a visitor can click them.
 
 What leaves this computer: review IDs, English review text, month, stars, country. No store names.
 
+Owner, Dec 3, 2026 (version c): demo questions name fixed periods so their answers don't change when
+new months are loaded: D34 "in Q3 2026" (July-September), T29 and D05 "in 2026" (answered through
+October 2026; regenerated together once November and December 2026 are loaded), D14 already fixed,
+T35 unchanged and not regenerated. The opening reply says nothing about the data's dates. The 5
+accepted b answers to the opening question are carried into c by editing (date clause removed,
+suggested question updated to the new wording), not regenerated.
+
 Usage:
-  python src/demo_round.py intro      # 5 answers to the opening question
+  python src/demo_round.py intro      # 5 answers to the opening question (trial a / b)
+  python src/demo_round.py intro_c    # carry the accepted b answers into c by editing
+  python src/demo_round.py answer     # 5 drafts each for the other demo questions
+  python src/demo_round.py verify     # check-and-fix step (verify-v2) + code guards
+  python src/demo_round.py check      # code checks
+  python src/demo_round.py judge      # Opus judge (judge-ask-v3), one call per answer
+  python src/demo_round.py report     # reading file for the owner
 """
 
 import argparse
@@ -29,17 +42,17 @@ from count_tool import TOOL, count_reviews  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 OUT_DIR = ROOT / "eval" / "experiments" / "DEMO-1"
-PROMPT_VERSION = "ask-v5.6-demo-b"
+PROMPT_VERSION = "ask-v5.6-demo-c"
 REPEATS = 5
 MAX_TURNS = 6
 
 INTRO = ("D36", "Hi! What can you help me with?")
 DEMO_QUESTIONS = [  # the order they appear under "Try asking", after the opening question
-    ("D34", "Which problem was reported most often in the last 6 months?"),
+    ("D34", "Which problem was reported most often in Q3 2026?"),
     ("D14", "What did merchants complain about in 1- and 2-star reviews from August to October 2026?"),
-    ("T29", "Which months had the most complaints, and which the fewest?"),
+    ("T29", "Which months in 2026 had the most complaints, and which the fewest?"),
     ("T35", "Why do merchants have trouble connecting their TikTok account?"),
-    ("D05", "What problems do advertisers report?"),
+    ("D05", "What problems did advertisers report in 2026?"),
 ]
 
 REPLY_G_DEMO = (
@@ -49,7 +62,7 @@ REPLY_G_DEMO = (
     "below. Keep it under 160 words. Use only these facts and add none:\n"
     "      - You are the AI assistant for this review dashboard.\n"
     "      - The dashboard tracks what merchants report in public reviews of the TikTok app on the "
-    "Shopify App Store, from November 2025 to October 2026.\n"
+    "Shopify App Store. Say nothing about which months or dates the data covers.\n"
     "      - It has four pages; name all four, one short bullet each with the page name in bold: "
     "Overview (one month at a time: ratings, a summary of the problems merchants reported, and the "
     "reviews behind each one); Trends (ratings, negative reviews and reviews reporting a problem, "
@@ -122,7 +135,257 @@ def intro():
     print(f"cost ~${total:.3f}")
 
 
+
+# ---- version c: the other demo questions (Dec 3, 2026) ----
+
+TYPES = {"D34": "counts", "D14": "ask", "T29": "compares", "T35": "why", "D05": "ask"}
+DRAFT_DIR, FINAL_DIR = OUT_DIR / "draft", OUT_DIR / "final"
+DEMO_FILE = OUT_DIR / "demo_answers.json"
+OLD_SUGGESTIONS = {
+    "Which problem was reported most often in the last 6 months?": DEMO_QUESTIONS[0][1],
+    "Which months had the most complaints, and which the fewest?": DEMO_QUESTIONS[2][1],
+}
+
+
+def intro_c():
+    """Carry the 5 accepted b answers into c: drop the date clause, update the suggested question."""
+    demo = json.loads(DEMO_FILE.read_text())
+    for a in demo["D36"]["answers"]:
+        text = a.get("answer_b", a["answer"])
+        a["answer_b"] = text
+        new = text.replace(", from November 2025 to October 2026.", ".")
+        assert new != text, a["repeat"]
+        hits = [old for old in OLD_SUGGESTIONS if old in new]
+        assert len(hits) == 1, (a["repeat"], hits)
+        new = new.replace(hits[0], OLD_SUGGESTIONS[hits[0]])
+        a.update(answer=new, words=len(new.split()), prompt_version=PROMPT_VERSION,
+                 source=a["source"] + "; carried into c by editing (owner, Dec 3, 2026): date clause "
+                        "removed, suggested question reworded")
+    DEMO_FILE.write_text(json.dumps(demo, indent=1, ensure_ascii=False))
+    for a in demo["D36"]["answers"]:
+        print(f"--- run {a['repeat']} ({a['words']} words)\n{a['answer']}\n")
+
+
+def answer():
+    system = system_prompt()
+    DRAFT_DIR.mkdir(parents=True, exist_ok=True)
+    (DRAFT_DIR / "system.txt").write_text(system)
+    (DRAFT_DIR / "tool.json").write_text(json.dumps(TOOL, indent=2))
+    prompt_hash = brief_ab.short_hash(system + brief_ab.short_hash(json.dumps(TOOL, sort_keys=True)))
+    reviews = brief_ab.load_reviews()
+    load_dotenv(ROOT / ".env")
+    client = anthropic.Anthropic()
+    total = 0.0
+    for qid, question in DEMO_QUESTIONS:
+        folder = TYPES[qid]
+        sub = DRAFT_DIR / folder
+        sub.mkdir(exist_ok=True)
+        path = sub / "answers.jsonl"
+        done = {(a["qid"], a["repeat"]) for a in map(json.loads, path.read_text().splitlines())} \
+            if path.exists() else set()
+        message = brief_ab.user_message(reviews, question)
+        with path.open("a") as f:
+            for rep in range(1, REPEATS + 1):
+                if (qid, rep) in done:
+                    continue
+                text, calls, cost = ask(client, system, message)
+                total += cost
+                f.write(json.dumps({"qid": qid, "question": question, "repeat": rep, "type": folder,
+                                    "prompt_version": PROMPT_VERSION, "prompt_hash": prompt_hash,
+                                    "model": brief_ab.MODEL, "answer": text, "tool_calls": calls}) + "\n")
+                f.flush()
+                print(f"{qid} r{rep}: {len(text.split())} words, {len(calls)} tool calls", flush=True)
+    print(f"cost ~${total:.3f}")
+
+
+def verify():
+    import shutil
+    import verify_answers
+    verify_answers.run(types=sorted(set(TYPES.values())), out_dir=FINAL_DIR, in_dir=DRAFT_DIR)
+    for f in ["system.txt", "tool.json"]:
+        shutil.copy(DRAFT_DIR / f, FINAL_DIR / f)
+
+
+def final_answers() -> list:
+    out = []
+    for folder in sorted(set(TYPES.values())):
+        out += [json.loads(l) for l in (FINAL_DIR / folder / "answers.jsonl").read_text().splitlines()]
+    order = [q for q, _ in DEMO_QUESTIONS]
+    return sorted(out, key=lambda a: (order.index(a["qid"]), a["repeat"]))
+
+
+# What each question's answer must contain or keep to, from count tool v6 on the frozen data.
+KEY_NUMBERS = {"D34": [r"\b8\b", r"(?i)product sync"],              # Jul-Sep 2026: product sync 8 of 32
+               "T29": [r"(?i)june", r"\b20\b", r"\b7\b"]}           # Jan-Oct 2026: June 20; Mar, Sep, Oct 7
+TOOL_MONTHS = {"D34": ("2026-07", "2026-09"), "T29": ("2026-01", "2026-10")}
+
+
+def cited_ok(qid, rid, r, q3_ids) -> str:
+    month, stars, cats = r[0], r[1], r[4]
+    if qid == "D34" and rid not in q3_ids:
+        return "not a Q3 2026 review reporting a problem"
+    if qid == "D14" and not (stars <= 2 and "2026-08" <= month <= "2026-10"):
+        return "not a 1-2 star review from Aug-Oct 2026"
+    if qid in ("T29", "D05") and not month.startswith("2026"):
+        return "not from 2026"
+    if qid == "D05" and not any(c.startswith("M") for c in cats):
+        return "not in the TikTok Ads area (read)"
+    return ""
+
+
+def check():
+    import re
+    import why_round
+    allr = why_round.load_reviews()
+    q3_ids = set(count_reviews("2026-07", "2026-09", "reviews_reporting_a_problem")["counted_review_ids"])
+    rows = []
+    for a in final_answers():
+        qid, text, issues = a["qid"], a["answer"], []
+        if not text.strip():
+            issues.append("empty answer")
+        cited = sorted({int(x) for x in re.findall(r"\b(\d{7})\b", text)})
+        unknown = [c for c in cited if c not in allr]
+        if unknown:
+            issues.append(f"cites IDs that don't exist: {unknown}")
+        for c in cited:
+            if c in allr and (why := cited_ok(qid, c, allr[c], q3_ids)):
+                issues.append(f"cites {c}: {why}")
+        if qid in TOOL_MONTHS:
+            want = TOOL_MONTHS[qid]
+            if not any((c["input"].get("from_month"), c["input"].get("to_month")) == want for c in a["tool_calls"]):
+                issues.append(f"no tool call for {want[0]} to {want[1]}: "
+                              f"{[(c['input'].get('from_month'), c['input'].get('to_month')) for c in a['tool_calls']]}")
+        for pat in KEY_NUMBERS.get(qid, []):
+            if not re.search(pat, text):
+                issues.append(f"missing key fact {pat}")
+        if qid in ("D34", "T29", "D05") and re.search(r"2025", text):
+            issues.append("mentions 2025")
+        jargon = re.findall(r"\b(tool|verdict|breakdown|count_reviews|group_by)\b", text, re.I)
+        if jargon:
+            issues.append(f"internal wording: {sorted(set(j.lower() for j in jargon))}")
+        if re.search(r"\b[SMAG][1-8]\b", text):
+            issues.append("internal category code")
+        if re.search(r"problem reviews", text, re.I):
+            issues.append('says "problem reviews"')
+        if len(text.split()) > 250:
+            issues.append(f"{len(text.split())} words")
+        sys_lines = re.findall(r"[^.\n]*(?:worth checking|which system)[^.\n]*", text, re.I)
+        if len(sys_lines) > 1:
+            issues.append(f"system comment {len(sys_lines)} times (rule: once)")
+        rows.append({"qid": qid, "repeat": a["repeat"], "words": len(text.split()), "guard": a.get("guard"),
+                     "changed_by_checker": a["answer"].strip() != a["draft_answer"].strip(), "issues": issues})
+    (FINAL_DIR / "checks.json").write_text(json.dumps(rows, indent=1))
+    for r in rows:
+        print(f"{r['qid']} r{r['repeat']}: {r['words']} words, checker {'changed' if r['changed_by_checker'] else 'kept'}"
+              f"{' (guard: ' + r['guard'] + ')' if r['guard'] not in (None, 'ok') else ''}; "
+              f"{'; '.join(r['issues']) or 'pass'}")
+    print(f"{sum(not r['issues'] for r in rows)} of {len(rows)} pass the code checks")
+
+
+def judge_inputs(a, allr) -> tuple:
+    import judge_ask
+    qid = a["qid"]
+    ask_keys = json.loads((ROOT / "eval" / "experiments" / "ASK-1" / "keys.json").read_text())
+    test_keys = json.loads((ROOT / "eval" / "experiments" / "TEST-KEYS" / "keys.json").read_text())
+    month = lambda i: allr[i][0] if i in allr else ""
+    if qid == "D34":
+        qtype, cond, points, relevant = "count", "Reviews reporting a problem in Q3 2026 (July to September 2026), by category", [], []
+    elif qid == "D14":
+        k = ask_keys["D14"]
+        qtype, cond, relevant = "ask", k["relevant_by"], k["relevant_ids"]
+        points = [p["point"] for p in k["draft"]["points"]]
+    elif qid == "T29":
+        qtype, cond, points, relevant = "compare", ("Reviews reporting a problem in 2026, by month; the data "
+                                                    "ends in October 2026, so January to October 2026"), [], []
+    elif qid == "T35":
+        k = test_keys["T35"]
+        qtype, cond, relevant = "why", k.get("relevant_by", ""), k["relevant_ids"]
+        points = [p["point"] for p in k["draft"]["points"]]
+    else:  # D05 in 2026: the dev key's points whose reviews are all from 2026
+        k = ask_keys["D05"]
+        relevant = [i for i in k["relevant_ids"] if month(i).startswith("2026")]
+        points = [p["point"] for p in k["draft"]["points"]
+                  if all(month(i).startswith("2026") for i in p["review_ids"])]
+        qtype, cond = "ask", ("TikTok Ads area, 2026; the data ends in October 2026, so January to "
+                              "October 2026")
+    cited = {int(x) for x in __import__("re").findall(r"\b(\d{7})\b", a["answer"])}
+    shown = [(i, *allr[i][:4]) for i in sorted(cited | set(relevant)) if i in allr]
+    return qtype, judge_ask.system_prompt(qtype), judge_ask.user_message(
+        qtype, a["question"], shown, cond, points, "", a["answer"])
+
+
+def judge():
+    import judge_ask
+    import why_round
+    allr = why_round.load_reviews()
+    load_dotenv(ROOT / ".env")
+    client = anthropic.Anthropic()
+    path = FINAL_DIR / "judged.jsonl"
+    done = {(j["qid"], j["repeat"]) for j in map(json.loads, path.read_text().splitlines())} if path.exists() else set()
+    cost = 0.0
+    with path.open("a") as f:
+        for a in final_answers():
+            if (a["qid"], a["repeat"]) in done:
+                continue
+            qtype, system, msg = judge_inputs(a, allr)
+            resp = client.messages.create(model=judge_ask.MODEL, max_tokens=16000, system=system,
+                                          messages=[{"role": "user", "content": msg}])
+            text = "".join(b.text for b in resp.content if b.type == "text")
+            cost += (resp.usage.input_tokens * judge_ask.PRICE_IN + resp.usage.output_tokens * judge_ask.PRICE_OUT) / 1e6
+            try:
+                judged = judge_ask.parse(text)
+            except Exception:
+                judged = None
+            f.write(json.dumps({"qid": a["qid"], "repeat": a["repeat"], "type": qtype, "judge": judged,
+                                "judge_raw": text, "judge_input": msg, "model": judge_ask.MODEL,
+                                "prompt_version": judge_ask.PROMPT_VERSION}) + "\n")
+            f.flush()
+            v = {k: c["verdict"] for k, c in (judged or {}).get("checks", {}).items()}
+            mm = (judged or {}).get("must_mention", [])
+            print(f"{a['qid']} r{a['repeat']}: {v} must-mention {sum(p['named'] for p in mm)}/{len(mm)}", flush=True)
+    print(f"cost ~${cost:.2f}")
+
+
+def report():
+    """Reading file for the owner: every demo answer with its code checks and judge verdicts."""
+    checks = {(r["qid"], r["repeat"]): r for r in json.loads((FINAL_DIR / "checks.json").read_text())}
+    judged = {(j["qid"], j["repeat"]): j["judge"] or {} for j in
+              map(json.loads, (FINAL_DIR / "judged.jsonl").read_text().splitlines())}
+    demo = json.loads(DEMO_FILE.read_text())
+    out = [f"# Ask AI demo answers ({PROMPT_VERSION})", "",
+           "Every demo answer, for the owner to read (plan 4.2). Opening question: the 5 accepted answers. "
+           "Other questions: Haiku 5.5 + background brief + count tool v6, then the check-and-fix step "
+           "(verify-v2) and code guards; code checks and the Opus judge (judge-ask-v3) on each. "
+           "A demo answer is published only if it passes every code check and the judge's Faithful check.", ""]
+    q = demo["D36"]
+    out += [f"## D36: {q['question']}", ""]
+    for a in q["answers"]:
+        out += [f"### Run {a['repeat']} ({a['words']} words)", "", a["answer"], ""]
+    for qid, question in DEMO_QUESTIONS:
+        runs = [a for a in final_answers() if a["qid"] == qid]
+        out += [f"## {qid}: {question}", "", "| Run | Words | Code checks | Judge | Must-mention |",
+                "|---|---|---|---|---|"]
+        for a in runs:
+            c, j = checks[(qid, a["repeat"])], judged.get((qid, a["repeat"]), {})
+            verdicts = ", ".join(f"{k} {v['verdict']}" for k, v in j.get("checks", {}).items()) or "–"
+            mm = j.get("must_mention", [])
+            named = f"{sum(p['named'] for p in mm)}/{len(mm)}" if mm else "–"
+            out.append(f"| {a['repeat']} | {c['words']} | {'; '.join(c['issues']) or 'pass'} | {verdicts} | {named} |")
+        out.append("")
+        for a in runs:
+            j = judged.get((qid, a["repeat"]), {})
+            out += [f"### Run {a['repeat']}", "", a["answer"].strip(), ""]
+            for k, v in j.get("checks", {}).items():
+                if v["verdict"] != "Pass":
+                    out += [f"**Judge, {k}: {v['verdict']}.** {v['reason']}", ""]
+            missed = [p for p in j.get("must_mention", []) if not p["named"]]
+            if missed:
+                out += ["Must-mention points not named: " + " ".join(f"({p['point']}) {p['reason']}" for p in missed), ""]
+    (OUT_DIR / "answers.md").write_text("\n".join(out))
+    print(f"Wrote {OUT_DIR / 'answers.md'}")
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=["intro"])
-    {"intro": intro}[p.parse_args().step]()
+    p.add_argument("step", choices=["intro", "intro_c", "answer", "verify", "check", "judge", "report"])
+    {"intro": intro, "intro_c": intro_c, "answer": answer, "verify": verify, "check": check,
+     "judge": judge, "report": report}[p.parse_args().step]()
