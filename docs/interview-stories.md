@@ -26,7 +26,7 @@ cases can be traced later.
 | 10 | An AI design critique, and turning my taste into written standards | Dashboard design (PRD §5.8) | AI-assisted design critique, copy governance, product judgment, design standards | Nov 11, 2026 |
 | 11 | The model can only choose from what you show it | Ask AI answer prompt (Ask AI PRD) | Prompt iteration, context design (descriptions like tool descriptions), error analysis, checking keys and questions | Dec 1, 2026 |
 | 12 | Dropping RAG: decide first whether every question needs the knowledge | Ask AI sources (Ask AI PRD) | RAG judgment, chunking, retrieval evaluation, context design, honest A/B reporting | Dec 1, 2026 |
-| 13 | Faithfulness from 73% to 100%: a judge, a prompt, a model swap that didn't help, and a checker that needed its own guards | Ask AI evaluation (dev) | LLM-as-judge calibration, Batch API, error-driven prompt rules, model comparison, self-check step, code guards, setting targets before the test | Dec 2, 2026 |
+| 13 | Faithfulness from 73% to 93% on the test set: a judge, a prompt, a model swap that didn't help, and a Haiku checker that needed its own guards | Ask AI evaluation (dev and test) | LLM-as-judge calibration, Batch API, error-driven prompt rules, model comparison, self-check step, code guards, setting targets before the test | Dec 2, 2026 (test result Dec 3) |
 
 ---
 
@@ -1262,11 +1262,11 @@ Give the model product context so it doesn't read reviews too literally, without
 ---
 
 
-## Case 13: Faithfulness from 73% to 100%: a judge, a prompt, a model swap that didn't help, and a checker that needed its own guards
+## Case 13: Faithfulness from 73% to 93% on the test set: a judge, a prompt, a model swap that didn't help, and a Haiku checker that needed its own guards
 
 ### What happened (timeline)
 
-All on Dec 2, 2026, on the dev golden questions (never the test set).
+Steps 1–10 on Dec 2, 2026, on the dev golden questions only; step 11, the one test run, on Dec 3.
 
 | Step | What was done | Key numbers |
 | --- | --- | --- |
@@ -1280,15 +1280,16 @@ All on Dec 2, 2026, on the dev golden questions (never the test set).
 | 8. The checker broke rules too | Reading its changes: it recounted reviews and changed the tool's numbers (7 → 6); turned "the reviews don't show why" into "point to why" (a stated cause); flattened 11 bullets into 5 paragraphs. Fixed with a prompt line plus code guards: if a number changes, a new ID appears, or the bullet count changes, keep the draft | 3 side effects, all caught |
 | 9. Target | I lowered the Faithful target to 90% on the test set, before any test run: on ~50 answers 95% and 90% can't be told apart (±8 points), and the judge can miss errors. Published demo answers still need 100% | Decided before the test run |
 | 10. Full dev run | The whole pipeline (prompt v5.5 + check step + guards) on all 35 dev questions x 4 runs, judged in one batch. Reading the 2 Faithful Fails: one came from the checker itself (it changed a correct "Merchants report…" into "One merchant reports…" over three reviews), one from a sentence the checker is told to leave alone. Two more guards added after reading its edits: a number it drops, or an answer pushed over 250 words | Faithful 102/104 (98%) vs 76/104 (73%) at the start; must-mention 81% both; ~$2.2 judge |
+| 11. Test run, once | Opus drafted the test keys with the dev key prompts; I spot-checked 10 and changed none. The same pipeline on all 57 test questions x 4 runs, judged by the same judge; no prompt change afterwards. I read all 12 Faithful Fails: details moved from one review to another, a meaning turned round, one review over-read three times | Faithful 168/180 (93%, 95% range 89–96%, target 90%); declines 98%; must-mention 89%; injection 12/12; ~$4.1 in all |
 
 ### Where it sits in the project
 
 ```
-… → rubric v3 → AI judge → [dev scoring → Faithful 73% → prompt v5.5 → (Gemini) → check step] → full dev run → test keys → one test run
-                                         ▲ this case
+… → rubric v3 → AI judge → [dev scoring → Faithful 73% → prompt v5.5 → (Gemini) → check step → full dev run → test keys → one test run] → demo
+                            ▲ this case
 ```
 
-The judge's first full scoring showed the assistant's biggest risk: answers that sound right but say things the cited reviews don't. This case is how that was measured and fixed before the test set.
+The judge's first full scoring showed the assistant's biggest risk: answers that sound right but say things the cited reviews don't. This case is how that was measured, fixed on the dev set, and then confirmed once on the test set.
 
 ### 中文版
 
@@ -1321,7 +1322,7 @@ Ask AI 根据商家评论回答 PM 的问题，每句话都要标出引用的评
 - 换模型之前先看错误类型：同一类错，换一个同档模型解决不了。
 
 **两分钟口述版（中文）**
-> "我在给评论仪表盘做问答助手，最重要的指标是回答要忠于评论。我先写了一个 AI 评分员，试评 9 个回答时，我逐个对照原评论来校准它，定下'只有让读者误会才算错'。然后用 Batch 给全部开发题打分，花了两块多美元，结果忠实率只有 73%。我抽查了 11 条原评论，评分员都对，问题在回答。我先改提示词：把错误按类型拆成五条具体规则，例子用自己编的，避免记住开发题。忠实率升到 90%。接着我想知道是不是模型太弱，用 Gemini Flash 试了同一份提示词，83%，还慢了十几倍，错误类型也一样。最后我加了一个独立的核对步骤：回答写完，再让模型拿着引用评论的全文逐句核对，只改对不上的地方。在同样 52 份底稿上，忠实率到了 100%，每个回答只多花一千分之一美元。但我看它改过的内容时发现，核对者自己也会越界：重数评论改了数字，把'没说明原因'改成了'指出了原因'。所以我加了代码护栏，数字、ID、结构一变就保留原稿。最大的收获是：让 AI 检查 AI，检查者本身也需要被检查。"
+> "我在给评论仪表盘做问答助手，最重要的指标是回答要忠于评论。我先写了一个 AI 评分员，试评 9 个回答时，我逐个对照原评论来校准它，定下'只有让读者误会才算错'。然后用 Batch 给全部开发题打分，花了两块多美元，结果忠实率只有 73%。我抽查了 11 条原评论，评分员都对，问题在回答。我先改提示词：把错误按类型拆成五条具体规则，例子用自己编的，避免记住开发题。忠实率升到 90%。接着我想知道是不是模型太弱，用 Gemini Flash 试了同一份提示词，83%，还慢了十几倍，错误类型也一样。最后我加了一个独立的核对步骤：回答写完，再让模型拿着引用评论的全文逐句核对，只改对不上的地方。在同样 52 份底稿上，忠实率到了 100%，每个回答只多花一千分之一美元。但我看它改过的内容时发现，核对者自己也会越界：重数评论改了数字，把'没说明原因'改成了'指出了原因'。所以我加了代码护栏，数字、ID、结构一变就保留原稿。整套流程在全部开发题上是 98%，然后在测试集上只跑了一次：93%，目标是 90%（这个目标是跑测试之前定的），其他目标也都达到了。最大的收获是：让 AI 检查 AI，检查者本身也需要被检查。"
 
 ### English version
 
@@ -1354,14 +1355,15 @@ Find out whether 73% was real or a strict judge, then raise it without touching 
 - Look at the kinds of errors before swapping models: a same-class model makes the same mistakes.
 
 **2-minute spoken version**
-> "I'm building a question-answering assistant on a review dashboard, and the key metric is that answers stay faithful to the reviews they cite. I wrote an AI judge and calibrated it on 9 answers by checking its calls against the reviews myself, settling on 'it's an error only if a reader would be misled'. Then I scored all dev answers through the Batch API for about two dollars: faithfulness was only 73%. I spot-checked 11 reviews and the judge was right, so the answers were the problem. First I fixed the prompt: five specific rules, one per kind of error, with a made-up example so the model couldn't just memorize the dev questions. That got 90%. Then I wanted to know if the model was too weak, so I tried Gemini Flash on the same prompt: 83%, over ten times slower, with the same kinds of errors. Finally I added a separate check step: after the answer is written, a second call reads the full text of every cited review and fixes only what doesn't match. On the same 52 drafts, faithfulness hit 100%, for a tenth of a cent per answer. But reading its edits, I found the checker overstepping: it recounted reviews and changed numbers, and turned 'the reviews don't show why' into a cause. So I added code guards that keep the original whenever numbers, IDs or structure change. The lesson: when AI checks AI, the checker needs checking too."
+> "I'm building a question-answering assistant on a review dashboard, and the key metric is that answers stay faithful to the reviews they cite. I wrote an AI judge and calibrated it on 9 answers by checking its calls against the reviews myself, settling on 'it's an error only if a reader would be misled'. Then I scored all dev answers through the Batch API for about two dollars: faithfulness was only 73%. I spot-checked 11 reviews and the judge was right, so the answers were the problem. First I fixed the prompt: five specific rules, one per kind of error, with a made-up example so the model couldn't just memorize the dev questions. That got 90%. Then I wanted to know if the model was too weak, so I tried Gemini Flash on the same prompt: 83%, over ten times slower, with the same kinds of errors. Finally I added a separate check step: after the answer is written, a second call reads the full text of every cited review and fixes only what doesn't match. On the same 52 drafts, faithfulness hit 100%, for a tenth of a cent per answer. But reading its edits, I found the checker overstepping: it recounted reviews and changed numbers, and turned 'the reviews don't show why' into a cause. So I added code guards that keep the original whenever numbers, IDs or structure change. The whole pipeline scored 98% on the full dev set, and then, run once on the held-out test set, 93% against a 90% target I had set before the run, with every other target met too. The lesson: when AI checks AI, the checker needs checking too."
 
 ### Likely follow-up questions
 
 | Question | Answer (EN) | 回答要点（中文） |
 | --- | --- | --- |
 | How do you know the judge is right? | I calibrated it on a trial, checked its Fails against the reviews (11 spot checks, all right), and measured its noise by judging 10 answers twice. It can still miss errors: one re-judge caught a mislabel an earlier Pass missed, so a Pass isn't proof, and I review a sample of Passes. | 先在试评上校准，再对照原评论抽查它判的错（11 条都对），并让它把 10 个回答各评两次量波动。它仍会漏判：有一次重评抓到了上次漏掉的错，所以"通过"不等于没问题，我会抽查判为通过的回答。 |
-| Isn't 100% on 52 answers too good to be true? | It means the judge found no errors in 52 answers; the 95% range is about 93–100%, and the judge can miss things. The full dev run and the test set will tell. | 意思是评分员在 52 个回答里没找到错；95% 置信区间大约 93–100%，评分员也会漏。要看全量开发题和测试集的结果。 |
+| Isn't 100% on 52 answers too good to be true? | Yes, and it didn't hold: the full dev run gave 98%, and the test set 93% (range 89–96%). 100% meant the judge found no errors in 52 answers it had seen; the test set had new questions and keys. The drop from dev to test is the honest number to quote. | 是的，也没有保持住：全量开发题 98%，测试集 93%（区间 89–96%）。100% 只是评分员在那 52 个回答里没找到错；测试集是新题新答案。从开发到测试的下降，才是该如实讲的数字。 |
+| What errors were left on the test set? | 12 of 180 answers: a detail moved from one review to another, a meaning turned round, and one review whose "this is not loading" was read as a product problem three times. They are the same kinds the checker catches on dev, so the checker reduces them but doesn't remove them; demo answers are read by a person before publishing. | 180 个回答里 12 个：把一条评论的细节安到另一条上、意思说反、有一条评论的"加载不出来"被三次读成商品问题。和开发集上核对步骤修掉的是同类错误，所以核对能减少、不能清零；Demo 回答发布前还要人读一遍。 |
 | Why not just use a bigger model? | The errors were close-reading slips, and the same-class Gemini model made the same ones. A dedicated check step fixed them for about $0.001 per answer; a bigger model is 20x the price and wasn't needed. Whether Sonnet alone would reach 100% is untested. | 错误是"读得不够细"，同档的 Gemini 犯同样的错。专门的核对步骤每个回答约 $0.001 就修好了；大模型贵 20 倍，暂时不需要。Sonnet 单独能否做到没测。 |
 | Isn't lowering the target moving the goalposts? | It was changed before any test run and recorded with the reasons (±8-point range on ~50 answers, judge misses); the demo answers still need 100%. Changing it after seeing the test result would be moving the goalposts. | 在跑测试集之前改的，原因写进了 PRD（约 50 个回答 ±8 个点、评分员会漏判）；Demo 仍要求 100%。看了测试成绩再改，才是挪球门。 |
 | Doesn't the checker risk deleting useful content? | That's why must-mention coverage is tracked alongside: it stayed at 81%. The code guards also block structural rewrites. | 所以要同时看要点覆盖：没降，仍是 81%。代码护栏也挡住了结构性的大改。 |

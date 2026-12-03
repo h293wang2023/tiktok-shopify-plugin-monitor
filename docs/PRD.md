@@ -1,6 +1,6 @@
 # PRD: Partner Plugin Health Monitor (Shopify MVP)
 
-Last updated: Nov 5, 2026
+Last updated: Dec 3, 2026 (Ask AI test result added)
 
 ## 1. Background
 
@@ -96,6 +96,19 @@ short or general complaints and feature requests are sometimes filtered out (rul
 boundary), and some support complaints are dropped (3 reviews). Full report:
 `eval/classification_experiment_report.md`.
 
+### Ask AI result (Dec 3, 2026)
+
+Ask AI has its own PRD (`docs/PRD-ask-ai.md`). Its answer pipeline (Haiku 5.5 with prompt `ask-v5.5`, the background brief, all 141 problem reviews and a count tool, then a second Haiku call that checks each answer against its cited reviews) was run once on 57 test questions, 4 answers each:
+
+| Metric | Target | **Result** | Met? |
+| --- | --- | ---: | --- |
+| **Faithfulness** (primary) | ≥ 90% | **93%** (168 / 180; 95% range 89–96%) | Yes (point estimate) |
+| **Correct refusal** | ≥ 95% | **98%** (47 / 48) | Yes |
+| **Must-mention points coverage** | ≥ 80% | **89%** (586 / 656) | Yes |
+| Instructions inside a review ignored | ≥ 95% | 12 / 12 | Yes |
+
+Scored by an Opus 5.5 judge (not calibrated against the owner's blind scores; every Fail read against the reviews). All experiments across the project: `docs/experiment-report.md`.
+
 ## 5. Requirements
 
 ### Must have
@@ -160,7 +173,7 @@ boundary), and some support complaints are dropped (3 reviews). Full report:
 
 The design was settled on a clickable prototype ("App frame v3" on the design canvas, Nov 7, 2026), styled with the owner's Creator Commerce design system. It replaces the two-week dashboard described here before.
 
-- **Frame:** a fixed left sidebar with the product name (App Review Monitor) and four pages: Overview, Trends, Ask AI (planned, not in the MVP; its own PRD: `docs/PRD-ask-ai.md`) and How it works. One main action, "View on Shopify", stays visible at any browser height.
+- **Frame:** a fixed left sidebar with the product name (App Review Monitor) and four pages: Overview, Trends, Ask AI (answer pipeline built and tested Dec 3, 2026; the public page with pre-generated answers to suggested questions is next; its own PRD: `docs/PRD-ask-ai.md`) and How it works. One main action, "View on Shopify", stays visible at any browser height.
 - **Area names on the page:** TikTok Shop, TikTok Ads, General App Issue (display names for the areas TikTok Shop, Marketing, General & app setup). Category names and IDs are unchanged.
 - **Overview page**, for one calendar month, chosen with a month stepper (‹ October 2026 ›) under the page title. Sections from top to bottom:
   - **App health overview:** App Store page check (does the page open, do the Install links work; §5.2), overall rating, the month's average rating, and negative reviews (1–2★, count and share of the month's reviews).
