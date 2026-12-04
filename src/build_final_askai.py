@@ -72,7 +72,29 @@ def ask_logic(ask):
     vals = vals.replace("isLoading: t.loading, isError: !t.loading && t.error, retry: () => this.retry(t.key)", go, 1)
     assert "goOverview" in vals
     methods += ("  // Page names in an answer are in-site links, same tab (owner, Dec 3, 2026).\n"
-                "  goPage(v) { this.setState({ view: v }); if (window.scrollTo) window.scrollTo(0, 0); }\n")
+                "  goPage(v) { this.switchView(v); if (window.scrollTo) window.scrollTo(0, 0); }\n"
+                "  // Leaving Ask AI and coming back keeps the conversation where it was, scrolled to the same\n"
+                "  // place, not back at the top (owner, Dec 4, 2026). The panel is rebuilt on return, so the\n"
+                "  // newest question's min-height (bringToTop) is set again before the scroll is restored.\n"
+                "  switchView(v) {\n"
+                "    if (this.state.view === 'ask') {\n"
+                "      const c = document.querySelector('.ask-scroll');\n"
+                "      this.askScroll = { inner: c ? c.scrollTop : 0, page: window.scrollY || 0 };\n"
+                "    }\n"
+                "    this.setState({ view: v });\n"
+                "    if (v !== 'ask' || !this.askScroll) return;\n"
+                "    const saved = this.askScroll, th = this.state.thread;\n"
+                "    setTimeout(() => {\n"
+                "      const c = document.querySelector('.ask-scroll');\n"
+                "      const last = th.length ? document.getElementById(th[th.length - 1].key) : null;\n"
+                "      if (c && last && /(auto|scroll)/.test(getComputedStyle(c).overflowY)) {\n"
+                "        last.setAttribute('data-newest', '1');\n"
+                "        last.style.minHeight = Math.max(0, c.clientHeight - 48) + 'px';\n"
+                "      }\n"
+                "      if (c) c.scrollTop = saved.inner;\n"
+                "      if (window.scrollTo) window.scrollTo(0, saved.page);\n"
+                "    }, 60);\n"
+                "  }\n")
     return consts, methods, vals
 
 
@@ -96,6 +118,9 @@ def merge(ask, app, view="overview", error=False):
     app = app.replace(old, "this.state = { view: START_VIEW, thread: START_THREAD.slice(), seq: START_THREAD.length + 1, qOpen: false, ", 1)
     app = app.replace("    this.state = { view: START_VIEW", "    this.next = {};\n    this.state = { view: START_VIEW", 1)
     app = app.replace("  scrollToSel(cat, page) {", methods + vals + "\n  scrollToSel(cat, page) {", 1)
+    old = "go: function () { self.setState({ view: v }); }"
+    assert app.count(old) == 1, "sidebar navigation not found"
+    app = app.replace(old, "go: function () { self.switchView(v); }")
     old = "    return {\n      nav: {"
     assert app.count(old) == 1
     app = app.replace(old, "    return Object.assign(this.askVals(), {\n      nav: {")

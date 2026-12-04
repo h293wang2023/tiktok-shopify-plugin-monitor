@@ -132,8 +132,12 @@ def answer_html(qid, idx):
                 f'</span></span></span>')
 
     def term(m):
-        counter["term"] += 1
         t = m.group(0)
+        # Only the first use of a term in an answer gets the dotted underline and definition
+        # (canvas edit on the first-screen board, Dec 4, 2026; now the rule on every board).
+        if counter["term"] >= 1:
+            return t
+        counter["term"] += 1
         d = PROBLEM_DEF if t.lower().startswith("reviews") else ALL_DEF
         i = counter["term"]
         return hold(f'<span class="pop-wrap"><button type="button" class="term" '
@@ -189,10 +193,11 @@ def answer_html(qid, idx):
             f'<div class="mini" id="{{{{ item.key }}}}-rv-{num[rid]}"><span class="cite">{num[rid]}</span>'
             f'<div style="min-width: 0"><div class="small muted">{meta(REV[rid], True)}</div>'
             f'{review_text(rid, num[rid])}</div></div>' for rid in order)
-        # the AI note sits right under the answer text, without repeating the count (design review 4.5)
-        cards = ('<p class="small muted" style="margin: 0">Written by AI. Check the reviews below before acting on it.</p>'
-                 f'<div style="display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2)">'
-                 f'<span class="small" style="font-weight: 700">Reviews behind this answer ({len(order)})</span>{rows}</div>')
+        # the AI note closes the whole answer, after the reviews (owner canvas comment, Dec 4, 2026;
+        # was right under the answer text, design review 4.5), so it says "above"
+        cards = (f'<div style="display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2)">'
+                 f'<span class="small" style="font-weight: 700">Reviews behind this answer ({len(order)})</span>{rows}</div>'
+                 '<p class="small muted" style="margin: 0">Written by AI. Check the reviews above before acting on it.</p>')
     return (f'<sc-if value="{{{{ item.a_{qid}_{idx} }}}}" hint-placeholder-val="{{{{ false }}}}">'
             f'<div class="ans">{body}</div>{cards}</sc-if>')
 
