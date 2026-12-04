@@ -175,7 +175,6 @@ INTRO = """<div class="how-intro">
 def page():
     s1 = card("how-flow-h", "flow", "From public reviews to answers", f"""<p>Every month, the system pulls the new reviews from the Shopify App Store, and AI reads each one: does it describe a real problem, and which part of TikTok is it about? Then AI writes a short summary of the month.</p>
 <figure class="how-fig">
-<figcaption class="how-fig-t">Four AI steps, each tested against a target</figcaption>
 <div class="how-scroll">{flow_svg()}</div>
 <span class="muted">AI reads and writes; every count on this site comes straight from the database.</span>
 </figure>""")
