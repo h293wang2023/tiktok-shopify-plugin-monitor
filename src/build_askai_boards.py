@@ -26,7 +26,8 @@ QTEXT = {q: demo[q]["question"] for q in ORDER}
 PROBLEM_DEF = ("A review counts as a problem review when its text names a specific product, feature or step and "
                "what went wrong. Praise, vague complaints (\"bad app\") and reviews without text don't count. "
                "Two exceptions always count: complaints about support, and worries about data or privacy.")
-ALL_DEF = "Every review posted or edited in the period, with or without text."
+# "those months", not "the period" (internal term; owner, Dec 4, 2026).
+ALL_DEF = "Every review posted or edited in those months, with or without text."
 
 base = (SRC / "project/AskAI-B.dc.html").read_text()
 css = base.split("<style>", 1)[1].split("</style>", 1)[0]
