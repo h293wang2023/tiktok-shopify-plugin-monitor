@@ -62,12 +62,11 @@ CSS = """
 .hv-callout{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4) var(--space-5);border-radius:var(--radius-sm);background:var(--surface-subtle)}
 .hv-body{padding:var(--space-5) var(--space-6) var(--space-6);display:flex;flex-direction:column;gap:var(--space-5);color:var(--ink-body)}
 .hv-h3{margin:0;font-family:var(--font-display);font-size:18px;line-height:26px;font-weight:700;color:var(--ink)}
-.hv-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
-@media (max-width: 760px){.hv-lessons{grid-template-columns:1fr}}
+.hv-lessons{display:grid;grid-template-columns:1fr;gap:var(--space-4)}
 .hv-lesson{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-4) var(--space-5);border-radius:var(--radius-sm);background:var(--surface-subtle)}
 .hv-lesson-wide{grid-column:1/-1}
 .hv-lesson h4{margin:0;font-size:15px;line-height:22px;font-weight:700;color:var(--ink)}
-.hv-tried{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-3)}
+.hv-tried{display:grid;grid-template-columns:1fr;gap:var(--space-3)}
 .hv-tried > div{padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--line)}
 .hv-tag{display:block;font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted);margin-bottom:2px}
 .hv-cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
