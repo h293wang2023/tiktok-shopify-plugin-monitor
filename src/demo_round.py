@@ -248,6 +248,10 @@ def check():
         unknown = [c for c in cited if c not in allr]
         if unknown:
             issues.append(f"cites IDs that don't exist: {unknown}")
+        # The page turns only bracketed IDs into citations (design review 4.3, Dec 4, 2026).
+        bare = re.findall(r"\d{7}", re.sub(r"\[\d{7}(?:,\s*\d{7})*\]", "", text))
+        if bare:
+            issues.append(f"review IDs outside brackets: {sorted(set(bare))}")
         for c in cited:
             if c in allr and (why := cited_ok(qid, c, allr[c], q3_ids)):
                 issues.append(f"cites {c}: {why}")

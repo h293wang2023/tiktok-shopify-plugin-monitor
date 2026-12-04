@@ -2,6 +2,9 @@
 
 Reads eval/experiments/DEMO-1/demo_answers.json and data/dashboard_months.json (review rows),
 takes the shell (CSS, sidebar) from AskAI-B.dc.html, writes new .dc.html boards into OUT.
+
+Usage: .venv/bin/python src/build_askai_boards.py <SRC> <OUT> [board file names...]
+Since Dec 4, 2026 the first-screen board (L1) is built here too, with the canvas edits of Dec 3 folded in.
 """
 import html
 import json
@@ -10,8 +13,8 @@ import sys
 from pathlib import Path
 
 PROJ = Path("/Users/hejinwang/Claude/Projects/tiktok-shopify-plugin-monitor")
-SRC = Path(sys.argv[1])          # folder holding project/AskAI-B.dc.html
-OUT = Path(sys.argv[2])          # folder to write project/*.dc.html into
+SRC = Path(sys.argv[1] if len(sys.argv) > 1 else ".")   # folder holding project/AskAI-B.dc.html
+OUT = Path(sys.argv[2] if len(sys.argv) > 2 else ".")   # folder to write project/*.dc.html into
 
 demo = json.load(open(PROJ / "eval/experiments/DEMO-1/demo_answers.json"))
 months = json.load(open(PROJ / "data/dashboard_months.json"))
@@ -54,6 +57,24 @@ EXTRA_CSS = """
 .chat{width:100%;max-width:860px;display:flex;flex-direction:column}
 .tile-sm{flex:none;width:28px;height:28px;border-radius:var(--radius-sm);background:var(--surface-inverse);display:grid;place-items:center}
 .tile-sm svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* suggested-question cards, style E (owner, Dec 3, 2026): black, white 13px text, cyan sparkle, 36px */
+.qbar{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+.qchip{font:inherit;font-size:13px;line-height:20px;font-weight:500;min-height:36px;padding:6px var(--space-3);border:1px solid var(--surface-inverse);border-radius:var(--radius-sm);background:var(--surface-inverse);color:var(--ink-inverse);cursor:pointer;text-align:left;display:flex;align-items:center;gap:6px;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
+.qchip:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.qchip-sp{flex:none;display:block;width:12px;height:12px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.qchip-t{flex:1;min-width:0}
+/* placeholder text readable on the gray box, 5.2:1 (design review 3.3, Dec 4, 2026) */
+input::placeholder,textarea::placeholder{color:var(--ink-muted);opacity:1}
+/* long reviews under an answer fold to 4 lines when longer than about 6 (Overview rule; design review 3.7) */
+.rm{position:absolute;opacity:0;pointer-events:none}
+.more{display:none;margin-top:var(--space-1);font-size:13px;font-weight:500;color:var(--link);cursor:pointer}
+.more .less{display:none}
+.rm:checked~.more .open{display:none}.rm:checked~.more .less{display:inline}
+.fold-w{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.fold-w~.more{display:inline-block}
+.rm:checked~.mini-text{display:block;-webkit-line-clamp:unset;overflow:visible;white-space:pre-line}
+@media (max-width:800px){.fold-n{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}.fold-n~.more{display:inline-block}}
+.qselect{display:none;width:100%}
 """
 
 
@@ -70,6 +91,21 @@ def meta(r, with_id=False):
     if r["lang"]:
         parts.append(f"Translated from {html.escape(r['lang'])}")
     return stars(r["stars"]) + " " + " · ".join(parts)
+
+
+def lines_at(text, per_line):
+    return sum(max(1, -(-len(p) // per_line)) for p in text.split("\n"))
+
+
+def review_text(rid, n):
+    """Review text under an answer; longer than ~6 lines folds to 4 with Read more (design review 3.7)."""
+    t = REV[rid]["text"]
+    cls = " fold-w" if lines_at(t, 110) > 6 else (" fold-n" if lines_at(t, 42) > 6 else "")
+    if not cls:
+        return f'<div class="mini-text">{html.escape(t)}</div>'
+    box = f'{{{{ item.key }}}}-rm-{n}'
+    return (f'<input type="checkbox" class="rm" id="{box}"><div class="mini-text{cls}">{html.escape(t)}</div>'
+            f'<label class="more" for="{box}"><span class="open">Read more</span><span class="less">Show less</span></label>')
 
 
 def answer_html(qid, idx):
@@ -91,7 +127,7 @@ def answer_html(qid, idx):
                 f'aria-describedby="{{{{ item.key }}}}-pv-{n}">{n}</a><span class="pop" role="tooltip" '
                 f'id="{{{{ item.key }}}}-pv-{n}"><span class="small muted" style="display: block; margin-bottom: 4px">'
                 f'{meta(r)}</span><span class="clamp2">{html.escape(r["text"])}</span>'
-                f'<span class="small muted" style="display: block; margin-top: 6px">Click to see the full review below'
+                f'<span class="small muted" style="display: block; margin-top: 6px">Full review below'
                 f'</span></span></span>')
 
     def term(m):
@@ -151,33 +187,32 @@ def answer_html(qid, idx):
         rows = "".join(
             f'<div class="mini" id="{{{{ item.key }}}}-rv-{num[rid]}"><span class="cite">{num[rid]}</span>'
             f'<div style="min-width: 0"><div class="small muted">{meta(REV[rid], True)}</div>'
-            f'<div class="mini-text">{html.escape(REV[rid]["text"])}</div></div></div>' for rid in order)
-        cards = (f'<div style="display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2)">'
-                 f'<span class="small" style="font-weight: 700">Reviews behind this answer ({len(order)})</span>{rows}</div>'
-                 f'<p class="small muted" style="margin: 0">Written by AI from {len(order)} reviews. '
-                 f'Check the reviews before acting on it.</p>')
+            f'{review_text(rid, num[rid])}</div></div>' for rid in order)
+        # the AI note sits right under the answer text, without repeating the count (design review 4.5)
+        cards = ('<p class="small muted" style="margin: 0">Written by AI. Check the reviews below before acting on it.</p>'
+                 f'<div style="display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2)">'
+                 f'<span class="small" style="font-weight: 700">Reviews behind this answer ({len(order)})</span>{rows}</div>')
     return (f'<sc-if value="{{{{ item.a_{qid}_{idx} }}}}" hint-placeholder-val="{{{{ false }}}}">'
             f'<div class="ans">{body}</div>{cards}</sc-if>')
 
 
+SPARK = ('<svg class="qchip-sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z">'
+         '</path></svg>')
+# Demo note: the owner's wording on the first-screen layout (canvas edit Dec 3, kept in the Dec 4 review, 1.1);
+# the earlier v2 boards keep the Nov 13 wording.
+NOTE_LANDING = "This demo shows answers the AI wrote ahead of time from real merchant reviews."
+NOTE_V2 = "Each answer was generated in advance by the same AI pipeline and checked before publishing."
 AI_TILE = ('<span class="tile-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 '
            '15l-1.8-4.6L6 9l4.2-1.4z"></path></svg></span>')
 ASK = [q for q in ORDER if q != "D36"]
-# Short chip labels under the conversation (owner, Dec 3, 2026: the questions should take as little room as
-# possible); the question bubble and the first screen keep the full wording. Draft copy.
-SHORT = {"D36": "What can you do?", "D34": "Top problem in Q3 2026",
-         "D14": "1–2★ complaints, Aug–Oct 2026", "T35": "Trouble connecting TikTok accounts",
-         "D05": "TikTok advertising problems in 2026"}  # the opening reply shows on load; the other 4 are suggested questions
 
 
-def board(title, initial, blocks, height, greeting_idx, landing=False):
+def board(title, initial, blocks, height, greeting_idx, landing=False, width=1440):
     """Ask AI page, stack mode (owner chose Q3b, Dec 3, 2026), opening reply shown on load.
 
     initial: thread items after the greeting. blocks: [(qid, idx)] answers to include.
     greeting_idx: which opening reply to show; -1 picks one at random on load.
     """
-    short_js = "\nconst SHORT = " + json.dumps(SHORT) + ";" if landing else ""
-    short_field = " short: SHORT[id]," if landing else ""
     blocks = sorted(set(blocks) | {("D36", i) for i in range(len(demo["D36"]["answers"]))
                                    if greeting_idx in (-1, i)})
     answers = "\n".join(answer_html(q, i) for q, i in blocks)
@@ -192,7 +227,7 @@ const GREETING = {greeting_idx};
 const LANDING = {'true' if landing else 'false'};
 // How long "Reading the reviews…" shows before the answer (owner, Dec 3, 2026: 1 s was too short).
 const LOADING_MS = 2500;
-const CHIPS = LANDING ? QS.map((q) => q.id) : ASK;{short_js}
+const CHIPS = LANDING ? QS.map((q) => q.id) : ASK;
 function greeting() {{
   const i = GREETING >= 0 ? GREETING : Math.floor(Math.random() * N.D36);
   return {{ key: 'g' + Date.now(), qid: 'D36', idx: i, loading: false, error: false, greeting: true }};
@@ -209,19 +244,32 @@ class Component extends DCLogic {{
     this.next[qid] = (idx + 1) % N[qid];
     const key = 't' + this.state.seq;
     const item = {{ key: key, qid: qid, idx: idx, loading: true, error: false, greeting: false }};
-    this.setState({{ thread: this.state.thread.concat([item]), seq: this.state.seq + 1 }});
+    this.setState({{ thread: this.state.thread.concat([item]), seq: this.state.seq + 1, qOpen: false }});
     setTimeout(() => {{
       this.setState({{ thread: this.state.thread.map((t) => t.key === key ? Object.assign({{}}, t, {{ loading: false }}) : t) }});
+      setTimeout(() => this.bringToTop(key, true), 40);
     }}, LOADING_MS);
-    setTimeout(() => {{
-      const el = document.getElementById(key);
-      if (el && el.scrollIntoView) el.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
-    }}, 60);
+    setTimeout(() => this.bringToTop(key, false), 60);
+  }}
+  // Pin the newest question to the top of the conversation panel, so the question and its answer sit in
+  // view (canvas edit, Dec 3, 2026). Without an inner scroll area (narrow screens, stack board) the page scrolls.
+  bringToTop(key, smooth) {{
+    const el = document.getElementById(key);
+    if (!el) return;
+    let c = el.parentElement;
+    while (c && !/(auto|scroll)/.test(getComputedStyle(c).overflowY)) c = c.parentElement;
+    if (!c) {{ if (el.scrollIntoView) el.scrollIntoView({{ behavior: smooth ? 'smooth' : 'auto', block: 'start' }}); return; }}
+    document.querySelectorAll('[data-newest]').forEach((n) => {{ if (n !== el) {{ n.style.minHeight = ''; n.removeAttribute('data-newest'); }} }});
+    el.setAttribute('data-newest', '1');
+    el.style.minHeight = Math.max(0, c.clientHeight - 48) + 'px';
+    const top = el.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop - 24;
+    c.scrollTo({{ top: top, behavior: smooth ? 'smooth' : 'auto' }});
   }}
   retry(key) {{
     this.setState({{ thread: this.state.thread.map((t) => t.key === key ? Object.assign({{}}, t, {{ loading: true, error: false }}) : t) }});
     setTimeout(() => {{
       this.setState({{ thread: this.state.thread.map((t) => t.key === key ? Object.assign({{}}, t, {{ loading: false }}) : t) }});
+      setTimeout(() => this.bringToTop(key, true), 40);
     }}, LOADING_MS);
   }}
   renderVals() {{
@@ -234,26 +282,34 @@ class Component extends DCLogic {{
       return o;
     }});
     return {{
-      chips: CHIPS.map((id) => ({{ label: QS.find((q) => q.id === id).label,{short_field} pick: () => this.ask(id) }})),
+      chips: CHIPS.map((id) => ({{ label: QS.find((q) => q.id === id).label, pick: () => this.ask(id) }})),
       thread: items,
       hasQuestions: LANDING ? thread.length > 0 : thread.length > 1,
       isLanding: LANDING && thread.length === 0,
       showChat: !(LANDING && thread.length === 0),
       newChat: () => this.setState({{ thread: LANDING ? [] : [greeting()] }}),
+      qOpen: !!this.state.qOpen,
+      toggleQ: () => this.setState({{ qOpen: !this.state.qOpen }}),
     }};
   }}
 }}
 """
-    header = '<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); width: 100%; max-width: 860px; margin: 0 auto; padding: var(--space-4) var(--space-5) 0; box-sizing: border-box">\n<span></span>\n<h1 style="margin: 0; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask AI</span><svg width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="Ask AI assistant" style="flex: none;"><rect width="64" height="64" rx="16" fill="var(--accent)"></rect><path d="M32 14v6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="32" cy="12" r="3.5" fill="#fe2c55"></circle><rect x="15" y="21" width="34" height="27" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect><path d="M12 31v8M52 31v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="25.5" cy="33" r="3" fill="var(--ink)"></circle><circle cx="38.5" cy="33" r="3" fill="var(--ink)"></circle><path d="M27 40.5q5 4 10 0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"></path></svg></h1>\n<div style="justify-self: end"><sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if></div>\n</header>' if landing else '<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); max-width: 860px">\n<div style="display: flex; flex-direction: column; gap: var(--space-1)">\n<h1 class="h1">Ask AI</h1>\n<p class="muted" style="margin: 0; font-size: 15px">Ask about the merchant reviews on this site. Every answer cites the reviews it comes from.</p>\n</div>\n<sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if>\n</header>'
+    header = '<header style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); width: 100%; max-width: 860px; margin: 0 auto; padding: var(--space-4) var(--space-5); box-sizing: border-box">\n<span></span>\n<h1 style="margin: 0; display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-size: 16px; line-height: 24px; font-weight: 700"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true" style="flex: none"><rect width="64" height="64" rx="16" fill="var(--accent)"></rect><path d="M32 14v6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="32" cy="12" r="3.5" fill="#fe2c55"></circle><rect x="15" y="21" width="34" height="27" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect><path d="M12 31v8M52 31v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="25.5" cy="33" r="3" fill="var(--ink)"></circle><circle cx="38.5" cy="33" r="3" fill="var(--ink)"></circle><path d="M27 40.5q5 4 10 0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"></path></svg>Ask AI</h1>\n<div style="justify-self: end"><sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if></div>\n</header>' if landing else '<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); max-width: 860px">\n<div style="display: flex; flex-direction: column; gap: var(--space-1)">\n<h1 class="h1">Ask AI</h1>\n<p class="muted" style="margin: 0; font-size: 15px">Ask about the merchant reviews on this site. Every answer cites the reviews it comes from.</p>\n</div>\n<sc-if value="{{{{ hasQuestions }}}}" hint-placeholder-val="{{{{ false }}}}"><button type="button" class="btn" onClick="{{{{ newChat }}}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New chat</button></sc-if>\n</header>'
     header = header.replace("{{{{", "{{").replace("}}}}", "}}")  # copied from the escaped template text
     landing_css = (".chat{margin-left:auto;margin-right:auto}"
                    # the sidebar stays put while the page scrolls, as on Overview and Trends (owner, Dec 3, 2026)
                    "@media (min-width: 801px){nav[aria-label=\"Main\"]{position:sticky;top:0;height:100vh;"
-                   "align-self:flex-start;overflow-y:auto}}") if landing else ""
+                   "align-self:flex-start;overflow-y:auto}}"
+                   # below 800px: no fixed-height panel, the page scrolls, one 36px question dropdown (review 3.1)
+                   "@media (max-width: 800px){.ask-main{height:auto!important;padding:var(--space-4)!important}"
+                   ".ask-panel,.ask-scroll,.ask-chatwrap{flex:none!important;overflow:visible!important}"
+                   ".ask-land{padding:var(--space-8) var(--space-4)!important}"
+                   ".h1{font-size:24px}.qbar-c{display:none!important}.qselect{display:block}"
+                   "#q1{field-sizing:content}#q2{flex:1 1 0;height:auto!important;field-sizing:content;min-height:36px}}") if landing else ""
     if landing:  # one bordered panel holds the conversation, the suggested questions and the box (owner, Dec 3, 2026)
         main_style = ("flex: 999 1 560px; min-width: 0; height: 100vh; box-sizing: border-box; "
                       "padding: var(--space-6) var(--space-8); display: flex; flex-direction: column")
-        panel_open = ('<section aria-label="Conversation" style="flex: 1; min-height: 0; display: flex; '
+        panel_open = ('<section class="ask-panel" aria-label="Conversation" style="flex: 1; min-height: 0; display: flex; '
                       'flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-md); '
                       'background: var(--surface); overflow: hidden">\n')
         panel_close = "</section>\n"
@@ -261,8 +317,8 @@ class Component extends DCLogic {{
                          "flex-direction: column; align-items: center; justify-content: center; "
                          "gap: var(--space-5); padding: var(--space-6) var(--space-6) 64px")
         chat_wrap_style = "flex: 1; min-height: 0; display: flex; flex-direction: column"
-        scroll_open = ('<div style="flex: 1; min-height: 0; overflow-y: auto; '
-                       'padding: var(--space-5) var(--space-5) var(--space-6)">')
+        scroll_open = ('<div class="ask-scroll" style="flex: 1; min-height: 0; overflow-y: auto; '
+                       'padding: var(--space-6) var(--space-5) var(--space-6)">')
         scroll_close = "</div>"
         bottom_style = ("gap: var(--space-3); padding: var(--space-3) 0 var(--space-4); "
                         "width: calc(100% - 2 * var(--space-5))")
@@ -276,7 +332,19 @@ class Component extends DCLogic {{
                            "margin-bottom: calc(-1 * var(--space-8))")
         bottom_style = ("gap: var(--space-3); padding-top: var(--space-5); padding-bottom: var(--space-6); border-top: 1px solid "
                         "var(--line); position: sticky; bottom: 0; z-index: 3; background: var(--ground)")
-    chips_block = '<div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center">\n<span class="small" style="font-weight: 700; margin-right: var(--space-1)">Try asking</span>\n<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="5"><button type="button" class="chip" onClick="{{ chip.pick }}">{{ chip.short }}</button></sc-for>\n</div>' if landing else '<span class="small" style="font-weight: 700">Try asking</span>\n<div style="display: flex; flex-wrap: wrap; gap: var(--space-2)">\n<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ chip.pick }}">{{ chip.label }}</button></sc-for>\n</div>'
+    chips_block = ('<div class="qbar qbar-c" role="group" aria-label="Suggested questions">\n'
+                   f'<sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="{len(ORDER) if landing else len(ASK)}">'
+                   f'<button type="button" class="qchip" onClick="{{{{ chip.pick }}}}">{SPARK}'
+                   '<span class="qchip-t">{{ chip.label }}</span></button></sc-for>\n</div>')
+    if landing:  # one 36px control instead of five stacked cards on narrow screens (design review 3.1)
+        chips_block += ('\n<div class="qselect"><button type="button" class="btn" style="width: 100%; justify-content: space-between" '
+                        'aria-expanded="{{ qOpen }}" onClick="{{ toggleQ }}">Suggested questions'
+                        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+                        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>'
+                        '<sc-if value="{{ qOpen }}" hint-placeholder-val="{{ false }}"><div class="qbar" style="margin-top: var(--space-2)">'
+                        f'<sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="{len(ORDER)}">'
+                        f'<button type="button" class="qchip" style="width: 100%" onClick="{{{{ chip.pick }}}}">{SPARK}'
+                        '<span class="qchip-t">{{ chip.label }}</span></button></sc-for></div></sc-if></div>')
     root_min = "100vh" if landing else f"{height}px"  # the panel fills the window, so the page itself never scrolls
     return f"""<!doctype html>
 <html lang="en">
@@ -297,39 +365,39 @@ class Component extends DCLogic {{
 
 {nav}
 
-<main style="{main_style}">
+<main class="ask-main" style="{main_style}">
 {panel_open}
 <sc-if value="{{{{ isLanding }}}}" hint-placeholder-val="{{{{ false }}}}">
-<div style="{landing_style}">
+<div class="ask-land" style="{landing_style}">
 <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Ask AI assistant" style="flex: none; margin-bottom: -4px"><rect width="64" height="64" rx="16" fill="var(--accent)"></rect><path d="M32 14v6" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="32" cy="12" r="3.5" fill="#fe2c55"></circle><rect x="15" y="21" width="34" height="27" rx="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect><path d="M12 31v8M52 31v8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></path><circle cx="25.5" cy="33" r="3" fill="var(--ink)"></circle><circle cx="38.5" cy="33" r="3" fill="var(--ink)"></circle><path d="M27 40.5q5 4 10 0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"></path></svg>
-<h1 class="h1" style="text-align: center">What would you like to know about merchant reviews?</h1>
+<h1 class="h1" style="text-align: center">What would you like to know about merchant reviews of the TikTok app?</h1>
 <div style="width: 100%; max-width: 760px; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-muted); padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-4); cursor: not-allowed" aria-disabled="true">
 <label for="q1" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</label>
-<div style="display: flex; align-items: center; gap: var(--space-2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><input id="q1" type="text" disabled placeholder="To keep this demo secure and within budget, you can only click the suggested questions below." style="flex: 1; min-width: 0; font: inherit; font-size: 15px; border: 0; padding: 0; background: none; color: var(--ink-muted); cursor: not-allowed; outline: none"></div>
+<div style="display: flex; align-items: center; gap: var(--space-2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><textarea id="q1" rows="1" disabled placeholder="To keep this demo secure and within budget, you can only click the suggested questions." style="flex: 1; min-width: 0; font: inherit; font-size: 15px; border: 0; padding: 0; background: none; color: var(--ink-muted); cursor: not-allowed; outline: none; resize: none; line-height: 22px"></textarea></div>
 <div style="display: flex; justify-content: flex-end"><button type="button" class="btn btn-dark" disabled aria-label="Send" style="width: 36px; padding: 0; background: var(--line-strong); border-color: var(--line-strong); cursor: not-allowed"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 860px">
-<sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="5"><button type="button" class="chip" onClick="{{{{ chip.pick }}}}">{{{{ chip.label }}}}</button></sc-for>
+<sc-for list="{{{{ chips }}}}" as="chip" hint-placeholder-count="5"><button type="button" class="qchip" onClick="{{{{ chip.pick }}}}">{SPARK}<span class="qchip-t">{{{{ chip.label }}}}</span></button></sc-for>
 </div>
-<p class="small muted" style="margin: 0; text-align: center">Each answer was generated in advance by the same AI pipeline and checked before publishing.</p>
+<p class="small muted" style="margin: 0; text-align: center">{NOTE_LANDING}</p>
 </div>
 </sc-if>
 <sc-if value="{{{{ showChat }}}}" hint-placeholder-val="{{{{ true }}}}">
-<div style="{chat_wrap_style}">
+<div class="ask-chatwrap" style="{chat_wrap_style}">
 {header}
 
 {scroll_open}<div class="chat" style="gap: var(--space-6); flex: 1">
 <sc-for list="{{{{ thread }}}}" as="item" hint-placeholder-count="1">
-<div id="{{{{ item.key }}}}" style="display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: 16px">
+<div id="{{{{ item.key }}}}" style="display: flex; flex-direction: column; gap: var(--space-4); scroll-margin-top: var(--space-6)">
 <sc-if value="{{{{ item.showQuestion }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="bubble-user">{{{{ item.question }}}}</div></sc-if>
 <div style="display: flex; gap: var(--space-3)">
-{AI_TILE}
+{"" if landing else AI_TILE}
 <div style="display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; flex: 1; padding-top: 2px">
 <sc-if value="{{{{ item.isLoading }}}}" hint-placeholder-val="{{{{ false }}}}">
 <p class="muted" style="margin: 0; line-height: 24px" role="status"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span> Reading the reviews…</p>
 </sc-if>
 <sc-if value="{{{{ item.isError }}}}" hint-placeholder-val="{{{{ false }}}}">
-<div class="err" role="alert"><p style="margin: 0; color: var(--ink-body)">This answer didn't load. Check your connection and try again.</p><button type="button" class="btn" onClick="{{{{ item.retry }}}}">Try again</button></div>
+<div class="err" role="alert"><p style="margin: 0; color: var(--ink-body)">This answer didn't load. Try again, or pick another question.</p><button type="button" class="btn" onClick="{{{{ item.retry }}}}">Try again</button></div>
 </sc-if>
 {answers}
 </div>
@@ -342,10 +410,10 @@ class Component extends DCLogic {{
 {chips_block}
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2)">
 <label for="q2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</label>
-<input id="q2" class="input" type="text" placeholder="To keep this demo secure and within budget, you can only ask the suggested questions above." disabled style="background: var(--surface-muted); cursor: not-allowed">
-<button type="button" class="btn btn-dark" disabled style="height: 44px; padding: 0 var(--space-5); opacity: .4; cursor: not-allowed">Send</button>
+<textarea id="q2" class="input" rows="1" style="height: 36px; font-size: 14px; line-height: 20px; padding-top: 7px; resize: none; background: var(--surface-muted); cursor: not-allowed" placeholder="To keep this demo secure and within budget, you can only click the suggested questions." disabled></textarea>
+<button type="button" class="btn btn-dark" disabled style="height: 36px; padding: 0 var(--space-4); opacity: .4; cursor: not-allowed">Send</button>
 </div>
-<p class="small muted" style="margin: 0">Each answer was generated in advance by the same AI pipeline and checked before publishing.</p>
+<p class="small muted" style="margin: 0">{NOTE_LANDING if landing else NOTE_V2}</p>
 </div>
 
 </div>
@@ -353,7 +421,7 @@ class Component extends DCLogic {{
 {panel_close}</main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":1440,"height":{height}}}}}'>{js}</script>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{width},"height":{height}}}}}'>{js}</script>
 </body>
 </html>
 """
@@ -367,10 +435,19 @@ BOARDS = {
     "AskAI-S3-error.dc.html": ("Ask AI · error", [item("D34", 0, error=True)], [("D34", 0)], 1400, 0),
     "AskAI-S5-answer.dc.html": ("Ask AI · answer with citations", [item("D34", 0)], [("D34", 0)], 2200, 0),
     "AskAI-Q3b-stack.dc.html": ("Ask AI · clickable", [], ALL, 1400, -1),
+    # first screen with a question box (owner chose it, Dec 4, 2026)
     "AskAI-L1-landing.dc.html": ("Ask AI · first screen with a question box", [], ALL, 1100, -1, True),
+    "AskAI-L1-phone.dc.html": ("Ask AI · first screen, phone width", [], ALL, 844, -1, True, 390),
+    "AskAI-L2-error.dc.html": ("Ask AI · first-screen layout, answer didn't load",
+                               [item("D34", 0, error=True, showQuestion=True)], [("D34", 0)], 1100, -1, True),
 }
-(OUT / "project").mkdir(parents=True, exist_ok=True)
-for f, (t, init, blocks, h, g, *land) in BOARDS.items():
-    s = board(t, init, blocks, h, g, *land)
-    (OUT / "project" / f).write_text(s)
-    print(f, len(s))
+
+if __name__ == "__main__":
+    (OUT / "project").mkdir(parents=True, exist_ok=True)
+    only = set(sys.argv[3:])  # optional board file names to write
+    for f, (t, init, blocks, h, g, *rest) in BOARDS.items():
+        if only and f not in only:
+            continue
+        s = board(t, init, blocks, h, g, *rest)
+        (OUT / "project" / f).write_text(s)
+        print(f, len(s))
