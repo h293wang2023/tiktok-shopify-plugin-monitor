@@ -51,7 +51,7 @@ Each round: answer the dev questions of one type 4 times, code checks, owner rea
 | JUDGE-ASK-1 | `judge-ask-v1`: Opus 5.5, one answer per call, a system prompt per question type built from rubric v3, reason before verdict, JSON | 9 answers: 4 Faithful Fails; Claude checked them against the reviews: 2 clear errors, 2 strict readings | Owner: the 2 strict readings are fine |
 | judge-ask-v2 | Faithful fails only when a reader would take away something the reviews don't say; loose labels pointing the same way pass | Re-run on the 4: 2 still Fail, 2 Pass | Compound key points stay; a wrong point fails both Faithful and Must-mention |
 | JUDGE-ASK-DEV | All 116 DEV-FULL-1 answers by Batch API (half price); fixed-reply declines not sent (scored by code); 10 answers judged twice | **Faithful 73% (76/104)**; declines 28/28, injection 4/4, why 12/12, conditions 55/56, must-mention 81%. Re-judging agreed 21/21 verdicts. Claude spot-checked 11 Fails: all right. $2.41 | The problem is the answers, not the judge |
-| judge-ask-v3 | "This year" = 2026 (Jan–Oct) or all 12 months, either fine if the answer names the months | Re-judging one Gemini answer flipped Faithful to a correct Fail the v2 run had missed | A judge Pass is not proof; the owner's review of the judge (`eval/judge_review_dev.xlsx`) is still open |
+| judge-ask-v3 | "This year" = 2026 (Jan–Oct) or all 12 months, either fine if the answer names the months | Re-judging one Gemini answer flipped Faithful to a correct Fail the v2 run had missed | A judge Pass is not proof; the owner accepted the judge's scores without reviewing them (Dec 4, 2026) |
 
 ## 5. Faithfulness: prompt, model, check step (Dec 2, 2026)
 
@@ -92,7 +92,7 @@ The ranges treat the 4 runs of a question as independent; they are not, so the r
 
 ## 7. Caveats
 
-- The judge is not calibrated against the owner's blind scores (owner decision, Nov 18); Claude read every judge Fail, the owner's review of the judge is open.
+- The judge is not calibrated against the owner's blind scores (owner decision, Nov 18); Claude read every judge Fail. The owner did not review the judge's scores and accepted them as they are (owner, Dec 4, 2026), so there is no owner–judge agreement figure.
 - Test keys: drafted by Opus, 10 of 31 spot-checked by the owner; the dev keys behind the calibration were all kept unchanged, which says the drafts are good or the review was lenient.
 - One judge per answer; re-judging showed noise on Faithful (one Pass flipped to a correct Fail).
 - 4 runs per question are correlated; 57 test questions, 2–20 per type.
