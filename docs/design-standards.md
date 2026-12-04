@@ -17,7 +17,7 @@ Not covered yet: Ask AI and How it works pages.
 
 ### Voice
 - **Professional and plain.** Say what a thing is or measures, in neutral words a PM understands at once. No casual phrasing ("picked out" → "identified"), no blame, no "the author".
-- **No internal language.** No pipeline or project terms (period, layer, recall, plugin, snippet). The product is "the TikTok app", never "plugin".
+- **No internal language.** No pipeline or project terms (period, layer, recall, plugin, snippet). The product is "the TikTok app", never "plugin". Exception: the How it works page says "the TikTok plugin" in its own copy, so readers don't take "TikTok app" for the consumer TikTok app; every other page keeps "app" (owner, Dec 4, 2026).
 - **No internal facts or reasoning on the page.** Don't explain how we process data or why a chart exists. Cut: "About 3 in 10 include text; only those can describe a problem", "so busy and quiet months can be compared".
 - **One sentence, complete.** Not a run of questions ("does the page open, and do the Install links work?" → "Every month we check that … opens and its Install links work.").
 
