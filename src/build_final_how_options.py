@@ -6,7 +6,8 @@ the same fixes for sections 1-3 (a wider page, lessons as small cards, the cost 
 differ in the intro:
 
   A  Side by side: the story on the left, the Shopify screenshot on the right.
-  B  Hero first: a large hook and the two questions up top, the story and screenshot under it.
+  B  Hero first: a large hook and the two questions up top, the story and screenshot under it
+     (no black band, owner canvas comment, Dec 4, 2026).
   C  Intro card: the intro becomes a card like the other sections, the two questions in a callout.
 
 Usage:
@@ -52,12 +53,12 @@ CSS = """
 .hv-shot-img img{display:block;width:100%;height:auto}
 .hv-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--space-8);align-items:start}
 @media (max-width: 1000px){.hv-split{grid-template-columns:1fr;gap:var(--space-5)}}
-.hv-hero{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-8);border-radius:var(--radius-md);background:var(--surface-inverse);color:var(--ink-inverse)}
-.hv-hero .hv-hook{color:var(--ink-inverse);font-size:28px;line-height:36px}
-.hv-hero-sub{color:var(--ink-inverse-muted);max-width:68ch}
+.hv-hero{display:flex;flex-direction:column;gap:var(--space-4)}
+.hv-hero .hv-hook{font-size:28px;line-height:36px}
+.hv-hero-sub{color:var(--ink-body);max-width:68ch}
 .hv-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-3)}
 .hv-q{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-4);border-radius:var(--radius-sm);font-weight:700;line-height:1.35}
-.hv-hero .hv-q{background:rgba(255,255,255,0.08);color:var(--ink-inverse)}
+.hv-hero .hv-q{background:var(--surface-subtle);color:var(--ink)}
 .hv-callout .hv-q{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .hv-q-n{flex:none;width:24px;height:24px;border-radius:var(--radius-xs);background:var(--accent);color:var(--ink);display:grid;place-items:center;font-size:12px}
 .hv-callout{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4) var(--space-5);border-radius:var(--radius-sm);background:var(--surface-subtle)}
