@@ -94,7 +94,7 @@ def flow_svg():
          [("93% recall", "t-good", 13), ("99% precision", "t-good", 13)]),
         (392, ya, False, "Sort by category", ["16 categories in", "3 areas: Shop, Ads,", "and the app itself"],
          [("91% category", "t-good", 13), ("match rate", "t-good", 13)]),
-        (576, ya, False, "Monthly summary", ["One point per", "category, each under", "20 words"],
+        (576, ya, True, "Monthly summary", ["One point per", "category, each under", "20 words"],
          [("97% of summary", "t-good", 13), ("points are accurate", "t-good", 13)]),
         (24, yb, False, "A question", ["Tested on 92 golden", "questions: 35 to tune,", "57 held out"], []),
         (208, yb, False, "Haiku answers", ["From the reviews, a", "background brief and", "a counting tool"], []),
