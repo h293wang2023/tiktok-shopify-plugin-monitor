@@ -6,8 +6,8 @@ the same fixes for sections 1-3 (a wider page, lessons as small cards, the cost 
 differ in the intro:
 
   A  Side by side: the story on the left, the Shopify screenshot on the right.
-  B  Hero first: a large hook and the two questions up top, the story and screenshot under it
-     (no black band, owner canvas comment, Dec 4, 2026).
+  B  Heading "Why I built this" with the story and the screenshot side by side; the hook and the two
+     questions removed (owner canvas comments, Dec 4, 2026: first the black band, then its content).
   C  Intro card: the intro becomes a card like the other sections, the two questions in a callout.
 
 Usage:
@@ -102,12 +102,8 @@ def intro(v):
 {SHOT}
 </div>"""
     if v == "B":
-        return f"""<div class="hv-hero">
-<p class="hv-hook">{HOOK}</p>
-<p class="hv-hero-sub">{P_BUILT} This dashboard reads every public review of the TikTok plugin on the Shopify App Store to answer two questions:</p>
-<div class="hv-qs"><div class="hv-q"><span class="hv-q-n">1</span>{Q1}</div><div class="hv-q"><span class="hv-q-n">2</span>{Q2}</div></div>
-</div>
-<div class="hv-split">
+        # Hero removed with its content (owner canvas comments, Dec 4, 2026).
+        return f"""<div class="hv-split">
 <div class="hv-text">
 <h2 class="hv-h3">Why I built this</h2>
 {story}
