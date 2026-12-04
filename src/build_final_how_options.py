@@ -20,22 +20,20 @@ import sys
 from build_final_how import GITHUB, card, eval_svg, flow_svg
 
 HOOK = "Over 16,000 merchant reviews, and reading them was nobody's job."
-P_PM = ("When I was a PM on TikTok Ads, working on ad signals, many Shopify merchants sent us their Pixel events "
-        "through the TikTok plugin. Then I realized the plugin does far more: it connects a Shopify store to TikTok "
-        "Shop, TikTok Ads and the merchant's TikTok accounts, and many stores depend on it every day.")
-P_NOBODY = ("Its reviews were one of the few places merchants told us plainly what broke. But we built it together with "
-            "Shopify, and it sits between TikTok Shop and TikTok Ads. With ownership shared across teams and companies, "
-            "reading its reviews was nobody's job.")
-P_16K = ("The plugin has over 16,000 reviews so far, but most say nothing specific, and the useful ones rarely say which "
-         "product failed. Spotting a pattern meant scrolling page after page: slow, tedious work nobody had time for.")
+P_PM = ("As a PM on TikTok Ads, working on ad signals, I saw many Shopify merchants send their Pixel events "
+        "through the TikTok plugin. The plugin does much more: it connects a store to TikTok Shop, TikTok Ads and "
+        "TikTok accounts, and many stores rely on it every day.")
+P_NOBODY = ("Its reviews were one of the few places merchants said plainly what broke. But the plugin was built with "
+            "Shopify and sits between TikTok Shop and TikTok Ads, so reading its reviews was nobody's job.")
+P_16K = ("The plugin has over 16,000 reviews. Most say nothing specific, and the useful ones rarely say which product "
+         "failed. Finding a pattern meant scrolling page after page.")
 P_BUILT = "So I built the tool I wished I'd had."
 P_QUESTIONS = ("This dashboard reads every public review of the TikTok plugin on the Shopify App Store to answer two "
                "questions: how is the plugin doing, and what went wrong from the merchant's point of view?")
 Q1 = "How is the plugin doing?"
 Q2 = "What went wrong from the merchant's point of view?"
-P_LEARN = ("It's a personal project, and also my way of learning hands-on what building with AI really takes: sorting "
-           "messy text, writing and testing prompts, comparing models, and proving an AI's answers can be trusted "
-           "before anyone relies on them.")
+P_LEARN = ("I built this dashboard as a personal project, and as a way to learn hands-on what building with AI takes: "
+           "sorting messy text, testing prompts, comparing models, and proving the answers can be trusted.")
 
 SHOT = """<figure class="hv-shot">
 <a class="hv-shot-img" href="https://apps.shopify.com/tiktok" target="_blank" rel="noopener" aria-label="The TikTok plugin on the Shopify App Store (opens in a new tab)"><img src="./how-shopify-listing.jpg" alt="The TikTok app listing on the Shopify App Store: name, 4.8 rating, video and description" width="1084" height="604"></a>
