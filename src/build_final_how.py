@@ -88,7 +88,7 @@ def flow_svg():
     p = [f'<svg viewBox="0 44 760 384" role="img" aria-label="Four AI steps, each tested against a target" font-size="11.5">',
          arrow_defs("how-arrow"),
          row_tag(24, 62, "Monthly report · Overview and Trends"),
-         row_tag(24, 266, "Ask AI"),
+         row_tag(24, 266, "Ask AI chatbot"),
          '<g fill="none" class="s-edge" stroke-width="1.25">']
     for d in ["M188 144H206", "M372 144H390", "M556 144H574", "M474 214V242H290V276",
               "M188 348H206", "M372 348H390", "M556 348H574"]:
