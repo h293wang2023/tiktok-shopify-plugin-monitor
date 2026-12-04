@@ -70,6 +70,13 @@ def t(x, y, s, cls="t-ink", size=None, bold=False, anchor=None):
     return f'<text x="{x}" y="{y}" class="{cls}"{a}>{s}</text>'
 
 
+def row_tag(x, y, s):
+    """A row label as a black tag with white text (owner canvas comment, Dec 4, 2026: make the row titles stand out)."""
+    w = round(len(s) * 6.0) + 20
+    return (f'<rect x="{x}" y="{y - 15}" width="{w}" height="22" rx="4" fill="var(--surface-inverse)"/>'
+            f'<text x="{x + 10}" y="{y}" fill="var(--ink-inverse)" font-weight="600">{s}</text>')
+
+
 def arrow_defs(mid):
     return (f'<defs><marker id="{mid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" '
             f'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-edge"/></marker></defs>')
@@ -80,8 +87,8 @@ def flow_svg():
     W, H, ya, yb = 164, 140, 74, 278
     p = [f'<svg viewBox="0 44 760 384" role="img" aria-label="Four AI steps, each tested against a target" font-size="11.5">',
          arrow_defs("how-arrow"),
-         t(24, 62, "Monthly report · Overview and Trends", "t-quiet", bold=True),
-         t(24, 266, "Ask AI", "t-quiet", bold=True),
+         row_tag(24, 62, "Monthly report · Overview and Trends"),
+         row_tag(24, 266, "Ask AI"),
          '<g fill="none" class="s-edge" stroke-width="1.25">']
     for d in ["M188 144H206", "M372 144H390", "M556 144H574", "M474 214V242H290V276",
               "M188 348H206", "M372 348H390", "M556 348H574"]:
