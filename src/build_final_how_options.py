@@ -127,7 +127,6 @@ def sections():
     s1 = hcard("how-flow-h", "flow", "From public reviews to answers", f"""<p style="max-width: 80ch">Every month, the system pulls the new reviews from the Shopify App Store, and AI reads each one: does it describe a real problem, and which part of TikTok is it about? Then AI writes a short summary of the month.</p>
 <figure class="how-fig">
 <div class="how-scroll" style="max-width: 900px">{flow_svg()}</div>
-<span class="muted">AI reads and writes; every count on this site comes straight from the database.</span>
 </figure>""")
     s2 = hcard("how-eval-h", "check", "Evaluation: how I knew it worked", f"""<p style="max-width: 80ch">A demo can look great and still be wrong half the time. So every AI step went through the same three stages: decide what good means and build an answer key; tune on one set of reviews and questions; then prove the result once on a set the AI had never seen.</p>
 <figure class="how-fig">
