@@ -25,9 +25,8 @@ CSS = """
 .how-intro p{margin:0}
 .how-hook{font-family:var(--font-display);font-size:20px;line-height:28px;font-weight:700;color:var(--ink)}
 .how-shot{margin:var(--space-1) 0;display:flex;flex-direction:column;gap:var(--space-2)}
-.how-shot-img{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-5);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-subtle)}
-.how-shot-logo{flex:none;width:56px;height:56px;border-radius:var(--radius-sm);background:var(--surface-inverse);display:grid;place-items:center}
-.how-shot-logo svg{width:28px;height:28px}
+.how-shot-img{display:block;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.how-shot-img img{display:block;width:100%;height:auto}
 .how-body{padding:var(--space-4) var(--space-5) var(--space-5);display:flex;flex-direction:column;gap:var(--space-4);color:var(--ink-body)}
 .how-body p{margin:0}
 .how-fig{margin:0;display:flex;flex-direction:column;gap:var(--space-2)}
@@ -156,10 +155,7 @@ INTRO = """<div class="how-intro">
 <p class="how-hook">Over 16,000 merchant reviews, and reading them was nobody's job.</p>
 <p>When I was a PM on TikTok Ads, working on ad signals, many Shopify merchants sent us their Pixel events through the TikTok plugin. Then I realized the plugin does far more: it connects a Shopify store to TikTok Shop, TikTok Ads and the merchant's TikTok accounts, and many stores depend on it every day.</p>
 <figure class="how-shot">
-<a class="how-shot-img" href="https://apps.shopify.com/tiktok" target="_blank" rel="noopener" aria-label="The TikTok plugin on the Shopify App Store (opens in a new tab)">
-<span class="how-shot-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span>
-<span style="display: flex; flex-direction: column; gap: 2px; color: var(--ink-muted)"><span style="color: var(--ink); font-weight: 700">Screenshot of the Shopify App Store listing</span><span class="small">Name, rating and the four-bullet description, cropped</span></span>
-</a>
+<a class="how-shot-img" href="https://apps.shopify.com/tiktok" target="_blank" rel="noopener" aria-label="The TikTok plugin on the Shopify App Store (opens in a new tab)"><img src="./how-shopify-listing.jpg" alt="The TikTok app listing on the Shopify App Store: name, 4.8 rating, video and description" width="1084" height="604"></a>
 <figcaption class="muted small">The TikTok plugin on the Shopify App Store. Merchants install it to connect their store to TikTok Shop and TikTok Ads. <a href="https://apps.shopify.com/tiktok" target="_blank" rel="noopener">View on Shopify ↗</a></figcaption>
 </figure>
 <p>Its reviews were one of the few places merchants told us plainly what broke. But we built it together with Shopify, and it sits between TikTok Shop and TikTok Ads. With ownership shared across teams and companies, reading its reviews was nobody's job.</p>
