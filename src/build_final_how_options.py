@@ -73,11 +73,18 @@ CSS = """
 @media (max-width: 760px){.hv-cost{grid-template-columns:1fr}}
 .hv-col{display:flex;flex-direction:column;gap:var(--space-3)}
 .hv-rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.hv-row{display:grid;grid-template-columns:1fr auto;gap:2px var(--space-4);padding:var(--space-3) 0;border-bottom:1px solid var(--line)}
+.hv-row{display:grid;grid-template-columns:1fr auto;gap:2px var(--space-4);padding:var(--space-3) 0}
 .hv-row b{color:var(--ink)}.hv-row .num{font-weight:700;color:var(--ink);text-align:right}
 .hv-row .muted{grid-column:1/-1;font-size:13px}
 .hv-cheap{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--space-2)}
-.hv-note{padding:var(--space-4) var(--space-5);border-radius:var(--radius-sm);background:var(--tint-mint);color:var(--ink-body)}
+.hv-note{padding:var(--space-4) var(--space-5);border-radius:var(--radius-sm);color:var(--ink-body)}
+/* One color rule for the page (owner, Dec 4, 2026: "unify the colors"): mint = monthly report,
+   lilac = Ask AI chatbot, pale amber = testing (the dev-set box in the evaluation diagram). */
+.hv .hv-m{background:var(--tint-mint);border:1px solid #d6efd8}
+.hv .hv-a{background:var(--tint-lilac);border:1px solid #f1defa}
+.hv-lesson .fl-tag{align-self:flex-start}
+.hv-rows{gap:var(--space-2);border-top:0}
+.hv .hv-row{border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4)}
 """
 
 
@@ -134,21 +141,21 @@ def sections():
 </figure>
 <h3 class="hv-h3">What the tests taught me</h3>
 <div class="hv-lessons">
-<div class="hv-lesson"><h4>Examples can make a model worse.</h4><p>Adding example reviews to a prompt is the textbook fix, so I tried 4, then 8. The model started copying the examples' labels onto reviews that only looked similar, and it found fewer of the right categories: 85% before, about 80% with examples. I took the examples out and kept clear rules instead.</p></div>
-<div class="hv-lesson"><h4>The bigger model isn't always better.</h4><p>I expected Sonnet to write better summaries. In a blind comparison, the smaller Haiku made fewer mistakes (1 vs 4), always stayed under 20 words, and I preferred it 6 times out of 10. Haiku got the job, at a lower cost.</p></div>
-<div class="hv-lesson hv-lesson-wide"><h4>Background knowledge works better written than retrieved.</h4><p>To understand TikTok's products, the AI needed background knowledge. I tried two ways to give it before finding one that worked:</p>
+<div class="hv-lesson hv-m"><span class="fl-tag">Monthly report</span><h4>Examples can make a model worse.</h4><p>Adding example reviews to a prompt is the textbook fix, so I tried 4, then 8. The model started copying the examples' labels onto reviews that only looked similar, and it found fewer of the right categories: 85% before, about 80% with examples. I took the examples out and kept clear rules instead.</p></div>
+<div class="hv-lesson hv-m"><span class="fl-tag">Monthly report</span><h4>The bigger model isn't always better.</h4><p>I expected Sonnet to write better summaries. In a blind comparison, the smaller Haiku made fewer mistakes (1 vs 4), always stayed under 20 words, and I preferred it 6 times out of 10. Haiku got the job, at a lower cost.</p></div>
+<div class="hv-lesson hv-lesson-wide hv-a"><span class="fl-tag">Ask AI chatbot</span><h4>Background knowledge works better written than retrieved.</h4><p>To understand TikTok's products, the AI needed background knowledge. I tried two ways to give it before finding one that worked:</p>
 <div class="hv-tried"><div><span class="hv-tag">RAG</span>I cut the help-center pages into passages and fetched the matching ones for each question. The search mostly brought back the wrong passages: in a pilot with test questions, fewer than half of the top 5 passages for each question were relevant.</div>
 <div><span class="hv-tag">Help pages in the prompt</span>Help center docs are full of concrete steps and happy paths, which don't teach the AI how the products fit together.</div></div>
 <p>So I wrote my own background brief, about 860 words. TikTok runs many separate systems (Seller Center, Business Center, Ads Manager, TikTok for Business), each with its own terms, and the same word can mean different things in each. "Catalog" can be the shop's product list or the catalog behind ads; "verification" can happen in Seller Center or in Business Center. Merchants rarely say which one they mean. <strong>The brief explains what each product is for, how the accounts connect, and how to read these ambiguous words.</strong></p></div>
-<div class="hv-lesson hv-lesson-wide"><h4>A second check beat a longer prompt.</h4><p>At first, only 73% of Ask AI's answers were fully backed by the reviews they cited. Then I added a second step: another AI call rereads each answer against its reviews and fixes what they don't support, while code makes sure no number or citation changes. That reached 98% while tuning, and 93% on the held-out test.</p></div>
+<div class="hv-lesson hv-lesson-wide hv-a"><span class="fl-tag">Ask AI chatbot</span><h4>A second check beat a longer prompt.</h4><p>At first, only 73% of Ask AI's answers were fully backed by the reviews they cited. Then I added a second step: another AI call rereads each answer against its reviews and fixes what they don't support, while code makes sure no number or citation changes. That reached 98% while tuning, and 93% on the held-out test.</p></div>
 </div>""")
     s3 = hcard("how-cost-h", "cost", "What it cost", """<p style="max-width: 80ch">Building and testing everything cost about $31 in AI calls. About three quarters of that went to a bigger model checking a smaller one's work, not to the work itself:</p>
 <div class="hv-cost">
 <div class="hv-col">
 <div class="hv-rows">
-<div class="hv-row"><b>Ask AI</b><span class="num">about $19</span><span class="muted">About $11 for Opus judging answers, about $3 for Opus drafting answer keys, the rest for Haiku answering and checking.</span></div>
-<div class="hv-row"><b>Finding and sorting problems</b><span class="num">about $8</span><span class="muted">Mostly Opus labeling a test set ($6.56).</span></div>
-<div class="hv-row"><b>Monthly summaries</b><span class="num">about $4</span><span class="muted">Mostly Opus judging the summaries.</span></div>
+<div class="hv-row hv-a"><b>Ask AI</b><span class="num">about $19</span><span class="muted">About $11 for Opus judging answers, about $3 for Opus drafting answer keys, the rest for Haiku answering and checking.</span></div>
+<div class="hv-row hv-m"><b>Finding and sorting problems</b><span class="num">about $8</span><span class="muted">Mostly Opus labeling a test set ($6.56).</span></div>
+<div class="hv-row hv-m"><b>Monthly summaries</b><span class="num">about $4</span><span class="muted">Mostly Opus judging the summaries.</span></div>
 </div>
 <p>Running it costs a few cents a month: adding November 2026 (169 new reviews, its summary and translations) cost $0.025, and one Ask AI answer, with its check, costs less than a cent.</p>
 </div>
@@ -160,7 +167,7 @@ def sections():
 <li><strong>No paying twice for the same work:</strong> every AI result is stored with the model and prompt that produced it. When I rerun a step, reviews already processed with the same model and prompt reuse the stored result, so only new or changed reviews cost money.</li></ul>
 </div>
 </div>
-<p class="hv-note"><strong>A demo that can't be misused.</strong> An open question box on a public site invites people to trick the AI, and every question costs money. So visitors pick from suggested questions, and each answer was written ahead of time by the same system and checked before going live.</p>""")
+<p class="hv-note hv-a"><strong>A demo that can't be misused.</strong> An open question box on a public site invites people to trick the AI, and every question costs money. So visitors pick from suggested questions, and each answer was written ahead of time by the same system and checked before going live.</p>""")
     return s1, s2, s3
 
 

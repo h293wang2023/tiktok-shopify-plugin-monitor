@@ -50,7 +50,7 @@ CSS = """
 /* How it works flow diagram redesigns (Dec 4, 2026). */
 .fl{display:flex;flex-direction:column;gap:var(--space-5)}
 .fl-lane{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4) var(--space-5) var(--space-5);border-radius:var(--radius-md, 12px)}
-.fl-lane-m{background:var(--tint-mint)}
+.fl-lane-m{background:var(--tint-mint);border:1px solid #d6efd8}
 .fl-lane-a{background:var(--tint-lilac);border:1px solid #f1defa}
 .fl-lane-m .fl3-tile,.fl-lane-a .fl3-tile{background:var(--surface)}
 .fl-lane .fl1-final{background:var(--surface)}

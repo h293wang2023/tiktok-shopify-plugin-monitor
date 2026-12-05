@@ -59,7 +59,7 @@ def card(hid, icon, title, body):
 
 def box(x, y, w, h, main=False):
     if main:
-        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="var(--surface-subtle)" stroke="var(--ink)" stroke-width="1.5"/>'
+        return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>'
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="none" class="s-edge" stroke-width="1.25"/>'
 
 
@@ -132,7 +132,7 @@ def eval_svg():
          t(24, 62, "1 · Before any tuning", "t-quiet", bold=True),
          t(256, 62, "2 · Tune on the dev set", "t-quiet", bold=True),
          t(520, 62, "3 · Prove it once", "t-quiet", bold=True),
-         '<rect x="256" y="72" width="232" height="304" rx="8" fill="var(--surface-subtle)" class="s-edge" stroke-width="1.25"/>']
+         '<rect x="256" y="72" width="232" height="304" rx="8" fill="var(--tint-rating)" stroke="#efdcb4" stroke-width="1.25"/>']
     for y, name, l1, l2 in [(80, "Define success", "Metrics and targets,", "written down first"),
                             (168, "Build answer keys", "200 hand-labeled reviews,", "92 golden questions"),
                             (256, "Split dev and test", "Tune on dev; the test", "set stays sealed")]:
