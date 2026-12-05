@@ -74,7 +74,7 @@ CSS = """
 .fl1-step + .fl1-step::before{content:"→";position:absolute;left:calc(-1 * var(--space-6));width:var(--space-6);top:calc(50% - 12px);text-align:center;font-size:18px;line-height:24px;color:var(--ink-muted)}
 .fl1-final{background:var(--surface-subtle);border:1.5px solid var(--ink)}
 .fl1-res{margin-top:auto;padding-top:var(--space-3);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
-.fl1-final .fl1-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top-color:var(--line-strong)}
+.fl1-final .fl1-res{border-top-color:var(--line-strong)}
 @media (max-width: 1000px){.fl1-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fl1-step:nth-child(odd)::before{display:none}}
 .fl1-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3) var(--space-5);padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
 @media (max-width: 1000px){.fl1-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -140,7 +140,7 @@ def v1():
             cards.append(f'<div class="fl1-step{" fl1-final" if final else ""}"><span class="fl-n">{i + 1}</span>'
                          f'<span class="fl-t">{name}</span><span class="fl-d">{desc}</span>{r}</div>')
         lanes.append(f'<div class="fl-lane {tint}">{lane_head(tag, where)}<div class="fl1-steps">{"".join(cards)}</div>{strip}</div>')
-    return f'<div class="fl">{lanes[0]}<div class="fl-hand">{HANDOFF}</div>{lanes[1]}</div>'
+    return f'<div class="fl">{lanes[0]}{lanes[1]}</div>'
 
 
 def v2():

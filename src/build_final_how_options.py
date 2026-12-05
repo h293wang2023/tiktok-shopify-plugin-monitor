@@ -71,6 +71,7 @@ CSS = """
 .hv-tried > div{padding:var(--space-3) var(--space-4);border-radius:var(--radius-sm);background:var(--surface);border:1px solid var(--line)}
 .hv-tag{display:block;font-size:12px;line-height:16px;font-weight:700;color:var(--ink-muted);margin-bottom:2px}
 .hv-fail{display:block;margin-top:var(--space-2);font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
+.hv-ok{display:block;margin-top:var(--space-2);font-size:13px;line-height:18px;font-weight:600;color:var(--success)}
 .hv-cost{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-6)}
 @media (max-width: 760px){.hv-cost{grid-template-columns:1fr}}
 .hv-col{display:flex;flex-direction:column;gap:var(--space-3)}
@@ -94,7 +95,7 @@ CSS = """
 EVAL_CSS = """
 /* Evaluation diagram in HTML (design review 1.2, owner, Dec 4, 2026). */
 .ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:var(--space-6);align-items:start}
-.ev-ph{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-md, 12px);border:1px solid var(--line)}
+.ev-ph{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-md, 12px);border:1px solid var(--line);background:var(--surface-subtle)}
 .ev-ph + .ev-ph::before{content:"→";position:absolute;left:calc(-1 * var(--space-6));width:var(--space-6);top:calc(50% - 12px);text-align:center;font-size:18px;line-height:24px;color:var(--ink-muted)}
 .ev-dev{background:var(--surface-subtle);border-color:var(--line)}
 .ev-h{display:flex;align-items:center;gap:var(--space-2);font-weight:700;color:var(--ink);font-size:15px;line-height:22px}
@@ -120,15 +121,14 @@ def eval_html():
         return (f'<div class="ev-ph{cls}"><div class="ev-h"><span class="fl-n">{n}</span>{title}</div>'
                 f'<div class="ev-steps">{body}</div>{extra}</div>')
 
-    p1 = steps([("Define success", "Metrics and targets, written down first", "", ""),
+    p1 = steps([("Define success", "Define metrics and targets", "", ""),
                 ("Build answer keys", "200 hand-labeled reviews, 92 golden questions", "", ""),
                 ("Split dev and test", "Tune on dev; the test set stays sealed", "", "")])
     p2 = steps([("Change one thing", "Prompt, model or examples", "", ""),
                 ("Run it twice", "To see the normal noise", "", ""),
                 ("Score and read errors", "Code checks + AI judge", "", ""),
                 ("Keep or roll back", "Keep gains beyond the noise", "", "")])
-    p3 = steps([("Test run, once", "On reviews and questions never used for tuning", " ev-final",
-                 '<span class="ev-res">All 8 results met their targets (shown in the diagram above).</span>')])
+    p3 = steps([("Test run, once", "On reviews and questions never used for tuning", " ev-final", "")])
     return ('<div class="ev" role="group" aria-label="Decide what good means, tune on one set, prove it once on another">'
             + ph(1, "Before any tuning", p1)
             + ph(2, "Tune on the dev set", p2, " ev-dev", '<span class="ev-rep">Repeat</span>')
@@ -177,25 +177,25 @@ def intro(v):
 
 
 def sections():
-    s1 = hcard("how-flow-h", "flow", "From public reviews to answers", f"""<p style="max-width: 80ch">Every month, the system pulls the new reviews from the Shopify App Store, and AI reads each one: does it describe a real problem, and which part of TikTok is it about? Then AI writes a short summary of the month. Ask AI answers questions from the same reviews, and a second AI call checks each answer before it is shown.</p>
+    s1 = hcard("how-flow-h", "flow", "From public reviews to answers", f"""<p>Every month, the system pulls the new reviews from the Shopify App Store, and AI reads each one: does it describe a real problem, and which part of TikTok is it about? Then AI writes a short summary of the month. Ask AI answers questions from the same reviews, and a second AI call checks each answer before it is shown.</p>
 <figure class="how-fig">
 <div class="how-scroll" style="max-width: 900px">{flow_svg()}</div>
 </figure>""")
-    s2 = hcard("how-eval-h", "check", "Evaluation: how I knew it worked", f"""<p style="max-width: 80ch">A demo can look great and still be wrong half the time. So every AI step went through the same three stages: decide what good means and build an answer key; tune on one set of reviews and questions; then prove the result once on a set the AI had never seen.</p>
+    s2 = hcard("how-eval-h", "check", "Evaluation: how I knew it worked", f"""<p>A demo can look great and still be wrong half the time. So every AI step went through the same three stages: decide what good means and build an answer key; tune on one set of reviews and questions; then prove the result once on a set the AI had never seen.</p>
 <figure class="how-fig">
 {eval_html()}
 </figure>
 <h3 class="hv-h3">What the tests taught me</h3>
 <div class="hv-lessons">
-<div class="hv-lesson hv-m"><h4>Examples can make a model worse.</h4><p>Adding example reviews to a prompt is the textbook fix, so I tried 4, then 8. The model started copying the examples' labels onto reviews that only looked similar, and it found fewer of the right categories: 85% before, about 80% with examples. I took the examples out and kept clear rules instead.</p></div>
-<div class="hv-lesson hv-m"><h4>The bigger model isn't always better.</h4><p>I expected Sonnet to write better summaries. In a blind comparison, the smaller Haiku made fewer mistakes (1 vs 4), always stayed under 20 words, and I preferred it 6 times out of 10. Haiku got the job, at a lower cost.</p></div>
-<div class="hv-lesson hv-lesson-wide hv-a"><h4>Background knowledge works better written than retrieved.</h4><p>To understand TikTok's products, the AI needed background knowledge. I tried two ways to give it before finding one that worked:</p>
+<div class="hv-lesson hv-lesson-wide hv-a"><h4>Background knowledge works better written than retrieved.</h4><p>To understand TikTok's products, the AI needed background knowledge. I tried one way and ruled out another before finding one that worked:</p>
 <div class="hv-tried"><div><span class="hv-tag">Tried first: RAG</span>I cut the help-center pages into passages and fetched the matching ones for each question. The search mostly brought back the wrong passages: in a pilot with test questions, fewer than half of the top 5 passages for each question were relevant.<span class="hv-fail">Didn't work</span></div>
-<div><span class="hv-tag">Tried next: help pages in the prompt</span>Help center docs are full of concrete steps and happy paths, which don't teach the AI how the products fit together.<span class="hv-fail">Didn't work</span></div></div>
-<p>So I wrote my own background brief, about 860 words. TikTok runs many separate systems (Seller Center, Business Center, Ads Manager, TikTok for Business), each with its own terms, and the same word can mean different things in each. "Catalog" can be the shop's product list or the catalog behind ads; "verification" can happen in Seller Center or in Business Center. Merchants rarely say which one they mean. <strong>The brief explains what each product is for, how the accounts connect, and how to read these ambiguous words.</strong></p></div>
+<div><span class="hv-tag">Ruled out: help pages in the prompt</span>Help center docs are full of concrete steps and happy paths, which don't teach the AI how the products fit together.</div>
+<div><span class="hv-tag">Then: my own background brief</span>I wrote my own background brief, about 860 words. TikTok runs many separate systems (Seller Center, Business Center, Ads Manager, TikTok for Business), each with its own terms, and the same word can mean different things in each. For example, "catalog" can be the shop's product list or the catalog behind ads; "verification" can happen in Seller Center or in Business Center. Merchants rarely say which one they mean. <strong>The brief explains what each product is for, how the accounts connect, and how to read these ambiguous words.</strong><span class="hv-ok">Worked</span></div></div></div>
+<div class="hv-lesson hv-m"><h4>Examples (few-shot) can make a model worse.</h4><p>Adding example reviews to a prompt is the textbook fix, so I tried 4 examples. The model started copying the examples' labels onto reviews that only looked similar, and it found fewer of the right categories: 85% before, about 80% with examples. I took the examples out and kept clear rules instead.</p></div>
+<div class="hv-lesson hv-m"><h4>The bigger model isn't always better.</h4><p>I expected Sonnet to write better summaries. In a blind comparison, the smaller Haiku made fewer mistakes (1 vs 4), always stayed under 20 words, and I preferred it 6 times out of 10. Haiku got the job, at a lower cost.</p></div>
 <div class="hv-lesson hv-lesson-wide hv-a"><h4>A second check beat a longer prompt.</h4><p>At first, only 73% of Ask AI's answers were fully backed by the reviews they cited. Then I added a second step: another AI call rereads each answer against its reviews and fixes what they don't support, while code makes sure no number or citation changes. That reached 98% while tuning, and 93% on the held-out test.</p></div>
 </div>""")
-    s3 = hcard("how-cost-h", "cost", "What it cost", """<p style="max-width: 80ch">Building and testing everything cost about $31 in AI calls. About three quarters of that went to a bigger model checking a smaller one's work, not to the work itself:</p>
+    s3 = hcard("how-cost-h", "cost", "What it cost", """<p>Building and testing everything cost about $31 in AI calls. About three quarters of that went to a bigger model checking a smaller one's work, not to the work itself:</p>
 <div class="hv-cost">
 <div class="hv-col">
 <div class="hv-rows">
@@ -203,7 +203,10 @@ def sections():
 <div class="hv-row hv-m"><b>Finding and sorting problems</b><span class="num">about $8</span><span class="muted">Mostly Opus labeling a test set ($6.56).</span></div>
 <div class="hv-row hv-m"><b>Monthly summaries</b><span class="num">about $4</span><span class="muted">Mostly Opus judging the summaries.</span></div>
 </div>
-<p>Running it costs a few cents a month: adding November 2026 (169 new reviews, its summary and translations) cost $0.025, and one Ask AI answer, with its check, costs less than a cent.</p>
+<h3 class="hv-h3" style="font-size: 15px; line-height: 22px">Running it</h3>
+<div class="hv-rows">
+<div class="hv-row hv-m"><b>Each month's new data</b><span class="num">about $0.03</span><span class="muted">Adding November 2026 (169 new reviews, its summary and translations) cost $0.025. One Ask AI answer, with its check, costs less than a cent.</span></div>
+</div>
 </div>
 <div class="hv-col">
 <h3 class="hv-h3" style="font-size: 15px; line-height: 22px">How I kept it cheap</h3>
@@ -223,7 +226,7 @@ def page(v):
 <div class="hv">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <h1 class="h1">How it works</h1>
-<span class="muted">How the AI behind this dashboard was built and tested.</span>
+<span class="muted">The story behind this dashboard and the AI behind each page.</span>
 </div>
 {intro(v)}
 {s1}
