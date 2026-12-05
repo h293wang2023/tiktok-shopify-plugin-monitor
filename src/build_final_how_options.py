@@ -203,7 +203,6 @@ def sections():
 <div class="hv-row hv-m"><b>Finding and sorting problems</b><span class="num">about $8</span><span class="muted">Mostly Opus labeling a test set ($6.56).</span></div>
 <div class="hv-row hv-m"><b>Monthly summaries</b><span class="num">about $4</span><span class="muted">Mostly Opus judging the summaries.</span></div>
 </div>
-<h3 class="hv-h3" style="font-size: 15px; line-height: 22px">Running it</h3>
 <div class="hv-rows">
 <div class="hv-row hv-m"><b>Each month's new data</b><span class="num">about $0.03</span><span class="muted">Adding November 2026 (169 new reviews, its summary and translations) cost $0.025. One Ask AI answer, with its check, costs less than a cent.</span></div>
 </div>
