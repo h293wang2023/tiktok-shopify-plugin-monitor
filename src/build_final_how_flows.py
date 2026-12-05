@@ -30,17 +30,17 @@ from build_final_how import flow_svg
 
 MONTHLY = [
     ("Collect reviews", "Public reviews from the Shopify App Store, fetched every month.", []),
-    ("Find problems", "Haiku reads every review and decides whether it describes a problem worth noticing.",
+    ("Find problems", "Haiku reads every review with text and decides whether it describes a problem worth noticing.",
      [("93%", "recall"), ("99%", "precision")]),
     ("Sort by category", "16 categories in 3 areas: TikTok Shop, TikTok Ads and the app itself.",
      [("91%", "category match rate")]),
-    ("Monthly summary", "One point per category, each under 20 words.", [("97%", "of summary points accurate")]),
+    ("Monthly summary", "One point per category, each 20 words or fewer.", [("97%", "of summary points accurate")]),
 ]
 ASK = [
     ("A question", "Tested on 92 golden questions: 35 to tune, 57 held out.", []),
     ("Haiku answers", "From the reviews, a background brief and a counting tool.", []),
     ("Verify answers", "A second Haiku call checks each claim against the cited reviews; code locks the numbers.", []),
-    ("Answer + reviews", "Every claim cites a merchant review.",
+    ("Answer + reviews", "Answers cite the merchant reviews they draw on.",
      [("93%", "faithful"), ("89%", "key point coverage"), ("98%", "correct refusal"), ("12/12", "prompt injections blocked")]),
 ]
 LANES = [("Monthly report", "Overview and Trends", MONTHLY, "fl-lane-m"), ("Ask AI chatbot", "Ask AI", ASK, "fl-lane-a")]

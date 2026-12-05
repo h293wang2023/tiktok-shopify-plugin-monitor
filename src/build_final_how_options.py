@@ -122,7 +122,7 @@ def eval_html():
                 f'<div class="ev-steps">{body}</div>{extra}</div>')
 
     p1 = steps([("Define success", "Define metrics and targets", "", ""),
-                ("Build answer keys", "200 hand-labeled reviews, 92 golden questions", "", ""),
+                ("Build answer keys", "401 labeled reviews and 92 golden questions with answer keys", "", ""),
                 ("Split dev and test", "Tune on dev; the test set stays sealed", "", "")])
     p2 = steps([("Change one thing", "Prompt, model or examples", "", ""),
                 ("Run it twice", "To see the normal noise", "", ""),
@@ -192,10 +192,10 @@ def sections():
 <div><span class="hv-tag">Ruled out: help pages in the prompt</span>Help center docs are full of concrete steps and happy paths, which don't teach the AI how the products fit together.</div>
 <div><span class="hv-tag">Then: my own background brief</span>I wrote my own background brief, about 860 words. TikTok runs many separate systems (Seller Center, Business Center, Ads Manager, TikTok for Business), each with its own terms, and the same word can mean different things in each. For example, "catalog" can be the shop's product list or the catalog behind ads; "verification" can happen in Seller Center or in Business Center. Merchants rarely say which one they mean. <strong>The brief explains what each product is for, how the accounts connect, and how to read these ambiguous words.</strong><span class="hv-ok">Worked</span></div></div></div>
 <div class="hv-lesson hv-m"><h4>Examples (few-shot) can make a model worse.</h4><p>Adding example reviews to a prompt is the textbook fix, so I tried 4 examples. The model started copying the examples' labels onto reviews that only looked similar, and it found fewer of the right categories: 85% before, about 80% with examples. I took the examples out and kept clear rules instead.</p></div>
-<div class="hv-lesson hv-m"><h4>The bigger model isn't always better.</h4><p>I expected Sonnet to write better summaries. In a blind comparison, the smaller Haiku made fewer mistakes (1 vs 4), always stayed under 20 words, and I preferred it 6 times out of 10. Haiku got the job, at a lower cost.</p></div>
-<div class="hv-lesson hv-lesson-wide hv-a"><h4>A second check beat a longer prompt.</h4><p>At first, only 73% of Ask AI's answers were fully backed by the reviews they cited. Then I added a second step: another AI call rereads each answer against its reviews and fixes what they don't support, while code makes sure no number or citation changes. That reached 98% while tuning, and 93% on the held-out test.</p></div>
+<div class="hv-lesson hv-m"><h4>The bigger model isn't always better.</h4><p>I expected Sonnet to write better summaries. In a blind comparison, the smaller Haiku made fewer mistakes (1 vs 4), always stayed within 20 words, and I preferred it 6 times out of 10. Haiku got the job, at a lower cost.</p></div>
+<div class="hv-lesson hv-lesson-wide hv-a"><h4>A second check beat a longer prompt.</h4><p>At first, only 73% of Ask AI's answers were fully backed by the reviews they cited. Stricter prompt rules raised that to 90%. Then I added a second step: another AI call rereads each answer against its reviews and fixes what they don't support, while code makes sure no number or citation changes. That reached 98% while tuning, and 93% on the held-out test.</p></div>
 </div>""")
-    s3 = hcard("how-cost-h", "cost", "What it cost", """<p>Building and testing everything cost about $31 in AI calls. About three quarters of that went to a bigger model checking a smaller one's work, not to the work itself:</p>
+    s3 = hcard("how-cost-h", "cost", "What it cost", """<p>Building and testing everything cost about $31 in AI calls. About three quarters of that went to a bigger model preparing answer keys and checking the smaller one's work, not to the work itself:</p>
 <div class="hv-cost">
 <div class="hv-col">
 <div class="hv-rows">
@@ -211,7 +211,7 @@ def sections():
 <h3 class="hv-h3" style="font-size: 15px; line-height: 22px">How I kept it cheap</h3>
 <ul class="hv-cheap"><li><strong>Haiku, the smallest model, does the daily work:</strong> reading reviews, writing summaries, answering questions. I tried Sonnet on summaries (a tie) and Gemini Flash on Ask AI (less accurate and much slower); Haiku held up.</li>
 <li><strong>Bigger models only check or help prepare.</strong> Opus labels test data and judges answers; Sonnet translates non-English reviews for display.</li>
-<li><strong>Judging ran through the Batch API,</strong> at half price.</li>
+<li><strong>Most Ask AI judging ran through the Batch API,</strong> at half price.</li>
 <li><strong>No paying twice for the same work:</strong> every AI result is stored with the model and prompt that produced it. When I rerun a step, reviews already processed with the same model and prompt reuse the stored result, so only new or changed reviews cost money.</li></ul>
 </div>
 </div>
