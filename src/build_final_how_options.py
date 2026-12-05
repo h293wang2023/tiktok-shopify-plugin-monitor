@@ -204,7 +204,7 @@ def sections():
 <div class="hv-row hv-m"><b>Monthly summaries</b><span class="num">about $4</span><span class="muted">Mostly Opus judging the summaries.</span></div>
 </div>
 <div class="hv-rows">
-<div class="hv-row hv-m"><b>Each month's new data</b><span class="num">about $0.03</span><span class="muted">Adding November 2026 (169 new reviews, its summary and translations) cost $0.025. One Ask AI answer, with its check, costs less than a cent.</span></div>
+<div class="hv-row hv-m"><b>Each month's new data</b><span class="num">about $0.03</span><span class="muted">Adding November 2026 (169 new reviews, its summary and translations) cost $0.025.</span></div>
 </div>
 </div>
 <div class="hv-col">
