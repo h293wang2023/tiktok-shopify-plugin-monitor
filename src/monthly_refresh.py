@@ -188,6 +188,8 @@ def main():
 
     # 8. Dashboard data.
     step(log, "Dashboard data", ["src/build_prototype_data.py", "--out", str(DASHBOARD_DATA)])
+    # 8b. The public site (site/, published by GitHub Pages after a push; Dec 4, 2026).
+    step(log, "Site", ["src/build_site.py"])
 
     # 9. Count tool self-test.
     selftest = step(log, "Count tool self-test", ["src/count_tool.py"])
