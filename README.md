@@ -4,7 +4,7 @@ A monthly report on what merchants say about the TikTok app in its Shopify App S
 
 Built as a portfolio project by a former TikTok Ads PM to practice the core skills of LLM product work: building a taxonomy from data, prompt iteration, evaluation sets and metrics, model comparison, LLM-as-judge calibration, and product judgment on the result. Claude Code wrote the code; every product decision, label set and threshold was set by me.
 
-> **Status (Dec 2026):** data pipeline, classifier, monthly summaries and Ask AI are built and tested on held-out data. The dashboard design is settled as a clickable prototype (screenshots below); next are the Ask AI demo answers and building the static site from the database.
+> **Live site:** https://h293wang2023.github.io/tiktok-shopify-plugin-monitor/ (data November 2025 – November 2026, refreshed monthly). Data pipeline, classifier, monthly summaries and Ask AI are built and tested on held-out data; the site is built from the database by `src/build_site.py` and published by GitHub Pages.
 
 ![Overview: App Health Overview and the monthly summary](docs/images/overview.jpg)
 
