@@ -231,7 +231,6 @@ def page(v):
 {s1}
 {s2}
 {s3}
-<p class="how-foot" style="margin: 0">Full experiment records, prompts and code are on <a href="{GITHUB}" target="_blank" rel="noopener">GitHub ↗</a></p>
 </div>
 </sc-if>"""
 
