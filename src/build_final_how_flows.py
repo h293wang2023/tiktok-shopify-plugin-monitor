@@ -16,8 +16,11 @@ Each is built on option B (src/build_final_how_options.py, owner's pick, Dec 4, 
 flow diagram swapped. Owner also asked for nicer colors: each row sits on a pale tint from the
 Overview KPI cards (mint for the monthly report, lilac for Ask AI).
 
+Owner's pick (Dec 4, 2026): option B with flow diagram 1, now the How it works page in every final
+board (built with --keep-view so each board keeps its start page).
+
 Usage:
-  python src/build_final_how_flows.py <frame .dc.html> <out .dc.html> <1|2|3>
+  python src/build_final_how_flows.py <frame .dc.html> <out .dc.html> <1|2|3> [--keep-view]
 """
 import re
 import sys
@@ -151,8 +154,12 @@ def v3():
 FLOWS = {"1": v1, "2": v2, "3": v3}
 
 
-def build(app, v):
+def build(app, v, keep_view=False):
+    """keep_view: keep the board's start page (for the final boards that open on Overview or Ask AI)."""
+    start = re.search(r'const START_VIEW = "[a-z]+";', app).group(0)
     app = opt.build(app, "B")
+    if keep_view:
+        app = re.sub(r'const START_VIEW = "[a-z]+";', start, app, count=1)
     old = f'<div class="how-scroll" style="max-width: 900px">{flow_svg()}</div>'
     assert old in app, "flow diagram not found"
     app = app.replace(old, FLOWS[v](), 1)
@@ -161,5 +168,5 @@ def build(app, v):
 
 if __name__ == "__main__":
     app = open(sys.argv[1]).read()
-    open(sys.argv[2], "w").write(build(app, sys.argv[3]))
+    open(sys.argv[2], "w").write(build(app, sys.argv[3], keep_view="--keep-view" in sys.argv))
     print("wrote", sys.argv[2])
