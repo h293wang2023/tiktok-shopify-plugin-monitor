@@ -69,6 +69,7 @@ Not covered yet: Ask AI and How it works pages.
 ### Color
 - **One color, one meaning.** Don't reuse a hue for a different concept: KPI cards don't use the TikTok Shop / TikTok Ads tints; the rating line is amber, not the green of the "All reviews" bars.
 - Data colors are mid tones with ≥ 3:1 contrast on white; tints are for backgrounds only.
+- **Don't borrow a tint that means something on another page.** How it works first marked the monthly report, Ask AI and testing with the Overview KPI tints (mint, lilac, pale amber); the owner chose plain gray panels instead, with black tags naming the parts (owner, Dec 4, 2026).
 
 ### Layout
 - **Notes about the mockup stay off the mockup.** Draft status, "placeholder" and similar notes go on the canvas as a sticky next to the board, not inside the page (owner canvas comment on the Ask AI draft, Nov 13, 2026).

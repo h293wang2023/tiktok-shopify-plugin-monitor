@@ -80,10 +80,11 @@ CSS = """
 .hv-row .muted{grid-column:1/-1;font-size:13px}
 .hv-cheap{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--space-2)}
 .hv-note{padding:var(--space-4) var(--space-5);border-radius:var(--radius-sm);color:var(--ink-body)}
-/* One color rule for the page (owner, Dec 4, 2026: "unify the colors"): mint = monthly report,
-   lilac = Ask AI chatbot, pale amber = testing (the dev-set box in the evaluation diagram). */
-.hv .hv-m{background:var(--tint-mint);border:1px solid #d6efd8}
-.hv .hv-a{background:var(--tint-lilac);border:1px solid #f1defa}
+/* One rule for the page (owner, Dec 4, 2026, color version b of design review 1.4): every panel is
+   light gray; color is not used to mark the monthly report, Ask AI or testing, because the Overview KPI
+   tints already mean something else. The black tags on the two flow rows name the parts. */
+.hv .hv-m{background:var(--surface-subtle);border:1px solid var(--line)}
+.hv .hv-a{background:var(--surface-subtle);border:1px solid var(--line)}
 .hv-lesson .fl-tag{align-self:flex-start}
 .hv-rows{gap:var(--space-2);border-top:0}
 .hv .hv-row{border-radius:var(--radius-sm);padding:var(--space-3) var(--space-4)}
@@ -95,7 +96,7 @@ EVAL_CSS = """
 .ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:var(--space-6);align-items:start}
 .ev-ph{position:relative;display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4);border-radius:var(--radius-md, 12px);border:1px solid var(--line)}
 .ev-ph + .ev-ph::before{content:"→";position:absolute;left:calc(-1 * var(--space-6));width:var(--space-6);top:calc(50% - 12px);text-align:center;font-size:18px;line-height:24px;color:var(--ink-muted)}
-.ev-dev{background:var(--tint-rating);border-color:#efdcb4}
+.ev-dev{background:var(--surface-subtle);border-color:var(--line)}
 .ev-h{display:flex;align-items:center;gap:var(--space-2);font-weight:700;color:var(--ink);font-size:15px;line-height:22px}
 .ev-steps{display:flex;flex-direction:column;gap:var(--space-5)}
 .ev-step{position:relative;display:flex;flex-direction:column;gap:2px;padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}

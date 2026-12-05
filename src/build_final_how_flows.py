@@ -13,8 +13,8 @@ reflows on narrow screens. Same steps, same numbers:
      step they test.
 
 Each is built on option B (src/build_final_how_options.py, owner's pick, Dec 4, 2026) with only the
-flow diagram swapped. Owner also asked for nicer colors: each row sits on a pale tint from the
-Overview KPI cards (mint for the monthly report, lilac for Ask AI).
+flow diagram swapped. Rows first sat on the Overview KPI tints (mint, lilac); since design review 1.4 (owner, Dec 4, 2026,
+version b) they are light gray, like every panel on the page.
 
 Owner's pick (Dec 4, 2026): option B with flow diagram 1, now the How it works page in every final
 board (built with --keep-view so each board keeps its start page).
@@ -53,8 +53,8 @@ CSS = """
 /* How it works flow diagram redesigns (Dec 4, 2026). */
 .fl{display:flex;flex-direction:column;gap:var(--space-5)}
 .fl-lane{display:flex;flex-direction:column;gap:var(--space-3);padding:var(--space-4) var(--space-5) var(--space-5);border-radius:var(--radius-md, 12px)}
-.fl-lane-m{background:var(--tint-mint);border:1px solid #d6efd8}
-.fl-lane-a{background:var(--tint-lilac);border:1px solid #f1defa}
+.fl-lane-m{background:var(--surface-subtle);border:1px solid var(--line)}
+.fl-lane-a{background:var(--surface-subtle);border:1px solid var(--line)}
 .fl-lane-m .fl3-tile,.fl-lane-a .fl3-tile{background:var(--surface)}
 .fl-lane .fl1-final{background:var(--surface)}
 .fl-lane-h{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
