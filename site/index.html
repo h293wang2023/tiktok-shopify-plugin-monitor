@@ -141,6 +141,8 @@ a.cite:hover,.pop-wrap:focus-within a.cite{background:var(--ink);color:var(--ink
 /* placeholder text readable on the gray box, 5.2:1 (design review 3.3, Dec 4, 2026) */
 input::placeholder,textarea::placeholder{color:var(--ink-muted);opacity:1}
 /* long reviews under an answer fold to 4 lines when longer than about 6 (Overview rule; design review 3.7) */
+/* the conversation is the hidden checkboxes' containing block, so they scroll with it instead of stretching the page (site, Dec 4, 2026) */
+.ask-scroll{position:relative}
 .rm{position:absolute;opacity:0;pointer-events:none}
 .more{display:none;margin-top:var(--space-1);font-size:13px;font-weight:500;color:var(--link);cursor:pointer}
 .more .less{display:none}
