@@ -1,6 +1,6 @@
 # How it works design and content review (Dec 4, 2026)
 
-Reviewer: Claude, checked against `docs/design-standards.md` (owner's standards; How it works is not covered there yet, so the Overview and Trends rules are applied where they fit). This file holds findings only. Nothing on the canvas changes until the owner picks the findings to apply.
+Reviewer: Claude, checked against `docs/design-standards.md` (owner's standards; How it works is not covered there yet, so the Overview and Trends rules are applied where they fit). This file holds the findings. Owner picks (Dec 4, 2026): Apply 1.1, 1.2, 2.1, 2.2, 2.3, 2.4, 2.7, 3.1, 3.3; Skip 1.3, 2.5, 2.6, 3.2, 3.4; Discuss 1.4. The applied ones are on the canvas.
 
 Sources: the final prototype canvas https://claude.ai/artifact/LG3vZJhGHEZcRh6WSU8y9L, board "How it works · desktop" (option B with the step-card flow diagram, Dec 4, 2026), played in Chrome. A full-page render of the same page markup and CSS at 1240px and 390px (Playwright) was also used. Copy sources: `src/build_final_how.py`, `src/build_final_how_options.py`, `src/build_final_how_flows.py`.
 

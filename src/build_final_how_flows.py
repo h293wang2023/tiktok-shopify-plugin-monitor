@@ -44,6 +44,9 @@ ASK = [
      [("93%", "faithful"), ("89%", "key point coverage"), ("98%", "correct refusal"), ("12/12", "prompt injections blocked")]),
 ]
 LANES = [("Monthly report", "Overview and Trends", MONTHLY, "fl-lane-m"), ("Ask AI chatbot", "Ask AI", ASK, "fl-lane-a")]
+# Design review 2.1 (owner, Dec 4, 2026): in v1 the Ask AI results sit in a strip under the four cards, so the
+# first three cards aren't stretched to the height of card 4.
+STRIP_LANES = {"Ask AI chatbot"}
 HANDOFF = "Ask AI answers from the problem reviews found and sorted above."
 
 CSS = """
@@ -73,7 +76,23 @@ CSS = """
 .fl1-res{margin-top:auto;padding-top:var(--space-3);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5)}
 .fl1-final .fl1-res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top-color:var(--line-strong)}
 @media (max-width: 1000px){.fl1-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.fl1-step:nth-child(odd)::before{display:none}}
-@media (max-width: 560px){.fl1-steps{grid-template-columns:1fr;gap:var(--space-5)}.fl1-step + .fl1-step::before{display:block;content:"↓";left:0;right:0;width:auto;top:calc(-1 * var(--space-5));line-height:20px;font-size:16px}}
+.fl1-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-3) var(--space-5);padding:var(--space-3) var(--space-4);border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
+@media (max-width: 1000px){.fl1-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Design review 3.3 (owner, Dec 4, 2026): on a phone the steps become a compact numbered list:
+   number and title on one line, the description and any result under it (a result beside the title
+   squeezed long labels such as "of summary points accurate" over the title). */
+@media (max-width: 560px){
+.fl1-steps{grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);overflow:hidden}
+.fl1-step{display:grid;grid-template-columns:24px minmax(0,1fr);grid-template-areas:"n t" ". d" ". r";column-gap:var(--space-3);row-gap:2px;padding:var(--space-3);border:0;border-radius:0;background:var(--surface)}
+.fl1-step + .fl1-step{border-top:1px solid var(--line)}
+.fl1-step + .fl1-step::before,.fl1-step:nth-child(odd)::before{display:none}
+.fl1-step .fl-n{grid-area:n}.fl1-step .fl-t{grid-area:t;align-self:center}.fl1-step .fl-d{grid-area:d}
+.fl1-final{border:0;box-shadow:inset 3px 0 0 var(--ink)}
+.fl1-res,.fl1-final .fl1-res{grid-area:r;display:flex;flex-wrap:wrap;gap:0 var(--space-4);margin:var(--space-1, 4px) 0 0;padding:0;border:0}
+.fl1-res .fl-stat{flex-direction:row;align-items:baseline;gap:var(--space-1, 4px)}
+.fl1-res .fl-big{font-size:16px;line-height:22px}
+.fl1-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* 2 step list */
 .fl2-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
 .fl2-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,auto);gap:var(--space-4);align-items:center;padding:var(--space-3) var(--space-4)}
@@ -111,12 +130,16 @@ def v1():
     lanes = []
     for tag, where, steps, tint in LANES:
         cards = []
+        strip = ""
         for i, (name, desc, res) in enumerate(steps):
             final = i == len(steps) - 1
+            if res and tag in STRIP_LANES:
+                strip = f'<div class="fl1-strip">{stats(res)}</div>'
+                res = []
             r = f'<div class="fl1-res">{stats(res)}</div>' if res else ""
             cards.append(f'<div class="fl1-step{" fl1-final" if final else ""}"><span class="fl-n">{i + 1}</span>'
                          f'<span class="fl-t">{name}</span><span class="fl-d">{desc}</span>{r}</div>')
-        lanes.append(f'<div class="fl-lane {tint}">{lane_head(tag, where)}<div class="fl1-steps">{"".join(cards)}</div></div>')
+        lanes.append(f'<div class="fl-lane {tint}">{lane_head(tag, where)}<div class="fl1-steps">{"".join(cards)}</div>{strip}</div>')
     return f'<div class="fl">{lanes[0]}<div class="fl-hand">{HANDOFF}</div>{lanes[1]}</div>'
 
 
