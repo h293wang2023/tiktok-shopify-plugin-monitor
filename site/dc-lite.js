@@ -48,14 +48,17 @@
       var k = decl.slice(0, i).trim(), v = decl.slice(i + 1).trim();
       if (!k) return;
       if (k.indexOf("--") !== 0) {
-        if (k.indexOf("-webkit-") === 0) k = "Webkit" + k.slice(8);
-        else if (k.indexOf("-moz-") === 0) k = "Moz" + k.slice(5);
+        // -webkit-line-clamp -> WebkitLineClamp (React's vendor-prefixed style names)
+        if (k.indexOf("-webkit-") === 0) k = "Webkit-" + k.slice(8);
+        else if (k.indexOf("-moz-") === 0) k = "Moz-" + k.slice(5);
         k = k.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); });
       }
       o[k] = v;
     });
     return (styleCache[css] = o);
   }
+  var BOOL_ATTRS = { disabled: 1, readonly: 1, checked: 1, hidden: 1, required: 1, multiple: 1, selected: 1,
+    autofocus: 1, open: 1, novalidate: 1, inert: 1 };
   function camel(name) { return name.replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); }); }
 
   function props(tag, attrs, scope, key) {
@@ -72,6 +75,7 @@
         if (!attrs.onchange && !attrs.oninput) p.readOnly = true;
         continue;
       }
+      if (raw === "" && BOOL_ATTRS[name]) { p[n] = true; continue; }  // bare attribute, e.g. <textarea disabled>
       if (v === undefined || v === null) continue;
       if (typeof v === "boolean" && n.indexOf("aria-") !== 0 && n.indexOf("data-") !== 0) { if (v) p[n] = true; continue; }
       p[n] = v;

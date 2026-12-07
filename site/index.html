@@ -140,10 +140,16 @@ a.cite:hover,.pop-wrap:focus-within a.cite{background:var(--ink);color:var(--ink
 .qchip-t{flex:1;min-width:0}
 /* placeholder text readable on the gray box, 5.2:1 (design review 3.3, Dec 4, 2026) */
 input::placeholder,textarea::placeholder{color:var(--ink-muted);opacity:1}
+/* the question boxes grow with the placeholder at every width, so a wrapped second line is not cut off (site, Dec 7, 2026) */
+#q1{field-sizing:content}#q2{height:auto!important;field-sizing:content;min-height:36px}
 /* long reviews under an answer fold to 4 lines when longer than about 6 (Overview rule; design review 3.7) */
 /* the conversation is the hidden checkboxes' containing block, so they scroll with it instead of stretching the page (site, Dec 4, 2026) */
 .ask-scroll{position:relative}
 .rm{position:absolute;opacity:0;pointer-events:none}
+/* on wide screens reviews that fold only on phones have no Read more, so their toggle leaves the tab order (site, Dec 7, 2026) */
+@media (min-width:801px){.rm:has(+ .fold-n){display:none}}
+/* tooltips never wider than the screen; the script below moves one back inside the window (site, Dec 7, 2026) */
+.tip-box{max-width:calc(100vw - 16px);box-sizing:border-box}
 .more{display:none;margin-top:var(--space-1);font-size:13px;font-weight:500;color:var(--link);cursor:pointer}
 .more .less{display:none}
 .rm:checked~.more .open{display:none}.rm:checked~.more .less{display:inline}
@@ -312,8 +318,8 @@ input::placeholder,textarea::placeholder{color:var(--ink-muted);opacity:1}
 <noscript>This dashboard needs JavaScript.</noscript>
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
-<script src="dc-lite.js"></script>
-<script src="app.js"></script>
+<script src="dc-lite.js?v=23be8c0585"></script>
+<script src="app.js?v=4e1b36fb53"></script>
 <script>DCLite.mount(document.getElementById("root"), window.DC_COMPONENT, window.DC_TREE);</script>
 </body>
 </html>

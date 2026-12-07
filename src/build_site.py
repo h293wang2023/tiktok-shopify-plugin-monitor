@@ -15,6 +15,7 @@ No model calls. Ask AI shows the pre-generated demo answers already in the templ
 Usage:
   .venv/bin/python src/build_site.py            # writes site/index.html, site/dc-lite.js, site/how-shopify-listing.jpg
 """
+import hashlib
 import json
 import re
 import shutil
@@ -91,7 +92,12 @@ def replace_line(t, prefix, new):
 def swap_data(t):
     months = json.loads((ROOT / "data" / "dashboard_months.json").read_text())
     months = list(reversed(months))  # newest first, as in the template
-    t = replace_line(t, "var MONTHS = ", "var MONTHS = " + json.dumps(months, ensure_ascii=False) + ";")
+    mj = json.dumps(months, ensure_ascii=False)
+    # A few merchants wrote Markdown bold (**...**) in their reviews; the page shows plain text, so drop the
+    # markers and keep the words. Masked store names (S******e) can't match: the text between needs no stars.
+    mj, n = re.subn(r"\*\*([^*\"]+?)\*\*", r"\1", mj)
+    print(f"review text: {n} bold markers removed")
+    t = replace_line(t, "var MONTHS = ", "var MONTHS = " + mj + ";")
     order = [m["label"] for m in reversed(months)]
     t = replace_line(t, "var ORDER = ", "var ORDER = " + json.dumps(order) + ";")
     keys = {label(m): m for m in count_tool.month_range(window.FIRST_MONTH, window.LAST_MONTH)}
@@ -177,6 +183,8 @@ def build():
     shutil.copy(ROOT / "src" / "site" / "dc-lite.js", OUT / "dc-lite.js")
     shutil.copy(ROOT / "src" / "site" / "how-shopify-listing.jpg", OUT / "how-shopify-listing.jpg")
     first, last = order[0], order[-1]
+    # file hashes in the script URLs, so a browser never runs an old app.js or dc-lite.js after an update
+    ver = {f: hashlib.sha1((OUT / f).read_bytes()).hexdigest()[:10] for f in ("app.js", "dc-lite.js")}
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -191,8 +199,8 @@ def build():
 <noscript>This dashboard needs JavaScript.</noscript>
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
-<script src="dc-lite.js"></script>
-<script src="app.js"></script>
+<script src="dc-lite.js?v={ver['dc-lite.js']}"></script>
+<script src="app.js?v={ver['app.js']}"></script>
 <script>DCLite.mount(document.getElementById("root"), window.DC_COMPONENT, window.DC_TREE);</script>
 </body>
 </html>
