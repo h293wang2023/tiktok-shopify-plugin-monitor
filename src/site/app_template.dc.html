@@ -149,10 +149,12 @@ input::placeholder,textarea::placeholder{color:var(--ink-muted);opacity:1}
 /* the conversation is the hidden checkboxes' containing block, so they scroll with it instead of stretching the page (site, Dec 4, 2026) */
 .ask-scroll{position:relative}
 .rm{position:absolute;opacity:0;pointer-events:none}
+/* keyboard focus on a hidden Read more checkbox shows on its visible label (site, Dec 7, 2026) */
+.rm:focus-visible~.more{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
 /* on wide screens reviews that fold only on phones have no Read more, so their toggle leaves the tab order (site, Dec 7, 2026) */
 @media (min-width:801px){.rm:has(+ .fold-n){display:none}}
 /* tooltips never wider than the screen; the script below moves one back inside the window (site, Dec 7, 2026) */
-.tip-box{max-width:calc(100vw - 16px);box-sizing:border-box}
+.tip-box,.pop{max-width:calc(100vw - 16px);box-sizing:border-box}
 .more{display:none;margin-top:var(--space-1);font-size:13px;font-weight:500;color:var(--link);cursor:pointer}
 .more .less{display:none}
 .rm:checked~.more .open{display:none}.rm:checked~.more .less{display:inline}
@@ -650,7 +652,7 @@ input::placeholder,textarea::placeholder{color:var(--ink-muted);opacity:1}
 <div class="qselect"><button type="button" class="btn" style="width: 100%; justify-content: space-between" aria-expanded="{{ qOpen }}" onClick="{{ toggleQ }}">Suggested questions<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{ qOpen }}" hint-placeholder-val="{{ false }}"><div class="qbar" style="margin-top: var(--space-2)"><sc-for list="{{ chips }}" as="chip" hint-placeholder-count="5"><button type="button" class="qchip" style="width: 100%" onClick="{{ chip.pick }}"><svg class="qchip-sp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"></path></svg><span class="qchip-t">{{ chip.label }}</span></button></sc-for></div></sc-if></div>
 <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-2)">
 <label for="q2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask a question</label>
-<textarea id="q2" class="input" rows="1" style="height: 36px; font-size: 14px; line-height: 20px; padding-top: 7px; resize: none; background: var(--surface-muted); cursor: not-allowed" placeholder="To keep this demo secure and within budget, you can only click the suggested questions." disabled></textarea>
+<textarea id="q2" class="input" rows="1" style="height: 36px; font-size: 14px; line-height: 20px; padding-top: 7px; padding-bottom: 7px; resize: none; background: var(--surface-muted); cursor: not-allowed" placeholder="To keep this demo secure and within budget, you can only click the suggested questions." disabled></textarea>
 <button type="button" class="btn btn-dark" disabled style="height: 36px; padding: 0 var(--space-4); opacity: .4; cursor: not-allowed">Send</button>
 </div>
 <p class="small muted" style="margin: 0">This demo shows answers the AI wrote ahead of time from real merchant reviews.</p>
@@ -825,16 +827,19 @@ const START_THREAD = [];
 if (typeof document !== "undefined" && !window.__tipFit) {
   window.__tipFit = true;
   var fitTip = function (e) {
-    var tip = e.target && e.target.closest && e.target.closest(".tip");
-    var box = tip && tip.querySelector(".tip-box");
+    // ⓘ tooltips (.tip-box) and, in Ask AI answers, citation previews and term definitions (.pop; site, Dec 7, 2026)
+    var tip = e.target && e.target.closest && e.target.closest(".tip, .pop-wrap");
+    var box = tip && tip.querySelector(".tip-box, .pop");
     if (!box) return;
-    box.style.transform = "";
+    // .pop is centred with its own transform, so it moves by margin; .tip-box moves by transform
+    var isPop = box.classList.contains("pop");
+    if (isPop) box.style.marginLeft = ""; else box.style.transform = "";
     // the hover / focus state is already set when the event fires, so the box can be measured right away
     var r = box.getBoundingClientRect(), vw = document.documentElement.clientWidth, dx = 0;
     if (r.width === 0) return;
     if (r.right > vw - 8) dx = vw - 8 - r.right;
     if (r.left + dx < 8) dx = 8 - r.left;
-    if (dx) box.style.transform = "translateX(" + Math.round(dx) + "px)";
+    if (dx) { if (isPop) box.style.marginLeft = Math.round(dx) + "px"; else box.style.transform = "translateX(" + Math.round(dx) + "px)"; }
   };
   document.addEventListener("mouseover", fitTip);
   document.addEventListener("focusin", fitTip);
@@ -956,22 +961,24 @@ class Component extends DCLogic {
   // longer than LONG_LINES lines to CLAMP_LINES lines.
   measureTexts() {
     var st = this.state, els = this.textEls || {}, panel = this.panelEl || document.getElementById("issue-panel");
-    var lines = {}, extra = 0, keys = [];
+    var lines = {}, keys = [], saved = [];
+    // Chrome reports a clamped box's scrollHeight as its visible height, so measure with every clamp briefly removed.
     Object.keys(els).forEach(function (k) {
       var el = els[k];
       if (!el || !el.isConnected || (panel && !panel.contains(el))) return;
-      keys.push(k);
-      // Chrome reports a clamped box's scrollHeight as its visible height, so measure with the clamp briefly removed.
-      var shown = el.clientHeight, css = el.style.cssText;
+      keys.push(k); saved.push([el, el.style.cssText]);
       el.style.webkitLineClamp = "none"; el.style.display = "block"; el.style.overflow = "visible";
-      var full = el.scrollHeight;
-      el.style.cssText = css;
-      var lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
-      lines[k] = Math.round(full / lh);
-      extra += Math.max(0, full - shown);
     });
     if (!keys.length) return;
-    var fits = !st.narrow && !!panel && panel.scrollHeight + extra <= panel.clientHeight + 1;
+    keys.forEach(function (k) {
+      var el = els[k], lh = parseFloat(getComputedStyle(el).lineHeight) || 20;
+      lines[k] = Math.round(el.scrollHeight / lh);
+    });
+    // With every review in full, the panel's scrollHeight is the full content height (or the panel's own height
+    // when the content is shorter), so it fits when it is no taller than the panel. The old test added the folded
+    // lines to scrollHeight, which counted a short page as overflowing and kept a stale fold (site, Dec 7, 2026).
+    var fits = !st.narrow && !!panel && panel.scrollHeight <= panel.clientHeight + 1;
+    saved.forEach(function (x) { x[0].style.cssText = x[1]; });
     var prev = this.clamp || {}, next = Object.assign({}, prev), changed = false;
     keys.forEach(function (k) { var c = !fits && lines[k] > LONG_LINES; if (!!prev[k] !== c) { next[k] = c; changed = true; } });
     if (changed) { this.clamp = next; this.setState({ overTick: (st.overTick || 0) + 1 }); }
